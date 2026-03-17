@@ -1,0 +1,852 @@
+"use client";
+
+import { useState, useCallback, useEffect, useRef } from "react";
+import {
+  ROLES,
+  ROLE_MAP,
+  TEMPLATES,
+  TOOLS,
+  COUNTRIES,
+  UI,
+  getIndustryAvgScore,
+  scoreBg,
+  scoreTx,
+  type Lang,
+} from "@/lib/calculator-data";
+
+/* ── Types ───────────────────────────────────────────────────── */
+
+interface CompanyRole {
+  id: string;
+  count: number;
+}
+
+interface ReportRow {
+  name: string;
+  count: number;
+  score: number;
+  wage: number;
+  hrsPerWeek: number;   // AI-addressable hours/week per person
+  totalHrsWeek: number; // × count
+  freedK: number;       // wage × score/10 (thousands EUR/year)
+  totalFreedK: number;  // × count
+}
+
+/* ── Constants ───────────────────────────────────────────────── */
+
+const HOURS_PER_WEEK = 37.5; // EU standard
+const ACCENT = "#2563eb";
+const ACCENT_DIM = "#1e40af";
+
+const C = {
+  bg: "#0c0c12",
+  surface: "#14141e",
+  surface2: "#1c1c2a",
+  border: "#2a2a3a",
+  text: "#e8e8f0",
+  text2: "#8888a0",
+  radius: 10,
+} as const;
+
+const inputStyle: React.CSSProperties = {
+  width: "100%",
+  background: C.surface,
+  border: `1px solid ${C.border}`,
+  borderRadius: C.radius,
+  padding: "12px 14px",
+  fontSize: 15,
+  color: C.text,
+  outline: "none",
+};
+
+const selectStyle: React.CSSProperties = {
+  ...inputStyle,
+  cursor: "pointer",
+  appearance: "none" as const,
+  backgroundImage:
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238888a0' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E\")",
+  backgroundRepeat: "no-repeat",
+  backgroundPosition: "right 14px center",
+};
+
+/* ── Component ───────────────────────────────────────────────── */
+
+export function Calculator() {
+  const [lang, setLang] = useState<Lang>("da");
+  const [step, setStep] = useState(0);
+
+  // Step 0
+  const [companyName, setCompanyName] = useState("");
+  const [industry, setIndustry] = useState("");
+  const [empCount, setEmpCount] = useState("");
+  const [countryCode, setCountryCode] = useState("");
+
+  // Step 1
+  const [companyRoles, setCompanyRoles] = useState<CompanyRole[]>([]);
+  const [addRoleId, setAddRoleId] = useState("");
+
+  // Step 2
+  const [selectedTools, setSelectedTools] = useState<Set<string>>(new Set());
+  const [email, setEmail] = useState("");
+
+  // Step 3 — report
+  const [analyzing, setAnalyzing] = useState(false);
+  const [analyzeSteps, setAnalyzeSteps] = useState<boolean[]>([false, false, false, false, false]);
+  const [reportReady, setReportReady] = useState(false);
+  const barsRef = useRef<HTMLDivElement>(null);
+
+  const t = useCallback((key: string) => UI[key]?.[lang] ?? key, [lang]);
+
+  /* ── Navigation ────────────────────────────────────────────── */
+
+  function goStep(n: number) {
+    if (n === 1) {
+      if (!companyName.trim()) { alert(t("v_name")); return; }
+      if (!industry) { alert(t("v_industry")); return; }
+      if (!empCount || parseInt(empCount) < 1) { alert(t("v_employees")); return; }
+      if (!countryCode) { alert(t("v_country")); return; }
+      loadTemplate(industry, parseInt(empCount));
+    }
+    if (n === 3) {
+      runAnalysis();
+      setStep(3);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    setStep(n);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function loadTemplate(ind: string, totalEmp: number) {
+    const tmpl = TEMPLATES[ind];
+    if (!tmpl) return;
+    const tmplTotal = tmpl.roles.reduce((s, r) => s + r.c, 0);
+    const scale = totalEmp / tmplTotal;
+    setCompanyRoles(
+      tmpl.roles.filter((r) => ROLE_MAP[r.id]).map((r) => ({
+        id: r.id,
+        count: Math.max(1, Math.round(r.c * scale)),
+      }))
+    );
+  }
+
+  function updateCount(i: number, v: string) {
+    setCompanyRoles((prev) => prev.map((r, idx) => idx === i ? { ...r, count: Math.max(0, parseInt(v) || 0) } : r));
+  }
+
+  function removeRole(i: number) {
+    setCompanyRoles((prev) => prev.filter((_, idx) => idx !== i));
+  }
+
+  function addRole() {
+    if (!addRoleId) return;
+    setCompanyRoles((prev) => [...prev, { id: addRoleId, count: 1 }]);
+    setAddRoleId("");
+  }
+
+  function toggleTool(id: string) {
+    setSelectedTools((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  const totalAssigned = companyRoles.reduce((s, r) => s + r.count, 0);
+  const usedRoleIds = new Set(companyRoles.map((r) => r.id));
+
+  /* ── Analysis animation ──────────────────────────────────── */
+
+  function runAnalysis() {
+    // Fire-and-forget lead capture
+    if (email.trim()) {
+      const emp = companyRoles.reduce((s, r) => s + r.count, 0);
+      const ws = emp > 0 ? companyRoles.reduce((s, r) => s + (ROLE_MAP[r.id]?.score ?? 0) * r.count, 0) / emp : 0;
+      fetch("/api/calculator-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.trim(),
+          companyName: companyName.trim(),
+          industry,
+          employeeCount: parseInt(empCount) || 0,
+          country: countryCode,
+          weightedScore: Math.round(ws * 10) / 10,
+          selectedTools: Array.from(selectedTools),
+        }),
+      }).catch(() => { /* ignore */ });
+    }
+
+    setAnalyzing(true);
+    setReportReady(false);
+    setAnalyzeSteps([false, false, false, false, false]);
+
+    let i = 0;
+    const iv = setInterval(() => {
+      if (i < 5) {
+        setAnalyzeSteps((prev) => {
+          const next = [...prev];
+          next[i] = true;
+          return next;
+        });
+        i++;
+      } else {
+        clearInterval(iv);
+        setTimeout(() => {
+          setAnalyzing(false);
+          setReportReady(true);
+        }, 400);
+      }
+    }, 500);
+  }
+
+  /* ── Report data ───────────────────────────────────────────── */
+
+  const reportRows: ReportRow[] = companyRoles
+    .filter((r) => r.count > 0 && ROLE_MAP[r.id])
+    .map((r) => {
+      const role = ROLE_MAP[r.id];
+      const hrsPerWeek = HOURS_PER_WEEK * (role.score / 10);
+      const freedK = role.wage * (role.score / 10);
+      return {
+        name: role.name[lang],
+        count: r.count,
+        score: role.score,
+        wage: role.wage,
+        hrsPerWeek,
+        totalHrsWeek: hrsPerWeek * r.count,
+        freedK,
+        totalFreedK: freedK * r.count,
+      };
+    })
+    .sort((a, b) => b.totalHrsWeek - a.totalHrsWeek);
+
+  const totalEmp = reportRows.reduce((s, r) => s + r.count, 0);
+  const totalHrsWeek = reportRows.reduce((s, r) => s + r.totalHrsWeek, 0);
+  const totalFreedK = reportRows.reduce((s, r) => s + r.totalFreedK, 0);
+  const weightedScore = totalEmp > 0 ? reportRows.reduce((s, r) => s + r.score * r.count, 0) / totalEmp : 0;
+  const highExpEmp = reportRows.filter((r) => r.score >= 7).reduce((s, r) => s + r.count, 0);
+  const highExpPct = totalEmp > 0 ? Math.round((highExpEmp / totalEmp) * 100) : 0;
+  const perEmpHrs = totalEmp > 0 ? (totalHrsWeek / totalEmp) : 0;
+  const industryAvg = getIndustryAvgScore(industry);
+  const scoreDiff = weightedScore - industryAvg;
+  const loc = lang === "da" ? "da-DK" : "en";
+
+  // Animate bar fills on report mount
+  useEffect(() => {
+    if (!reportReady || !barsRef.current) return;
+    const bars = barsRef.current.querySelectorAll<HTMLDivElement>("[data-bar-width]");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        bars.forEach((b) => {
+          b.style.width = b.dataset.barWidth ?? "0%";
+        });
+      });
+    });
+  }, [reportReady]);
+
+  /* ── Narrative paragraph ───────────────────────────────────── */
+
+  function narrative(): string {
+    const top3 = reportRows.slice(0, 3).map((r) => r.name);
+    const top3Str = top3.join(", ");
+    const indLabel = TEMPLATES[industry]?.label[lang] ?? "";
+    const cmp =
+      scoreDiff > 0.3 ? t("r_above") : scoreDiff < -0.3 ? t("r_below") : t("r_at");
+
+    if (lang === "da") {
+      return `Baseret p\u00e5 offentlige AI-eksponeringsdata bruger ${companyName}\u2019s team estimeret ~${Math.round(totalHrsWeek)} timer om ugen p\u00e5 opgaver, hvor nuv\u00e6rende AI-teknologi allerede kan assistere. De roller med st\u00f8rst AI-overlap er ${top3Str}. Dette er ikke en forudsigelse om jobtab \u2014 det er en indikation af, hvor jeres team har mulighed for at arbejde smartere. Sammenlignet med branchegennemsnittet for ${indLabel} (${industryAvg.toFixed(1)}/10) ligger jeres virksomhed ${cmp}.`;
+    }
+    return `Based on published AI exposure data, ${companyName}\u2019s team spends an estimated ~${Math.round(totalHrsWeek)} hours per week on tasks where current AI technology could already assist. The roles with the greatest AI overlap are ${top3Str}. This isn\u2019t a prediction of job loss \u2014 it\u2019s an indication of where your team has the opportunity to work smarter. Compared to the ${indLabel} industry average (${industryAvg.toFixed(1)}/10), your company is ${cmp}.`;
+  }
+
+  /* ── Render ────────────────────────────────────────────────── */
+
+  const dotClass = (i: number) =>
+    `h-1 rounded-sm transition-colors duration-300 ${
+      i < step ? "bg-[#2563eb]" : i === step ? "bg-[#2563eb]/50" : "bg-[#2a2a3a]"
+    }`;
+
+  return (
+    <div
+      className="relative z-[60] -mt-16 min-h-screen font-sans"
+      style={{ background: C.bg, color: C.text, WebkitFontSmoothing: "antialiased" }}
+    >
+      <div className="mx-auto max-w-[720px] px-6 py-8">
+        {/* ── Header: logo + language ── */}
+        <div className="mb-8 flex items-center justify-between">
+          <a href="https://qorpera.com" className="flex items-center gap-2.5 no-underline" style={{ color: "inherit" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo-mark-black.png" alt="Qorpera" className="h-8" style={{ filter: "brightness(0) invert(1)" }} />
+            <span className="text-lg font-semibold tracking-[-0.02em]">Qorpera</span>
+          </a>
+          <button
+            onClick={() => setLang((l) => (l === "da" ? "en" : "da"))}
+            className="rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition hover:border-white/30"
+            style={{ borderColor: C.border, color: C.text2, background: "transparent" }}
+          >
+            {lang === "da" ? "EN" : "DA"}
+          </button>
+        </div>
+
+        {/* ── Step dots ── */}
+        {step < 3 && (
+          <div className="mb-8 grid grid-cols-4 gap-2">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className={dotClass(i)} style={{ width: "100%" }} />
+            ))}
+          </div>
+        )}
+
+        {/* ═══════════════════════════════════
+            STEP 0 — Company info
+            ═══════════════════════════════════ */}
+        {step === 0 && (
+          <div className="animate-[fadeCalcIn_0.4s_ease]">
+            <h1 className="mb-3 text-[clamp(28px,5vw,42px)] font-bold leading-[1.15] tracking-[-0.03em]">
+              {t("hero_1")}
+              <br />
+              <span className="italic" style={{ color: ACCENT }}>{t("hero_2")}?</span>
+            </h1>
+            <p className="mb-8 max-w-[560px] text-[15px] leading-relaxed" style={{ color: C.text2 }}>
+              {t("hero_sub")}
+            </p>
+
+            <div className="mb-5">
+              <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: C.text2 }}>
+                {t("company_name")}
+              </label>
+              <input
+                type="text"
+                value={companyName}
+                onChange={(e) => setCompanyName(e.target.value)}
+                placeholder={t("company_ph")}
+                style={inputStyle}
+              />
+            </div>
+
+            <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: C.text2 }}>
+                  {t("industry")}
+                </label>
+                <select value={industry} onChange={(e) => setIndustry(e.target.value)} style={selectStyle}>
+                  <option value="">{t("industry_ph")}</option>
+                  {Object.entries(TEMPLATES).map(([k, v]) => (
+                    <option key={k} value={k} style={{ background: C.surface, color: C.text }}>
+                      {v.label[lang]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: C.text2 }}>
+                  {t("employees")}
+                </label>
+                <input
+                  type="number"
+                  value={empCount}
+                  onChange={(e) => setEmpCount(e.target.value)}
+                  placeholder={t("employees_ph")}
+                  min={1}
+                  max={10000}
+                  style={inputStyle}
+                />
+              </div>
+            </div>
+
+            <div className="mb-5">
+              <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: C.text2 }}>
+                {t("country")}
+              </label>
+              <select value={countryCode} onChange={(e) => setCountryCode(e.target.value)} style={selectStyle}>
+                <option value="">{t("country_ph")}</option>
+                {COUNTRIES.map((c) => (
+                  <option key={c.code} value={c.code} style={{ background: C.surface, color: C.text }}>
+                    {c.name[lang]}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="mt-8 flex items-center justify-end border-t pt-6" style={{ borderColor: C.border }}>
+              <button
+                onClick={() => goStep(1)}
+                className="rounded-[10px] px-7 py-3 text-[15px] font-semibold text-white transition hover:-translate-y-px"
+                style={{ background: ACCENT, boxShadow: "0 2px 8px rgba(37,99,235,0.3)" }}
+              >
+                {t("next_team")}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ═══════════════════════════════════
+            STEP 1 — Team composition
+            ═══════════════════════════════════ */}
+        {step === 1 && (
+          <div className="animate-[fadeCalcIn_0.4s_ease]">
+            <h1 className="mb-3 text-[clamp(28px,5vw,42px)] font-bold leading-[1.15] tracking-[-0.03em]">
+              {t("team_1")}
+              <br />
+              <span className="italic" style={{ color: ACCENT }}>{t("team_2")}?</span>
+            </h1>
+            <p className="mb-6 max-w-[560px] leading-relaxed" style={{ color: C.text2 }}>
+              {t("team_sub")}
+            </p>
+
+            {/* Role list */}
+            <div className="mb-4 flex max-h-[420px] flex-col gap-1.5 overflow-y-auto pr-1">
+              {companyRoles.map((cr, i) => {
+                const role = ROLE_MAP[cr.id];
+                if (!role) return null;
+                return (
+                  <div
+                    key={cr.id}
+                    className="grid items-center gap-2 rounded-lg border px-3 py-2 text-sm"
+                    style={{
+                      gridTemplateColumns: "1fr 100px 40px",
+                      background: C.surface,
+                      borderColor: C.border,
+                    }}
+                  >
+                    <div className="flex items-center gap-2 overflow-hidden">
+                      <span className="truncate">{role.name[lang]}</span>
+                      <span
+                        className="shrink-0 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold"
+                        style={{ background: scoreBg(role.score), color: scoreTx(role.score) }}
+                      >
+                        {role.score}/10
+                      </span>
+                    </div>
+                    <input
+                      type="number"
+                      min={0}
+                      max={999}
+                      value={cr.count}
+                      onChange={(e) => updateCount(i, e.target.value)}
+                      className="w-full rounded-md border px-2 py-1.5 text-center font-mono text-sm"
+                      style={{ background: C.surface2, borderColor: C.border, color: C.text }}
+                    />
+                    <button
+                      onClick={() => removeRole(i)}
+                      className="flex h-7 w-7 items-center justify-center rounded-md border-none bg-transparent text-base transition hover:bg-red-500/15 hover:text-red-400"
+                      style={{ color: C.text2, cursor: "pointer" }}
+                    >
+                      &times;
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Add role */}
+            <div className="flex items-center gap-2">
+              <select
+                value={addRoleId}
+                onChange={(e) => setAddRoleId(e.target.value)}
+                className="flex-1 text-[13px]"
+                style={{ ...selectStyle, padding: "8px 10px" }}
+              >
+                <option value="">{t("add_role")}</option>
+                {ROLES.filter((r) => !usedRoleIds.has(r.id)).map((r) => (
+                  <option key={r.id} value={r.id} style={{ background: C.surface, color: C.text }}>
+                    {r.name[lang]} ({r.score}/10)
+                  </option>
+                ))}
+              </select>
+              <button
+                onClick={addRole}
+                className="rounded-lg border bg-transparent px-3.5 py-1.5 text-[13px] font-semibold transition hover:border-white/40"
+                style={{ borderColor: C.border, color: C.text2, cursor: "pointer" }}
+              >
+                {t("add_btn")}
+              </button>
+            </div>
+
+            <div className="mt-3 text-[13px]" style={{ color: C.text2 }}>
+              {t("total_assigned")}{" "}
+              <span className="font-mono font-semibold text-white">{totalAssigned}</span>
+            </div>
+
+            <div className="mt-8 flex items-center justify-between border-t pt-6" style={{ borderColor: C.border }}>
+              <button
+                onClick={() => goStep(0)}
+                className="rounded-[10px] border bg-transparent px-7 py-3 text-[15px] font-semibold transition hover:border-white/40"
+                style={{ borderColor: C.border, color: C.text2, cursor: "pointer" }}
+              >
+                {t("back")}
+              </button>
+              <button
+                onClick={() => goStep(2)}
+                className="rounded-[10px] px-7 py-3 text-[15px] font-semibold text-white transition hover:-translate-y-px"
+                style={{ background: ACCENT, boxShadow: "0 2px 8px rgba(37,99,235,0.3)" }}
+              >
+                {t("next_tools")}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ═══════════════════════════════════
+            STEP 2 — Tools + email
+            ═══════════════════════════════════ */}
+        {step === 2 && (
+          <div className="animate-[fadeCalcIn_0.4s_ease]">
+            <h1 className="mb-3 text-[clamp(28px,5vw,42px)] font-bold leading-[1.15] tracking-[-0.03em]">
+              {t("tools_1")}
+              <br />
+              <span className="italic" style={{ color: ACCENT }}>{t("tools_2")}?</span>
+            </h1>
+            <p className="mb-6 max-w-[560px] leading-relaxed" style={{ color: C.text2 }}>
+              {t("tools_sub")}
+            </p>
+
+            <div className="mb-8 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+              {TOOLS.map((tool) => {
+                const sel = selectedTools.has(tool.id);
+                return (
+                  <button
+                    key={tool.id}
+                    onClick={() => toggleTool(tool.id)}
+                    className="flex items-center gap-2 rounded-lg border px-3 py-2.5 text-left text-[13px] transition"
+                    style={{
+                      background: sel ? "rgba(37,99,235,0.08)" : C.surface,
+                      borderColor: sel ? ACCENT : C.border,
+                      borderWidth: 1.5,
+                      color: C.text,
+                      cursor: "pointer",
+                    }}
+                  >
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full transition"
+                      style={{ background: sel ? ACCENT : C.border }}
+                    />
+                    {tool.name}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Email */}
+            <div className="mb-2">
+              <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: C.text2 }}>
+                {t("email_label")}
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={t("email_ph")}
+                style={inputStyle}
+              />
+            </div>
+            <p className="mb-6 text-[12px]" style={{ color: C.text2 }}>
+              {t("email_note")}
+            </p>
+
+            <div className="mt-8 flex items-center justify-between border-t pt-6" style={{ borderColor: C.border }}>
+              <button
+                onClick={() => goStep(1)}
+                className="rounded-[10px] border bg-transparent px-7 py-3 text-[15px] font-semibold transition hover:border-white/40"
+                style={{ borderColor: C.border, color: C.text2, cursor: "pointer" }}
+              >
+                {t("back")}
+              </button>
+              <button
+                onClick={() => goStep(3)}
+                className="rounded-[10px] px-7 py-3 text-[15px] font-semibold text-white transition hover:-translate-y-px"
+                style={{ background: ACCENT, boxShadow: "0 2px 8px rgba(37,99,235,0.3)" }}
+              >
+                {t("generate")}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ═══════════════════════════════════
+            STEP 3 — Analyzing + Report
+            ═══════════════════════════════════ */}
+        {step === 3 && (
+          <>
+            {/* Analyzing animation */}
+            {analyzing && (
+              <div className="py-16 text-center animate-[fadeCalcIn_0.4s_ease]">
+                <h2 className="mb-6 text-2xl font-semibold">
+                  {t("analyzing")}{" "}
+                  <span className="font-semibold" style={{ color: ACCENT }}>{companyName}</span>
+                </h2>
+                <div className="mx-auto max-w-[360px] text-left">
+                  {[t("a_step1"), t("a_step2"), t("a_step3"), t("a_step4"), t("a_step5")].map((label, i) => (
+                    <div
+                      key={i}
+                      className="flex items-center gap-3 py-2.5 text-sm transition-colors duration-300"
+                      style={{ color: analyzeSteps[i] ? C.text : C.text2 }}
+                    >
+                      <span
+                        className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-[1.5px] text-[11px] transition-all duration-300"
+                        style={{
+                          borderColor: analyzeSteps[i] ? ACCENT : C.border,
+                          background: analyzeSteps[i] ? ACCENT : "transparent",
+                          color: analyzeSteps[i] ? "#ffffff" : "transparent",
+                        }}
+                      >
+                        ✓
+                      </span>
+                      {label}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Report */}
+            {reportReady && (
+              <div className="animate-[fadeCalcIn_0.6s_ease]" ref={barsRef}>
+                {/* Hero — hours per week */}
+                <div
+                  className="relative mb-8 overflow-hidden rounded-2xl border p-10 text-center"
+                  style={{
+                    borderColor: C.border,
+                    background: `linear-gradient(135deg, ${C.surface} 0%, rgba(37,99,235,0.04) 100%)`,
+                  }}
+                >
+                  <div
+                    className="pointer-events-none absolute -right-20 -top-20 h-[200px] w-[200px] rounded-full"
+                    style={{ background: "radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%)" }}
+                  />
+                  <div className="font-mono text-[clamp(48px,10vw,72px)] font-bold leading-none" style={{ color: ACCENT }}>
+                    ~{Math.round(totalHrsWeek)}
+                  </div>
+                  <div className="mt-2 text-lg font-medium">
+                    {t("r_hero_line")}
+                  </div>
+                  <div className="mt-2 text-sm" style={{ color: C.text2 }}>
+                    {t("r_hero_sub")}{" "}
+                    <strong className="text-white">
+                      €{(totalFreedK * 1000).toLocaleString(loc, { maximumFractionDigits: 0 })}
+                    </strong>{" "}
+                    {t("r_hero_sub2")}
+                  </div>
+                </div>
+
+                {/* Stats grid */}
+                <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div className="rounded-[10px] border p-4" style={{ background: C.surface, borderColor: C.border }}>
+                    <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.text2 }}>{t("r_emp_analyzed")}</div>
+                    <div className="font-mono text-2xl font-bold">{totalEmp}</div>
+                    <div className="mt-1 text-xs" style={{ color: C.text2 }}>{t("r_across")} {reportRows.length} {t("r_roles")}</div>
+                  </div>
+                  <div className="rounded-[10px] border p-4" style={{ background: C.surface, borderColor: C.border }}>
+                    <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.text2 }}>{t("r_avg_exposure")}</div>
+                    <div className="font-mono text-2xl font-bold" style={{ color: ACCENT }}>{weightedScore.toFixed(1)}/10</div>
+                    <div className="mt-1 text-xs" style={{ color: C.text2 }}>{highExpPct}% {t("r_high_pct")}</div>
+                  </div>
+                  <div className="rounded-[10px] border p-4" style={{ background: C.surface, borderColor: C.border }}>
+                    <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.text2 }}>{t("r_hrs_person")}</div>
+                    <div className="font-mono text-2xl font-bold" style={{ color: ACCENT }}>
+                      {perEmpHrs.toFixed(1)}
+                    </div>
+                    <div className="mt-1 text-xs" style={{ color: C.text2 }}>{t("r_hrs_sub")}</div>
+                  </div>
+                </div>
+
+                {/* Narrative summary */}
+                <div className="mb-8 rounded-[10px] border p-5" style={{ background: C.surface, borderColor: C.border }}>
+                  <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.text2 }}>
+                    {t("r_summary")}
+                  </h3>
+                  <p className="text-[14px] leading-relaxed" style={{ color: "rgba(232,232,240,0.8)" }}>
+                    {narrative()}
+                  </p>
+                </div>
+
+                {/* Industry benchmark */}
+                <div className="mb-8 rounded-[10px] border p-5" style={{ background: C.surface, borderColor: C.border }}>
+                  <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.text2 }}>
+                    {t("r_benchmark")}
+                  </h3>
+                  <div className="flex flex-col gap-3">
+                    {/* Your company bar */}
+                    <div>
+                      <div className="mb-1 flex items-center justify-between text-xs">
+                        <span style={{ color: C.text2 }}>{t("r_your_company")}</span>
+                        <span className="font-mono font-semibold" style={{ color: ACCENT }}>{weightedScore.toFixed(1)}/10</span>
+                      </div>
+                      <div className="h-2.5 overflow-hidden rounded" style={{ background: C.surface2 }}>
+                        <div
+                          className="h-full rounded transition-all duration-700"
+                          style={{ width: `${weightedScore * 10}%`, background: ACCENT }}
+                        />
+                      </div>
+                    </div>
+                    {/* Industry average bar */}
+                    <div>
+                      <div className="mb-1 flex items-center justify-between text-xs">
+                        <span style={{ color: C.text2 }}>{t("r_ind_avg")} ({TEMPLATES[industry]?.label[lang]})</span>
+                        <span className="font-mono font-semibold" style={{ color: C.text2 }}>{industryAvg.toFixed(1)}/10</span>
+                      </div>
+                      <div className="h-2.5 overflow-hidden rounded" style={{ background: C.surface2 }}>
+                        <div
+                          className="h-full rounded transition-all duration-700"
+                          style={{ width: `${industryAvg * 10}%`, background: "#6b7089" }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <p className="mt-3 text-xs" style={{ color: C.text2 }}>
+                    {scoreDiff > 0.3
+                      ? `${Math.abs(scoreDiff).toFixed(1)} ${lang === "da" ? "point" : "points"} ${t("r_above")}`
+                      : scoreDiff < -0.3
+                        ? `${Math.abs(scoreDiff).toFixed(1)} ${lang === "da" ? "point" : "points"} ${t("r_below")}`
+                        : t("r_at")}
+                  </p>
+                </div>
+
+                {/* Role breakdown */}
+                <div className="mb-8">
+                  <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.text2 }}>
+                    {t("r_breakdown")}
+                  </h3>
+                  {/* Header */}
+                  <div
+                    className="grid items-center gap-2 border-b pb-2 text-[11px] font-semibold uppercase tracking-[0.5px]"
+                    style={{ gridTemplateColumns: "1fr 60px 1fr 80px", color: C.text2, borderColor: C.border }}
+                  >
+                    <span>{t("r_role")}</span>
+                    <span className="text-center">{t("r_score")}</span>
+                    <span>{t("r_ai_share")}</span>
+                    <span className="text-right">{t("r_hrs_col")}</span>
+                  </div>
+                  {/* Rows */}
+                  {reportRows.map((r) => {
+                    const pct = r.score * 10;
+                    return (
+                      <div
+                        key={r.name}
+                        className="grid items-center gap-2 border-b py-2.5 text-[13px]"
+                        style={{ gridTemplateColumns: "1fr 60px 1fr 80px", borderColor: C.border }}
+                      >
+                        <span>
+                          {r.name}{" "}
+                          <span className="text-[11px]" style={{ color: C.text2 }}>
+                            &times;{r.count}
+                          </span>
+                        </span>
+                        <span className="text-center font-mono text-xs">{r.score}/10</span>
+                        <div className="h-2 overflow-hidden rounded" style={{ background: C.surface2 }}>
+                          <div
+                            className="h-full rounded transition-all duration-600"
+                            data-bar-width={`${pct}%`}
+                            style={{ width: "0%", background: scoreBg(r.score) }}
+                          />
+                        </div>
+                        <span className="text-right font-mono font-semibold" style={{ color: ACCENT }}>
+                          {r.hrsPerWeek.toFixed(1)}h
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Tool readiness */}
+                {(selectedTools.size > 0 || TOOLS.length > 0) && (
+                  <div className="mb-8 rounded-[10px] border p-5" style={{ background: C.surface, borderColor: C.border }}>
+                    <h3 className="mb-2 text-sm font-semibold">{t("r_tool_ready")}</h3>
+                    <p className="mb-3 text-[13px]" style={{ color: C.text2 }}>{t("r_tool_text")}</p>
+
+                    {selectedTools.size > 0 && (
+                      <>
+                        <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.text2 }}>
+                          {t("r_selected")}
+                        </div>
+                        <div className="mb-3 flex flex-wrap gap-1.5">
+                          {TOOLS.filter((tool) => selectedTools.has(tool.id)).map((tool) => (
+                            <span
+                              key={tool.id}
+                              className="rounded-md border px-2.5 py-1 text-xs"
+                              style={{ background: "rgba(37,99,235,0.1)", color: ACCENT, borderColor: "rgba(37,99,235,0.25)" }}
+                            >
+                              {tool.name}
+                            </span>
+                          ))}
+                        </div>
+                      </>
+                    )}
+
+                    {TOOLS.filter((tool) => !selectedTools.has(tool.id)).length > 0 && (
+                      <>
+                        <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.text2 }}>
+                          {t("r_not_selected")}
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {TOOLS.filter((tool) => !selectedTools.has(tool.id)).map((tool) => (
+                            <span
+                              key={tool.id}
+                              className="rounded-md border px-2.5 py-1 text-xs"
+                              style={{ background: "rgba(136,136,160,0.08)", color: C.text2, borderColor: C.border }}
+                            >
+                              {tool.name}
+                            </span>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+
+                {/* CTA */}
+                <div
+                  className="mb-8 rounded-2xl border-[1.5px] p-8 text-center"
+                  style={{ borderColor: "rgba(37,99,235,0.3)", background: "rgba(37,99,235,0.04)" }}
+                >
+                  <h3 className="mb-2 text-xl font-bold">{t("r_cta_title")}</h3>
+                  <p className="mx-auto mb-5 max-w-[480px] text-sm" style={{ color: C.text2 }}>
+                    {t("r_cta_text")}
+                  </p>
+                  <a
+                    href="/contact"
+                    className="inline-block rounded-[10px] px-9 py-3.5 text-base font-semibold text-white no-underline transition hover:-translate-y-px"
+                    style={{ background: ACCENT, boxShadow: "0 2px 12px rgba(37,99,235,0.35)" }}
+                  >
+                    {t("r_cta_btn")}
+                  </a>
+                </div>
+
+                {/* Start over */}
+                <div className="mb-4 text-center">
+                  <button
+                    onClick={() => {
+                      setStep(0);
+                      setReportReady(false);
+                      setAnalyzing(false);
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    }}
+                    className="rounded-lg border bg-transparent px-5 py-2 text-sm font-medium transition hover:border-white/40"
+                    style={{ borderColor: C.border, color: C.text2, cursor: "pointer" }}
+                  >
+                    {t("r_start_over")}
+                  </button>
+                </div>
+
+                {/* Source */}
+                <div className="border-t pt-4 text-[11px] leading-relaxed opacity-60" style={{ color: C.text2, borderColor: C.border }}>
+                  {t("r_source")}
+                </div>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+
+      {/* Scoped keyframes */}
+      <style>{`
+        @keyframes fadeCalcIn {
+          from { opacity: 0; transform: translateY(12px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
+    </div>
+  );
+}

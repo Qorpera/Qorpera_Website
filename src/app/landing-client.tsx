@@ -558,18 +558,18 @@ export function LandingClient() {
         </FadeUp>
 
         <FadeUp delay={400}>
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-12 flex flex-col items-center gap-4">
             <a
-              href="/contact"
+              href="/ai-check"
               className="rounded-[10px] bg-[var(--accent)] px-8 py-3.5 font-sans text-base font-semibold text-white no-underline shadow-[0_2px_8px_rgba(37,99,235,0.25)] transition hover:-translate-y-px hover:bg-[var(--accent-dim)] hover:shadow-[0_4px_16px_rgba(37,99,235,0.3)]"
             >
-              Get in contact
+              Check your company&apos;s AI exposure &rarr;
             </a>
             <a
               href="#how"
-              className="rounded-[10px] border-[1.5px] border-[var(--border)] bg-transparent px-8 py-3.5 font-sans text-base font-semibold text-[var(--ink)] no-underline transition hover:border-[var(--ink-muted)] hover:bg-white"
+              className="font-sans text-[14px] font-medium text-[var(--ink-muted)] no-underline transition hover:text-[var(--ink)]"
             >
-              See how it works
+              See how it works &darr;
             </a>
           </div>
         </FadeUp>
@@ -868,6 +868,31 @@ export function LandingClient() {
             </div>
           </FadeUp>
         </div>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          AI CHECK — calculator CTA
+          ═══════════════════════════════════════ */}
+      <section className="bg-[var(--ink)] px-6 py-[80px] lg:px-10">
+        <FadeUp>
+          <div className="mx-auto max-w-[640px] rounded-2xl border border-white/10 bg-white/[0.03] p-10 text-center">
+            <h2 className="font-sans text-[clamp(22px,3vw,30px)] font-bold leading-[1.2] tracking-[-0.5px] text-white">
+              Hvor meget af din virksomhed kan AI allerede klare?
+            </h2>
+            <p className="mx-auto mt-3 max-w-[480px] text-[15px] leading-[1.6] text-white/40">
+              Gratis, personlig AI-eksponeringsanalyse baseret på jeres roller og
+              branche. Ingen login. 2 minutter.
+            </p>
+            <div className="mt-8">
+              <a
+                href="/ai-check"
+                className="inline-block rounded-[10px] bg-white px-8 py-3.5 font-sans text-base font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-px hover:bg-[#f0f0f0]"
+              >
+                Gratis AI-analyse — 2 minutter &rarr;
+              </a>
+            </div>
+          </div>
+        </FadeUp>
       </section>
 
       {/* ═══════════════════════════════════════

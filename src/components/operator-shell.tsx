@@ -12,6 +12,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
           </Link>
           <nav className="flex items-center gap-8">
             {[
+              { href: "/ai-check", label: "AI Check" },
               { href: "/about", label: "About" },
               { href: "/how-it-works", label: "How it works" },
               { href: "/use-cases", label: "Use cases" },
