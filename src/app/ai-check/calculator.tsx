@@ -256,13 +256,15 @@ export function Calculator() {
             <img src="/logo-mark-black.png" alt="Qorpera" className="h-8" style={{ filter: "brightness(0)" }} />
             <span className="text-lg font-semibold tracking-[-0.02em]">Qorpera</span>
           </a>
-          <button
-            onClick={() => setLang((l) => (l === "da" ? "en" : "da"))}
+          <select
+            value={lang}
+            onChange={(e) => setLang(e.target.value as Lang)}
             className="rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition hover:border-[#3d4152]"
-            style={{ borderColor: C.border, color: C.muted, background: "transparent" }}
+            style={{ borderColor: C.border, color: C.muted, background: "transparent", cursor: "pointer", appearance: "auto" }}
           >
-            {lang === "da" ? "EN" : "DA"}
-          </button>
+            <option value="da">Dansk</option>
+            <option value="en">English</option>
+          </select>
         </div>
 
         {/* ── Step dots ── */}
