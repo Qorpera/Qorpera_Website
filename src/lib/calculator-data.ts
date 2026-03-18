@@ -298,14 +298,14 @@ export function getIndustryAvgScore(templateKey: string): number {
 
 export function scoreBg(s: number): string {
   if (s >= 9) return "#2563eb";
-  if (s >= 7) return "#3b82f6";
-  if (s >= 5) return "#f59e0b";
-  if (s >= 3) return "#6b7089";
-  return "#4b5563";
+  if (s >= 7) return "#60a5fa";
+  if (s >= 5) return "#fbbf24";
+  if (s >= 3) return "#d1d5db";
+  return "#e5e7eb";
 }
 
 export function scoreTx(s: number): string {
-  if (s >= 7) return "#ffffff";
-  if (s >= 5) return "#0c0c12";
-  return "#e8e8f0";
+  if (s >= 9) return "#ffffff";
+  if (s >= 7) return "#0f1117";
+  return "#0f1117";
 }
