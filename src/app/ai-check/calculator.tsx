@@ -41,9 +41,9 @@ const C = {
   bg: "#fafafa",
   card: "#ffffff",
   border: "#e5e5e7",
-  ink: "#0f1117",
-  soft: "#3d4152",
-  muted: "#6b7089",
+  ink: "#000000",
+  soft: "#000000",
+  muted: "#000000",
   radius: 10,
 } as const;
 
