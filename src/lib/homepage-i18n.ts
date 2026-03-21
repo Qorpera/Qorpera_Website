@@ -4,7 +4,7 @@ export const HP: Record<string, L> = {
   // Hero — outcome-focused, not tech-focused (Brief 02 + 05)
   hero_1:         { da: "Proaktiv AI Integration",                                      en: "Proactive AI Integration" },
   hero_sub:       { da: "Forbind jeres værktøjer på 5 minutter. Se hvad der kræver jeres opmærksomhed i dag. Lad AI'en håndtere resten — gradvist, på jeres betingelser.", en: "Connect your tools in 5 minutes. See what needs your attention today. Let the AI handle the rest — gradually, on your terms." },
-  hero_cta:       { da: "Se hvor eksponeret din virksomhed er →",                       en: "See how exposed your business is →" },
+  hero_cta:       { da: "Beregn jeres AI-potentiale — gratis →",                         en: "Calculate your AI potential — free →" },
   hero_cta_sub:   { da: "Gratis. 2 minutter. Ingen login.",                             en: "Free. 2 minutes. No login." },
   hero_see:       { da: "Sådan virker det ↓",                                           en: "How it works ↓" },
 
@@ -102,8 +102,8 @@ export const HP: Record<string, L> = {
 
   // Trust gradient — fear→solution framing (Brief 02 + 06)
   trust_badge:    { da: "Kontrol og tillid",                                             en: "Control and trust" },
-  trust_title_1:  { da: "AI'en starter med nul ansvar.",                                 en: "The AI starts with zero responsibility." },
-  trust_title_2:  { da: "Den optjener jeres tillid over tid.",                           en: "It earns your trust over time." },
+  trust_title_1:  { da: "I bestemmer hvad AI'en må.",                                    en: "You decide what the AI can do." },
+  trust_title_2:  { da: "Den beviser sig, før den får mere.",                            en: "It proves itself before it gets more." },
   trust_o_time:   { da: "Uge 1+",       en: "Week 1+" },
   trust_o_title:  { da: "Observer",                                                      en: "Observe" },
   trust_o_desc:   { da: "AI'en overvåger driften på tværs af jeres systemer. Den viser jer hvad der sker — men rører ikke ved noget. I ser præcis hvad den ville have gjort.", en: "The AI monitors operations across your systems. It shows you what's happening — but doesn't touch anything. You see exactly what it would have done." },
