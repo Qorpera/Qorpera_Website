@@ -20,8 +20,8 @@ const PRINCIPLES = [
     text: "AI kan ikke selv kortlægge en virksomhed ud fra rodede data. Det har vi prøvet. Løsningen er enkel: du skitserer strukturen, AI fylder den med levende data fra de værktøjer, I allerede bruger.",
   },
   {
-    title: "Tillid optjenes — ikke tildeles",
-    text: "Autonomi er ikke en kontakt. Systemet starter med nul ansvar og optjener det én opgavetype ad gangen. Viser det dårlig dømmekraft, trækker du det tilbage med det samme. Ingen anden platform fungerer sådan.",
+    title: "Tillid optjenes",
+    text: "Systemet starter med nul ansvar og optjener det én opgavetype ad gangen. Viser det dårlig dømmekraft, trækker du det tilbage med det samme. Ingen anden platform fungerer sådan.",
   },
   {
     title: "Alt kan begrundes",
