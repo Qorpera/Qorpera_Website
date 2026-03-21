@@ -537,93 +537,35 @@ export function LandingClient() {
       </section>
 
       {/* ═══════════════════════════════════════
-          THE GAP — dark
+          THE PROBLEM — prose
           ═══════════════════════════════════════ */}
-      <section className="bg-[var(--ink)] px-6 py-[100px] text-white lg:px-10">
-        <div className="mx-auto max-w-[1100px] text-center">
-          <div className="mb-10 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-white/40">
-            {t("gap_badge")}
-          </div>
-
-          <div className="mb-12 flex flex-wrap items-end justify-center gap-16 max-sm:gap-8">
-            <div className="text-center">
-              <div className="font-sans text-[88px] font-bold leading-none tracking-[-3px] max-sm:text-[56px]">
-                85%
-              </div>
-              <div className="mt-2 whitespace-pre-line font-sans text-sm font-medium text-white/50">
-                {t("gap_85")}
-              </div>
+      <section className="px-6 py-[100px] lg:px-10">
+        <div className="mx-auto max-w-[680px]">
+          <FadeUp>
+            <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
+              {t("gap_badge")}
             </div>
-            <div className="mb-9 text-[40px] text-[var(--accent)] max-sm:hidden">
-              &rarr;
+          </FadeUp>
+          <FadeUp delay={100}>
+            <div className="space-y-5 text-[17px] leading-[1.7] text-[var(--ink-soft)]">
+              <p>{t("gap_p1")}</p>
+              <p>{t("gap_p2")}</p>
+              <p className="font-medium text-[var(--ink)]">{t("gap_p3")}</p>
             </div>
-            <div className="text-center">
-              <div className="font-sans text-[88px] font-bold leading-none tracking-[-3px] text-white/25 max-sm:text-[56px]">
-                20%
-              </div>
-              <div className="mt-2 whitespace-pre-line font-sans text-sm font-medium text-white/50">
-                {t("gap_20")}
-              </div>
-            </div>
-          </div>
-
-          <p className="mx-auto mb-3 max-w-[640px] font-serif text-[22px] leading-[1.5] text-white/70 max-sm:text-lg">
-            {t("gap_text")}{" "}
-            <strong className="text-white">{t("gap_text2")}</strong>
-          </p>
-          <p className="mb-12 font-sans text-xs text-white/30">
-            {t("gap_source")}{" "}
-            <a
-              href="https://www.anthropic.com/research/labor-market-impacts"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/40 no-underline hover:text-white/60"
-            >
-              Anthropic, &ldquo;Labor market impacts of AI,&rdquo; March 2026
-            </a>
-          </p>
-
-          {/* Three barriers */}
-          <div className="grid gap-4 text-left sm:grid-cols-3">
-            {[
-              {
-                tag: t("gap_b1_tag"),
-                tagColor: "text-[var(--green-soft)]",
-                title: t("gap_b1_title"),
-                desc: t("gap_b1_desc"),
-              },
-              {
-                tag: "Qorpera",
-                tagColor: "text-[var(--accent)]",
-                title: t("gap_b2_title"),
-                desc: t("gap_b2_desc"),
-              },
-              {
-                tag: "Qorpera",
-                tagColor: "text-[var(--accent)]",
-                title: t("gap_b3_title"),
-                desc: t("gap_b3_desc"),
-              },
-            ].map((b) => (
-              <div
-                key={b.title}
-                className="rounded-[var(--radius)] border border-white/10 bg-white/5 p-5"
+          </FadeUp>
+          <FadeUp delay={200}>
+            <p className="mt-8 font-sans text-xs text-[var(--ink-muted)]">
+              {t("gap_source")}{" "}
+              <a
+                href="https://www.anthropic.com/research/labor-market-impacts"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--ink-muted)] no-underline hover:text-[var(--ink)]"
               >
-                <span className={`font-sans text-[11px] font-bold uppercase tracking-[1.5px] ${b.tagColor}`}>
-                  {b.tag}
-                </span>
-                <h3 className="mt-2 font-sans text-base font-semibold text-white">
-                  {b.title}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-white/50">
-                  {b.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-6 font-sans text-sm font-medium text-white/50">
-            {t("gap_footer")}
-          </p>
+                Anthropic, &ldquo;Labor market impacts of AI,&rdquo; March 2026
+              </a>
+            </p>
+          </FadeUp>
         </div>
       </section>
 
@@ -665,127 +607,24 @@ export function LandingClient() {
       </section>
 
       {/* ═══════════════════════════════════════
-          TRUST GRADIENT — visual
+          TRUST — prose
           ═══════════════════════════════════════ */}
-      <section id="how" className="bg-white px-6 py-[120px] lg:px-10">
-        <div className="mx-auto max-w-[1100px]">
+      <section id="how" className="px-6 py-[100px] lg:px-10">
+        <div className="mx-auto max-w-[680px]">
           <FadeUp>
             <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
               {t("trust_badge")}
             </div>
-            <h2 className="max-w-[820px] font-sans text-[clamp(28px,3.5vw,40px)] font-bold leading-[1.15] tracking-[-0.5px]">
-              {t("trust_title_1")}
-              <br className="hidden sm:block" />
-              {t("trust_title_2")}
+            <h2 className="mb-8 font-sans text-[clamp(26px,3.5vw,36px)] font-bold leading-[1.2] tracking-[-0.5px] text-[var(--ink)]">
+              {t("trust_title")}
             </h2>
           </FadeUp>
-
-          <div className="relative mt-16">
-            {/* connecting line — desktop only */}
-            <div className="absolute left-[16.67%] right-[16.67%] top-[19px] hidden h-px bg-[var(--border)] sm:block" />
-
-            <div className="grid gap-10 sm:grid-cols-3">
-              {[
-                {
-                  n: 1,
-                  time: t("trust_o_time"),
-                  title: t("trust_o_title"),
-                  desc: t("trust_o_desc"),
-                  card: (
-                    <div className="mt-5 rounded-lg bg-[#0f1117] p-4">
-                      <div className="mb-2 flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#f59e0b]" />
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">
-                          {t("trust_o_sit")}
-                        </span>
-                      </div>
-                      <p className="font-sans text-[13px] font-medium text-white/80">
-                        {t("trust_o_inv")}
-                      </p>
-                      <p className="mt-1 font-mono text-[11px] text-white/30">
-                        {t("trust_o_sig")}
-                      </p>
-                    </div>
-                  ),
-                },
-                {
-                  n: 2,
-                  time: t("trust_p_time"),
-                  title: t("trust_p_title"),
-                  desc: t("trust_p_desc"),
-                  card: (
-                    <div className="mt-5 rounded-lg bg-[#0f1117] p-4">
-                      <div className="mb-2 flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">
-                          {t("trust_p_act")}
-                        </span>
-                      </div>
-                      <p className="font-sans text-[13px] font-medium text-white/80">
-                        {t("trust_p_text")}
-                      </p>
-                      <div className="mt-2 flex gap-1.5">
-                        <span className="rounded bg-[#22c55e]/20 px-2 py-0.5 font-mono text-[10px] text-[#22c55e]">
-                          {t("s3_approve")}
-                        </span>
-                        <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/30">
-                          {t("s3_edit")}
-                        </span>
-                        <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/30">
-                          {t("s3_reject")}
-                        </span>
-                      </div>
-                    </div>
-                  ),
-                },
-                {
-                  n: 3,
-                  time: t("trust_a_time"),
-                  title: t("trust_a_title"),
-                  desc: t("trust_a_desc"),
-                  card: (
-                    <div className="mt-5 rounded-lg bg-[#0f1117] p-4">
-                      <div className="mb-2 flex items-center gap-2">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">
-                          {t("trust_a_done")}
-                        </span>
-                      </div>
-                      <p className="font-sans text-[13px] font-medium text-white/80">
-                        {t("trust_a_text")}
-                      </p>
-                      <p className="mt-1 font-mono text-[11px] text-white/30">
-                        {t("trust_a_stats")}
-                      </p>
-                    </div>
-                  ),
-                },
-              ].map((phase, i) => (
-                <FadeUp key={phase.title} delay={i * 100}>
-                  <div className="text-center">
-                    <div className="relative mx-auto mb-5 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[var(--accent)] bg-white font-sans text-sm font-bold text-[var(--accent)]">
-                      {phase.n}
-                    </div>
-                    <div className="mb-1 font-mono text-[11px] font-medium text-[var(--ink-muted)]">
-                      {phase.time}
-                    </div>
-                    <h3 className="mb-2 font-sans text-[22px] font-bold text-[var(--ink)]">
-                      {phase.title}
-                    </h3>
-                    <p className="mx-auto max-w-[300px] text-[15px] leading-[1.6] text-[var(--ink-soft)]">
-                      {phase.desc}
-                    </p>
-                    {phase.card}
-                  </div>
-                </FadeUp>
-              ))}
+          <FadeUp delay={100}>
+            <div className="space-y-5 text-[17px] leading-[1.7] text-[var(--ink-soft)]">
+              <p>{t("trust_p1")}</p>
+              <p>{t("trust_p2")}</p>
+              <p className="font-medium text-[var(--ink)]">{t("trust_p3")}</p>
             </div>
-          </div>
-
-          <FadeUp>
-            <p className="mt-12 max-w-[800px] text-[15px] leading-[1.6] text-[var(--ink-muted)]">
-              {t("trust_footer")}
-            </p>
           </FadeUp>
         </div>
       </section>

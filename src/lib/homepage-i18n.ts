@@ -8,21 +8,12 @@ export const HP: Record<string, L> = {
   hero_cta_sub:   { da: "Gratis. 2 minutter. Ingen login.",                             en: "Free. 2 minutes. No login." },
   hero_see:       { da: "Sådan virker det ↓",                                           en: "How it works ↓" },
 
-  // Integration gap — concrete, Danish stats (Brief 01)
+  // The problem — honest prose, not animated numbers
   gap_badge:      { da: "Problemet",                                                    en: "The problem" },
-  gap_85:         { da: "af driftsopgaver kan\nAI allerede håndtere",                   en: "of operations tasks\nAI can already handle" },
-  gap_20:         { da: "af dem bliver\nfaktisk automatiseret",                          en: "of those are\nactually automated" },
-  gap_text:       { da: "AI er smart nok. Problemet er, at den ikke kender din virksomhed",  en: "AI is smart enough. The problem is it doesn't know your business" },
-  gap_text2:      { da: "— jeres kunder, processer, værktøjer og aftaler. Uden den kontekst er AI bare en chatbot.", en: "— your customers, processes, tools, and deals. Without that context, AI is just a chatbot." },
+  gap_p1:         { da: "AI kan allerede klare 85 % af driftsopgaver i en typisk virksomhed. I praksis bliver 20 % automatiseret. Det meste er assistentarbejde — udkast til mails, opsummeringer, svar på enkeltspørgsmål. Nyttigt, men ikke operationelt.", en: "AI can already handle 85% of operations tasks in a typical business. In practice, 20% gets automated. Most of it is assistant work — email drafts, summaries, answering one-off questions. Useful, but not operational." },
+  gap_p2:         { da: "Problemet er ikke intelligens. AI er smart nok. Problemet er, at den ikke kender din virksomhed — jeres kunder, processer, værktøjer og aftaler. En forfalden faktura og to ubesvarede mails kan tilsammen betyde en kunde på vej ud. Men AI'en ser det ikke, fordi signalerne bor i tre forskellige systemer.", en: "The problem isn't intelligence. AI is smart enough. The problem is it doesn't know your business — your customers, processes, tools, and deals. An overdue invoice and two unanswered emails can together signal a churning customer. But the AI doesn't see it, because the signals live in three different systems." },
+  gap_p3:         { da: "Qorpera forbinder jeres værktøjer, bygger et samlet billede af virksomheden, og giver AI'en den kontekst der skal til for proaktivt at fange de situationer, der kræver jeres opmærksomhed.", en: "Qorpera connects your tools, builds a unified picture of the business, and gives the AI the context it needs to proactively catch the situations that need your attention." },
   gap_source:     { da: "Kilde:",                                                       en: "Source:" },
-  gap_b1_tag:     { da: "Løses af andre",                                               en: "Solved by others" },
-  gap_b1_title:   { da: "Smartere modeller",                                            en: "Smarter models" },
-  gap_b1_desc:    { da: "OpenAI, Anthropic og Google løser det hvert kvartal.",         en: "OpenAI, Anthropic, and Google solve this every quarter." },
-  gap_b2_title:   { da: "Kontekst og integration",                                      en: "Context and integration" },
-  gap_b2_desc:    { da: "Infrastrukturen der giver AI'en adgang til jeres forretning — på tværs af alle systemer.", en: "The infrastructure that gives AI access to your business — across every system." },
-  gap_b3_title:   { da: "Kontrol og tillid",                                            en: "Control and trust" },
-  gap_b3_desc:    { da: "Mekanismen der sikrer at AI'en beviser sin kompetence før den får ansvar.", en: "The mechanism that ensures AI proves its competence before getting responsibility." },
-  gap_footer:     { da: "Qorpera løser de to barrierer ingen andre adresserer: kontekst på tværs af jeres værktøjer, og en tillidsmodel der lader AI'en optjene ansvar.", en: "Qorpera solves the two barriers nobody else addresses: cross-tool context, and a trust model that lets AI earn responsibility." },
 
   // Five layers — tabs
   tab_connect:    { da: "Forbind",    en: "Connect" },
@@ -100,28 +91,12 @@ export const HP: Record<string, L> = {
   layers_note:    { da: "Alle lag kører kontinuerligt, på tværs af alle afdelinger.",    en: "Every layer runs continuously, across every department." },
   layers_link:    { da: "Se den fulde arkitektur →",                                     en: "See the full architecture →" },
 
-  // Trust gradient — fear→solution framing (Brief 02 + 06)
+  // Trust — prose style, like the about page
   trust_badge:    { da: "Kontrol og tillid",                                             en: "Control and trust" },
-  trust_title_1:  { da: "I bestemmer hvad AI'en må.",                                    en: "You decide what the AI can do." },
-  trust_title_2:  { da: "Den beviser sig, før den får mere.",                            en: "It proves itself before it gets more." },
-  trust_o_time:   { da: "Uge 1+",       en: "Week 1+" },
-  trust_o_title:  { da: "Observer",                                                      en: "Observe" },
-  trust_o_desc:   { da: "AI'en overvåger driften på tværs af jeres systemer. Den viser jer hvad der sker — men rører ikke ved noget. I ser præcis hvad den ville have gjort.", en: "The AI monitors operations across your systems. It shows you what's happening — but doesn't touch anything. You see exactly what it would have done." },
-  trust_o_sit:    { da: "Situation opdaget",                                             en: "Situation detected" },
-  trust_o_inv:    { da: "Faktura #4071 — 14 dage forfalden",                             en: "Invoice #4071 — 14 days overdue" },
-  trust_o_sig:    { da: "Stemning ↓ · Fornyelse om 60 dage",                             en: "Sentiment ↓ · Renewal in 60 days" },
-  trust_p_time:   { da: "Uge 2–4+",     en: "Weeks 2–4+" },
-  trust_p_title:  { da: "Foreslå",                                                      en: "Propose" },
-  trust_p_desc:   { da: "AI'en anbefaler konkrete handlinger med evidens fra jeres data. I godkender, tilpasser eller afviser. Hvert svar gør den klogere.", en: "The AI recommends concrete actions with evidence from your data. You approve, adjust, or reject. Every response makes it smarter." },
-  trust_p_act:    { da: "Anbefalet handling",                                            en: "Recommended action" },
-  trust_p_text:   { da: "Personligt opkald inden automatisk rykker",                     en: "Personal call before automated reminder" },
-  trust_a_time:   { da: "Måned 2+",     en: "Month 2+" },
-  trust_a_title:  { da: "Handl",                                                        en: "Act" },
-  trust_a_desc:   { da: "Når præcisionen er høj nok for en given opgavetype, kan I give AI'en lov til at handle selv. I sætter grænsen. I kan trække den tilbage øjeblikkeligt.", en: "When accuracy is high enough for a given task type, you can let the AI act independently. You set the threshold. You can revoke it instantly." },
-  trust_a_done:   { da: "Klaret automatisk",                                            en: "Handled automatically" },
-  trust_a_text:   { da: "Opfølgning sendt · CRM opdateret",                              en: "Follow-up sent · CRM updated" },
-  trust_a_stats:  { da: "Præcision: 94% · 47 beslutninger",                             en: "Accuracy: 94% · 47 decisions" },
-  trust_footer:   { da: "Andre AI-værktøjer har enten adgang, eller de har ikke. Automatiseringer kører blindt. Assistenter venter på at blive spurgt. Qorpera er det eneste system hvor AI'en beviser sin kompetence — én opgavetype ad gangen — før den får ansvar.", en: "Other AI tools either have access or they don't. Automations run blind. Assistants wait to be asked. Qorpera is the only system where AI proves its competence — one task type at a time — before getting responsibility." },
+  trust_title:    { da: "I bestemmer hvad AI'en må. Den beviser sig, før den får mere.", en: "You decide what the AI can do. It proves itself before it gets more." },
+  trust_p1:       { da: "Tænk på, hvordan I onboarder en ny medarbejder. I giver dem ikke adgang til alt og forventer resultater. I viser dem rundt. I lader dem observere, før I giver dem ansvar.", en: "Think about how you onboard a new hire. You don't give them full access and expect results. You show them around. You let them observe before giving them responsibility." },
+  trust_p2:       { da: "Qorpera fungerer på samme måde. AI'en starter med at observere — den forbinder jeres værktøjer og viser jer hvad der sker. Så begynder den at foreslå konkrete handlinger med evidens fra jeres data. I godkender, tilpasser eller afviser.", en: "Qorpera works the same way. The AI starts by observing — it connects your tools and shows you what's happening. Then it starts proposing concrete actions with evidence from your data. You approve, adjust, or reject." },
+  trust_p3:       { da: "Over tid optjener den retten til at handle selv — én opgavetype ad gangen. Viser den dårlig dømmekraft, trækker I det tilbage med det samme. I sætter tempoet.", en: "Over time, it earns the right to act on its own — one task type at a time. If it shows poor judgment, you revoke it immediately. You set the pace." },
 
   // Use cases — shorter, more direct
   uc_badge:       { da: "I praksis",                                                     en: "In practice" },
