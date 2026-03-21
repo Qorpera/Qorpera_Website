@@ -86,6 +86,8 @@ export function Calculator() {
 
   const [emailUnlocked, setEmailUnlocked] = useState(false);
   const [gateEmail, setGateEmail] = useState("");
+  const [llmNarrative, setLlmNarrative] = useState<string | null>(null);
+  const [narrativeLoading, setNarrativeLoading] = useState(false);
 
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzeSteps, setAnalyzeSteps] = useState<boolean[]>([false, false, false, false, false]);
@@ -242,6 +244,33 @@ export function Calculator() {
       }),
     }).catch(() => {});
     setEmailUnlocked(true);
+
+    // Fetch LLM narrative (fire-and-forget, falls back to template)
+    setNarrativeLoading(true);
+    fetch("/api/generate-narrative", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        companyName: companyName.trim(),
+        industry,
+        lang,
+        reportRows: reportRows.map((r) => ({
+          name: r.name,
+          count: r.count,
+          score: r.score,
+          hrsPerWeek: r.hrsPerWeek,
+        })),
+        totalHrsWeek,
+        weightedScore,
+        industryAvg,
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.narrative) setLlmNarrative(data.narrative);
+      })
+      .catch(() => {})
+      .finally(() => setNarrativeLoading(false));
   }
 
   /* ── PDF generation ──────────────────────────────────────── */
@@ -361,7 +390,7 @@ export function Calculator() {
     y += 5;
     doc.setFontSize(8);
     doc.setTextColor(ink);
-    const narrativeLines = doc.splitTextToSize(narrative(), cw);
+    const narrativeLines = doc.splitTextToSize(llmNarrative ?? narrative(), cw);
     doc.text(narrativeLines, margin, y);
     y += narrativeLines.length * 3.5 + 8;
 
@@ -771,7 +800,18 @@ export function Calculator() {
                     {/* Narrative */}
                     <div className="mb-8 rounded-[10px] border p-5" style={{ background: C.card, borderColor: C.border }}>
                       <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_summary")}</h3>
-                      <p className="text-[14px] leading-relaxed" style={{ color: C.soft }}>{narrative()}</p>
+                      {narrativeLoading ? (
+                        <div className="flex items-center gap-2 py-3">
+                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#2563eb] border-t-transparent" />
+                          <span className="text-[13px]" style={{ color: C.muted }}>
+                            {lang === "da" ? "Genererer personlig analyse..." : "Generating personalized analysis..."}
+                          </span>
+                        </div>
+                      ) : (
+                        <p className="text-[14px] leading-relaxed" style={{ color: C.soft }}>
+                          {llmNarrative ?? narrative()}
+                        </p>
+                      )}
                     </div>
 
                     {/* PDF download */}
