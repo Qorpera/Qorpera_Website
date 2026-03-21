@@ -276,6 +276,17 @@ export const UI: Record<string, L> = {
                      en: "Methodology: AI exposure scores from Karpathy/BLS (March 2026) \u2014 342 occupations scored 0-10 against Bureau of Labor Statistics job duty descriptions. Wages adjusted to EU median using Eurostat Structure of Earnings Survey 2024. Freed capacity per role = EU median salary \u00d7 (Karpathy exposure score \u00f7 10). This represents AI\u2019s theoretical capability to handle tasks in each role, not a prediction of job loss. Sector-level validation from Anthropic, \u201cLabor market impacts of AI,\u201d March 2026." },
   r_start_over:    { da: "Start forfra",                                                  en: "Start over" },
 
+  // Email gate
+  gate_title:      { da: "Lås den fulde rapport op",                                       en: "Unlock the full report" },
+  gate_get1:       { da: "Besparelser i lokal valuta",                                      en: "Savings in local currency" },
+  gate_get2:       { da: "Personlig analyse af dine roller",                                en: "Personalized analysis of your roles" },
+  gate_get3:       { da: "Branchebenchmark",                                                en: "Industry benchmark" },
+  gate_get4:       { da: "PDF-rapport til download",                                        en: "Downloadable PDF report" },
+  gate_email_ph:   { da: "din@email.dk",                                                    en: "you@company.com" },
+  gate_btn:        { da: "Lås rapporten op →",                                              en: "Unlock the report →" },
+  r_savings:       { da: "Estimeret årlig besparelse",                                      en: "Estimated annual savings" },
+  r_savings_sub:   { da: "i omdirigeret kapacitet baseret på nuværende lønomkostninger",    en: "in redirected capacity based on current wage costs" },
+
   // Validation
   v_name:          { da: "Indtast venligst virksomhedsnavn.",                              en: "Please enter your company name." },
   v_industry:      { da: "Vælg venligst en branche.",                                     en: "Please select an industry." },
