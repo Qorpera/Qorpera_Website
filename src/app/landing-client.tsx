@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
+import { HP } from "@/lib/homepage-i18n";
 
 /* ────────────────────────────────────────────
    Scroll-triggered fade-up animation helper
@@ -526,50 +527,71 @@ function LayerDemo() {
    ──────────────────────────────────────────── */
 
 export function LandingClient() {
+  const [lang, setLang] = useState<"da" | "en">("da");
+  const t = useCallback((key: string) => HP[key]?.[lang] ?? key, [lang]);
+
   return (
     <div>
       {/* ═══════════════════════════════════════
-          HERO — dark
+          HERO
           ═══════════════════════════════════════ */}
       <section className="px-6 pb-[100px] pt-[116px] text-center lg:px-10">
         <FadeUp>
-          <div className="mb-6 inline-flex items-center gap-2 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-            <span className="inline-block h-px w-6 bg-[var(--accent)]" />
-            AI workforce integration for growing businesses
+          <div className="mb-6 flex items-center justify-center gap-4">
+            <div className="inline-flex items-center gap-2 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
+              <span className="inline-block h-px w-6 bg-[var(--accent)]" />
+              {t("badge")}
+            </div>
+            <select
+              value={lang}
+              onChange={(e) => setLang(e.target.value as "da" | "en")}
+              className="rounded-lg border border-[var(--border)] bg-transparent px-2 py-1 font-mono text-[11px] text-[var(--ink-muted)] transition hover:border-[var(--ink-soft)]"
+              style={{ cursor: "pointer", appearance: "auto" }}
+            >
+              <option value="da">Dansk</option>
+              <option value="en">English</option>
+            </select>
           </div>
         </FadeUp>
 
         <FadeUp delay={100}>
           <h1 className="mx-auto max-w-[820px] font-sans text-[clamp(40px,5.5vw,64px)] font-bold leading-[1.1] tracking-[-1.5px] text-[var(--ink)]">
-            AI can run your operations.
+            {t("hero_1")}
             <br />
             <span className="text-[var(--accent)]">
-              It just doesn&apos;t know your business yet.
+              {t("hero_2")}
             </span>
           </h1>
         </FadeUp>
 
         <FadeUp delay={250}>
           <p className="mx-auto mt-7 max-w-[620px] font-serif text-[20px] leading-[1.6] text-[var(--ink-soft)]">
-            Qorpera teaches AI how your company works — your departments, your
-            customers, your tools, your policies — then gradually lets it take
-            over the tasks your team shouldn&apos;t be doing manually.
+            {t("hero_sub")}
+          </p>
+        </FadeUp>
+
+        <FadeUp delay={350}>
+          <p className="mx-auto mt-5 max-w-[540px] rounded-lg border border-[var(--accent)]/15 bg-[var(--accent)]/[0.04] px-4 py-2.5 font-sans text-[14px] font-medium text-[var(--accent)]">
+            {t("hero_stat")}
           </p>
         </FadeUp>
 
         <FadeUp delay={400}>
-          <div className="mt-12 flex flex-col items-center gap-4">
+          <div className="mt-10 flex flex-col items-center gap-3">
             <a
               href="/ai-check"
-              className="rounded-[10px] bg-[var(--accent)] px-8 py-3.5 font-sans text-base font-semibold text-white no-underline shadow-[0_2px_8px_rgba(37,99,235,0.25)] transition hover:-translate-y-px hover:bg-[var(--accent-dim)] hover:shadow-[0_4px_16px_rgba(37,99,235,0.3)]"
+              className="rounded-[12px] bg-[var(--accent)] px-10 py-4 font-sans text-[18px] font-semibold text-white no-underline shadow-[0_4px_16px_rgba(37,99,235,0.3)] transition hover:-translate-y-px hover:bg-[var(--accent-dim)] hover:shadow-[0_6px_24px_rgba(37,99,235,0.35)]"
             >
-              Check your company&apos;s AI exposure &rarr;
+              {t("hero_cta")}
             </a>
+            <span className="font-sans text-[13px] font-medium text-[var(--ink-muted)]">
+              {t("hero_cta_sub")}
+            </span>
             <a
               href="#how"
-              className="font-sans text-[14px] font-medium text-[var(--ink-muted)] no-underline transition hover:text-[var(--ink)]"
+              className="mt-3 font-sans text-[14px] font-medium text-[var(--ink-muted)] no-underline transition hover:text-[var(--ink)]"
             >
-              See how it works &darr;
+              {t("hero_see")}
             </a>
           </div>
         </FadeUp>
@@ -581,7 +603,7 @@ export function LandingClient() {
       <section className="bg-[var(--ink)] px-6 py-[100px] text-white lg:px-10">
         <div className="mx-auto max-w-[1100px] text-center">
           <div className="mb-10 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-white/40">
-            The integration gap
+            {t("gap_badge")}
           </div>
 
           <div className="mb-12 flex flex-wrap items-end justify-center gap-16 max-sm:gap-8">
@@ -589,10 +611,8 @@ export function LandingClient() {
               <div className="font-sans text-[88px] font-bold leading-none tracking-[-3px] max-sm:text-[56px]">
                 85%
               </div>
-              <div className="mt-2 font-sans text-sm font-medium text-white/50">
-                of business operations tasks
-                <br />
-                AI can already perform
+              <div className="mt-2 whitespace-pre-line font-sans text-sm font-medium text-white/50">
+                {t("gap_85")}
               </div>
             </div>
             <div className="mb-9 text-[40px] text-[var(--accent)] max-sm:hidden">
@@ -602,24 +622,18 @@ export function LandingClient() {
               <div className="font-sans text-[88px] font-bold leading-none tracking-[-3px] text-white/25 max-sm:text-[56px]">
                 20%
               </div>
-              <div className="mt-2 font-sans text-sm font-medium text-white/50">
-                of those tasks businesses
-                <br />
-                are actually using AI for
+              <div className="mt-2 whitespace-pre-line font-sans text-sm font-medium text-white/50">
+                {t("gap_20")}
               </div>
             </div>
           </div>
 
           <p className="mx-auto mb-3 max-w-[640px] font-serif text-[22px] leading-[1.5] text-white/70 max-sm:text-lg">
-            The gap isn&apos;t intelligence. AI is smart enough.{" "}
-            <strong className="text-white">
-              The gap is that AI doesn&apos;t know your business
-            </strong>{" "}
-            — your customers, your team, your processes, your tools. Without that
-            context, it can&apos;t do real work.
+            {t("gap_text")}{" "}
+            <strong className="text-white">{t("gap_text2")}</strong>
           </p>
           <p className="mb-12 font-sans text-xs text-white/30">
-            Source:{" "}
+            {t("gap_source")}{" "}
             <a
               href="https://www.anthropic.com/research/labor-market-impacts"
               target="_blank"
@@ -634,22 +648,22 @@ export function LandingClient() {
           <div className="grid gap-4 text-left sm:grid-cols-3">
             {[
               {
-                tag: "Solved by others",
+                tag: t("gap_b1_tag"),
                 tagColor: "text-[var(--green-soft)]",
-                title: "Model limitations",
-                desc: "Being solved by the labs every quarter.",
+                title: t("gap_b1_title"),
+                desc: t("gap_b1_desc"),
               },
               {
                 tag: "Qorpera",
                 tagColor: "text-[var(--accent)]",
-                title: "Additional software tools",
-                desc: "The infrastructure that connects AI to a specific business.",
+                title: t("gap_b2_title"),
+                desc: t("gap_b2_desc"),
               },
               {
                 tag: "Qorpera",
                 tagColor: "text-[var(--accent)]",
-                title: "Human review of AI work",
-                desc: "The trust mechanism that lets humans hand off responsibility safely.",
+                title: t("gap_b3_title"),
+                desc: t("gap_b3_desc"),
               },
             ].map((b) => (
               <div
@@ -669,7 +683,7 @@ export function LandingClient() {
             ))}
           </div>
           <p className="mt-6 font-sans text-sm font-medium text-white/50">
-            Qorpera solves barriers 2 and 3: the infrastructure layer and the trust layer.
+            {t("gap_footer")}
           </p>
         </div>
       </section>
@@ -681,14 +695,13 @@ export function LandingClient() {
         <div className="mx-auto max-w-[1100px]">
           <FadeUp>
             <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              See it work
+              {t("layers_badge")}
             </div>
             <h2 className="max-w-[820px] font-sans text-[clamp(28px,3.5vw,40px)] font-bold leading-[1.15] tracking-[-0.5px] text-white">
-              Five layers. One intelligence.
+              {t("layers_title")}
             </h2>
             <p className="mt-5 max-w-[620px] font-serif text-lg leading-[1.6] text-white/50">
-              Qorpera turns disconnected business tools into a single
-              operational intelligence that watches, reasons, acts, and learns.
+              {t("layers_sub")}
             </p>
           </FadeUp>
 
@@ -699,13 +712,13 @@ export function LandingClient() {
           <FadeUp delay={100}>
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <p className="text-[15px] leading-[1.6] text-white/30">
-                Every layer runs continuously, across every department.
+                {t("layers_note")}
               </p>
               <a
                 href="/how-it-works"
                 className="shrink-0 font-sans text-[13px] font-semibold text-[var(--accent)] no-underline transition hover:text-white"
               >
-                See the full architecture &rarr;
+                {t("layers_link")}
               </a>
             </div>
           </FadeUp>
@@ -719,12 +732,12 @@ export function LandingClient() {
         <div className="mx-auto max-w-[1100px]">
           <FadeUp>
             <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              The trust gradient
+              {t("trust_badge")}
             </div>
             <h2 className="max-w-[820px] font-sans text-[clamp(28px,3.5vw,40px)] font-bold leading-[1.15] tracking-[-0.5px]">
-              AI autonomy isn&apos;t a switch you flip.
+              {t("trust_title_1")}
               <br className="hidden sm:block" />
-              It&apos;s something the system earns.
+              {t("trust_title_2")}
             </h2>
           </FadeUp>
 
@@ -737,8 +750,8 @@ export function LandingClient() {
                 {
                   n: 1,
                   time: "Week 1+",
-                  title: "Observe",
-                  desc: "The AI monitors your operations across every connected tool. It surfaces situations with the full cross-system context to understand them.",
+                  title: t("trust_o_title"),
+                  desc: t("trust_o_desc"),
                   card: (
                     <div className="mt-5 rounded-lg bg-[#0f1117] p-4">
                       <div className="mb-2 flex items-center gap-2">
@@ -759,8 +772,8 @@ export function LandingClient() {
                 {
                   n: 2,
                   time: "Weeks 2–4+",
-                  title: "Propose",
-                  desc: "The AI recommends specific actions. You see exactly what it wants to do and why. Approve, edit, or reject — every response teaches it.",
+                  title: t("trust_p_title"),
+                  desc: t("trust_p_desc"),
                   card: (
                     <div className="mt-5 rounded-lg bg-[#0f1117] p-4">
                       <div className="mb-2 flex items-center gap-2">
@@ -789,8 +802,8 @@ export function LandingClient() {
                 {
                   n: 3,
                   time: "Month 2+",
-                  title: "Act",
-                  desc: "As proposal accuracy increases, the AI is gradually given more autonomous privileges — one task type at a time. Full visibility. Instant revoke.",
+                  title: t("trust_a_title"),
+                  desc: t("trust_a_desc"),
                   card: (
                     <div className="mt-5 rounded-lg bg-[#0f1117] p-4">
                       <div className="mb-2 flex items-center gap-2">
@@ -832,40 +845,8 @@ export function LandingClient() {
 
           <FadeUp>
             <p className="mt-12 max-w-[800px] text-[15px] leading-[1.6] text-[var(--ink-muted)]">
-              Every other AI tool either has permission or it doesn&apos;t.
-              Automations just run. Assistants wait to be asked. Qorpera is the
-              only system where AI earns autonomy through demonstrated
-              competence — one task type at a time.
+              {t("trust_footer")}
             </p>
-          </FadeUp>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════
-          USE CASES — redirect
-          ═══════════════════════════════════════ */}
-      <section className="bg-[var(--surface-warm)] px-6 py-[100px] text-center lg:px-10">
-        <div className="mx-auto max-w-[700px]">
-          <FadeUp>
-            <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              Use cases
-            </div>
-            <h2 className="font-sans text-[clamp(28px,3.5vw,40px)] font-bold leading-[1.15] tracking-[-0.5px]">
-              See how it works across your business.
-            </h2>
-            <p className="mt-5 text-lg leading-[1.6] text-[var(--ink-soft)]">
-              Animated walkthroughs across sales, finance, operations, HR, IT,
-              and more — showing how Qorpera detects real situations and how it
-              could respond.
-            </p>
-            <div className="mt-8">
-              <a
-                href="/use-cases"
-                className="inline-block rounded-[10px] border-[1.5px] border-[var(--border)] bg-white px-8 py-3.5 font-sans text-base font-semibold text-[var(--ink)] no-underline transition hover:border-[var(--ink-muted)] hover:shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
-              >
-                Discover use cases &rarr;
-              </a>
-            </div>
           </FadeUp>
         </div>
       </section>
@@ -877,22 +858,48 @@ export function LandingClient() {
         <FadeUp>
           <div className="mx-auto max-w-[640px] rounded-2xl border border-white/10 bg-white/[0.03] p-10 text-center">
             <h2 className="font-sans text-[clamp(22px,3vw,30px)] font-bold leading-[1.2] tracking-[-0.5px] text-white">
-              Hvor meget af din virksomhed kan AI allerede klare?
+              {t("aic_title")}
             </h2>
             <p className="mx-auto mt-3 max-w-[480px] text-[15px] leading-[1.6] text-white/40">
-              Gratis, personlig AI-eksponeringsanalyse baseret på jeres roller og
-              branche. Ingen login. 2 minutter.
+              {t("aic_sub")}
             </p>
             <div className="mt-8">
               <a
                 href="/ai-check"
                 className="inline-block rounded-[10px] bg-white px-8 py-3.5 font-sans text-base font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-px hover:bg-[#f0f0f0]"
               >
-                Gratis AI-analyse — 2 minutter &rarr;
+                {t("aic_btn")}
               </a>
             </div>
           </div>
         </FadeUp>
+      </section>
+
+      {/* ═══════════════════════════════════════
+          USE CASES — redirect
+          ═══════════════════════════════════════ */}
+      <section className="bg-[var(--surface-warm)] px-6 py-[100px] text-center lg:px-10">
+        <div className="mx-auto max-w-[700px]">
+          <FadeUp>
+            <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
+              {t("uc_badge")}
+            </div>
+            <h2 className="font-sans text-[clamp(28px,3.5vw,40px)] font-bold leading-[1.15] tracking-[-0.5px]">
+              {t("uc_title")}
+            </h2>
+            <p className="mt-5 text-lg leading-[1.6] text-[var(--ink-soft)]">
+              {t("uc_sub")}
+            </p>
+            <div className="mt-8">
+              <a
+                href="/use-cases"
+                className="inline-block rounded-[10px] border-[1.5px] border-[var(--border)] bg-white px-8 py-3.5 font-sans text-base font-semibold text-[var(--ink)] no-underline transition hover:border-[var(--ink-muted)] hover:shadow-[0_2px_12px_rgba(0,0,0,0.06)]"
+              >
+                {t("uc_btn")}
+              </a>
+            </div>
+          </FadeUp>
+        </div>
       </section>
 
       {/* ═══════════════════════════════════════
@@ -905,12 +912,10 @@ export function LandingClient() {
         <div className="mx-auto max-w-[520px]">
           <FadeUp>
             <h2 className="font-sans text-[clamp(28px,3.5vw,44px)] font-bold tracking-[-0.5px]">
-              With Qorpera, getting in front of the curve is permanent.
+              {t("cta_title")}
             </h2>
             <p className="mt-4 text-lg leading-[1.6] text-white/40">
-              The future of work is data driven. When our system collects and
-              learns from your data, late adopters won&apos;t be able to catch
-              up.
+              {t("cta_sub")}
             </p>
           </FadeUp>
           <FadeUp delay={100}>
@@ -919,7 +924,7 @@ export function LandingClient() {
                 href="/contact"
                 className="inline-block rounded-[10px] bg-white px-8 py-3.5 font-sans text-base font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-px hover:bg-[#f0f0f0]"
               >
-                Get in contact
+                {t("cta_btn")}
               </a>
             </div>
           </FadeUp>
