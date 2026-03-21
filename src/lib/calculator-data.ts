@@ -294,6 +294,18 @@ export const UI: Record<string, L> = {
   v_country:       { da: "Vælg venligst et land.",                                        en: "Please select a country." },
 };
 
+/* ── Currency map ─────────────────────────────────────────── */
+
+export const CURRENCY_MAP: Record<string, { symbol: string; rate: number; code: string }> = {
+  DK: { symbol: "kr.", rate: 7.46, code: "DKK" },
+  SE: { symbol: "kr", rate: 11.49, code: "SEK" },
+  NO: { symbol: "kr", rate: 11.80, code: "NOK" },
+  GB: { symbol: "£", rate: 0.86, code: "GBP" },
+  US: { symbol: "$", rate: 1.08, code: "USD" },
+  CH: { symbol: "CHF", rate: 0.97, code: "CHF" },
+};
+// Default (all other EU countries): € with rate 1.0
+
 /* ── Helpers ───────────────────────────────────────────────── */
 
 export function getIndustryAvgScore(templateKey: string): number {

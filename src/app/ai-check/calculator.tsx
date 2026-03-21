@@ -7,6 +7,7 @@ import {
   TEMPLATES,
   TOOLS,
   COUNTRIES,
+  CURRENCY_MAP,
   UI,
   getIndustryAvgScore,
   scoreBg,
@@ -197,6 +198,19 @@ export function Calculator() {
   const industryAvg = getIndustryAvgScore(industry);
   const scoreDiff = weightedScore - industryAvg;
   const loc = lang === "da" ? "da-DK" : "en";
+
+  // Currency conversion
+  const cur = CURRENCY_MAP[countryCode] ?? { symbol: "€", rate: 1.0, code: "EUR" };
+  function fmtMoney(eurK: number): string {
+    const amount = eurK * 1000 * cur.rate;
+    const useNordic = ["DKK", "SEK", "NOK"].includes(cur.code);
+    if (useNordic) {
+      // Danish/Nordic: no decimals, period as thousands separator
+      const formatted = Math.round(amount).toLocaleString("da-DK", { maximumFractionDigits: 0 });
+      return `${cur.symbol} ${formatted}`;
+    }
+    return `${cur.symbol}${Math.round(amount).toLocaleString("en", { maximumFractionDigits: 0 })}`;
+  }
 
   useEffect(() => {
     if (!reportReady || !barsRef.current) return;
@@ -657,7 +671,7 @@ export function Calculator() {
                         {t("r_savings")}
                       </div>
                       <div className="font-mono text-[clamp(36px,8vw,56px)] font-bold leading-none" style={{ color: ACCENT }}>
-                        €{(totalFreedK * 1000).toLocaleString(loc, { maximumFractionDigits: 0 })}
+                        {fmtMoney(totalFreedK)}
                       </div>
                       <div className="mt-2 text-sm" style={{ color: C.muted }}>
                         {t("r_savings_sub")}
