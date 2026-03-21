@@ -111,8 +111,7 @@ export function LandingClient() {
           <FadeUp delay={100}>
             <div className="space-y-5 text-[17px] leading-[1.7] text-[var(--ink-soft)]">
               <p>{t("gap_p1")}</p>
-              <p>{t("gap_p2")}</p>
-              <p className="font-medium text-[var(--ink)]">{t("gap_p3")}</p>
+              <p className="font-medium text-[var(--ink)]">{t("gap_p2")}</p>
             </div>
           </FadeUp>
           <FadeUp delay={200}>
