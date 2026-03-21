@@ -83,8 +83,6 @@ export function Calculator() {
   const [companyRoles, setCompanyRoles] = useState<CompanyRole[]>([]);
   const [addRoleId, setAddRoleId] = useState("");
 
-  const [selectedTools, setSelectedTools] = useState<Set<string>>(new Set());
-
   const [emailUnlocked, setEmailUnlocked] = useState(false);
   const [gateEmail, setGateEmail] = useState("");
 
@@ -105,9 +103,9 @@ export function Calculator() {
       if (!countryCode) { alert(t("v_country")); return; }
       loadTemplate(industry, parseInt(empCount));
     }
-    if (n === 3) {
+    if (n === 2) {
       runAnalysis();
-      setStep(3);
+      setStep(2);
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -140,15 +138,6 @@ export function Calculator() {
     if (!addRoleId) return;
     setCompanyRoles((prev) => [...prev, { id: addRoleId, count: 1 }]);
     setAddRoleId("");
-  }
-
-  function toggleTool(id: string) {
-    setSelectedTools((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
   }
 
   const totalAssigned = companyRoles.reduce((s, r) => s + r.count, 0);
@@ -249,7 +238,6 @@ export function Calculator() {
         country: countryCode,
         weightedScore: Math.round(weightedScore * 10) / 10,
         totalHours: Math.round(totalHrsWeek),
-        selectedTools: Array.from(selectedTools),
       }),
     }).catch(() => {});
     setEmailUnlocked(true);
@@ -287,9 +275,9 @@ export function Calculator() {
         </div>
 
         {/* ── Step dots ── */}
-        {step < 3 && (
-          <div className="mb-8 grid grid-cols-4 gap-2">
-            {[0, 1, 2, 3].map((i) => (
+        {step < 2 && (
+          <div className="mb-8 grid grid-cols-3 gap-2">
+            {[0, 1, 2].map((i) => (
               <div key={i} className={dotClass(i)} style={{ width: "100%" }} />
             ))}
           </div>
@@ -451,65 +439,6 @@ export function Calculator() {
                 className="rounded-[10px] px-7 py-3 text-[15px] font-semibold text-white transition hover:-translate-y-px"
                 style={{ background: ACCENT, boxShadow: "0 2px 8px rgba(37,99,235,0.25)" }}
               >
-                {t("next_tools")}
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* ═══════════════════════════════════
-            STEP 2 — Tools + email
-            ═══════════════════════════════════ */}
-        {step === 2 && (
-          <div className="animate-[fadeCalcIn_0.4s_ease]">
-            <h1 className="mb-3 text-[clamp(28px,5vw,42px)] font-bold leading-[1.15] tracking-[-0.03em]" style={{ color: C.ink }}>
-              {t("tools_1")}
-              <br />
-              <span className="italic" style={{ color: ACCENT }}>{t("tools_2")}?</span>
-            </h1>
-            <p className="mb-6 max-w-[560px] leading-relaxed" style={{ color: C.muted }}>
-              {t("tools_sub")}
-            </p>
-
-            <div className="mb-8 grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-              {TOOLS.map((tool) => {
-                const sel = selectedTools.has(tool.id);
-                return (
-                  <button
-                    key={tool.id}
-                    onClick={() => toggleTool(tool.id)}
-                    className="flex items-center gap-2 rounded-lg border px-3 py-2.5 text-left text-[13px] transition"
-                    style={{
-                      background: sel ? "rgba(37,99,235,0.06)" : C.card,
-                      borderColor: sel ? ACCENT : C.border,
-                      borderWidth: 1.5,
-                      color: C.ink,
-                      cursor: "pointer",
-                    }}
-                  >
-                    <span
-                      className="h-2 w-2 shrink-0 rounded-full transition"
-                      style={{ background: sel ? ACCENT : C.border }}
-                    />
-                    {tool.name}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="mt-8 flex items-center justify-between border-t pt-6" style={{ borderColor: C.border }}>
-              <button
-                onClick={() => goStep(1)}
-                className="rounded-[10px] border bg-transparent px-7 py-3 text-[15px] font-semibold transition hover:border-[#3d4152]"
-                style={{ borderColor: C.border, color: C.muted, cursor: "pointer" }}
-              >
-                {t("back")}
-              </button>
-              <button
-                onClick={() => goStep(3)}
-                className="rounded-[10px] px-7 py-3 text-[15px] font-semibold text-white transition hover:-translate-y-px"
-                style={{ background: ACCENT, boxShadow: "0 2px 8px rgba(37,99,235,0.25)" }}
-              >
                 {t("generate")}
               </button>
             </div>
@@ -517,9 +446,9 @@ export function Calculator() {
         )}
 
         {/* ═══════════════════════════════════
-            STEP 3 — Analyzing + Report
+            STEP 2 — Analyzing + Report
             ═══════════════════════════════════ */}
-        {step === 3 && (
+        {step === 2 && (
           <>
             {analyzing && (
               <div className="py-16 text-center animate-[fadeCalcIn_0.4s_ease]">
@@ -743,39 +672,18 @@ export function Calculator() {
                   </>
                 )}
 
-                {/* Tool readiness */}
-                {(selectedTools.size > 0 || TOOLS.length > 0) && (
-                  <div className="mb-8 rounded-[10px] border p-5" style={{ background: C.card, borderColor: C.border }}>
-                    <h3 className="mb-2 text-sm font-semibold" style={{ color: C.ink }}>{t("r_tool_ready")}</h3>
-                    <p className="mb-3 text-[13px]" style={{ color: C.muted }}>{t("r_tool_text")}</p>
-
-                    {selectedTools.size > 0 && (
-                      <>
-                        <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_selected")}</div>
-                        <div className="mb-3 flex flex-wrap gap-1.5">
-                          {TOOLS.filter((tool) => selectedTools.has(tool.id)).map((tool) => (
-                            <span key={tool.id} className="rounded-md border px-2.5 py-1 text-xs" style={{ background: "rgba(37,99,235,0.06)", color: ACCENT, borderColor: "rgba(37,99,235,0.2)" }}>
-                              {tool.name}
-                            </span>
-                          ))}
-                        </div>
-                      </>
-                    )}
-
-                    {TOOLS.filter((tool) => !selectedTools.has(tool.id)).length > 0 && (
-                      <>
-                        <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_not_selected")}</div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {TOOLS.filter((tool) => !selectedTools.has(tool.id)).map((tool) => (
-                            <span key={tool.id} className="rounded-md border px-2.5 py-1 text-xs" style={{ background: "#f5f5f5", color: C.muted, borderColor: C.border }}>
-                              {tool.name}
-                            </span>
-                          ))}
-                        </div>
-                      </>
-                    )}
+                {/* Tool readiness — static badges */}
+                <div className="mb-8 rounded-[10px] border p-5" style={{ background: C.card, borderColor: C.border }}>
+                  <h3 className="mb-2 text-sm font-semibold" style={{ color: C.ink }}>{t("r_tool_ready")}</h3>
+                  <p className="mb-3 text-[13px]" style={{ color: C.muted }}>{t("r_tool_text")}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {TOOLS.map((tool) => (
+                      <span key={tool.id} className="rounded-md border px-2.5 py-1 text-xs" style={{ background: "rgba(37,99,235,0.06)", color: ACCENT, borderColor: "rgba(37,99,235,0.2)" }}>
+                        {tool.name}
+                      </span>
+                    ))}
                   </div>
-                )}
+                </div>
 
                 {/* Start over */}
                 <div className="mb-4 text-center">
