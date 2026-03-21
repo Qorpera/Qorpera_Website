@@ -9,7 +9,7 @@ export const HP: Record<string, L> = {
   hero_see:       { da: "Sådan virker det ↓",                                           en: "How it works ↓" },
 
   // Why this matters
-  gap_badge:      { da: "Hvorfor det er svært",                                          en: "Why it's hard" },
+  gap_badge:      { da: "Hvorfor Qorpera",                                                en: "Why Qorpera" },
   gap_p1:         { da: "AI er smart nok. Men den ved ikke hvad der foregår i din virksomhed. En medarbejder ved, at mailen fra kunden hænger sammen med den opgave de lige har afsluttet. AI'en ved det ikke — fordi jeres værktøjer ikke taler sammen. Uden den viden kan den kun reagere på det, I beder den om, med den begrænsede kontekst I manuelt har givet den.", en: "AI is smart enough. But it doesn't know what's happening in your business. An employee knows that the customer's email relates to the task they just completed. The AI doesn't — because your tools don't talk to each other. Without that knowledge, it can only react to what you ask it, with the limited context you've manually provided." },
   gap_p2:         { da: "Qorpera giver AI'en den samme bevidsthed som en medarbejder har. Vi forbinder jeres værktøjer og bygger ét samlet billede af virksomheden — så AI'en kan handle ud fra hvad der faktisk sker.", en: "Qorpera gives the AI the same awareness an employee has. We connect your tools and build one unified picture of the business — so the AI can act on what's actually happening." },
   gap_source:     { da: "Kilde:",                                                       en: "Source:" },
