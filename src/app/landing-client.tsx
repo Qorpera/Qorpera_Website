@@ -64,7 +64,7 @@ export function LandingClient() {
       {/* ═══════════════════════════════════════
           HERO
           ═══════════════════════════════════════ */}
-      <section className="px-6 pb-[100px] pt-[116px] text-center lg:px-10">
+      <section className="px-6 pb-[80px] pt-[116px] text-center lg:px-10">
         <FadeUp delay={100}>
           <h1 className="mx-auto max-w-[820px] font-sans text-[clamp(40px,5.5vw,64px)] font-bold leading-[1.1] tracking-[-1.5px] text-[var(--ink)]">
             {t("hero_1")}
@@ -99,9 +99,9 @@ export function LandingClient() {
       </section>
 
       {/* ═══════════════════════════════════════
-          THE PROBLEM — prose
+          WHY QORPERA — prose
           ═══════════════════════════════════════ */}
-      <section className="px-6 py-[100px] lg:px-10">
+      <section className="bg-[var(--surface-warm)] px-6 py-[80px] lg:px-10">
         <div className="mx-auto max-w-[680px]">
           <FadeUp>
             <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
@@ -133,7 +133,7 @@ export function LandingClient() {
       {/* ═══════════════════════════════════════
           HOW IT WORKS — clean five-step flow
           ═══════════════════════════════════════ */}
-      <section className="border-t border-[var(--border)] px-6 py-[100px] lg:px-10">
+      <section id="how" className="px-6 py-[80px] lg:px-10">
         <div className="mx-auto max-w-[780px]">
           <FadeUp>
             <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
@@ -185,7 +185,7 @@ export function LandingClient() {
       {/* ═══════════════════════════════════════
           TRUST — prose
           ═══════════════════════════════════════ */}
-      <section id="how" className="px-6 py-[100px] lg:px-10">
+      <section className="bg-[var(--surface-warm)] px-6 py-[80px] lg:px-10">
         <div className="mx-auto max-w-[680px]">
           <FadeUp>
             <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
@@ -208,7 +208,7 @@ export function LandingClient() {
       {/* ═══════════════════════════════════════
           AI CHECK — calculator CTA
           ═══════════════════════════════════════ */}
-      <section className="bg-[var(--ink)] px-6 py-[80px] lg:px-10">
+      <section className="bg-[var(--ink)] px-6 py-[70px] lg:px-10">
         <FadeUp>
           <div className="mx-auto max-w-[640px] rounded-2xl border border-white/10 bg-white/[0.03] p-10 text-center">
             <h2 className="font-sans text-[clamp(22px,3vw,30px)] font-bold leading-[1.2] tracking-[-0.5px] text-white">
@@ -232,7 +232,7 @@ export function LandingClient() {
       {/* ═══════════════════════════════════════
           USE CASES — redirect
           ═══════════════════════════════════════ */}
-      <section className="bg-[var(--surface-warm)] px-6 py-[100px] text-center lg:px-10">
+      <section className="px-6 py-[80px] text-center lg:px-10">
         <div className="mx-auto max-w-[700px]">
           <FadeUp>
             <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
@@ -261,7 +261,7 @@ export function LandingClient() {
           ═══════════════════════════════════════ */}
       <section
         id="cta"
-        className="border-t border-white/10 bg-[var(--ink)] px-6 py-[100px] text-center text-white lg:px-10"
+        className="border-t border-white/10 bg-[var(--ink)] px-6 py-[80px] text-center text-white lg:px-10"
       >
         <div className="mx-auto max-w-[520px]">
           <FadeUp>
