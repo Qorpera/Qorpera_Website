@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Calculator } from "./calculator";
 
 export const metadata: Metadata = {
@@ -152,9 +153,9 @@ function MethodologySection() {
           hvad AI må og ikke må.
         </p>
         <p className="text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          <a href="/" className="font-medium text-[var(--accent)] no-underline hover:underline">
+          <Link href="/" className="font-medium text-[var(--accent)] no-underline hover:underline">
             Læs mere om Qorpera &rarr;
-          </a>
+          </Link>
         </p>
       </div>
     </section>

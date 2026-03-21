@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
+import Link from "next/link";
 import { jsPDF } from "jspdf";
 import {
   ROLES,
@@ -436,11 +437,11 @@ export function Calculator() {
       <div className="mx-auto max-w-[720px] px-6 py-8">
         {/* ── Header ── */}
         <div className="mb-8 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-2.5 no-underline" style={{ color: C.ink }}>
+          <Link href="/" className="flex items-center gap-2.5 no-underline" style={{ color: C.ink }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo-mark-black.png" alt="Qorpera" className="h-8" style={{ filter: "brightness(0)" }} />
             <span className="text-lg font-semibold tracking-[-0.02em]">Qorpera</span>
-          </a>
+          </Link>
           <select
             value={lang}
             onChange={(e) => setLang(e.target.value as Lang)}
