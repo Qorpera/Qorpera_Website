@@ -1,0 +1,52 @@
+[
+  {
+    "email": "jonaskrug3r@gmail.com",
+    "companyName": "Virogates",
+    "industry": "healthcare",
+    "employeeCount": 9,
+    "country": "DK",
+    "weightedScore": 7.4,
+    "totalHours": 517,
+    "freedPct": 77,
+    "selectedTools": [
+      "hubspot",
+      "outlook",
+      "gcal",
+      "stripe",
+      "teams",
+      "gmail",
+      "gdrive",
+      "slack",
+      "onedrive",
+      "salesforce",
+      "intercom",
+      "sheets",
+      "excel"
+    ],
+    "submittedAt": "2026-03-17T18:46:36.818Z"
+  },
+  {
+    "email": "Jonas.mk@qorpera.com",
+    "companyName": "Qorpera",
+    "industry": "technology",
+    "employeeCount": 1,
+    "country": "DK",
+    "weightedScore": 6,
+    "totalHours": 0,
+    "freedPct": 0,
+    "selectedTools": [
+      "hubspot",
+      "stripe",
+      "gmail",
+      "slack",
+      "outlook",
+      "gcal",
+      "sheets",
+      "teams",
+      "gdrive",
+      "excel",
+      "onedrive"
+    ],
+    "submittedAt": "2026-03-17T20:17:47.325Z"
+  }
+]

@@ -286,6 +286,7 @@ export const UI: Record<string, L> = {
   gate_btn:        { da: "Lås rapporten op →",                                              en: "Unlock the report →" },
   r_savings:       { da: "Estimeret årlig besparelse",                                      en: "Estimated annual savings" },
   r_savings_sub:   { da: "i omdirigeret kapacitet baseret på nuværende lønomkostninger",    en: "in redirected capacity based on current wage costs" },
+  r_download_pdf:  { da: "Download PDF-rapport",                                           en: "Download PDF report" },
 
   // Validation
   v_mismatch:      { da: "Du angav {n} medarbejdere. Justér rollefordelingen så den matcher dit team.", en: "You entered {n} employees. Adjust the role breakdown to match your team." },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
+import { jsPDF } from "jspdf";
 import {
   ROLES,
   ROLE_MAP,
@@ -241,6 +242,154 @@ export function Calculator() {
       }),
     }).catch(() => {});
     setEmailUnlocked(true);
+  }
+
+  /* ── PDF generation ──────────────────────────────────────── */
+
+  function generatePDF() {
+    const doc = new jsPDF({ unit: "mm", format: "a4" });
+    const pw = 210;
+    const margin = 20;
+    const cw = pw - margin * 2;
+    let y = 20;
+
+    const blue = "#2563eb";
+    const ink = "#0f1117";
+    const muted = "#6b7089";
+
+    // Header
+    doc.setFontSize(22);
+    doc.setTextColor(ink);
+    doc.text("Qorpera", margin, y);
+    doc.setFontSize(10);
+    doc.setTextColor(muted);
+    doc.text("AI Exposure Report", margin + 48, y);
+    y += 6;
+    doc.setDrawColor(blue);
+    doc.setLineWidth(0.5);
+    doc.line(margin, y, margin + cw, y);
+    y += 10;
+
+    // Company info
+    doc.setFontSize(12);
+    doc.setTextColor(ink);
+    doc.text(companyName, margin, y);
+    doc.setFontSize(9);
+    doc.setTextColor(muted);
+    doc.text(`${TEMPLATES[industry]?.label[lang] ?? industry}  ·  ${totalEmp} ${lang === "da" ? "medarbejdere" : "employees"}  ·  ${new Date().toLocaleDateString(loc)}`, margin, y + 5);
+    y += 14;
+
+    // Headline metrics
+    doc.setFillColor(245, 247, 255);
+    doc.roundedRect(margin, y, cw, 28, 3, 3, "F");
+    doc.setFontSize(24);
+    doc.setTextColor(blue);
+    doc.text(`~${Math.round(totalHrsWeek)} ${lang === "da" ? "timer/uge" : "hrs/week"}`, margin + 6, y + 12);
+    doc.setFontSize(11);
+    doc.setTextColor(ink);
+    doc.text(fmtMoney(totalFreedK), margin + 6, y + 22);
+    doc.setFontSize(8);
+    doc.setTextColor(muted);
+    doc.text(lang === "da" ? "estimeret årlig besparelse" : "estimated annual savings", margin + 6 + doc.getTextWidth(fmtMoney(totalFreedK)) + 3, y + 22);
+
+    // Right side metrics
+    doc.setFontSize(10);
+    doc.setTextColor(ink);
+    const rx = margin + cw - 60;
+    doc.text(`${weightedScore.toFixed(1)}/10 ${lang === "da" ? "gns. score" : "avg. score"}`, rx, y + 12);
+    doc.text(`${perEmpHrs.toFixed(1)} ${lang === "da" ? "timer/person" : "hrs/person"}`, rx, y + 22);
+    y += 36;
+
+    // Role breakdown table
+    doc.setFontSize(9);
+    doc.setTextColor(blue);
+    doc.text(lang === "da" ? "FORDELING PR. ROLLE" : "BREAKDOWN BY ROLE", margin, y);
+    y += 5;
+
+    // Table header
+    doc.setFillColor(15, 17, 23);
+    doc.rect(margin, y, cw, 7, "F");
+    doc.setFontSize(7);
+    doc.setTextColor(255, 255, 255);
+    doc.text(lang === "da" ? "Rolle" : "Role", margin + 3, y + 5);
+    doc.text("#", margin + 90, y + 5);
+    doc.text("Score", margin + 105, y + 5);
+    doc.text(lang === "da" ? "Timer/uge" : "Hrs/week", margin + 125, y + 5);
+    doc.text(lang === "da" ? "Total" : "Total", margin + 150, y + 5);
+    y += 7;
+
+    // Table rows
+    doc.setFontSize(7);
+    reportRows.forEach((r, i) => {
+      if (y > 265) {
+        doc.addPage();
+        y = 20;
+      }
+      if (i % 2 === 0) {
+        doc.setFillColor(250, 250, 250);
+        doc.rect(margin, y, cw, 6, "F");
+      }
+      doc.setTextColor(ink);
+      doc.text(r.name.length > 38 ? r.name.substring(0, 38) + "…" : r.name, margin + 3, y + 4.5);
+      doc.text(String(r.count), margin + 90, y + 4.5);
+      doc.setTextColor(blue);
+      doc.text(`${r.score}/10`, margin + 105, y + 4.5);
+      doc.setTextColor(ink);
+      doc.text(`${r.hrsPerWeek.toFixed(1)}h`, margin + 125, y + 4.5);
+      doc.text(`${r.totalHrsWeek.toFixed(1)}h`, margin + 150, y + 4.5);
+      y += 6;
+    });
+    y += 6;
+
+    // Industry benchmark
+    if (y > 240) { doc.addPage(); y = 20; }
+    doc.setFontSize(9);
+    doc.setTextColor(blue);
+    doc.text(lang === "da" ? "BRANCHEBENCHMARK" : "INDUSTRY BENCHMARK", margin, y);
+    y += 6;
+    doc.setFontSize(9);
+    doc.setTextColor(ink);
+    doc.text(`${lang === "da" ? "Din virksomhed" : "Your company"}: ${weightedScore.toFixed(1)}/10`, margin, y);
+    doc.text(`${lang === "da" ? "Branchegennemsnit" : "Industry average"}: ${industryAvg.toFixed(1)}/10`, margin, y + 5);
+    y += 14;
+
+    // Narrative
+    if (y > 230) { doc.addPage(); y = 20; }
+    doc.setFontSize(9);
+    doc.setTextColor(blue);
+    doc.text(lang === "da" ? "HVAD BETYDER DETTE" : "WHAT THIS MEANS", margin, y);
+    y += 5;
+    doc.setFontSize(8);
+    doc.setTextColor(ink);
+    const narrativeLines = doc.splitTextToSize(narrative(), cw);
+    doc.text(narrativeLines, margin, y);
+    y += narrativeLines.length * 3.5 + 8;
+
+    // Methodology footer
+    if (y > 255) { doc.addPage(); y = 20; }
+    doc.setDrawColor(200, 200, 200);
+    doc.line(margin, y, margin + cw, y);
+    y += 5;
+    doc.setFontSize(6);
+    doc.setTextColor(muted);
+    const methodText = lang === "da"
+      ? "Metode: AI-eksponeringsscorer fra Karpathy/BLS (marts 2026). 342 erhverv scoret 0-10. Lønninger justeret via Eurostat 2024. Sektorvalidering fra Anthropic."
+      : "Methodology: AI exposure scores from Karpathy/BLS (March 2026). 342 occupations scored 0-10. Wages via Eurostat 2024. Sector validation from Anthropic.";
+    const methodLines = doc.splitTextToSize(methodText, cw);
+    doc.text(methodLines, margin, y);
+    y += methodLines.length * 2.5 + 6;
+
+    // CTA
+    doc.setFontSize(8);
+    doc.setTextColor(blue);
+    doc.text(lang === "da"
+      ? "Vil du handle på disse tal? Besøg qorpera.com eller kontakt jonas@qorpera.com"
+      : "Want to act on these numbers? Visit qorpera.com or contact jonas@qorpera.com",
+      margin, y);
+
+    // Download
+    const safeName = companyName.trim().replace(/[^a-zA-Z0-9æøåÆØÅ_-]/g, "_") || "company";
+    doc.save(`${safeName}-ai-exposure-report.pdf`);
   }
 
   /* ── Render ────────────────────────────────────────────────── */
@@ -623,6 +772,20 @@ export function Calculator() {
                     <div className="mb-8 rounded-[10px] border p-5" style={{ background: C.card, borderColor: C.border }}>
                       <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_summary")}</h3>
                       <p className="text-[14px] leading-relaxed" style={{ color: C.soft }}>{narrative()}</p>
+                    </div>
+
+                    {/* PDF download */}
+                    <div className="mb-8 text-center">
+                      <button
+                        onClick={generatePDF}
+                        className="inline-flex items-center gap-2 rounded-[10px] border-[1.5px] px-7 py-3 text-[15px] font-semibold transition hover:-translate-y-px"
+                        style={{ borderColor: ACCENT, color: ACCENT, background: "rgba(37,99,235,0.04)", cursor: "pointer" }}
+                      >
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M8 2v9M4.5 7.5 8 11l3.5-3.5M3 13h10" />
+                        </svg>
+                        {t("r_download_pdf")}
+                      </button>
                     </div>
 
                     {/* Benchmark */}
