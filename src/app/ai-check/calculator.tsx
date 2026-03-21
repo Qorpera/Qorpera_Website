@@ -426,6 +426,18 @@ export function Calculator() {
               <span className="font-mono font-semibold" style={{ color: C.ink }}>{totalAssigned}</span>
             </div>
 
+            {totalAssigned !== parseInt(empCount) && parseInt(empCount) > 0 && (() => {
+              const diff = Math.abs(totalAssigned - parseInt(empCount));
+              const pct = diff / parseInt(empCount);
+              const warnColor = pct > 0.2 ? "#ef4444" : "#f59e0b";
+              return (
+                <div className="mt-2 rounded-lg border px-3 py-2 text-[13px]" style={{ borderColor: warnColor, color: warnColor, background: `${warnColor}08` }}>
+                  {t("v_mismatch").replace("{n}", empCount)}{" "}
+                  <span className="font-mono font-semibold">({t("v_entered")} {empCount} · {t("v_assigned")} {totalAssigned})</span>
+                </div>
+              );
+            })()}
+
             <div className="mt-8 flex items-center justify-between border-t pt-6" style={{ borderColor: C.border }}>
               <button
                 onClick={() => goStep(0)}

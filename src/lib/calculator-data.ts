@@ -288,6 +288,9 @@ export const UI: Record<string, L> = {
   r_savings_sub:   { da: "i omdirigeret kapacitet baseret på nuværende lønomkostninger",    en: "in redirected capacity based on current wage costs" },
 
   // Validation
+  v_mismatch:      { da: "Du angav {n} medarbejdere. Justér rollefordelingen så den matcher dit team.", en: "You entered {n} employees. Adjust the role breakdown to match your team." },
+  v_assigned:      { da: "Fordelt:",                                                      en: "Assigned:" },
+  v_entered:       { da: "Angivet:",                                                      en: "Entered:" },
   v_name:          { da: "Indtast venligst virksomhedsnavn.",                              en: "Please enter your company name." },
   v_industry:      { da: "Vælg venligst en branche.",                                     en: "Please select an industry." },
   v_employees:     { da: "Indtast venligst antal medarbejdere.",                           en: "Please enter the number of employees." },
