@@ -58,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${newsreader.variable}`}>
+    <html lang="da" className={`${dmSans.variable} ${newsreader.variable}`}>
       <body>
         <MarketingShell>{children}</MarketingShell>
       </body>

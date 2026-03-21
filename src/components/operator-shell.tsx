@@ -12,12 +12,12 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
           </Link>
           <nav className="flex items-center gap-8">
             {[
-              { href: "/ai-check", label: "AI Check" },
-              { href: "/about", label: "About" },
-              { href: "/how-it-works", label: "How it works" },
-              { href: "/use-cases", label: "Use cases" },
-              { href: "/platform", label: "Platform" },
-              { href: "/documents", label: "Docs" },
+              { href: "/ai-check", label: "AI-Tjek" },
+              { href: "/about", label: "Om os" },
+              { href: "/how-it-works", label: "Sådan virker det" },
+              { href: "/use-cases", label: "Eksempler" },
+              { href: "/platform", label: "Platformen" },
+              { href: "/documents", label: "Dokumenter" },
             ].map((link) => (
               <Link
                 key={link.href}
@@ -31,7 +31,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
               href="/contact"
               className="rounded-lg bg-[var(--ink)] px-5 py-2 font-sans text-sm font-semibold text-white no-underline transition hover:bg-[var(--ink-soft)]"
             >
-              Get in contact
+              Kontakt os
             </Link>
           </nav>
         </div>
