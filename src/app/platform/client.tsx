@@ -56,24 +56,24 @@ export function PlatformClient() {
       <MockupStyles />
 
       {/* ── Section 1: Department Map ──────────────────────── */}
-      <Section label="Kortet" title="Din virksomhed, struktureret til AI.">
+      <Section label="Kortet" title="Jeres virksomhed, \u00e9t overblik.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                Du opbygger organisationsstrukturen: afdelinger, teammedlemmer,
-                entitetstyper. Det er fundamentet, som AI&apos;en bruger til at
-                forst\u00e5 omfang, routing og ansvarlighed.
+                I bygger strukturen: afdelinger, teammedlemmer, entitetstyper.
+                AI&apos;en fylder den med operationel data fra jeres v\u00e6rkt\u00f8jer.
+                Resultatet er \u00e9t samlet billede af hele virksomheden.
               </p>
               <p>
-                N\u00e5r forbindelser synkroniserer, fyldes kortet med reelle
-                driftsdata. En HubSpot-kontakt og en Stripe-kunde sammenflettes
-                til \u00e9n entitet med det fulde tv\u00e6rg\u00e5ende billede.
+                En HubSpot-kontakt og en Stripe-kunde bliver automatisk til
+                \u00e9n entitet. Ingen manuelle sammenfletninger. Ingen
+                duplicate-oprydning.
               </p>
               <p>
-                Upload dokumenter til afdelinger — playbooks, politikker,
-                procesvejledninger. Disse bliver til s\u00f8gbar viden, som AI&apos;en
-                refererer til, n\u00e5r den r\u00e6sonnerer om situationer.
+                Upload playbooks, politikker og procesvejledninger til
+                afdelinger. De bliver til s\u00f8gbar viden, som AI&apos;en bruger,
+                n\u00e5r den vurderer situationer og foresl\u00e5r handlinger.
               </p>
             </div>
           </FadeIn>
@@ -156,27 +156,26 @@ export function PlatformClient() {
       {/* ── Section 2: Situations ──────────────────────────── */}
       <Section
         label="Situationer"
-        title="M\u00f8nstre p\u00e5 tv\u00e6rs af systemer, afd\u00e6kket automatisk."
+        title="De ting I overser i dag."
       >
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                En situation er ikke en enkelt advarsel — det er et
-                flersidet m\u00f8nster, som AI&apos;en samler fra forskellige v\u00e6rkt\u00f8jer.
-                En forfalden faktura fra en kunde, der ikke har svaret p\u00e5 to
-                p\u00e5mindelser, med en fornyelse p\u00e5 vej. D\u00e9t er \u00e9n situation.
+                En situation er ikke en enkelt notifikation. Det er et
+                m\u00f8nster p\u00e5 tv\u00e6rs af systemer. Faktura forfalden + 2 ubesvarede
+                mails + fornyelse om 60 dage = frafaldrisiko. D\u00e9t er \u00e9n
+                situation.
               </p>
               <p>
-                Detektering k\u00f8rer p\u00e5 to m\u00e5der: egenskabsbaseret overv\u00e5gning
-                scanner entitetsdata efter en tidsplan, og indholdsbaseret
-                detektering evaluerer indg\u00e5ende e-mails og beskeder for
-                handlingspunkter i realtid.
+                AI&apos;en finder dem proaktivt p\u00e5 to m\u00e5der: l\u00f8bende scanning
+                af jeres data og realtidsvurdering af indg\u00e5ende mails og
+                beskeder. I slipper for at krydstjekke systemer manuelt.
               </p>
               <p>
-                Hver situation er knyttet til en udl\u00f8sende entitet med det fulde
-                bevisspor — hvilke signaler der udl\u00f8stes, fra hvilke v\u00e6rkt\u00f8jer,
-                og hvad AI&apos;en anbefaler.
+                Hver situation viser den udl\u00f8sende entitet, det fulde
+                bevisspor og en anbefaling. I ser pr\u00e6cis hvad der sker,
+                hvor signalerne kommer fra, og hvad n\u00e6ste skridt b\u00f8r v\u00e6re.
               </p>
             </div>
           </FadeIn>
@@ -315,25 +314,24 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 3: Advisor ─────────────────────────────── */}
-      <Section label="R\u00e5dgiver" title="Sp\u00f8rg om hvad som helst om din virksomhed.">
+      <Section label="R\u00e5dgiver" title="Stil sp\u00f8rgsm\u00e5l, f\u00e5 svar med kilde.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                R\u00e5dgiveren er en samtalegr\u00e6nseflade til alt, hvad Qorpera
-                ved. Sp\u00f8rg &ldquo;hvordan g\u00e5r det med Q1-rapporten?&rdquo;
-                og den henter dokumentstatus, teamaktivitet, deadlines og
-                udest\u00e5ende punkter i \u00e9t svar.
+                R\u00e5dgiveren er ikke en chatbot. Sp\u00f8rg &ldquo;hvordan g\u00e5r
+                det med Q1-rapporten?&rdquo; og den henter dokumentstatus,
+                teamaktivitet, deadlines og udest\u00e5ende punkter — med kildehenvisning i hvert svar.
               </p>
               <p>
-                Den bruger lukket-verden-r\u00e6sonnement — den handler kun p\u00e5
-                evidens, den kan hente, og g\u00e6tter aldrig. Hvert svar er
-                forankret i faktiske data fra dine tilsluttede v\u00e6rkt\u00f8jer.
+                Den g\u00e6tter aldrig. Hvert svar er baseret p\u00e5 faktiske data
+                fra jeres tilsluttede v\u00e6rkt\u00f8jer. Ingen hallucination, ingen
+                generiske r\u00e5d.
               </p>
               <p>
-                R\u00e5dgiveren kan ogs\u00e5 handle: sende e-mails, svare p\u00e5 tr\u00e5de,
-                s\u00f8ge i dokumenter — alt sammen med dine personlige
-                legitimationsoplysninger og underlagt godkendelsespolitikker.
+                R\u00e5dgiveren kan ogs\u00e5 handle: sende mails, svare p\u00e5 tr\u00e5de,
+                s\u00f8ge i dokumenter. Alt sker via jeres egne logins og
+                underlagt jeres godkendelsesregler.
               </p>
             </div>
           </FadeIn>
@@ -447,26 +445,26 @@ export function PlatformClient() {
       {/* ── Section 4: Approvals ───────────────────────────── */}
       <Section
         label="Godkendelser"
-        title="Hver AI-handling g\u00e5r gennem dig f\u00f8rst."
+        title="Godkend, tilpas eller afvis."
       >
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                N\u00e5r AI&apos;en opdager en situation og foresl\u00e5r en handling,
-                s\u00e6tter den den i k\u00f8 til din gennemgang. Du ser, hvad den vil
-                g\u00f8re, hvorfor, og evidensen bag.
+                AI&apos;en starter med nul ansvar. N\u00e5r den finder en situation
+                og foresl\u00e5r en handling, l\u00e6gger den den i jeres
+                godkendelsesk\u00f8. I ser hvad den vil g\u00f8re, hvorfor, og
+                evidensen bag.
               </p>
               <p>
-                Godkend sender handlingen via dine legitimationsoplysninger —
-                AI&apos;en bruger dine OAuth-tokens til at sende den e-mail
-                eller opdatere den post. Rediger lader dig justere f\u00f8r
-                udf\u00f8relse. Afvis l\u00e6rer AI&apos;en, hvad du ikke \u00f8nsker.
+                Godkend udf\u00f8rer handlingen via jeres egne logins. Rediger
+                lader jer justere f\u00f8r udf\u00f8relse. Afvis l\u00e6rer AI&apos;en, hvad
+                I ikke \u00f8nsker. I har altid det sidste ord.
               </p>
               <p>
-                Hver beslutning fodrer l\u00e6ringsl\u00f8kken. Efterh\u00e5nden som AI&apos;en
-                viser sig pr\u00e6cis p\u00e5 en opgavetype, kan du gradvist give den
-                mere autonomi.
+                Hver beslutning g\u00f8r AI&apos;en klogere. Efterh\u00e5nden som den
+                viser sig pr\u00e6cis p\u00e5 en opgavetype, kan I gradvist give den
+                mere autonomi. Tillid optjenes — den tildeles ikke.
               </p>
             </div>
           </FadeIn>
@@ -543,24 +541,24 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 5: Connections ─────────────────────────── */}
-      <Section label="Forbindelser" title="Et klik. Dine v\u00e6rkt\u00f8jer str\u00f8mmer ind.">
+      <Section label="Forbindelser" title="Jeres eksisterende v\u00e6rkt\u00f8jer. Intet nyt at l\u00e6re.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                Qorpera forbinder til de v\u00e6rkt\u00f8jer, dit team allerede bruger.
-                Personlige forbindelser — Gmail, Kalender, Drive, Outlook,
-                Teams — autoriseres per bruger. Virksomhedsforbindelser —
-                HubSpot, Stripe, Slack — d\u00e6kker hele organisationen.
+                Qorpera kobler sig p\u00e5 de v\u00e6rkt\u00f8jer, jeres team allerede
+                bruger. Gmail, Kalender, Drive — per medarbejder. HubSpot,
+                Stripe, Slack — for hele organisationen. Ingen nye systemer
+                at l\u00e6re.
               </p>
               <p>
-                Data synkroniseres l\u00f8bende efter en tidsplan. Systemet matcher
-                poster p\u00e5 tv\u00e6rs af v\u00e6rkt\u00f8jer automatisk — en HubSpot-kontakt og
-                en Gmail-adresse bliver til \u00e9n entitet.
+                Data synkroniseres l\u00f8bende. Poster matches automatisk p\u00e5
+                tv\u00e6rs af v\u00e6rkt\u00f8jer. En HubSpot-kontakt og en Gmail-adresse
+                bliver til \u00e9n entitet — uden manuelt arbejde.
               </p>
               <p>
-                Alle tokens er krypteret med AES-256-GCM og dekrypteres kun i
-                det \u00f8jeblik, API-kaldet udf\u00f8res. Intet gemmes i klartekst.
+                Alle tokens er krypteret med AES-256-GCM og dekrypteres kun
+                i det \u00f8jeblik, de bruges. Intet gemmes i klartekst.
               </p>
             </div>
           </FadeIn>
@@ -645,24 +643,25 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 6: AI Learning ─────────────────────────── */}
-      <Section label="L\u00e6ring" title="Se den blive klogere.">
+      <Section label="L\u00e6ring" title="Klogere for hver beslutning.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                Hver medarbejder f\u00e5r en personlig AI-assistent, oprettet
-                automatisk, n\u00e5r de starter. Den begynder med at observere —
-                f\u00f8lge situationer og hvordan dit team h\u00e5ndterer dem.
+                Hver medarbejder f\u00e5r en personlig AI-assistent. Den starter
+                med at observere — f\u00f8lge situationer og l\u00e6re af jeres
+                beslutninger. Det er den sammensatte fordel: jo mere I
+                bruger Qorpera, jo bedre bliver den.
               </p>
               <p>
-                N\u00e5r du godkender forslag, sporer AI&apos;en sin pr\u00e6cision per
-                opgavetype. Fortl\u00f8bende godkendelser opbygger en track record.
-                Afvisninger nulstiller t\u00e6lleren og giver korrektion.
+                Godkendelser opbygger en track record per opgavetype.
+                Afvisninger giver korrektion og nulstiller t\u00e6lleren.
+                AI&apos;en beviser sig \u00e9n opgave ad gangen.
               </p>
               <p>
-                N\u00e5r AI&apos;en n\u00e5r en graduerings-t\u00e6rskel p\u00e5 en opgavetype, kan
-                administratorer forfremme den til n\u00e6ste autonominiveau.
-                Progressionen er synlig per teammedlem, per opgavetype.
+                N\u00e5r track recorden er god nok, kan I forfremme AI&apos;en
+                til n\u00e6ste autonominiveau. Progressionen er synlig per
+                medarbejder og per opgavetype. Ingen black box.
               </p>
             </div>
           </FadeIn>
@@ -751,24 +750,25 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 7: Policies ────────────────────────────── */}
-      <Section label="Politikker" title="Du s\u00e6tter reglerne. Altid.">
+      <Section label="Politikker" title="Jeres regler g\u00e6lder altid.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                Politikker er h\u00e5rde regler, der tilsides\u00e6tter alt — inklusive
-                AI&apos;ens autonominiveau. Hvis en politik siger
-                REQUIRE_APPROVAL p\u00e5 e-mail-afsendelser, g\u00e5r hver e-mail
-                gennem dig, selv hvis AI&apos;en er autonom p\u00e5 andre opgaver.
+                Politikker er h\u00e5rde regler, der trumfer alt — inklusive
+                AI&apos;ens autonominiveau. Siger en politik &ldquo;kr\u00e6v
+                godkendelse&rdquo; p\u00e5 e-mail-afsendelser, g\u00e5r hver eneste
+                mail gennem jer. Uanset hvad.
               </p>
               <p>
-                Tre regeltyper: ALLOW (tillad handling), DENY (bloker
-                ubetinget), REQUIRE_APPROVAL (krav om menneskelig gennemgang).
-                Regler er afst\u00e5et til afdelinger og handlingstyper.
+                Tre regeltyper: ALLOW (tillad), DENY (bloker altid),
+                REQUIRE_APPROVAL (menneske skal godkende). Reglerne
+                knyttes til afdelinger og handlingstyper.
               </p>
               <p>
-                AI&apos;en evaluerer politikker f\u00f8r r\u00e6sonnement, ikke efter.
-                Governance kommer f\u00f8rst.
+                AI&apos;en tjekker politikker f\u00f8r den begynder at t\u00e6nke —
+                ikke efter. Governance er ikke et eftervalg. Det er
+                udgangspunktet.
               </p>
             </div>
           </FadeIn>

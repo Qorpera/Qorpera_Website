@@ -42,9 +42,9 @@ export function ContactForm() {
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
-        <h3 className="font-sans text-lg font-semibold text-[var(--ink)]">Tak!</h3>
+        <h3 className="font-sans text-lg font-semibold text-[var(--ink)]">Tak for jeres henvendelse!</h3>
         <p className="mt-2 text-sm text-[var(--ink-soft)]">
-          Vi har modtaget din besked og vender tilbage inden for én hverdag.
+          Vi har modtaget jeres besked og vender tilbage inden for én hverdag.
         </p>
       </div>
     );
@@ -53,17 +53,17 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Navn" name="name" required placeholder="Dit navn" />
+        <Field label="Dit navn" name="name" required placeholder="Fulde navn" />
         <Field label="E-mail" name="email" type="email" required placeholder="dig@virksomhed.dk" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Virksomhed" name="company" required placeholder="Virksomhedens navn" />
-        <Field label="Rolle" name="role" placeholder="f.eks. COO, driftsdirektør" />
+        <Field label="Rolle" name="role" placeholder="f.eks. CEO, COO, driftschef" />
       </div>
 
       <div>
         <label className="mb-1.5 block font-sans text-xs font-medium text-[var(--ink-muted)]">
-          Hvad er du interesseret i?
+          Hvad vil I gerne?
         </label>
         <select
           name="interest"
@@ -71,11 +71,10 @@ export function ContactForm() {
           defaultValue=""
         >
           <option value="" disabled>Vælg en mulighed</option>
-          <option value="demo">Anmod om en demo</option>
-          <option value="pilot">Start et pilotprojekt</option>
-          <option value="enterprise">Enterprise-implementering</option>
-          <option value="partnership">Partnerskabsforespørgsel</option>
-          <option value="other">Noget andet</option>
+          <option value="demo">Se en demo</option>
+          <option value="pilot">Start pilotprojekt</option>
+          <option value="pricing">Forstå priser</option>
+          <option value="other">Andet</option>
         </select>
       </div>
 
@@ -87,13 +86,13 @@ export function ContactForm() {
           name="message"
           rows={4}
           required
-          placeholder="Fortæl os om din drift, og hvad du gerne vil forbedre..."
+          placeholder="Fortæl kort om jeres drift og hvad I gerne vil have bedre styr på..."
           className="w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2.5 font-sans text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] outline-none transition focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20"
         />
       </div>
 
       {state === "error" && (
-        <p className="text-[13px] text-[var(--red-soft)]">Noget gik galt. Prøv venligst igen, eller skriv til os direkte.</p>
+        <p className="text-[13px] text-[var(--red-soft)]">Noget gik galt. Prøv igen, eller skriv direkte til os.</p>
       )}
 
       <button
@@ -101,7 +100,7 @@ export function ContactForm() {
         disabled={state === "submitting"}
         className="w-full rounded-[10px] bg-[var(--accent)] py-3 font-sans text-sm font-semibold text-white shadow-[0_2px_8px_rgba(37,99,235,0.25)] transition hover:bg-[var(--accent-dim)] disabled:opacity-50"
       >
-        {state === "submitting" ? "Sender..." : "Send besked"}
+        {state === "submitting" ? "Sender..." : "Book en gennemgang"}
       </button>
     </form>
   );

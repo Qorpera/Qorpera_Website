@@ -12,24 +12,24 @@ import { QorperaLogo } from "@/components/qorpera-logo";
 
 const PRINCIPLES = [
   {
-    title: "Kontekst frem for kapacitet",
-    text: "AI-modellerne er allerede smarte nok. Det, de mangler, er viden om netop din virksomhed — dine kunder, dit team, dine processer, dine politikker. Vi bygger det lag, der leverer den kontekst.",
+    title: "Kontekst slår kapacitet",
+    text: "AI-modellerne er skarpe nok. De mangler bare at kende din virksomhed — hvem dine kunder er, hvordan dit team arbejder, hvad jeres politikker siger. Vi bygger det lag, der giver dem den viden.",
   },
   {
-    title: "Mennesker bygger skelettet, AI fylder det ud",
-    text: "AI kan ikke pålideligt kortlægge en virksomhed ud fra ustruktureret tekst. Det lærte vi på den hårde måde. Det rigtige design er enkelt: du skitserer strukturen, AI udfylder den med driftsdata fra dine værktøjer.",
+    title: "Du tegner kortet, AI udfylder det",
+    text: "AI kan ikke selv kortlægge en virksomhed ud fra rodede data. Det har vi prøvet. Løsningen er enkel: du skitserer strukturen, AI fylder den med levende data fra de værktøjer, I allerede bruger.",
   },
   {
-    title: "Tillid optjenes, den konfigureres ikke",
-    text: "Autonomi er ikke en kontakt, man tænder. Det er noget, systemet optjener én opgavetype ad gangen — gennem demonstreret kompetence, gennemsigtig ræsonnering og øjeblikkelig tilbagekaldelse, hvis det begår en fejl.",
+    title: "Tillid optjenes — ikke tildeles",
+    text: "Autonomi er ikke en kontakt. Systemet starter med nul ansvar og optjener det én opgavetype ad gangen. Viser det dårlig dømmekraft, trækker du det tilbage med det samme. Ingen anden platform fungerer sådan.",
   },
   {
-    title: "Evidens, ikke intuition",
-    text: "Hver anbefaling AI giver, refererer til specifikke datapunkter fra din virksomhed. Hvis den ikke kan begrunde en handling med konkret evidens, markerer den det frem for at improvisere. Det er dét, der gør systemet troværdigt.",
+    title: "Alt kan begrundes",
+    text: "Hver anbefaling peger tilbage på konkrete datapunkter fra din virksomhed. Kan systemet ikke dokumentere hvorfor, siger det det — frem for at gætte. Det er forskellen på et værktøj, du stoler på, og ét du tjekker bagefter.",
   },
   {
-    title: "Viden, der akkumuleres",
-    text: "Når en erfaren medarbejder forlader virksomheden, forsvinder deres institutionelle viden ud ad døren. AI'ens forståelse af din virksomhed akkumuleres, overføres og skalerer på måder, individuel ekspertise aldrig kan.",
+    title: "Viden, der bliver i huset",
+    text: "Når en erfaren medarbejder stopper, tager de deres viden med. Qorpera beholder den. Jo længere I bruger det, jo mere ved systemet om jeres virksomhed. Den viden kan ikke kopieres af en konkurrent.",
   },
 ];
 
@@ -39,34 +39,31 @@ export function AboutClient() {
   return (
     <>
       {/* ── Why we started ───────────────────────────────────── */}
-      <Section label="Vores mission" title="Luk hullet mellem hvad AI kan, og hvad den faktisk gør.">
+      <Section label="Problemet" title="AI kan det meste. Den bliver brugt til næsten ingenting.">
         <FadeIn>
           <div className="max-w-2xl space-y-4 text-[var(--ink-soft)]">
             <p>
-              AI kan allerede udføre 85 % af opgaverne inden for forretning og
-              økonomi. Den bruges til 20 %. I kontor- og administrationsroller
-              er 90 % af opgaverne mulige — 25 % bliver faktisk udført.
+              85 % af opgaverne i drift og økonomi kan AI allerede klare. I
+              praksis bruges den til 20 %. I administration er tallet endnu
+              værre: 90 % er muligt, 25 % sker.
             </p>
             <p>
-              Og selv de 20 % overvurderer virkeligheden. Det meste af det,
-              virksomheder kalder &ldquo;AI-adoption&rdquo;, er assistentarbejde
-              — at udkaste e-mails, opsummere dokumenter, besvare enkeltstående
-              spørgsmål. Nyttigt, men langt fra operationelt. AI&apos;en er ikke
-              integreret i, hvordan virksomheden faktisk kører. Mange
-              virksomheder overdriver deres brug af AI fuldstændigt, hvilket gør
-              det reelle integrationsniveau endnu lavere end tallene antyder.
+              Og de 20 % er overvurderet. Det meste er assistentarbejde — udkast
+              til mails, opsummeringer, svar på enkeltspørgsmål. Nyttigt, men
+              ikke operationelt. AI&apos;en sidder ikke i maskinrummet. Den er
+              ikke forbundet til den måde, virksomheden faktisk kører på.
             </p>
             <p>
-              Vi blev ved med at spørge hvorfor. Modellerne er smarte nok.
-              Forskningen bekræfter det. Hullet er enormt — og koncentreret i
-              præcis de roller, der driver en virksomhed: drift, økonomi,
-              kundestyring, administration.
+              Vi spurgte os selv igen og igen: hvorfor? Modellerne er dygtige
+              nok. Forskningen viser det. Hullet er enormt — og det sidder
+              præcis der, hvor virksomheder drives: drift, økonomi,
+              kundeforhold, administration.
             </p>
             <p>
-              Svaret viste sig at være bedragerisk enkelt. AI kender ikke din
-              virksomhed. Den ved ikke, hvem dine kunder er, hvordan dit team er
-              struktureret, hvad dine politikker kræver, eller hvad der virkede
-              sidst. Uden den kontekst kan den ikke udføre rigtigt arbejde.
+              Svaret er banalt. AI kender ikke din virksomhed. Den ved ikke,
+              hvem dine kunder er, hvordan teamet hænger sammen, hvad jeres
+              politikker siger, eller hvad der virkede sidst. Uden den viden kan
+              den ikke løse rigtige opgaver.
             </p>
           </div>
         </FadeIn>
@@ -75,29 +72,27 @@ export function AboutClient() {
       {/* ── The insight ──────────────────────────────────────── */}
       <Section
         label="Indsigten"
-        title="Løsningen er en digital tvilling af din virksomhed."
+        title="Dine værktøjer ser hver sin del. Ingen ser helheden."
       >
         <FadeIn>
           <div className="max-w-2xl space-y-4 text-[var(--ink-soft)]">
             <p>
-              Enhver virksomhed kører på snesevis af værktøjer. CRM-systemer,
-              faktureringssystemer, supportdesks, e-mail, Slack, regneark. Hvert
-              værktøj ser én skive af virksomheden. Intet værktøj ser det
-              samlede billede.
+              CRM, fakturering, support, e-mail, Slack, regneark. Hvert system
+              kender sit eget hjørne. Intet system ser det samlede billede.
             </p>
             <p>
-              De mennesker, der træffer de største beslutninger — dem, der styrer
-              virksomheden — har det mest filtrerede billede af, hvad der
-              faktisk sker. Deres forståelse er sammensat af rapporter, møder,
-              hurtige blikke på dashboards og det, deres team tilfældigvis
-              bringer op.
+              Paradokset er, at jo højere op i virksomheden du sidder, jo mere
+              filtreret er dit billede. Din forståelse er sammensat af rapporter,
+              møder, hurtige blikke på dashboards og det, nogen tilfældigvis
+              nævner. En forfalden faktura og to ubesvarede mails kan tilsammen
+              betyde en kunde på vej ud — men du ser det ikke, fordi signalerne
+              bor i tre forskellige systemer.
             </p>
             <p>
-              Vi indså, at svaret ikke var endnu et dashboard eller endnu en
-              integration. Det var en levende model af selve virksomheden — en
-              digital tvilling, der forbinder hvert værktøj, forstår enhver
-              relation og giver AI den organisatoriske kontekst til at ræsonnere
-              om, hvad der faktisk foregår.
+              Løsningen er ikke endnu et dashboard. Det er en levende model af
+              din virksomhed — en model, der forbinder alle værktøjer, forstår
+              sammenhængene og giver AI den kontekst, der skal til for proaktivt
+              at fange de situationer, der kræver din opmærksomhed.
             </p>
           </div>
         </FadeIn>
@@ -106,45 +101,40 @@ export function AboutClient() {
       {/* ── AI as a hire ────────────────────────────────────── */}
       <Section
         label="Vores tilgang"
-        title="Lær AI en rolle på samme måde, som du ville onboarde en person."
+        title="Observér. Foreslå. Handl. I den rækkefølge."
       >
         <FadeIn>
           <div className="max-w-2xl space-y-4 text-[var(--ink-soft)]">
             <p>
-              De fleste AI-værktøjer behandler integration som et teknisk
-              problem — tilslut en API, send noget data, skriv en prompt. Vi
-              mener, at det fundamentalt misforstår, hvad der skal til, for at
-              AI kan udføre rigtigt arbejde i en virksomhed.
+              De fleste AI-værktøjer starter med at spørge, hvad du vil have.
+              Det er den forkerte rækkefølge. Først skal systemet kende din
+              virksomhed. Så kan det handle.
             </p>
             <p>
-              Når du ansætter nogen, giver du dem ikke bare en database og
-              forventer resultater. Du introducerer dem. Du forklarer, hvordan
-              virksomheden fungerer, hvem kunderne er, hvad prioriteterne er,
-              hvad der gik galt sidst. Du giver dem kontekst, lader dem
-              observere teamet og overdrager gradvist ansvar, efterhånden som de
-              beviser, at de forstår rollen.
+              Tænk på, hvordan du onboarder en ny medarbejder. Du giver dem ikke
+              en database og forventer resultater. Du viser dem rundt. Du
+              forklarer, hvem kunderne er, hvad prioriteterne er, hvad der gik
+              galt sidst. Du lader dem observere, før du giver dem ansvar.
             </p>
             <p>
-              AI bør fungere på samme måde. Den skal lære din virksomhed at
-              kende, som en nyansat ville — ved at blive vist strukturen, få
-              adgang til historikken, blive undervist i politikkerne og få lov
-              til at opbygge kompetence gennem superviseret praksis, før den
-              optjener autonomi.
+              Qorpera fungerer på samme måde. AI&apos;en starter med at
+              observere — den forbinder jeres værktøjer og lærer mønstrene. Så
+              begynder den at foreslå: &ldquo;Den her kunde har ikke svaret i 14
+              dage, og deres faktura er forfalden. Vil du, jeg følger
+              op?&rdquo; Du godkender, afviser eller retter. Over tid optjener
+              den retten til at handle selv — én opgavetype ad gangen.
             </p>
             <p>
-              Det er det, Qorpera gør. Du introducerer AI&apos;en til din
-              virksomhed. Den observerer, lærer dine mønstre og begynder at
-              komme med anbefalinger. Du retter den, når den tager fejl. Over
-              tid forstår den rollen — ikke fordi nogen skrev bedre prompts, men
-              fordi den blev oplært på samme måde, som enhver god nyansat bliver
-              oplært.
+              Det er tillidsgradienten. Ikke en konfiguration. Ikke en kontakt.
+              En gradvis overgang fra observation til selvstændig handling,
+              baseret på demonstreret kompetence. Du bestemmer tempoet.
             </p>
           </div>
         </FadeIn>
       </Section>
 
       {/* ── What we believe ──────────────────────────────────── */}
-      <Section label="Vores filosofi" title="Principperne bag hvordan vi bygger.">
+      <Section label="Principper" title="Det vi bygger efter.">
         <StaggerGroup className="space-y-4" stagger={0.08}>
           {PRINCIPLES.map((p) => (
             <StaggerItem key={p.title}>
@@ -163,31 +153,29 @@ export function AboutClient() {
 
       {/* ── Where we're going ────────────────────────────────── */}
       <Section
-        label="Hvor vi er på vej hen"
-        title="Fra operationel bevidsthed til operationel intelligens."
+        label="Retningen"
+        title="Fra at opdage problemer til at løse dem — automatisk."
       >
         <FadeIn>
           <div className="max-w-2xl space-y-4 text-[var(--ink-soft)]">
             <p>
-              I dag giver Qorpera dig ufiltreret indsigt i din virksomhed. Den
-              forbinder dine værktøjer, bygger den digitale tvilling og bringer
-              de situationer frem, der betyder noget — med fuld kontekst på
-              tværs af systemer.
+              I dag forbinder Qorpera dine værktøjer, opbygger en levende model
+              af din virksomhed og fanger proaktivt de situationer, der kræver
+              din opmærksomhed. Du slipper for at grave i data. Systemet kommer
+              til dig.
             </p>
             <p>
-              Over tid optjener AI&apos;en retten til at handle. Den starter med
-              at observere og anbefale. Når den demonstrerer konsekvent
-              dømmekraft på en opgavetype, kan du lade den håndtere det arbejde
-              selvstændigt. Rutinen bliver klaret. Dit team fokuserer på det
-              arbejde, der virkelig kræver menneskelig vurdering.
+              Efterhånden som AI&apos;en optjener tillid, overtager den
+              rutineopgaver selvstændigt. Rykkere, der sendes til tiden.
+              Afvigelser, der fanges, før de bliver til problemer. Dit team
+              fokuserer på det arbejde, der faktisk skaber værdi — i stedet for
+              at holde styr på det hele manuelt.
             </p>
             <p>
-              Men den større vision er, hvad der sker på tværs af kunder. Enhver
-              situation Qorpera håndterer — hvad der blev opdaget, hvad der blev
-              forsøgt, hvad der virkede — bliver en del af et delt
-              intelligensnetværk. En ny kundes AI starter ikke fra nul. Den
-              ankommer med den operationelle erfaring fra enhver virksomhed på
-              platformen.
+              Den større vision: alt, Qorpera lærer hos én virksomhed — hvilke
+              signaler der betyder noget, hvad der virker, hvad der ikke gør —
+              gør platformen klogere for alle. Nye kunder starter ikke fra nul.
+              De starter med den samlede driftserfaring fra hele netværket.
             </p>
           </div>
         </FadeIn>
