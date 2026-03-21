@@ -56,24 +56,24 @@ export function PlatformClient() {
       <MockupStyles />
 
       {/* ── Section 1: Department Map ──────────────────────── */}
-      <Section label="Kortet" title="Jeres virksomhed, \u00e9t overblik.">
+      <Section label="Kortet" title="Jeres virksomhed, ét overblik.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
                 I bygger strukturen: afdelinger, teammedlemmer, entitetstyper.
-                AI&apos;en fylder den med operationel data fra jeres v\u00e6rkt\u00f8jer.
-                Resultatet er \u00e9t samlet billede af hele virksomheden.
+                AI&apos;en fylder den med operationel data fra jeres værktøjer.
+                Resultatet er ét samlet billede af hele virksomheden.
               </p>
               <p>
                 En HubSpot-kontakt og en Stripe-kunde bliver automatisk til
-                \u00e9n entitet. Ingen manuelle sammenfletninger. Ingen
+                én entitet. Ingen manuelle sammenfletninger. Ingen
                 duplicate-oprydning.
               </p>
               <p>
                 Upload playbooks, politikker og procesvejledninger til
-                afdelinger. De bliver til s\u00f8gbar viden, som AI&apos;en bruger,
-                n\u00e5r den vurderer situationer og foresl\u00e5r handlinger.
+                afdelinger. De bliver til søgbar viden, som AI&apos;en bruger,
+                når den vurderer situationer og foreslår handlinger.
               </p>
             </div>
           </FadeIn>
@@ -163,19 +163,19 @@ export function PlatformClient() {
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
                 En situation er ikke en enkelt notifikation. Det er et
-                m\u00f8nster p\u00e5 tv\u00e6rs af systemer. Faktura forfalden + 2 ubesvarede
-                mails + fornyelse om 60 dage = frafaldrisiko. D\u00e9t er \u00e9n
+                mønster på tværs af systemer. Faktura forfalden + 2 ubesvarede
+                mails + fornyelse om 60 dage = frafaldrisiko. Dét er én
                 situation.
               </p>
               <p>
-                AI&apos;en finder dem proaktivt p\u00e5 to m\u00e5der: l\u00f8bende scanning
-                af jeres data og realtidsvurdering af indg\u00e5ende mails og
+                AI&apos;en finder dem proaktivt på to måder: løbende scanning
+                af jeres data og realtidsvurdering af indgående mails og
                 beskeder. I slipper for at krydstjekke systemer manuelt.
               </p>
               <p>
-                Hver situation viser den udl\u00f8sende entitet, det fulde
-                bevisspor og en anbefaling. I ser pr\u00e6cis hvad der sker,
-                hvor signalerne kommer fra, og hvad n\u00e6ste skridt b\u00f8r v\u00e6re.
+                Hver situation viser den udløsende entitet, det fulde
+                bevisspor og en anbefaling. I ser præcis hvad der sker,
+                hvor signalerne kommer fra, og hvad næste skridt bør være.
               </p>
             </div>
           </FadeIn>
@@ -216,7 +216,7 @@ export function PlatformClient() {
                         Faktura #4071 — 14 dage forfalden
                       </div>
                       <div className="mt-0.5 font-mono text-[11px] text-white/25">
-                        Ingen betaling registreret · P\u00e5mindelse sendt to gange · Fornyelse om 60 dage
+                        Ingen betaling registreret · Påmindelse sendt to gange · Fornyelse om 60 dage
                       </div>
                     </div>
                     <span className="shrink-0 rounded bg-red-500/10 px-2.5 py-1 font-mono text-[10px] text-red-400">
@@ -230,7 +230,7 @@ export function PlatformClient() {
                   <div className="mt-3 space-y-1.5 border-t border-white/[0.06] pt-3 pl-5">
                     {[
                       { c: "#ef4444", t: "Ingen betaling siden 28. feb.", s: "Stripe" },
-                      { c: "#f59e0b", t: "2 p\u00e5mindelser sendt, intet svar", s: "Gmail" },
+                      { c: "#f59e0b", t: "2 påmindelser sendt, intet svar", s: "Gmail" },
                       { c: "#3b82f6", t: "Fornyelse om 60 dage", s: "HubSpot" },
                     ].map((sig) => (
                       <div
@@ -252,7 +252,7 @@ export function PlatformClient() {
                 {[
                   {
                     color: "#f59e0b",
-                    name: "Q1-rapport ufuldst\u00e6ndig — 2 afsnit mangler",
+                    name: "Q1-rapport ufuldstændig — 2 afsnit mangler",
                     ctx: "Frist fredag · Marketing- og driftsafsnit er tomme",
                     dept: "Drift",
                     deptColor: "#f59e0b",
@@ -268,8 +268,8 @@ export function PlatformClient() {
                   },
                   {
                     color: "#22c55e",
-                    name: "Kundem\u00f8denoter — ikke uddelt",
-                    ctx: "M\u00f8det var i g\u00e5r · 4 deltagere venter",
+                    name: "Kundemødenoter — ikke uddelt",
+                    ctx: "Mødet var i går · 4 deltagere venter",
                     dept: "Salg",
                     deptColor: "#22c55e",
                     time: "3t siden",
@@ -314,23 +314,23 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 3: Advisor ─────────────────────────────── */}
-      <Section label="R\u00e5dgiver" title="Stil sp\u00f8rgsm\u00e5l, f\u00e5 svar med kilde.">
+      <Section label="Rådgiver" title="Stil spørgsmål, få svar med kilde.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                R\u00e5dgiveren er ikke en chatbot. Sp\u00f8rg &ldquo;hvordan g\u00e5r
+                Rådgiveren er ikke en chatbot. Spørg &ldquo;hvordan går
                 det med Q1-rapporten?&rdquo; og den henter dokumentstatus,
-                teamaktivitet, deadlines og udest\u00e5ende punkter — med kildehenvisning i hvert svar.
+                teamaktivitet, deadlines og udestående punkter — med kildehenvisning i hvert svar.
               </p>
               <p>
-                Den g\u00e6tter aldrig. Hvert svar er baseret p\u00e5 faktiske data
-                fra jeres tilsluttede v\u00e6rkt\u00f8jer. Ingen hallucination, ingen
-                generiske r\u00e5d.
+                Den gætter aldrig. Hvert svar er baseret på faktiske data
+                fra jeres tilsluttede værktøjer. Ingen hallucination, ingen
+                generiske råd.
               </p>
               <p>
-                R\u00e5dgiveren kan ogs\u00e5 handle: sende mails, svare p\u00e5 tr\u00e5de,
-                s\u00f8ge i dokumenter. Alt sker via jeres egne logins og
+                Rådgiveren kan også handle: sende mails, svare på tråde,
+                søge i dokumenter. Alt sker via jeres egne logins og
                 underlagt jeres godkendelsesregler.
               </p>
             </div>
@@ -362,8 +362,8 @@ export function PlatformClient() {
                       {[
                         { k: "Nye aftaler", v: "7" },
                         { k: "Rykket fremad", v: "4" },
-                        { k: "G\u00e5et i st\u00e5", v: "2" },
-                        { k: "Oms\u00e6tningsprognose", v: "128.000\u00a0kr." },
+                        { k: "Gået i stå", v: "2" },
+                        { k: "Omsætningsprognose", v: "128.000 kr." },
                       ].map((s) => (
                         <div
                           key={s.k}
@@ -395,7 +395,7 @@ export function PlatformClient() {
                 <div className="flex justify-end">
                   <div className="max-w-[85%] rounded-lg rounded-br-sm bg-[var(--accent)]/15 px-3.5 py-2.5">
                     <p className="text-[13px] text-white/80">
-                      Hvilke aftaler kr\u00e6ver opf\u00f8lgning denne uge?
+                      Hvilke aftaler kræver opfølgning denne uge?
                     </p>
                   </div>
                 </div>
@@ -416,7 +416,7 @@ export function PlatformClient() {
                 {/* Input bar */}
                 <div className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5">
                   <span className="flex-1 font-mono text-[12px] text-white/20">
-                    Sp\u00f8rg om hvad som helst...
+                    Spørg om hvad som helst...
                   </span>
                   <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--accent)]/20">
                     <svg
@@ -451,19 +451,19 @@ export function PlatformClient() {
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                AI&apos;en starter med nul ansvar. N\u00e5r den finder en situation
-                og foresl\u00e5r en handling, l\u00e6gger den den i jeres
-                godkendelsesk\u00f8. I ser hvad den vil g\u00f8re, hvorfor, og
+                AI&apos;en starter med nul ansvar. Når den finder en situation
+                og foreslår en handling, lægger den den i jeres
+                godkendelseskø. I ser hvad den vil gøre, hvorfor, og
                 evidensen bag.
               </p>
               <p>
-                Godkend udf\u00f8rer handlingen via jeres egne logins. Rediger
-                lader jer justere f\u00f8r udf\u00f8relse. Afvis l\u00e6rer AI&apos;en, hvad
-                I ikke \u00f8nsker. I har altid det sidste ord.
+                Godkend udfører handlingen via jeres egne logins. Rediger
+                lader jer justere før udførelse. Afvis lærer AI&apos;en, hvad
+                I ikke ønsker. I har altid det sidste ord.
               </p>
               <p>
-                Hver beslutning g\u00f8r AI&apos;en klogere. Efterh\u00e5nden som den
-                viser sig pr\u00e6cis p\u00e5 en opgavetype, kan I gradvist give den
+                Hver beslutning gør AI&apos;en klogere. Efterhånden som den
+                viser sig præcis på en opgavetype, kan I gradvist give den
                 mere autonomi. Tillid optjenes — den tildeles ikke.
               </p>
             </div>
@@ -483,17 +483,17 @@ export function PlatformClient() {
                   </span>
                 </div>
                 <p className="text-[14px] leading-[1.6] text-white/80">
-                  Send en opf\u00f8lgningsmail til Nordic Healths finanskontakt,
-                  inden den automatiske p\u00e5mindelsessekvens aktiveres.
+                  Send en opfølgningsmail til Nordic Healths finanskontakt,
+                  inden den automatiske påmindelsessekvens aktiveres.
                 </p>
                 <div className="mt-3 rounded-md border-l-2 border-amber-500/30 bg-white/[0.02] px-3.5 py-2.5">
                   <div className="mb-1.5 font-mono text-[10px] text-white/30">
-                    Baseret p\u00e5 3 signaler p\u00e5 tv\u00e6rs af Stripe, Gmail og HubSpot
+                    Baseret på 3 signaler på tværs af Stripe, Gmail og HubSpot
                   </div>
                   <div className="space-y-1">
                     {[
                       "Ingen betaling siden 28. feb. · Stripe",
-                      "2 p\u00e5mindelser sendt, intet svar · Gmail",
+                      "2 påmindelser sendt, intet svar · Gmail",
                       "Fornyelse om 60 dage · HubSpot",
                     ].map((s) => (
                       <div
@@ -531,8 +531,8 @@ export function PlatformClient() {
                   </span>
                 </div>
                 <p className="mt-1.5 text-[13px] text-white/50">
-                  Send p\u00e5mindelser til marketing- og driftsledere om deres
-                  udest\u00e5ende afsnit.
+                  Send påmindelser til marketing- og driftsledere om deres
+                  udestående afsnit.
                 </p>
               </div>
             </Mockup>
@@ -541,24 +541,24 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 5: Connections ─────────────────────────── */}
-      <Section label="Forbindelser" title="Jeres eksisterende v\u00e6rkt\u00f8jer. Intet nyt at l\u00e6re.">
+      <Section label="Forbindelser" title="Jeres eksisterende værktøjer. Intet nyt at lære.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                Qorpera kobler sig p\u00e5 de v\u00e6rkt\u00f8jer, jeres team allerede
+                Qorpera kobler sig på de værktøjer, jeres team allerede
                 bruger. Gmail, Kalender, Drive — per medarbejder. HubSpot,
                 Stripe, Slack — for hele organisationen. Ingen nye systemer
-                at l\u00e6re.
+                at lære.
               </p>
               <p>
-                Data synkroniseres l\u00f8bende. Poster matches automatisk p\u00e5
-                tv\u00e6rs af v\u00e6rkt\u00f8jer. En HubSpot-kontakt og en Gmail-adresse
-                bliver til \u00e9n entitet — uden manuelt arbejde.
+                Data synkroniseres løbende. Poster matches automatisk på
+                tværs af værktøjer. En HubSpot-kontakt og en Gmail-adresse
+                bliver til én entitet — uden manuelt arbejde.
               </p>
               <p>
                 Alle tokens er krypteret med AES-256-GCM og dekrypteres kun
-                i det \u00f8jeblik, de bruges. Intet gemmes i klartekst.
+                i det øjeblik, de bruges. Intet gemmes i klartekst.
               </p>
             </div>
           </FadeIn>
@@ -643,24 +643,24 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 6: AI Learning ─────────────────────────── */}
-      <Section label="L\u00e6ring" title="Klogere for hver beslutning.">
+      <Section label="Læring" title="Klogere for hver beslutning.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                Hver medarbejder f\u00e5r en personlig AI-assistent. Den starter
-                med at observere — f\u00f8lge situationer og l\u00e6re af jeres
+                Hver medarbejder får en personlig AI-assistent. Den starter
+                med at observere — følge situationer og lære af jeres
                 beslutninger. Det er den sammensatte fordel: jo mere I
                 bruger Qorpera, jo bedre bliver den.
               </p>
               <p>
                 Godkendelser opbygger en track record per opgavetype.
-                Afvisninger giver korrektion og nulstiller t\u00e6lleren.
-                AI&apos;en beviser sig \u00e9n opgave ad gangen.
+                Afvisninger giver korrektion og nulstiller tælleren.
+                AI&apos;en beviser sig én opgave ad gangen.
               </p>
               <p>
-                N\u00e5r track recorden er god nok, kan I forfremme AI&apos;en
-                til n\u00e6ste autonominiveau. Progressionen er synlig per
+                Når track recorden er god nok, kan I forfremme AI&apos;en
+                til næste autonominiveau. Progressionen er synlig per
                 medarbejder og per opgavetype. Ingen black box.
               </p>
             </div>
@@ -673,7 +673,7 @@ export function PlatformClient() {
                 <span>Teammedlem</span>
                 <span className="text-right">Niveau</span>
                 <span className="text-right">Rate</span>
-                <span className="text-right">R\u00e6kke</span>
+                <span className="text-right">Række</span>
               </div>
 
               {/* Rows */}
@@ -681,7 +681,7 @@ export function PlatformClient() {
                 {
                   name: "Maria R.",
                   ai: "Marias assistent",
-                  task: "Fakturap\u00e5mindelser",
+                  task: "Fakturapåmindelser",
                   level: "Autonom",
                   levelColor: "#22c55e",
                   rate: "94%",
@@ -690,7 +690,7 @@ export function PlatformClient() {
                 {
                   name: "David K.",
                   ai: "Davids assistent",
-                  task: "Aftaleopf\u00f8lgning",
+                  task: "Aftaleopfølgning",
                   level: "Notificer",
                   levelColor: "#f59e0b",
                   rate: "78%",
@@ -700,7 +700,7 @@ export function PlatformClient() {
                   name: "Sarah L.",
                   ai: "Sarahs assistent",
                   task: "Onboarding-opgaver",
-                  level: "Overv\u00e5get",
+                  level: "Overvåget",
                   levelColor: "#6b7280",
                   rate: "65%",
                   streak: "2",
@@ -750,14 +750,14 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 7: Policies ────────────────────────────── */}
-      <Section label="Politikker" title="Jeres regler g\u00e6lder altid.">
+      <Section label="Politikker" title="Jeres regler gælder altid.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                Politikker er h\u00e5rde regler, der trumfer alt — inklusive
-                AI&apos;ens autonominiveau. Siger en politik &ldquo;kr\u00e6v
-                godkendelse&rdquo; p\u00e5 e-mail-afsendelser, g\u00e5r hver eneste
+                Politikker er hårde regler, der trumfer alt — inklusive
+                AI&apos;ens autonominiveau. Siger en politik &ldquo;kræv
+                godkendelse&rdquo; på e-mail-afsendelser, går hver eneste
                 mail gennem jer. Uanset hvad.
               </p>
               <p>
@@ -766,7 +766,7 @@ export function PlatformClient() {
                 knyttes til afdelinger og handlingstyper.
               </p>
               <p>
-                AI&apos;en tjekker politikker f\u00f8r den begynder at t\u00e6nke —
+                AI&apos;en tjekker politikker før den begynder at tænke —
                 ikke efter. Governance er ikke et eftervalg. Det er
                 udgangspunktet.
               </p>

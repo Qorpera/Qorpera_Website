@@ -135,7 +135,7 @@ export const HP: Record<string, L> = {
   aic_btn:        { da: "Start gratis analyse →",                                       en: "Start free analysis →" },
 
   // Final CTA — concrete, not abstract
-  cta_title:      { da: "Jo længere I venter, jo mere indhenter konkurrenterne.",        en: "The longer you wait, the more your competitors catch up." },
-  cta_sub:        { da: "Qorpera lærer fra jeres data og beslutninger. Den viden akkumulerer — og den kan ikke kopieres ved at skifte til et nyt værktøj om et år.", en: "Qorpera learns from your data and decisions. That knowledge accumulates — and it can't be replicated by switching to a new tool a year from now." },
+  cta_title:      { da: "Klar til at se jeres virksomhed tydeligt?",                      en: "Ready to see your business clearly?" },
+  cta_sub:        { da: "Forbind jeres værktøjer og se hvad Qorpera finder — live, på jeres data. Ingen forpligtelser.", en: "Connect your tools and see what Qorpera finds — live, on your data. No commitments." },
   cta_btn:        { da: "Tal med os →",                                                  en: "Talk to us →" },
 };

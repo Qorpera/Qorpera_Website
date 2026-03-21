@@ -42,10 +42,10 @@ export default function DocsOverviewPage() {
       <div className="mt-4 space-y-3">
         {[
           { title: "Organisationskortet", desc: "Jeres afdelinger, medarbejdere og dokumenter. I bygger skelettet, AI'en fylder det med operationel data." },
-          { title: "Integrationer", desc: "Forbindelser til jeres CRM, bogf\u00f8ring, e-mail, kalender og kommunikation. Data flyder l\u00f8bende ind." },
-          { title: "Situationsdetektering", desc: "AI'en overv\u00e5ger signaler p\u00e5 tv\u00e6rs af systemer og opdager m\u00f8nstre der kr\u00e6ver handling." },
-          { title: "R\u00e5dgiveren", desc: "En samtaleflade til alt hvad Qorpera ved om jeres virksomhed. Stil sp\u00f8rgsm\u00e5l, f\u00e5 svar med kildeangivelse." },
-          { title: "Tillidsgradienten", desc: "AI'en starter med at observere. Efterh\u00e5nden som den beviser sin pr\u00e6cision, kan I gradvist give den mere ansvar." },
+          { title: "Integrationer", desc: "Forbindelser til jeres CRM, bogføring, e-mail, kalender og kommunikation. Data flyder løbende ind." },
+          { title: "Situationsdetektering", desc: "AI'en overvåger signaler på tværs af systemer og opdager mønstre der kræver handling." },
+          { title: "Rådgiveren", desc: "En samtaleflade til alt hvad Qorpera ved om jeres virksomhed. Stil spørgsmål, få svar med kildeangivelse." },
+          { title: "Tillidsgradienten", desc: "AI'en starter med at observere. Efterhånden som den beviser sin præcision, kan I gradvist give den mere ansvar." },
         ].map((c) => (
           <div key={c.title} className="rounded-lg border border-[var(--border)] bg-white px-4 py-3">
             <span className="font-sans text-sm font-semibold text-[var(--ink)]">{c.title}</span>
@@ -95,8 +95,8 @@ export default function DocsOverviewPage() {
       <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">Personlige integrationer (pr. medarbejder)</h3>
       <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
         {[
-          { name: "Gmail", desc: "e-mails, tr\u00e5de, kontakter" },
-          { name: "Google Calendar", desc: "begivenheder, m\u00f8deinvitationer" },
+          { name: "Gmail", desc: "e-mails, tråde, kontakter" },
+          { name: "Google Calendar", desc: "begivenheder, mødeinvitationer" },
           { name: "Google Drive", desc: "dokumenter, regneark" },
           { name: "Microsoft 365", desc: "Outlook, OneDrive, Teams, Excel" },
         ].map((i) => (
@@ -115,11 +115,11 @@ export default function DocsOverviewPage() {
           { name: "Salesforce", desc: "kontakter, deals, sager, opgaver" },
           { name: "Stripe", desc: "kunder, betalinger, fakturaer, abonnementer" },
           { name: "e-conomic (Visma)", desc: "fakturaer, kunder, betalinger" },
-          { name: "Slack", desc: "beskeder, kanaler, tr\u00e5de" },
+          { name: "Slack", desc: "beskeder, kanaler, tråde" },
           { name: "Intercom", desc: "samtaler, kontakter, virksomheder" },
           { name: "Zendesk", desc: "tickets, brugere, organisationer" },
           { name: "Google Ads", desc: "kampagner, annoncegrupper, metrics" },
-          { name: "Meta Ads", desc: "kampagner, annonces\u00e6t, metrics" },
+          { name: "Meta Ads", desc: "kampagner, annoncesæt, metrics" },
           { name: "LinkedIn", desc: "virksomhedsside, opslag, interaktioner" },
           { name: "Shopify", desc: "ordrer, kunder, produkter" },
           { name: "Google Sheets", desc: "regnearkdata" },
@@ -205,9 +205,9 @@ export default function DocsOverviewPage() {
       </P>
       <div className="mt-4 space-y-4">
         {[
-          { level: "Observ\u00e9r (uge 1+)", desc: "AI'en overv\u00e5ger og viser jer hvad der sker. Alle situationer kr\u00e6ver jeres handling. I ser pr\u00e6cis hvad AI'en ville have gjort, men den g\u00f8r intet." },
-          { level: "Foresl\u00e5 (uge 2\u20134+)", desc: "AI'en anbefaler konkrete handlinger. I godkender, redigerer eller afviser. Hvert svar l\u00e6rer AI'en hvad I vil have." },
-          { level: "Handl (m\u00e5ned 2+)", desc: "N\u00e5r AI'ens forslagsaccuracy n\u00e5r jeres t\u00e6rskelv\u00e6rdi for en given opgavetype, kan I give den lov til at handle autonomt. I s\u00e6tter t\u00e6rsklerne. I kan tilbagetr\u00e6kke autonomi \u00f8jeblikkeligt." },
+          { level: "Observér (uge 1+)", desc: "AI'en overvåger og viser jer hvad der sker. Alle situationer kræver jeres handling. I ser præcis hvad AI'en ville have gjort, men den gør intet." },
+          { level: "Foreslå (uge 2\u20134+)", desc: "AI'en anbefaler konkrete handlinger. I godkender, redigerer eller afviser. Hvert svar lærer AI'en hvad I vil have." },
+          { level: "Handl (måned 2+)", desc: "Når AI'ens forslagsaccuracy når jeres tærskelværdi for en given opgavetype, kan I give den lov til at handle autonomt. I sætter tærsklerne. I kan tilbagetrække autonomi øjeblikkeligt." },
         ].map((t) => (
           <div key={t.level} className="rounded-lg border border-[var(--border)] bg-white px-4 py-3">
             <div className="font-sans text-sm font-semibold text-[var(--accent)]">{t.level}</div>

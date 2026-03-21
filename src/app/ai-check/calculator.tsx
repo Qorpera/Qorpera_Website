@@ -222,7 +222,7 @@ export function Calculator() {
     const cmp = scoreDiff > 0.3 ? t("r_above") : scoreDiff < -0.3 ? t("r_below") : t("r_at");
 
     if (lang === "da") {
-      return `Baseret p\u00e5 offentlige AI-eksponeringsdata bruger ${companyName}\u2019s team estimeret ~${Math.round(totalHrsWeek)} timer om ugen p\u00e5 opgaver, hvor nuv\u00e6rende AI-teknologi allerede kan assistere. De roller med st\u00f8rst AI-overlap er ${top3Str}. Dette er ikke en forudsigelse om jobtab \u2014 det er en indikation af, hvor jeres team har mulighed for at arbejde smartere. Sammenlignet med branchegennemsnittet for ${indLabel} (${industryAvg.toFixed(1)}/10) ligger jeres virksomhed ${cmp}.`;
+      return `Baseret på offentlige AI-eksponeringsdata bruger ${companyName}\u2019s team estimeret ~${Math.round(totalHrsWeek)} timer om ugen på opgaver, hvor nuværende AI-teknologi allerede kan assistere. De roller med størst AI-overlap er ${top3Str}. Dette er ikke en forudsigelse om jobtab \u2014 det er en indikation af, hvor jeres team har mulighed for at arbejde smartere. Sammenlignet med branchegennemsnittet for ${indLabel} (${industryAvg.toFixed(1)}/10) ligger jeres virksomhed ${cmp}.`;
     }
     return `Based on published AI exposure data, ${companyName}\u2019s team spends an estimated ~${Math.round(totalHrsWeek)} hours per week on tasks where current AI technology could already assist. The roles with the greatest AI overlap are ${top3Str}. This isn\u2019t a prediction of job loss \u2014 it\u2019s an indication of where your team has the opportunity to work smarter. Compared to the ${indLabel} industry average (${industryAvg.toFixed(1)}/10), your company is ${cmp}.`;
   }

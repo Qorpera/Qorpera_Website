@@ -4,9 +4,9 @@ import { MarketingFooter } from "@/components/marketing-footer";
 import { PlatformClient } from "./client";
 
 export const metadata: Metadata = {
-  title: "Platformen — Alt hvad I f\u00e5r med Qorpera",
+  title: "Platformen — Alt hvad I får med Qorpera",
   description:
-    "Alt hvad I f\u00e5r med Qorpera — og hvordan det virker i praksis. Overblik, situationer, r\u00e5dgiver, godkendelser, integrationer og mere.",
+    "Alt hvad I får med Qorpera — og hvordan det virker i praksis. Overblik, situationer, rådgiver, godkendelser, integrationer og mere.",
 };
 
 export default function PlatformPage() {
@@ -14,8 +14,8 @@ export default function PlatformPage() {
     <>
       <MarketingPageShell
         label="Platformen"
-        title="Alt hvad I f\u00e5r med Qorpera."
-        subtitle="Alt hvad I f\u00e5r med Qorpera — og hvordan det virker i praksis."
+        title="Alt hvad I får med Qorpera."
+        subtitle="Alt hvad I får med Qorpera — og hvordan det virker i praksis."
       >
         <PlatformClient />
       </MarketingPageShell>
