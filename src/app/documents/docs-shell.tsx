@@ -31,7 +31,7 @@ const DOCS_NAV: NavGroup[] = [
   {
     heading: "Din AI",
     items: [
-      { slug: "how-ai-learns", label: "Sådan lærer AI'en" },
+      { slug: "how-ai-learns", label: "Sådan lærer Qorpera" },
       { slug: "advisor", label: "Rådgiveren" },
       { slug: "approval-workflow", label: "Godkendelsesflow" },
     ],
@@ -66,10 +66,10 @@ function slugToHref(slug: string) {
 /* ── Tabs ─────────────────────────────────────────────────────── */
 
 const TABS = [
-  { label: "Capabilities", href: "/documents" },
-  { label: "Getting started", href: "/documents/getting-started" },
-  { label: "Architecture", href: "/documents/platform-architecture" },
-  { label: "What's new", href: "#" },
+  { label: "Funktioner", href: "/documents" },
+  { label: "Kom i gang", href: "/documents/getting-started" },
+  { label: "Arkitektur", href: "/documents/platform-architecture" },
+  { label: "Nyheder", href: "#" },
 ];
 
 /* ── Auto TOC ─────────────────────────────────────────────────── */
@@ -126,7 +126,7 @@ function AutoTOC() {
     <aside className="hidden w-[200px] shrink-0 xl:block">
       <nav className="sticky top-[136px] py-10 pr-4">
         <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]">
-          On this page
+          På denne side
         </p>
         <div className="space-y-0.5 border-l border-[var(--border)]">
           {headings.map((item) => (
@@ -198,7 +198,7 @@ function DocNavFooter() {
           className="group inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[var(--ink)] no-underline transition hover:text-[var(--accent)]"
         >
           <span className="text-[11px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]">
-            Next
+            Næste
           </span>
           {next.label}
           <svg

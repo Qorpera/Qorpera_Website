@@ -41,11 +41,11 @@ export default function DocsOverviewPage() {
       <H2 id="hovedkomponenter">Hovedkomponenter</H2>
       <div className="mt-4 space-y-3">
         {[
-          { title: "Organisationskortet", desc: "Jeres afdelinger, medarbejdere og dokumenter. I bygger skelettet, AI'en fylder det med operationel data." },
+          { title: "Organisationskortet", desc: "Jeres afdelinger, medarbejdere og dokumenter. I bygger skelettet, Qorpera fylder det med operationel data." },
           { title: "Integrationer", desc: "Forbindelser til jeres CRM, bogføring, e-mail, kalender og kommunikation. Data flyder løbende ind." },
-          { title: "Situationsdetektering", desc: "AI'en overvåger signaler på tværs af systemer og opdager mønstre der kræver handling." },
+          { title: "Situationsdetektering", desc: "Qorpera overvåger signaler på tværs af systemer og opdager mønstre der kræver handling." },
           { title: "Rådgiveren", desc: "En samtaleflade til alt hvad Qorpera ved om jeres virksomhed. Stil spørgsmål, få svar med kildeangivelse." },
-          { title: "Tillidsgradienten", desc: "AI'en starter med at observere. Efterhånden som den beviser sin præcision, kan I gradvist give den mere ansvar." },
+          { title: "Tillidsgradienten", desc: "Qorpera starter med at observere. Efterhånden som den beviser sin præcision, kan I gradvist give den mere ansvar." },
         ].map((c) => (
           <div key={c.title} className="rounded-lg border border-[var(--border)] bg-white px-4 py-3">
             <span className="font-sans text-sm font-semibold text-[var(--ink)]">{c.title}</span>
@@ -205,9 +205,9 @@ export default function DocsOverviewPage() {
       </P>
       <div className="mt-4 space-y-4">
         {[
-          { level: "Observér (uge 1+)", desc: "AI'en overvåger og viser jer hvad der sker. Alle situationer kræver jeres handling. I ser præcis hvad AI'en ville have gjort, men den gør intet." },
-          { level: "Foreslå (uge 2\u20134+)", desc: "AI'en anbefaler konkrete handlinger. I godkender, redigerer eller afviser. Hvert svar lærer AI'en hvad I vil have." },
-          { level: "Handl (måned 2+)", desc: "Når AI'ens forslagsaccuracy når jeres tærskelværdi for en given opgavetype, kan I give den lov til at handle autonomt. I sætter tærsklerne. I kan tilbagetrække autonomi øjeblikkeligt." },
+          { level: "Observér (uge 1+)", desc: "Qorpera overvåger og viser jer hvad der sker. Alle situationer kræver jeres handling. I ser præcis hvad Qorpera ville have gjort, men den gør intet." },
+          { level: "Foreslå (uge 2\u20134+)", desc: "Qorpera anbefaler konkrete handlinger. I godkender, redigerer eller afviser. Hvert svar lærer Qorpera hvad I vil have." },
+          { level: "Handl (måned 2+)", desc: "Når Qorperas forslagsaccuracy når jeres tærskelværdi for en given opgavetype, kan I give den lov til at handle autonomt. I sætter tærsklerne. I kan tilbagetrække autonomi øjeblikkeligt." },
         ].map((t) => (
           <div key={t.level} className="rounded-lg border border-[var(--border)] bg-white px-4 py-3">
             <div className="font-sans text-sm font-semibold text-[var(--accent)]">{t.level}</div>

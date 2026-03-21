@@ -164,7 +164,7 @@ export function PlatformClient() {
       </Section>
 
       {/* ── 7. Tillid og politikker ────────────────────────── */}
-      <Section label="Tillid" title="I bestemmer hvad AI'en må.">
+      <Section label="Tillid" title="I bestemmer hvad Qorpera må.">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">

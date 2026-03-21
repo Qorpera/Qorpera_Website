@@ -16,8 +16,8 @@ const PRINCIPLES = [
     text: "AI-modellerne er skarpe nok. De mangler bare at kende din virksomhed — hvem dine kunder er, hvordan dit team arbejder, hvad jeres politikker siger. Vi bygger det lag, der giver dem den viden.",
   },
   {
-    title: "Du tegner kortet, AI udfylder det",
-    text: "AI kan ikke selv kortlægge en virksomhed ud fra rodede data. Det har vi prøvet. Løsningen er enkel: du skitserer strukturen, AI fylder den med levende data fra de værktøjer, I allerede bruger.",
+    title: "AI kortlægger din virksomhed — du godkender",
+    text: "Når du forbinder dine værktøjer, går Qorpera i dybden: den undersøger jeres struktur, roller, kunder og arbejdsgange — og bygger et levende kort over forretningen. Du skal ikke tegne noget. Du skal bare se det igennem og sige ja.",
   },
   {
     title: "Tillid optjenes",
@@ -43,27 +43,29 @@ export function AboutClient() {
         <FadeIn>
           <div className="max-w-2xl space-y-4 text-[var(--ink-soft)]">
             <p>
-              85 % af opgaverne i drift og økonomi kan AI allerede klare. I
-              praksis bruges den til 20 %. I administration er tallet endnu
-              værre: 90 % er muligt, 25 % sker.
+              Nyeste data fra 2026 fortæller os, at 85 % af opgaverne i drift
+              og økonomi kan AI allerede klare. I praksis bruges den til
+              omkring 20 %. I administration er tallet endnu værre: 90 % er
+              muligt, 25 % sker.
             </p>
             <p>
-              Og de 20 % er overvurderet. Det meste er assistentarbejde — udkast
-              til mails, opsummeringer, svar på enkeltspørgsmål. Nyttigt, men
-              ikke operationelt. AI&apos;en sidder ikke i maskinrummet. Den er
-              ikke forbundet til den måde, virksomheden faktisk kører på.
+              De ~20 % er ikke bare en afvigelse fra potentialet — det er et loft. Uanset hvor
+              klogt systemet bliver, kan det ikke bryde igennem uden en ny
+              måde at integrere sig på. For det mangler værktøjet til selv at
+              opdage situationer og handle på dem, når de opstår.
             </p>
             <p>
-              Vi spurgte os selv igen og igen: hvorfor? Modellerne er dygtige
-              nok. Forskningen viser det. Hullet er enormt — og det sidder
-              præcis der, hvor virksomheder drives: drift, økonomi,
-              kundeforhold, administration.
+              Det meste AI-brug i dag er assistentarbejde — udkast til mails,
+              opsummeringer, svar på enkeltspørgsmål. Nyttigt, men ikke
+              operationelt. AI sidder ikke i maskinrummet. Den er ikke
+              forbundet til den måde, virksomheden faktisk kører på.
             </p>
             <p>
               Svaret er banalt. AI kender ikke din virksomhed. Den ved ikke,
               hvem dine kunder er, hvordan teamet hænger sammen, hvad jeres
-              politikker siger, eller hvad der virkede sidst. Uden den viden kan
-              den ikke løse rigtige opgaver.
+              politikker siger, eller hvad der virkede sidst. Uden den viden
+              — og uden evnen til selv at reagere — kan den ikke løse rigtige
+              opgaver.
             </p>
           </div>
         </FadeIn>
@@ -81,12 +83,13 @@ export function AboutClient() {
               kender sit eget hjørne. Intet system ser det samlede billede.
             </p>
             <p>
-              Paradokset er, at jo højere op i virksomheden du sidder, jo mere
-              filtreret er dit billede. Din forståelse er sammensat af rapporter,
-              møder, hurtige blikke på dashboards og det, nogen tilfældigvis
-              nævner. En forfalden faktura og to ubesvarede mails kan tilsammen
-              betyde en kunde på vej ud — men du ser det ikke, fordi signalerne
-              bor i tre forskellige systemer.
+              I takt med at virksomheden vokser, bliver det sværere at holde
+              overblikket. Små beslutninger her og der afviger fra det større
+              mål. Indsigten i operationer og projekter mistes gradvist. En
+              større del af din vidensbasis bliver baseret på adskillige
+              informationskilder, som ikke selv er bekendte med hinanden — og
+              det bliver op til dig at finde sammenhængen i en voksende
+              informationsstrøm. Resultatet er at gode beslutninger bliver sværre at finde.
             </p>
             <p>
               Løsningen er ikke endnu et dashboard. Det er en levende model af
@@ -98,36 +101,32 @@ export function AboutClient() {
         </FadeIn>
       </Section>
 
-      {/* ── AI as a hire ────────────────────────────────────── */}
+      {/* ── Philosophy ────────────────────────────────────────── */}
       <Section
-        label="Vores tilgang"
-        title="Observér. Foreslå. Handl. I den rækkefølge."
+        label="Filosofisk tilgang"
+        title="Biologisk intelligens som pejlemærke."
       >
         <FadeIn>
           <div className="max-w-2xl space-y-4 text-[var(--ink-soft)]">
             <p>
-              De fleste AI-værktøjer starter med at spørge, hvad du vil have.
-              Det er den forkerte rækkefølge. Først skal systemet kende din
-              virksomhed. Så kan det handle.
+              Forestil dig verdens skarpeste person. Giv dem en kort
+              opgavebeskrivelse til en vigtig opgave — i en virksomhed de aldrig
+              har set. Ingen kontekst. Ingen kendskab til kunderne, teamet eller
+              historikken. Resultatet ville være fyldt med gætværk, fejl og
+              manglende detaljer. Præcis det samme sker, når du sætter AI til at
+              arbejde uden kontekst om din forretning.
             </p>
             <p>
-              Tænk på, hvordan du onboarder en ny medarbejder. Du giver dem ikke
-              en database og forventer resultater. Du viser dem rundt. Du
-              forklarer, hvem kunderne er, hvad prioriteterne er, hvad der gik
-              galt sidst. Du lader dem observere, før du giver dem ansvar.
+              Vi har tænkt længe over, hvordan biologisk intelligens bliver sat
+              ind i en virksomhed. En ny medarbejder får ikke bare en
+              jobbeskrivelse — de får kontekst, relationer, observationstid og
+              gradvist ansvar. Det er ikke tilfældigt. Det er den eneste måde,
+              intelligens kan fungere i en kompleks organisation.
             </p>
             <p>
-              Qorpera fungerer på samme måde. AI&apos;en starter med at
-              observere — den forbinder jeres værktøjer og lærer mønstrene. Så
-              begynder den at foreslå: &ldquo;Den her kunde har ikke svaret i 14
-              dage, og deres faktura er forfalden. Vil du, jeg følger
-              op?&rdquo; Du godkender, afviser eller retter. Over tid optjener
-              den retten til at handle selv — én opgavetype ad gangen.
-            </p>
-            <p>
-              Det er tillidsgradienten. Ikke en konfiguration. Ikke en kontakt.
-              En gradvis overgang fra observation til selvstændig handling,
-              baseret på demonstreret kompetence. Du bestemmer tempoet.
+              Det er vores pejlemærke. Ikke kun for kunstig intelligens, men for
+              intelligens i det hele taget. Hvis processen ikke ville fungere for
+              et menneske, fungerer den heller ikke for en maskine.
             </p>
           </div>
         </FadeIn>
@@ -153,29 +152,24 @@ export function AboutClient() {
 
       {/* ── Where we're going ────────────────────────────────── */}
       <Section
-        label="Retningen"
-        title="Fra at opdage problemer til at løse dem — automatisk."
+        label="Målet"
+        title="En revolution i hvordan digitalt arbejde udføres."
       >
         <FadeIn>
           <div className="max-w-2xl space-y-4 text-[var(--ink-soft)]">
             <p>
+              Det ultimative mål er at bygge systemet, der sikkert kan drive en
+              grundlæggende forandring i den måde, digitalt arbejde udføres på.
+              Ikke ved at erstatte mennesker — men ved at give dem et system,
+              der selv opdager, foreslår og handler på det, der ellers falder
+              mellem stolene.
+            </p>
+            <p>
               I dag forbinder Qorpera dine værktøjer, opbygger en levende model
               af din virksomhed og fanger proaktivt de situationer, der kræver
-              din opmærksomhed. Du slipper for at grave i data. Systemet kommer
-              til dig.
-            </p>
-            <p>
-              Efterhånden som AI&apos;en optjener tillid, overtager den
-              rutineopgaver selvstændigt. Rykkere, der sendes til tiden.
-              Afvigelser, der fanges, før de bliver til problemer. Dit team
-              fokuserer på det arbejde, der faktisk skaber værdi — i stedet for
-              at holde styr på det hele manuelt.
-            </p>
-            <p>
-              Den større vision: alt, Qorpera lærer hos én virksomhed — hvilke
-              signaler der betyder noget, hvad der virker, hvad der ikke gør —
-              gør platformen klogere for alle. Nye kunder starter ikke fra nul.
-              De starter med den samlede driftserfaring fra hele netværket.
+              din opmærksomhed. Efterhånden som Qorpera optjener tillid,
+              overtager den rutineopgaver selvstændigt. Dit team fokuserer på
+              det arbejde, der faktisk skaber værdi.
             </p>
           </div>
         </FadeIn>

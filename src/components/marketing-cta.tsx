@@ -10,15 +10,15 @@ export function MarketingCta() {
           Klar til at se jeres virksomhed tydeligt?
         </h2>
         <p className="mt-4 text-lg leading-[1.6] text-white/40">
-          Forbind jeres værktøjer og se hvad Qorpera finder — live, på jeres
-          data. Ingen forpligtelser. Ingen opsætning.
+          Opret jeres virksomhed, forbind jeres værktøjer og se hvad Qorpera
+          finder — live, på jeres data.
         </p>
         <div className="mt-10">
           <Link
-            href="/contact"
+            href="/signup"
             className="inline-block rounded-[10px] bg-white px-8 py-3.5 font-sans text-base font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-px hover:bg-[#f0f0f0]"
           >
-            Tal med os →
+            Opret jeres virksomhed →
           </Link>
         </div>
       </div>

@@ -3,15 +3,15 @@ type L = { da: string; en: string };
 export const HP: Record<string, L> = {
   // Hero — outcome-focused, not tech-focused (Brief 02 + 05)
   hero_1:         { da: "Proaktiv AI Integration",                                      en: "Proactive AI Integration" },
-  hero_sub:       { da: "Forbind jeres værktøjer på 5 minutter. Se hvad der kræver jeres opmærksomhed i dag. Lad AI'en håndtere resten — gradvist, på jeres betingelser.", en: "Connect your tools in 5 minutes. See what needs your attention today. Let the AI handle the rest — gradually, on your terms." },
+  hero_sub:       { da: "Qorpera overvåger jeres systemer, opdager situationer der kræver handling, og foreslår næste skridt — før I selv når at spørge. Proaktivt, på jeres betingelser.", en: "Qorpera monitors your systems, detects situations that need action, and recommends the next step — before you even ask. Proactively, on your terms." },
   hero_cta:       { da: "Beregn jeres AI-potentiale — gratis →",                         en: "Calculate your AI potential — free →" },
   hero_cta_sub:   { da: "Gratis. 2 minutter. Ingen login.",                             en: "Free. 2 minutes. No login." },
   hero_see:       { da: "Sådan virker det ↓",                                           en: "How it works ↓" },
 
   // Why this matters
   gap_badge:      { da: "Hvorfor Qorpera",                                                en: "Why Qorpera" },
-  gap_p1:         { da: "AI er smart nok. Men den ved ikke hvad der foregår i din virksomhed. En medarbejder ved, at mailen fra kunden hænger sammen med den opgave de lige har afsluttet. AI'en ved det ikke — fordi jeres værktøjer ikke taler sammen. Uden den viden kan den kun reagere på det, I beder den om, med den begrænsede kontekst I manuelt har givet den.", en: "AI is smart enough. But it doesn't know what's happening in your business. An employee knows that the customer's email relates to the task they just completed. The AI doesn't — because your tools don't talk to each other. Without that knowledge, it can only react to what you ask it, with the limited context you've manually provided." },
-  gap_p2:         { da: "Qorpera giver AI'en den samme bevidsthed som en medarbejder har. Vi forbinder jeres værktøjer og bygger ét samlet billede af virksomheden — så AI'en kan handle ud fra hvad der faktisk sker.", en: "Qorpera gives the AI the same awareness an employee has. We connect your tools and build one unified picture of the business — so the AI can act on what's actually happening." },
+  gap_p1:         { da: "AI er smart nok. Men den ved ikke hvad der foregår i din virksomhed. En medarbejder ved, at mailen fra kunden hænger sammen med den opgave de lige har afsluttet. AI'en ved det ikke endnu — fordi den ikke har fået overblikket. Uden den viden kan den kun reagere på det, I beder den om, med den begrænsede kontekst I manuelt har givet den.", en: "AI is smart enough. But it doesn't know what's happening in your business. An employee knows that the customer's email relates to the task they just completed. The AI doesn't — because your tools don't talk to each other. Without that knowledge, it can only react to what you ask it, with the limited context you've manually provided." },
+  gap_p2:         { da: "Qorpera giver jeres virksomhed den samme bevidsthed som en medarbejder har. Vi forbinder jeres værktøjer og bygger ét samlet billede af virksomheden — så Qorpera kan handle ud fra hvad der faktisk sker.", en: "Qorpera gives your business the same awareness an employee has. We connect your tools and build one unified picture of the business — so Qorpera can act on what's actually happening." },
   gap_source:     { da: "Kilde:",                                                       en: "Source:" },
 
   // Five layers — tabs
@@ -23,7 +23,7 @@ export const HP: Record<string, L> = {
 
   // Five layers — scene 0 (Connect)
   s0_label:       { da: "Lag 1 — Jeres værktøjer forbindes",                            en: "Layer 1 — Your tools connect" },
-  s0_desc:        { da: "OAuth-login til jeres eksisterende systemer. E-mails, deals, beskeder, fakturaer og kalenderaftaler flyder ind i ét samlet billede.", en: "OAuth login to your existing systems. Emails, deals, messages, invoices, and calendar events flow into one unified picture." },
+  s0_desc:        { da: "Log ind med jeres eksisterende systemer. E-mails, deals, beskeder, fakturaer og kalenderaftaler flyder ind i ét samlet billede.", en: "Log in with your existing systems. Emails, deals, messages, invoices, and calendar events flow into one unified picture." },
 
   // Five layers — scene 1 (Understand)
   s1_label:       { da: "Lag 2 — Én kunde, alle systemer",                              en: "Layer 2 — One customer, every system" },
@@ -33,11 +33,11 @@ export const HP: Record<string, L> = {
 
   // Five layers — scene 2 (Detect)
   s2_label:       { da: "Lag 3 — Problemer opdages tidligt",                             en: "Layer 3 — Problems detected early" },
-  s2_desc:        { da: "AI'en kombinerer signaler fra flere systemer og opdager situationer der kræver handling — før de eskalerer.", en: "The AI combines signals across systems and detects situations that need action — before they escalate." },
+  s2_desc:        { da: "Qorpera analyserer signaler fra alle virksomhedens systemer og opdager nye situationer som kræver handling.", en: "Qorpera analyses signals across all your business systems and detects new situations that need action." },
 
   // Five layers — scene 3 (Propose)
   s3_label:       { da: "Lag 4 — Konkret forslag, ikke gætværk",                        en: "Layer 4 — Concrete proposals, not guesswork" },
-  s3_desc:        { da: "For hver situation anbefaler AI'en en handling baseret på evidens fra jeres data. I godkender, redigerer eller afviser.", en: "For each situation, the AI recommends an action based on evidence from your data. You approve, edit, or reject." },
+  s3_desc:        { da: "For hver situation anbefaler Qorpera en handling baseret på evidens fra jeres data. I godkender, redigerer eller afviser.", en: "For each situation, Qorpera recommends an action based on evidence from your data. You approve, edit, or reject." },
   s3_sit:         { da: "Frafaldrisiko — Acme Corp",                                    en: "Churn risk — Acme Corp" },
   s3_proposal:    { da: "Ring Acme Corp personligt inden den automatiske rykker sendes. Kontoen er høj-værdi og signalerne tyder på frustration — ikke forsømmelse.", en: "Call Acme Corp personally before the automated reminder is sent. The account is high-value and the signals suggest frustration — not negligence." },
   s3_basis:       { da: "Baseret på 5 signaler fra Gmail, Stripe, HubSpot og Support",  en: "Based on 5 signals across Gmail, Stripe, HubSpot, and Support" },
@@ -49,7 +49,7 @@ export const HP: Record<string, L> = {
 
   // Five layers — scene 4 (Learn)
   s4_label:       { da: "Lag 5 — Klogere for hver beslutning",                          en: "Layer 5 — Smarter with every decision" },
-  s4_desc:        { da: "Hver godkendelse og afvisning træner AI'en. Over tid optjener den autonomi til at håndtere rutineopgaver selv — men kun efter I siger god for det.", en: "Every approval and rejection trains the AI. Over time it earns the autonomy to handle routine tasks on its own — but only after you greenlight it." },
+  s4_desc:        { da: "Hver godkendelse og afvisning gør Qorpera klogere. Over tid optjener den autonomi til at håndtere rutineopgaver selv — men kun efter I siger god for det.", en: "Every approval and rejection makes Qorpera smarter. Over time it earns the autonomy to handle routine tasks on its own — but only after you greenlight it." },
   s4_accuracy:    { da: "Præcision",                                                    en: "Accuracy" },
   s4_acc_from:    { da: "↑ fra 62%",                                                    en: "↑ from 62%" },
   s4_decisions:   { da: "Beslutninger",                                                  en: "Decisions" },
@@ -92,9 +92,9 @@ export const HP: Record<string, L> = {
 
   // Trust — prose style, like the about page
   trust_badge:    { da: "Tillid optjenes",                                               en: "Trust is earned" },
-  trust_title:    { da: "AI'en starter med nul ansvar.",                                  en: "The AI starts with zero responsibility." },
-  trust_p1:       { da: "Tænk på, hvordan I onboarder en ny medarbejder. I giver dem ikke adgang til alt fra dag ét. I viser dem rundt, lader dem observere og giver dem gradvist mere ansvar.", en: "Think about how you onboard a new hire. You don't give them full access from day one. You show them around, let them observe, and gradually give them more responsibility." },
-  trust_p2:       { da: "Qorpera fungerer på samme måde. AI'en starter med at observere — den forbinder jeres værktøjer og viser jer hvad der sker. Derefter begynder den at foreslå handlinger baseret på evidens fra jeres data. I godkender, tilpasser eller afviser.", en: "Qorpera works the same way. The AI starts by observing — it connects your tools and shows you what's happening. Then it starts proposing actions based on evidence from your data. You approve, adjust, or reject." },
+  trust_title:    { da: "Qorpera starter med nul ansvar.",                                 en: "Qorpera starts with zero responsibility." },
+  trust_p1:       { da: "Tænk på, hvordan I onboarder en ny medarbejder. I giver dem ikke adgang til alt fra dag ét. I viser dem rundt på kontoret, vejleder dem om deres arbejdsopgaver, lader dem observere hvordan opgaverne udføres, og giver dem gradvist mere ansvar.", en: "Think about how you onboard a new hire. You don't give them full access from day one. You show them around the office, guide them through their tasks, let them observe how work gets done, and gradually give them more responsibility." },
+  trust_p2:       { da: "Qorpera fungerer på samme måde. Den starter med at observere — forbinder jeres værktøjer og viser jer hvad den ser. Derefter begynder den at foreslå handlinger baseret på evidens fra jeres data. I godkender, afviser, eller vejleder.", en: "Qorpera works the same way. It starts by observing — connects your tools and shows you what it sees. Then it starts proposing actions based on evidence from your data. You approve, reject, or guide." },
   trust_p3:       { da: "Over tid optjener den retten til at handle selv — én opgavetype ad gangen. I bestemmer tempoet, og I kan trække det tilbage når som helst.", en: "Over time it earns the right to act on its own — one task type at a time. You set the pace, and you can revoke it at any time." },
 
   // Use cases — shorter, more direct
@@ -110,6 +110,6 @@ export const HP: Record<string, L> = {
 
   // Final CTA — concrete, not abstract
   cta_title:      { da: "Klar til at se jeres virksomhed tydeligt?",                      en: "Ready to see your business clearly?" },
-  cta_sub:        { da: "Forbind jeres værktøjer og se hvad Qorpera finder — live, på jeres data. Ingen forpligtelser.", en: "Connect your tools and see what Qorpera finds — live, on your data. No commitments." },
-  cta_btn:        { da: "Tal med os →",                                                  en: "Talk to us →" },
+  cta_sub:        { da: "Opret jeres virksomhed, forbind jeres værktøjer og se hvad Qorpera finder — live, på jeres data.", en: "Register your business, connect your tools, and see what Qorpera finds — live, on your data." },
+  cta_btn:        { da: "Opret jeres virksomhed →",                                      en: "Register your business →" },
 };

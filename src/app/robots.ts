@@ -10,9 +10,8 @@ export default function robots(): MetadataRoute.Robots {
           "/",
           "/about",
           "/platform",
-          "/how-it-works",
           "/use-cases",
-"/contact",
+          "/signup",
           "/documents",
         ],
         disallow: [

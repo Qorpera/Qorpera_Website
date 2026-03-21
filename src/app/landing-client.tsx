@@ -149,11 +149,11 @@ export function LandingClient() {
             <div className="absolute left-[19px] top-[40px] bottom-[40px] hidden w-px bg-[var(--border)] sm:block" />
 
             {[
-              { n: "1", title: lang === "da" ? "Forbind" : "Connect", desc: lang === "da" ? "Jeres eksisterende værktøjer kobles til via OAuth. E-mails, deals, beskeder, fakturaer og kalenderaftaler flyder ind automatisk." : "Your existing tools connect via OAuth. Emails, deals, messages, invoices, and calendar events flow in automatically." },
+              { n: "1", title: lang === "da" ? "Forbind" : "Connect", desc: lang === "da" ? "Jeres eksisterende værktøjer kobles til. E-mails, deals, beskeder, fakturaer og kalenderaftaler flyder ind automatisk." : "Your existing tools connect. Emails, deals, messages, invoices, and calendar events flow in automatically." },
               { n: "2", title: lang === "da" ? "Forstå" : "Understand", desc: lang === "da" ? "Samme kunde i tre systemer bliver til én samlet profil. Qorpera bygger et levende billede af hele virksomheden — på tværs af alle værktøjer." : "The same customer across three systems becomes one unified profile. Qorpera builds a living picture of the entire business — across all tools." },
-              { n: "3", title: lang === "da" ? "Opdag" : "Detect", desc: lang === "da" ? "AI'en kombinerer signaler fra flere systemer og opdager situationer der kræver handling — før de eskalerer." : "The AI combines signals across systems and detects situations that need action — before they escalate." },
-              { n: "4", title: lang === "da" ? "Foreslå" : "Propose", desc: lang === "da" ? "For hver situation anbefaler AI'en en handling baseret på evidens fra jeres data. I godkender, tilpasser eller afviser." : "For each situation, the AI recommends an action based on evidence from your data. You approve, adjust, or reject." },
-              { n: "5", title: lang === "da" ? "Lær" : "Learn", desc: lang === "da" ? "Hver beslutning træner AI'en. Over tid optjener den retten til at handle selv — én opgavetype ad gangen, på jeres betingelser." : "Every decision trains the AI. Over time it earns the right to act on its own — one task type at a time, on your terms." },
+              { n: "3", title: lang === "da" ? "Opdag" : "Detect", desc: lang === "da" ? "Qorpera analyserer signaler fra alle virksomhedens systemer og opdager nye situationer som kræver handling." : "Qorpera analyses signals across all your business systems and detects new situations that need action." },
+              { n: "4", title: lang === "da" ? "Foreslå" : "Propose", desc: lang === "da" ? "For hver situation anbefaler Qorpera en handling baseret på evidens fra jeres data. I godkender, tilpasser eller afviser." : "For each situation, Qorpera recommends an action based on evidence from your data. You approve, adjust, or reject." },
+              { n: "5", title: lang === "da" ? "Lær" : "Learn", desc: lang === "da" ? "Hver beslutning gør Qorpera klogere. Over tid optjener den retten til at handle selv — én opgavetype ad gangen, på jeres betingelser." : "Every decision makes Qorpera smarter. Over time it earns the right to act on its own — one task type at a time, on your terms." },
             ].map((step, i) => (
               <FadeUp key={step.n} delay={i * 80}>
                 <div className="flex gap-5 py-5">
@@ -169,16 +169,6 @@ export function LandingClient() {
             ))}
           </div>
 
-          <FadeUp delay={100}>
-            <div className="mt-8 border-t border-[var(--border)] pt-6">
-              <a
-                href="/how-it-works"
-                className="font-sans text-[14px] font-semibold text-[var(--accent)] no-underline transition hover:text-[var(--accent-dim)]"
-              >
-                {t("layers_link")}
-              </a>
-            </div>
-          </FadeUp>
         </div>
       </section>
 
@@ -275,7 +265,7 @@ export function LandingClient() {
           <FadeUp delay={100}>
             <div className="mt-10">
               <a
-                href="/contact"
+                href="/signup"
                 className="inline-block rounded-[10px] bg-white px-8 py-3.5 font-sans text-base font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-px hover:bg-[#f0f0f0]"
               >
                 {t("cta_btn")}

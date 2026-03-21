@@ -7,8 +7,7 @@ import { useLang } from "@/lib/lang-context";
 
 const NAV_LINKS: { href: string; da: string; en: string }[] = [
   { href: "/ai-check", da: "AI-Tjek", en: "AI Check" },
-  { href: "/about", da: "Om os", en: "About" },
-  { href: "/how-it-works", da: "Sådan virker det", en: "How it works" },
+  { href: "/about", da: "Om", en: "About" },
   { href: "/use-cases", da: "Eksempler", en: "Use cases" },
   { href: "/platform", da: "Platformen", en: "Platform" },
   { href: "/documents", da: "Dokumentation", en: "Documentation" },
@@ -37,10 +36,10 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
             ))}
             <LangToggle />
             <Link
-              href="/contact"
+              href="/signup"
               className="rounded-lg bg-[var(--ink)] px-5 py-2 font-sans text-sm font-semibold text-white no-underline transition hover:bg-[var(--ink-soft)]"
             >
-              {lang === "da" ? "Kontakt os" : "Contact"}
+              {lang === "da" ? "Kom i gang" : "Get started"}
             </Link>
           </nav>
         </div>
