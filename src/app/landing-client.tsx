@@ -52,444 +52,6 @@ function FadeUp({
 }
 
 /* ────────────────────────────────────────────
-   Tool logo SVGs
-   ──────────────────────────────────────────── */
-
-function GmailIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]">
-      <path d="M2 6l10 6.5L22 6v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" fill="none" stroke="#ea4335" strokeWidth="1.5" />
-      <path d="M22 6l-10 6.5L2 6a2 2 0 012-2h16a2 2 0 012 2z" fill="none" stroke="#ea4335" strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-function SlackIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]">
-      <path d="M14.5 2a1.5 1.5 0 100 3H16v1.5a1.5 1.5 0 103 0v-3A1.5 1.5 0 0017.5 2h-3zM2 9.5a1.5 1.5 0 013 0V11h1.5a1.5 1.5 0 110 3h-3A1.5 1.5 0 012 12.5v-3zM9.5 22a1.5 1.5 0 100-3H8v-1.5a1.5 1.5 0 10-3 0v3A1.5 1.5 0 006.5 22h3zM22 14.5a1.5 1.5 0 01-3 0V13h-1.5a1.5 1.5 0 110-3h3a1.5 1.5 0 011.5 1.5v3z" fill="none" stroke="#611f69" strokeWidth="1.2" />
-    </svg>
-  );
-}
-
-function HubSpotIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]">
-      <circle cx="12" cy="12" r="3" fill="none" stroke="#ff7a59" strokeWidth="1.5" />
-      <circle cx="12" cy="5" r="1.5" fill="#ff7a59" />
-      <circle cx="12" cy="19" r="1.5" fill="#ff7a59" />
-      <circle cx="5.5" cy="8.5" r="1.5" fill="#ff7a59" />
-      <circle cx="18.5" cy="8.5" r="1.5" fill="#ff7a59" />
-      <circle cx="5.5" cy="15.5" r="1.5" fill="#ff7a59" />
-      <circle cx="18.5" cy="15.5" r="1.5" fill="#ff7a59" />
-      <line x1="12" y1="6.5" x2="12" y2="9" stroke="#ff7a59" strokeWidth="1" />
-      <line x1="12" y1="15" x2="12" y2="17.5" stroke="#ff7a59" strokeWidth="1" />
-      <line x1="6.8" y1="9.3" x2="9.2" y2="10.7" stroke="#ff7a59" strokeWidth="1" />
-      <line x1="14.8" y1="13.3" x2="17.2" y2="14.7" stroke="#ff7a59" strokeWidth="1" />
-      <line x1="6.8" y1="14.7" x2="9.2" y2="13.3" stroke="#ff7a59" strokeWidth="1" />
-      <line x1="14.8" y1="10.7" x2="17.2" y2="9.3" stroke="#ff7a59" strokeWidth="1" />
-    </svg>
-  );
-}
-
-function StripeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]">
-      <rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="#635bff" strokeWidth="1.5" />
-      <path d="M12.5 8.5c-2 0-3 .8-3 2.1 0 2.5 4 1.8 4 3.3 0 .7-.8 1.1-2 1.1-1.5 0-2.5-.6-2.5-.6M12 8.5v7" fill="none" stroke="#635bff" strokeWidth="1.3" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function CalendarIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]">
-      <rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="#4285f4" strokeWidth="1.5" />
-      <line x1="3" y1="10" x2="21" y2="10" stroke="#4285f4" strokeWidth="1.5" />
-      <line x1="8" y1="3" x2="8" y2="7" stroke="#4285f4" strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="16" y1="3" x2="16" y2="7" stroke="#4285f4" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="8" cy="14.5" r="1" fill="#4285f4" />
-      <circle cx="12" cy="14.5" r="1" fill="#4285f4" />
-      <circle cx="16" cy="14.5" r="1" fill="#4285f4" />
-    </svg>
-  );
-}
-
-function Ms365Icon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]">
-      <rect x="3" y="3" width="8" height="8" rx="1.5" fill="none" stroke="#0078d4" strokeWidth="1.3" />
-      <rect x="13" y="3" width="8" height="8" rx="1.5" fill="none" stroke="#0078d4" strokeWidth="1.3" />
-      <rect x="3" y="13" width="8" height="8" rx="1.5" fill="none" stroke="#0078d4" strokeWidth="1.3" />
-      <rect x="13" y="13" width="8" height="8" rx="1.5" fill="none" stroke="#0078d4" strokeWidth="1.3" />
-    </svg>
-  );
-}
-
-/* ────────────────────────────────────────────
-   Tool data
-   ──────────────────────────────────────────── */
-
-const TOOLS: { icon: React.FC; name: string; color: string; evKey: string }[] = [
-  { icon: GmailIcon, name: "Gmail", color: "#ea4335", evKey: "tool_emails" },
-  { icon: SlackIcon, name: "Slack", color: "#611f69", evKey: "tool_messages" },
-  { icon: HubSpotIcon, name: "HubSpot", color: "#ff7a59", evKey: "tool_records" },
-  { icon: StripeIcon, name: "Stripe", color: "#635bff", evKey: "tool_payments" },
-  { icon: CalendarIcon, name: "Google Calendar", color: "#4285f4", evKey: "tool_events" },
-  { icon: Ms365Icon, name: "Microsoft 365", color: "#0078d4", evKey: "tool_items" },
-];
-
-const SITUATIONS: { urgency: string; nameKey: string; ctxKey: string; deptKey: string; deptBg: string; deptColor: string; time: string; faded?: boolean }[] = [
-  { urgency: "#ef4444", nameKey: "sit1_name", ctxKey: "sit1_ctx", deptKey: "sit1_dept", deptBg: "rgba(239,68,68,0.08)", deptColor: "#ef4444", time: "2m" },
-  { urgency: "#f59e0b", nameKey: "sit2_name", ctxKey: "sit2_ctx", deptKey: "sit2_dept", deptBg: "rgba(245,158,11,0.08)", deptColor: "#f59e0b", time: "18m" },
-  { urgency: "#3b82f6", nameKey: "sit3_name", ctxKey: "sit3_ctx", deptKey: "sit3_dept", deptBg: "rgba(59,130,246,0.08)", deptColor: "#3b82f6", time: "1h" },
-  { urgency: "#22c55e", nameKey: "sit4_name", ctxKey: "sit4_ctx", deptKey: "sit4_dept", deptBg: "rgba(34,197,94,0.08)", deptColor: "#22c55e", time: "2h", faded: true },
-];
-
-// Add missing dept keys
-HP["sit3_dept"] = { da: "HR", en: "HR" };
-HP["sit4_dept"] = { da: "Drift", en: "Ops" };
-
-const TAB_KEYS = ["tab_connect", "tab_understand", "tab_detect", "tab_propose", "tab_learn"];
-
-/* ────────────────────────────────────────────
-   LayerDemo — interactive five-layer visual
-   ──────────────────────────────────────────── */
-
-function LayerDemo() {
-  const [active, setActive] = useState(0);
-  const { lang } = useLang();
-  const t = useCallback((key: string) => HP[key]?.[lang] ?? key, [lang]);
-  const nums = ["01", "02", "03", "04", "05"];
-
-  return (
-    <div className="relative mt-12 overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a1a]">
-      {/* ── Tab bar ── */}
-      <div className="flex border-b border-white/5">
-        {TAB_KEYS.map((key, i) => (
-          <button
-            key={key}
-            onClick={() => setActive(i)}
-            className={`flex-1 py-3.5 text-center font-mono text-[11px] tracking-[0.5px] transition-all ${
-              i === active
-                ? "bg-white/[0.03] text-[var(--accent)]"
-                : "text-white/25 hover:bg-white/[0.02] hover:text-white/40"
-            }`}
-            style={{ position: "relative" }}
-          >
-            <span className={`mb-0.5 block text-[10px] ${i === active ? "text-[var(--accent)]/60" : "opacity-40"}`}>
-              {nums[i]}
-            </span>
-            {t(key)}
-            {i === active && (
-              <span
-                className="absolute bottom-0 left-[20%] right-[20%] h-[2px] rounded-t-sm bg-[var(--accent)]"
-              />
-            )}
-          </button>
-        ))}
-      </div>
-
-      {/* ── Scenes ── */}
-      <div className="min-h-[360px] p-7 lg:p-9">
-
-        {/* 0 — Connect */}
-        {active === 0 && (
-          <div className="animate-[fadeIn_300ms_ease]">
-            <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              {t("s0_label")}
-            </div>
-            <p className="mb-6 text-[15px] font-medium leading-relaxed text-white/70">
-              {t("s0_desc")}
-            </p>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {TOOLS.map((tool, i) => {
-                const Icon = tool.icon;
-                return (
-                  <div
-                    key={tool.name}
-                    className="group relative flex items-center gap-3 overflow-hidden rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3"
-                  >
-                    <Icon />
-                    <div className="min-w-0">
-                      <div className="text-[13px] font-semibold text-white/85">{tool.name}</div>
-                      <div className="font-mono text-[11px] text-white/40">{t(tool.evKey)}</div>
-                    </div>
-                    {/* animated data pulse */}
-                    <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                      <div
-                        className="absolute top-1/2 h-[2px] w-10 -translate-y-1/2 rounded-sm"
-                        style={{
-                          background: `linear-gradient(90deg, transparent, ${tool.color}, transparent)`,
-                          animation: `flowPulse ${2.2 + i * 0.3}s linear infinite ${i * 0.35}s`,
-                        }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
-        {/* 1 — Understand */}
-        {active === 1 && (
-          <div className="animate-[fadeIn_300ms_ease]">
-            <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              {t("s1_label")}
-            </div>
-            <p className="mb-6 text-[15px] font-medium leading-relaxed text-white/70">
-              {t("s1_desc")}
-            </p>
-
-            {/* Before: two separate records */}
-            <div className="grid grid-cols-2 gap-2">
-              <div className="flex items-center gap-2.5 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-500/15 text-[12px] font-semibold text-blue-400">
-                  AC
-                </div>
-                <div>
-                  <div className="text-[13px] font-medium text-white/80">Acme Corp</div>
-                  <div className="font-mono text-[11px] text-white/40">HubSpot · Deal #2847</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-2.5 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-500/15 text-[12px] font-semibold text-purple-400">
-                  AC
-                </div>
-                <div>
-                  <div className="text-[13px] font-medium text-white/80">acme-corp</div>
-                  <div className="font-mono text-[11px] text-white/40">Slack · #acme-support</div>
-                </div>
-              </div>
-            </div>
-
-            {/* Merge indicator */}
-            <div className="flex items-center justify-center py-2">
-              <span className="rounded-full border border-blue-500/15 bg-blue-500/[0.06] px-4 py-1 font-mono text-[11px] text-[var(--accent)]">
-                {t("s1_merge")}
-              </span>
-            </div>
-
-            {/* After: unified entity */}
-            <div className="flex items-center gap-3 rounded-lg border border-blue-500/20 bg-blue-500/[0.03] px-4 py-3.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-500/20 text-[14px] font-semibold text-blue-400">
-                AC
-              </div>
-              <div className="flex-1">
-                <div className="text-[13px] font-medium text-white/80">Acme Corp</div>
-                <div className="mt-1 flex flex-wrap gap-1.5">
-                  {[
-                    { label: "HubSpot", bg: "rgba(59,130,246,0.1)" },
-                    { label: "Slack", bg: "rgba(168,85,247,0.1)" },
-                    { label: "Stripe", bg: "rgba(34,197,94,0.1)" },
-                    { label: "Gmail", bg: "rgba(239,68,68,0.1)" },
-                  ].map((s) => (
-                    <span key={s.label} className="rounded px-2 py-0.5 font-mono text-[10px] text-white/30" style={{ background: s.bg }}>
-                      {s.label}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <p className="mt-4 font-mono text-[11px] text-white/20">
-              {t("s1_result")}
-            </p>
-          </div>
-        )}
-
-        {/* 2 — Detect */}
-        {active === 2 && (
-          <div className="animate-[fadeIn_300ms_ease]">
-            <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              {t("s2_label")}
-            </div>
-            <p className="mb-6 text-[15px] font-medium leading-relaxed text-white/70">
-              {t("s2_desc")}
-            </p>
-            <div className="flex flex-col gap-2">
-              {SITUATIONS.map((s) => (
-                <div
-                  key={s.nameKey}
-                  className="flex items-center gap-3.5 rounded-[10px] border border-white/[0.06] bg-white/[0.03] px-4 py-3.5"
-                  style={{ opacity: s.faded ? 0.45 : 1 }}
-                >
-                  <div className="h-9 w-1 shrink-0 rounded-full" style={{ background: s.urgency }} />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-[15px] font-semibold text-white/90">{t(s.nameKey)}</div>
-                    <div className="mt-0.5 font-mono text-[11px] text-white/25">{t(s.ctxKey)}</div>
-                  </div>
-                  <span
-                    className="shrink-0 rounded px-2.5 py-1 font-mono text-[10px]"
-                    style={{ background: s.deptBg, color: s.deptColor }}
-                  >
-                    {t(s.deptKey)}
-                  </span>
-                  <span className="shrink-0 font-mono text-[10px] text-white/20">{s.time}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* 3 — Propose */}
-        {active === 3 && (
-          <div className="animate-[fadeIn_300ms_ease]">
-            <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              {t("s3_label")}
-            </div>
-            <p className="mb-6 text-[15px] font-medium leading-relaxed text-white/70">
-              {t("s3_desc")}
-            </p>
-
-            {/* Primary proposal */}
-            <div className="rounded-[10px] border border-white/[0.06] bg-white/[0.03] px-5 py-5">
-              <div className="mb-2.5 flex items-center gap-2">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500" />
-                <span className="font-mono text-[10px] uppercase tracking-wider text-white/30">
-                  {t("s3_sit")}
-                </span>
-              </div>
-              <p className="text-[15px] leading-[1.6] text-white/80">
-                {t("s3_proposal")}
-              </p>
-              <div className="mt-3 rounded-md border-l-2 border-amber-500/30 bg-white/[0.02] px-3.5 py-2.5 font-mono text-[11px] leading-relaxed text-white/25">
-                {t("s3_basis")}
-              </div>
-              <div className="mt-4 flex gap-2">
-                <span className="rounded-lg bg-green-500/10 px-5 py-2 font-mono text-[12px] font-medium text-green-400 ring-1 ring-green-500/25">
-                  {t("s3_approve")}
-                </span>
-                <span className="rounded-lg bg-blue-500/[0.07] px-5 py-2 font-mono text-[12px] font-medium text-blue-400 ring-1 ring-blue-500/20">
-                  {t("s3_edit")}
-                </span>
-                <span className="rounded-lg bg-red-500/[0.04] px-5 py-2 font-mono text-[12px] font-medium text-red-400/50 ring-1 ring-red-500/15">
-                  {t("s3_reject")}
-                </span>
-              </div>
-            </div>
-
-            {/* Secondary (faded) */}
-            <div className="mt-2.5 rounded-[10px] border border-white/[0.04] bg-white/[0.02] px-5 py-4 opacity-50">
-              <div className="mb-2 flex items-center gap-2">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500" />
-                <span className="font-mono text-[10px] uppercase tracking-wider text-white/30">
-                  {t("s3_sit2")}
-                </span>
-              </div>
-              <p className="text-[14px] leading-[1.6] text-white/60">
-                {t("s3_proposal2")}
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* 4 — Learn */}
-        {active === 4 && (
-          <div className="animate-[fadeIn_300ms_ease]">
-            <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              {t("s4_label")}
-            </div>
-            <p className="mb-6 text-[15px] font-medium leading-relaxed text-white/70">
-              {t("s4_desc")}
-            </p>
-            <div className="flex gap-5">
-              {/* Chart */}
-              <div className="flex-1">
-                <div className="relative h-[200px] rounded-lg border border-white/[0.06] bg-white/[0.03] p-4">
-                  <svg
-                    width="100%"
-                    height="100%"
-                    viewBox="0 0 400 148"
-                    preserveAspectRatio="none"
-                    className="block"
-                  >
-                    <line x1="0" y1="37" x2="400" y2="37" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
-                    <line x1="0" y1="74" x2="400" y2="74" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
-                    <line x1="0" y1="111" x2="400" y2="111" stroke="rgba(255,255,255,0.04)" strokeWidth="1" />
-                    <defs>
-                      <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#6b7280" />
-                        <stop offset="100%" stopColor="#22c55e" />
-                      </linearGradient>
-                      <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#22c55e" stopOpacity="0.15" />
-                        <stop offset="100%" stopColor="#22c55e" stopOpacity="0.01" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M0,130 C50,128 80,120 130,105 S200,80 250,55 S320,25 370,18 L400,14 L400,148 L0,148 Z"
-                      fill="url(#areaGrad)"
-                    />
-                    <path
-                      d="M0,130 C50,128 80,120 130,105 S200,80 250,55 S320,25 370,18 L400,14"
-                      fill="none"
-                      stroke="url(#lineGrad)"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="400" cy="14" r="4" fill="#22c55e" />
-                  </svg>
-                  <div className="absolute bottom-2 left-4 right-4 flex justify-between font-mono text-[9px] text-white/20">
-                    <span>{t("s4_w1")}</span>
-                    <span>{t("s4_w2")}</span>
-                    <span>{t("s4_w3")}</span>
-                    <span>{t("s4_now")}</span>
-                  </div>
-                  <div className="absolute left-4 top-3 font-mono text-[9px] text-white/20">
-                    {t("s4_chart")}
-                  </div>
-                </div>
-              </div>
-
-              {/* Stats */}
-              <div className="flex w-[200px] shrink-0 flex-col gap-2">
-                <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.5px] text-white/25">
-                    {t("s4_accuracy")}
-                  </div>
-                  <div className="mt-1 text-[22px] font-semibold text-green-400">94%</div>
-                  <div className="mt-0.5 font-mono text-[10px] text-green-400/70">{t("s4_acc_from")}</div>
-                </div>
-                <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.5px] text-white/25">
-                    {t("s4_decisions")}
-                  </div>
-                  <div className="mt-1 text-[22px] font-semibold text-white/90">47</div>
-                  <div className="mt-0.5 font-mono text-[11px] text-white/40">{t("s4_dec_sub")}</div>
-                </div>
-                <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.5px] text-white/25">
-                    {t("s4_response")}
-                  </div>
-                  <div className="mt-1 text-[22px] font-semibold text-blue-400">6m</div>
-                  <div className="mt-0.5 font-mono text-[10px] text-green-400/70">{t("s4_resp_sub")}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* ── Animation keyframes ── */}
-      <style>{`
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(4px); }
-          to { opacity: 1; transform: none; }
-        }
-        @keyframes flowPulse {
-          0% { left: -40px; opacity: 0; }
-          10% { opacity: 1; }
-          90% { opacity: 1; }
-          100% { left: 100%; opacity: 0; }
-        }
-      `}</style>
-    </div>
-  );
-}
-
-
-/* ────────────────────────────────────────────
    Main landing page
    ──────────────────────────────────────────── */
 
@@ -570,34 +132,49 @@ export function LandingClient() {
       </section>
 
       {/* ═══════════════════════════════════════
-          SEE IT WORK — interactive demo
+          HOW IT WORKS — clean five-step flow
           ═══════════════════════════════════════ */}
-      <section className="border-t border-white/5 bg-[var(--ink)] px-6 py-[120px] lg:px-10">
-        <div className="mx-auto max-w-[1100px]">
+      <section className="border-t border-[var(--border)] px-6 py-[100px] lg:px-10">
+        <div className="mx-auto max-w-[780px]">
           <FadeUp>
             <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
               {t("layers_badge")}
             </div>
-            <h2 className="max-w-[820px] font-sans text-[clamp(30px,4vw,44px)] font-bold leading-[1.15] tracking-[-0.5px] text-white">
+            <h2 className="mb-12 font-sans text-[clamp(26px,3.5vw,36px)] font-bold leading-[1.2] tracking-[-0.5px] text-[var(--ink)]">
               {t("layers_title")}
             </h2>
-            <p className="mt-5 max-w-[620px] font-sans text-[17px] font-medium leading-[1.6] text-white/70">
-              {t("layers_sub")}
-            </p>
           </FadeUp>
 
-          <FadeUp delay={200}>
-            <LayerDemo />
-          </FadeUp>
+          <div className="relative space-y-0">
+            {/* Vertical connecting line */}
+            <div className="absolute left-[19px] top-[40px] bottom-[40px] hidden w-px bg-[var(--border)] sm:block" />
+
+            {[
+              { n: "1", title: lang === "da" ? "Forbind" : "Connect", desc: lang === "da" ? "Jeres eksisterende værktøjer kobles til via OAuth. E-mails, deals, beskeder, fakturaer og kalenderaftaler flyder ind automatisk." : "Your existing tools connect via OAuth. Emails, deals, messages, invoices, and calendar events flow in automatically." },
+              { n: "2", title: lang === "da" ? "Forstå" : "Understand", desc: lang === "da" ? "Samme kunde i tre systemer bliver til én samlet profil. Qorpera bygger et levende billede af hele virksomheden — på tværs af alle værktøjer." : "The same customer across three systems becomes one unified profile. Qorpera builds a living picture of the entire business — across all tools." },
+              { n: "3", title: lang === "da" ? "Opdag" : "Detect", desc: lang === "da" ? "AI'en kombinerer signaler fra flere systemer og opdager situationer der kræver handling — før de eskalerer." : "The AI combines signals across systems and detects situations that need action — before they escalate." },
+              { n: "4", title: lang === "da" ? "Foreslå" : "Propose", desc: lang === "da" ? "For hver situation anbefaler AI'en en handling baseret på evidens fra jeres data. I godkender, tilpasser eller afviser." : "For each situation, the AI recommends an action based on evidence from your data. You approve, adjust, or reject." },
+              { n: "5", title: lang === "da" ? "Lær" : "Learn", desc: lang === "da" ? "Hver beslutning træner AI'en. Over tid optjener den retten til at handle selv — én opgavetype ad gangen, på jeres betingelser." : "Every decision trains the AI. Over time it earns the right to act on its own — one task type at a time, on your terms." },
+            ].map((step, i) => (
+              <FadeUp key={step.n} delay={i * 80}>
+                <div className="flex gap-5 py-5">
+                  <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[var(--accent)] bg-white font-sans text-sm font-bold text-[var(--accent)]">
+                    {step.n}
+                  </div>
+                  <div className="pt-1.5">
+                    <h3 className="font-sans text-[17px] font-semibold text-[var(--ink)]">{step.title}</h3>
+                    <p className="mt-1.5 text-[15px] leading-[1.6] text-[var(--ink-soft)]">{step.desc}</p>
+                  </div>
+                </div>
+              </FadeUp>
+            ))}
+          </div>
 
           <FadeUp delay={100}>
-            <div className="mt-8 flex flex-wrap items-center gap-6">
-              <p className="text-[15px] font-medium leading-[1.6] text-white/60">
-                {t("layers_note")}
-              </p>
+            <div className="mt-8 border-t border-[var(--border)] pt-6">
               <a
                 href="/how-it-works"
-                className="shrink-0 font-sans text-[13px] font-semibold text-[var(--accent)] no-underline transition hover:text-white"
+                className="font-sans text-[14px] font-semibold text-[var(--accent)] no-underline transition hover:text-[var(--accent-dim)]"
               >
                 {t("layers_link")}
               </a>
