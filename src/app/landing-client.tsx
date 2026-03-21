@@ -199,7 +199,7 @@ function LayerDemo() {
             <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
               {t("s0_label")}
             </div>
-            <p className="mb-6 text-[14px] leading-relaxed text-white/50">
+            <p className="mb-6 text-[15px] font-medium leading-relaxed text-white/70">
               {t("s0_desc")}
             </p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -212,8 +212,8 @@ function LayerDemo() {
                   >
                     <Icon />
                     <div className="min-w-0">
-                      <div className="text-[12px] font-medium text-white/80">{tool.name}</div>
-                      <div className="font-mono text-[10px] text-white/25">{t(tool.evKey)}</div>
+                      <div className="text-[13px] font-semibold text-white/85">{tool.name}</div>
+                      <div className="font-mono text-[11px] text-white/40">{t(tool.evKey)}</div>
                     </div>
                     {/* animated data pulse */}
                     <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -238,7 +238,7 @@ function LayerDemo() {
             <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
               {t("s1_label")}
             </div>
-            <p className="mb-6 text-[14px] leading-relaxed text-white/50">
+            <p className="mb-6 text-[15px] font-medium leading-relaxed text-white/70">
               {t("s1_desc")}
             </p>
 
@@ -250,7 +250,7 @@ function LayerDemo() {
                 </div>
                 <div>
                   <div className="text-[13px] font-medium text-white/80">Acme Corp</div>
-                  <div className="font-mono text-[10px] text-white/25">HubSpot · Deal #2847</div>
+                  <div className="font-mono text-[11px] text-white/40">HubSpot · Deal #2847</div>
                 </div>
               </div>
               <div className="flex items-center gap-2.5 rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3">
@@ -259,7 +259,7 @@ function LayerDemo() {
                 </div>
                 <div>
                   <div className="text-[13px] font-medium text-white/80">acme-corp</div>
-                  <div className="font-mono text-[10px] text-white/25">Slack · #acme-support</div>
+                  <div className="font-mono text-[11px] text-white/40">Slack · #acme-support</div>
                 </div>
               </div>
             </div>
@@ -304,7 +304,7 @@ function LayerDemo() {
             <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
               {t("s2_label")}
             </div>
-            <p className="mb-6 text-[14px] leading-relaxed text-white/50">
+            <p className="mb-6 text-[15px] font-medium leading-relaxed text-white/70">
               {t("s2_desc")}
             </p>
             <div className="flex flex-col gap-2">
@@ -316,7 +316,7 @@ function LayerDemo() {
                 >
                   <div className="h-9 w-1 shrink-0 rounded-full" style={{ background: s.urgency }} />
                   <div className="min-w-0 flex-1">
-                    <div className="text-[14px] font-medium text-white/85">{t(s.nameKey)}</div>
+                    <div className="text-[15px] font-semibold text-white/90">{t(s.nameKey)}</div>
                     <div className="mt-0.5 font-mono text-[11px] text-white/25">{t(s.ctxKey)}</div>
                   </div>
                   <span
@@ -338,7 +338,7 @@ function LayerDemo() {
             <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
               {t("s3_label")}
             </div>
-            <p className="mb-6 text-[14px] leading-relaxed text-white/50">
+            <p className="mb-6 text-[15px] font-medium leading-relaxed text-white/70">
               {t("s3_desc")}
             </p>
 
@@ -390,7 +390,7 @@ function LayerDemo() {
             <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
               {t("s4_label")}
             </div>
-            <p className="mb-6 text-[14px] leading-relaxed text-white/50">
+            <p className="mb-6 text-[15px] font-medium leading-relaxed text-white/70">
               {t("s4_desc")}
             </p>
             <div className="flex gap-5">
@@ -456,7 +456,7 @@ function LayerDemo() {
                     {t("s4_decisions")}
                   </div>
                   <div className="mt-1 text-[22px] font-semibold text-white/90">47</div>
-                  <div className="mt-0.5 font-mono text-[10px] text-white/25">{t("s4_dec_sub")}</div>
+                  <div className="mt-0.5 font-mono text-[11px] text-white/40">{t("s4_dec_sub")}</div>
                 </div>
                 <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3">
                   <div className="font-mono text-[10px] uppercase tracking-[0.5px] text-white/25">
@@ -503,13 +503,6 @@ export function LandingClient() {
           HERO
           ═══════════════════════════════════════ */}
       <section className="px-6 pb-[100px] pt-[116px] text-center lg:px-10">
-        <FadeUp>
-          <div className="mb-6 inline-flex items-center gap-2 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-            <span className="inline-block h-px w-6 bg-[var(--accent)]" />
-            {t("badge")}
-          </div>
-        </FadeUp>
-
         <FadeUp delay={100}>
           <h1 className="mx-auto max-w-[820px] font-sans text-[clamp(40px,5.5vw,64px)] font-bold leading-[1.1] tracking-[-1.5px] text-[var(--ink)]">
             {t("hero_1")}
@@ -643,10 +636,10 @@ export function LandingClient() {
             <div className="mb-4 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
               {t("layers_badge")}
             </div>
-            <h2 className="max-w-[820px] font-sans text-[clamp(28px,3.5vw,40px)] font-bold leading-[1.15] tracking-[-0.5px] text-white">
+            <h2 className="max-w-[820px] font-sans text-[clamp(30px,4vw,44px)] font-bold leading-[1.15] tracking-[-0.5px] text-white">
               {t("layers_title")}
             </h2>
-            <p className="mt-5 max-w-[620px] font-serif text-lg leading-[1.6] text-white/50">
+            <p className="mt-5 max-w-[620px] font-sans text-[17px] font-medium leading-[1.6] text-white/70">
               {t("layers_sub")}
             </p>
           </FadeUp>
@@ -657,7 +650,7 @@ export function LandingClient() {
 
           <FadeUp delay={100}>
             <div className="mt-8 flex flex-wrap items-center gap-6">
-              <p className="text-[15px] leading-[1.6] text-white/30">
+              <p className="text-[15px] font-medium leading-[1.6] text-white/60">
                 {t("layers_note")}
               </p>
               <a

@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 
 /* ================================================================== */
-/*  Architecture Explainer — animated walkthrough                      */
+/*  Arkitekturforklaring — animeret gennemgang                         */
 /* ================================================================== */
 
 const SCENES = [
@@ -272,7 +272,7 @@ const MiniSituation = ({
         </span>
       </div>
       <div style={{ fontSize: 14, color: "#64748b", lineHeight: 1.5 }}>
-        {signals} signals combined
+        {signals} signaler kombineret
       </div>
     </div>
   </Fade>
@@ -352,7 +352,7 @@ function ArchitectureExplainer() {
     rafRef.current = requestAnimationFrame(tick);
   }, []);
 
-  // Autoplay on mount
+  // Autoafspil ved montering
   useEffect(() => {
     startPlayback();
     return () => {
@@ -434,7 +434,7 @@ function ArchitectureExplainer() {
           minHeight: 400,
         }}
       >
-        {/* INTRO */}
+        {/* INTRODUKTION */}
         {show("intro") && (
           <div style={{ textAlign: "center" }}>
             <Fade show delay={200} duration={600}>
@@ -449,7 +449,7 @@ function ArchitectureExplainer() {
                   fontFamily: "'JetBrains Mono', monospace",
                 }}
               >
-                Platform Architecture
+                Platformarkitektur
               </div>
             </Fade>
             <Fade show delay={600} duration={800}>
@@ -464,9 +464,9 @@ function ArchitectureExplainer() {
                   lineHeight: 1.15,
                 }}
               >
-                Five layers.
+                Fem lag.
                 <br />
-                One intelligence.
+                En intelligens.
               </div>
             </Fade>
             <Fade show delay={1200} duration={800}>
@@ -479,14 +479,14 @@ function ArchitectureExplainer() {
                   lineHeight: 1.7,
                 }}
               >
-                From raw data ingestion through to autonomous action — a
-                continuous loop that gets smarter with every decision.
+                Fra rå dataindsamling til autonom handling — en
+                kontinuerlig cyklus, der bliver klogere med hver beslutning.
               </div>
             </Fade>
           </div>
         )}
 
-        {/* LAYER 1: EVENT STREAM */}
+        {/* LAG 1: HÆNDELSESSTRØM */}
         {show("layer1-events") && (
           <div
             style={{
@@ -498,7 +498,7 @@ function ArchitectureExplainer() {
           >
             <div style={{ flex: 1 }}>
               <Fade show delay={200} duration={500}>
-                <LayerLabel number="1" name="Event Stream" color="#3b82f6" />
+                <LayerLabel number="1" name="Hændelsesstrøm" color="#3b82f6" />
               </Fade>
               <Fade show delay={500} duration={800}>
                 <div
@@ -511,7 +511,7 @@ function ArchitectureExplainer() {
                     lineHeight: 1.2,
                   }}
                 >
-                  Every action, everywhere
+                  Hver handling, overalt
                 </div>
               </Fade>
               <Fade show delay={900} duration={800}>
@@ -523,9 +523,9 @@ function ArchitectureExplainer() {
                     marginBottom: 20,
                   }}
                 >
-                  Real-time ingestion from every connected tool. CRM changes,
-                  emails, Slack messages, calendar events, payments, document
-                  edits — all normalized into a unified event format.
+                  Indsamling i realtid fra alle tilsluttede værktøjer. CRM-ændringer,
+                  e-mails, Slack-beskeder, kalenderbegivenheder, betalinger, dokument-
+                  redigeringer — alt normaliseret til et ensartet hændelsesformat.
                 </div>
               </Fade>
               <Fade show delay={1600} duration={600}>
@@ -540,7 +540,7 @@ function ArchitectureExplainer() {
                     display: "inline-block",
                   }}
                 >
-                  3 stream types: Outcomes · Content · Activity
+                  3 strømtyper: Resultater · Indhold · Aktivitet
                 </div>
               </Fade>
             </div>
@@ -562,7 +562,7 @@ function ArchitectureExplainer() {
                       fontFamily: "'JetBrains Mono', monospace",
                     }}
                   >
-                    Live event streams
+                    Live hændelsesstrømme
                   </div>
                   <StreamLine color="#ef4444" label="Gmail" show delay={800} />
                   <StreamLine color="#e879a0" label="Slack" show delay={1000} />
@@ -581,7 +581,7 @@ function ArchitectureExplainer() {
                   />
                   <StreamLine
                     color="#f59e0b"
-                    label="Calendar"
+                    label="Kalender"
                     show
                     delay={1800}
                   />
@@ -601,7 +601,7 @@ function ArchitectureExplainer() {
                           fontFamily: "'JetBrains Mono', monospace",
                         }}
                       >
-                        → Normalized → Tagged → Routed to departments
+                        → Normaliseret → Tagget → Dirigeret til afdelinger
                       </span>
                     </div>
                   </Fade>
@@ -611,7 +611,7 @@ function ArchitectureExplainer() {
           </div>
         )}
 
-        {/* LAYER 2: KNOWLEDGE GRAPH */}
+        {/* LAG 2: VIDENSGRAF */}
         {show("layer2-graph") && (
           <div
             style={{
@@ -647,7 +647,7 @@ function ArchitectureExplainer() {
                       fontFamily: "'JetBrains Mono', monospace",
                     }}
                   >
-                    Entity resolution
+                    Entitetsopløsning
                   </div>
                   <div
                     style={{
@@ -718,7 +718,7 @@ function ArchitectureExplainer() {
                         textAlign: "center",
                       }}
                     >
-                      ML identity resolution • Cross-source merge • Auto-dedup
+                      ML-identitetsopløsning • Sammenfletning på tværs af kilder • Auto-deduplikering
                     </div>
                   </Fade>
                 </div>
@@ -726,7 +726,7 @@ function ArchitectureExplainer() {
             </div>
             <div style={{ flex: 1 }}>
               <Fade show delay={200} duration={500}>
-                <LayerLabel number="2" name="Knowledge Graph" color="#a855f7" />
+                <LayerLabel number="2" name="Vidensgraf" color="#a855f7" />
               </Fade>
               <Fade show delay={500} duration={800}>
                 <div
@@ -739,7 +739,7 @@ function ArchitectureExplainer() {
                     lineHeight: 1.2,
                   }}
                 >
-                  One customer, everywhere
+                  En kunde, overalt
                 </div>
               </Fade>
               <Fade show delay={900} duration={800}>
@@ -751,9 +751,9 @@ function ArchitectureExplainer() {
                     marginBottom: 20,
                   }}
                 >
-                  A HubSpot contact, a Stripe customer, a Gmail sender, and a
-                  Slack mention merge into one entity. ML-powered identity
-                  resolution connects records across every tool.
+                  En HubSpot-kontakt, en Stripe-kunde, en Gmail-afsender og en
+                  Slack-omtale samles til en enkelt entitet. ML-drevet
+                  identitetsopløsning forbinder data på tværs af alle værktøjer.
                 </div>
               </Fade>
               <Fade show delay={1800} duration={600}>
@@ -768,14 +768,14 @@ function ArchitectureExplainer() {
                     display: "inline-block",
                   }}
                 >
-                  Human-built structure · AI-filled data
+                  Menneskeskabt struktur · AI-udfyldt data
                 </div>
               </Fade>
             </div>
           </div>
         )}
 
-        {/* LAYER 3: SITUATION ENGINE */}
+        {/* LAG 3: SITUATIONSMOTOR */}
         {show("layer3-situations") && (
           <div
             style={{
@@ -789,7 +789,7 @@ function ArchitectureExplainer() {
               <Fade show delay={200} duration={500}>
                 <LayerLabel
                   number="3"
-                  name="Situation Engine"
+                  name="Situationsmotor"
                   color="#ef4444"
                 />
               </Fade>
@@ -804,7 +804,7 @@ function ArchitectureExplainer() {
                     lineHeight: 1.2,
                   }}
                 >
-                  Patterns humans miss
+                  Mønstre mennesker overser
                 </div>
               </Fade>
               <Fade show delay={900} duration={800}>
@@ -816,11 +816,10 @@ function ArchitectureExplainer() {
                     marginBottom: 20,
                   }}
                 >
-                  Not simple threshold alerts. Multi-signal, cross-tool
-                  patterns: a deal going cold while the rep&apos;s calendar is
-                  overloaded and the client&apos;s support tickets are
-                  escalating. The kind of connection only a person tracking
-                  everything would notice.
+                  Ikke simple tærskelalarmer. Multisignal-mønstre på tværs af
+                  værktøjer: en aftale, der køler af, mens sælgerens kalender er
+                  overfyldt, og kundens supportsager eskalerer. Den slags
+                  sammenhæng, som kun en person, der følger alt, ville opdage.
                 </div>
               </Fade>
               <Fade show delay={2000} duration={600}>
@@ -835,27 +834,27 @@ function ArchitectureExplainer() {
                     display: "inline-block",
                   }}
                 >
-                  Activity patterns · Communication signals · Entity state
+                  Aktivitetsmønstre · Kommunikationssignaler · Entitetstilstand
                 </div>
               </Fade>
             </div>
             <div style={{ flex: 1 }}>
               <MiniSituation
-                title="Churn risk — Meridian Corp"
+                title="Frafald-risiko — Meridian Corp"
                 signals="4"
                 severity="high"
                 show
                 delay={800}
               />
               <MiniSituation
-                title="Deal stall — Apex renewal"
+                title="Aftale gået i stå — Apex-fornyelse"
                 signals="3"
                 severity="medium"
                 show
                 delay={1400}
               />
               <MiniSituation
-                title="Invoice escalation — #4821"
+                title="Fakturaeskalering — #4821"
                 signals="2"
                 severity="high"
                 show
@@ -871,14 +870,14 @@ function ArchitectureExplainer() {
                     marginTop: 8,
                   }}
                 >
-                  Continuous scanning · Scored by urgency · Routed by department
+                  Kontinuerlig scanning · Prioriteret efter hastighed · Dirigeret efter afdeling
                 </div>
               </Fade>
             </div>
           </div>
         )}
 
-        {/* LAYER 4: REASONING */}
+        {/* LAG 4: RÆSONNERING */}
         {show("layer4-reasoning") && (
           <div
             style={{
@@ -906,27 +905,27 @@ function ArchitectureExplainer() {
                       fontFamily: "'JetBrains Mono', monospace",
                     }}
                   >
-                    Reasoning trace — Meridian Corp
+                    Ræsonneringsspor — Meridian Corp
                   </div>
                   {[
                     {
-                      step: "Context",
-                      text: "Loaded 4 signals, 12 related entities, 3 email threads, meeting history",
+                      step: "Kontekst",
+                      text: "Indlæst 4 signaler, 12 relaterede entiteter, 3 e-mailtråde, mødehistorik",
                       delay: 800,
                     },
                     {
-                      step: "Policy",
-                      text: "Checked 2 rules → ALLOW with approval required (amount > $10K)",
+                      step: "Politik",
+                      text: "Tjekket 2 regler → TILLAD med godkendelse påkrævet (beløb > $10K)",
                       delay: 1400,
                     },
                     {
-                      step: "Action",
-                      text: "Personalized outreach recommended — not template (active deals)",
+                      step: "Handling",
+                      text: "Personlig henvendelse anbefalet — ikke skabelon (aktive aftaler)",
                       delay: 2000,
                     },
                     {
-                      step: "Channel",
-                      text: "Email preferred — last 5 interactions were email (not phone)",
+                      step: "Kanal",
+                      text: "E-mail foretrukket — seneste 5 interaktioner var e-mail (ikke telefon)",
                       delay: 2600,
                     },
                   ].map((r, i) => (
@@ -977,7 +976,7 @@ function ArchitectureExplainer() {
               <Fade show delay={200} duration={500}>
                 <LayerLabel
                   number="4"
-                  name="Reasoning Layer"
+                  name="Ræsonneringslag"
                   color="#f59e0b"
                 />
               </Fade>
@@ -992,22 +991,22 @@ function ArchitectureExplainer() {
                     lineHeight: 1.2,
                   }}
                 >
-                  Judgment, not automation
+                  Vurdering, ikke automatisering
                 </div>
               </Fade>
               <Fade show delay={900} duration={800}>
                 <div style={{ fontSize: 22, color: "#94a3b8", lineHeight: 1.7 }}>
-                  Every action is reasoned from full context — entity history,
-                  communication patterns, policy constraints, prior outcomes. The
-                  AI doesn&apos;t follow rules. It evaluates the situation and
-                  decides.
+                  Hver handling er ræsonneret ud fra fuld kontekst — entitetshistorik,
+                  kommunikationsmønstre, politikbegrænsninger, tidligere resultater.
+                  AI&apos;en følger ikke regler. Den vurderer situationen og
+                  beslutter.
                 </div>
               </Fade>
             </div>
           </div>
         )}
 
-        {/* LAYER 5: LEARNING LOOP */}
+        {/* LAG 5: LÆRINGSCYKLUS */}
         {show("layer5-learning") && (
           <div
             style={{
@@ -1019,7 +1018,7 @@ function ArchitectureExplainer() {
           >
             <div style={{ flex: 1 }}>
               <Fade show delay={200} duration={500}>
-                <LayerLabel number="5" name="Learning Loop" color="#22c55e" />
+                <LayerLabel number="5" name="Læringscyklus" color="#22c55e" />
               </Fade>
               <Fade show delay={500} duration={800}>
                 <div
@@ -1032,14 +1031,14 @@ function ArchitectureExplainer() {
                     lineHeight: 1.2,
                   }}
                 >
-                  Smarter every week
+                  Klogere hver uge
                 </div>
               </Fade>
               <Fade show delay={900} duration={800}>
                 <div style={{ fontSize: 22, color: "#94a3b8", lineHeight: 1.7 }}>
-                  Every approval, rejection, and correction teaches the system.
-                  Detection refines, reasoning improves, and trust grows. The
-                  platform becomes more useful the longer you use it.
+                  Hver godkendelse, afvisning og korrektion lærer systemet.
+                  Detektionen forfines, ræsonneringen forbedres, og tilliden
+                  vokser. Platformen bliver mere nyttig, jo længere du bruger den.
                 </div>
               </Fade>
             </div>
@@ -1061,23 +1060,23 @@ function ArchitectureExplainer() {
                       fontFamily: "'JetBrains Mono', monospace",
                     }}
                   >
-                    Feedback loop — last 30 days
+                    Feedbackcyklus — seneste 30 dage
                   </div>
                   {[
                     {
-                      label: "Situations detected",
+                      label: "Situationer opdaget",
                       val: "127",
                       color: "#3b82f6",
                     },
-                    { label: "Approved", val: "94", color: "#22c55e" },
+                    { label: "Godkendt", val: "94", color: "#22c55e" },
                     {
-                      label: "Rejected with feedback",
+                      label: "Afvist med feedback",
                       val: "18",
                       color: "#ef4444",
                     },
                     {
-                      label: "Auto-graduated",
-                      val: "3 task types",
+                      label: "Auto-forfremmet",
+                      val: "3 opgavetyper",
                       color: "#a855f7",
                     },
                   ].map((r, i) => (
@@ -1124,7 +1123,7 @@ function ArchitectureExplainer() {
                         marginTop: 8,
                       }}
                     >
-                      ↑ Detection accuracy improved 12% this month
+                      ↑ Detektionsnøjagtighed forbedret 12% denne måned
                     </div>
                   </Fade>
                 </div>
@@ -1133,7 +1132,7 @@ function ArchitectureExplainer() {
           </div>
         )}
 
-        {/* FULL STACK */}
+        {/* FULD STAK */}
         {show("fullstack") && (
           <div
             style={{
@@ -1155,26 +1154,26 @@ function ArchitectureExplainer() {
                     lineHeight: 1.2,
                   }}
                 >
-                  One continuous
+                  En kontinuerlig
                   <br />
-                  <span style={{ color: "#a855f7" }}>intelligence loop</span>
+                  <span style={{ color: "#a855f7" }}>intelligenscyklus</span>
                 </div>
               </Fade>
               <Fade show delay={800} duration={800}>
                 <div style={{ fontSize: 22, color: "#94a3b8", lineHeight: 1.7 }}>
-                  Data flows in. Knowledge builds. Situations surface. Actions
-                  execute. Feedback loops back. Every cycle makes the system
-                  smarter.
+                  Data strømmer ind. Viden opbygges. Situationer dukker op.
+                  Handlinger udføres. Feedback sendes tilbage. Hver cyklus gør
+                  systemet klogere.
                 </div>
               </Fade>
             </div>
             <div style={{ flex: 1 }}>
               {[
-                { label: "Event Stream", color: "#3b82f6" },
-                { label: "Knowledge Graph", color: "#a855f7" },
-                { label: "Situation Engine", color: "#ef4444" },
-                { label: "Reasoning Layer", color: "#f59e0b" },
-                { label: "Learning Loop", color: "#22c55e" },
+                { label: "Hændelsesstrøm", color: "#3b82f6" },
+                { label: "Vidensgraf", color: "#a855f7" },
+                { label: "Situationsmotor", color: "#ef4444" },
+                { label: "Ræsonneringslag", color: "#f59e0b" },
+                { label: "Læringscyklus", color: "#22c55e" },
               ].map((l, i) => (
                 <StackLayer
                   key={i}
@@ -1215,12 +1214,12 @@ function ArchitectureExplainer() {
                   marginBottom: 20,
                 }}
               >
-                Explore the platform
+                Udforsk platformen
               </div>
             </Fade>
             <Fade show delay={800} duration={600}>
               <div style={{ fontSize: 24, color: "#94a3b8", marginBottom: 36 }}>
-                Read the full documentation at qorpera.com/documents
+                Læs den fulde dokumentation på qorpera.com/documents
               </div>
             </Fade>
             <Fade show delay={1400} duration={600}>
@@ -1237,28 +1236,28 @@ function ArchitectureExplainer() {
                   textDecoration: "none",
                 }}
               >
-                Read Documentation
+                Læs dokumentation
               </a>
             </Fade>
           </div>
         )}
       </div>
 
-      {/* Progress bar */}
-      {/* Navigation buttons */}
+      {/* Fremskridtslinje */}
+      {/* Navigationsknapper */}
       <div style={{ position: "absolute", bottom: 24, left: "50%", transform: "translateX(-50%)", display: "flex", gap: 12, alignItems: "center", zIndex: 10 }}>
         {currentSceneIndex > 0 && (
           <button onClick={() => goToScene(currentSceneIndex - 1)} style={{ padding: "8px 20px", borderRadius: 8, background: "#1a1a2e", border: "1px solid #2a2a4a", color: "#94a3b8", fontSize: 14, fontWeight: 500, cursor: "pointer", fontFamily: "'DM Sans', sans-serif" }}>
-            ← Back
+            ← Tilbage
           </button>
         )}
         {currentSceneIndex === SCENES.length - 1 ? (
           <a href="/contact" style={{ display: "inline-block", padding: "8px 24px", borderRadius: 8, background: "linear-gradient(135deg, #2563eb, #1d4ed8)", color: "#fff", fontSize: 14, fontWeight: 600, fontFamily: "'DM Sans', sans-serif", textDecoration: "none" }}>
-            Get Qorpera →
+            Få Qorpera →
           </a>
         ) : (
           <button onClick={() => goToScene(currentSceneIndex + 1)} style={{ padding: "8px 20px", borderRadius: 8, background: "linear-gradient(135deg, #a855f7, #6366f1)", color: "#fff", border: "none", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'DM Sans', sans-serif" }}>
-            Next →
+            Næste →
           </button>
         )}
       </div>
@@ -1285,7 +1284,7 @@ function ArchitectureExplainer() {
         </div>
       )}
 
-      {/* Scene indicator */}
+      {/* Sceneindikator */}
       {playing && (
         <div
           style={{
@@ -1307,7 +1306,7 @@ function ArchitectureExplainer() {
 }
 
 /* ================================================================== */
-/*  Exported page content                                              */
+/*  Eksporteret sideindhold                                            */
 /* ================================================================== */
 
 export function HowItWorksClient() {

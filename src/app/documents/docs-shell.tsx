@@ -18,28 +18,28 @@ interface NavGroup {
 
 const DOCS_NAV: NavGroup[] = [
   {
-    heading: "Qorpera Platform",
+    heading: "Qorpera Platformen",
     items: [
-      { slug: "", label: "Overview" },
-      { slug: "platform-architecture", label: "Platform architecture" },
-      { slug: "getting-started", label: "Getting started" },
-      { slug: "business-graph", label: "Business graph" },
-      { slug: "situation-detection", label: "Situation detection" },
-      { slug: "trust-gradient", label: "Trust gradient" },
+      { slug: "", label: "Platformoverblik" },
+      { slug: "platform-architecture", label: "Platformarkitektur" },
+      { slug: "getting-started", label: "Kom i gang" },
+      { slug: "business-graph", label: "Vidensgraf" },
+      { slug: "situation-detection", label: "Situationsdetektering" },
+      { slug: "trust-gradient", label: "Tillidsgradienten" },
     ],
   },
   {
-    heading: "Your AI",
+    heading: "Din AI",
     items: [
-      { slug: "how-ai-learns", label: "How the AI learns" },
-      { slug: "advisor", label: "Advisor" },
-      { slug: "approval-workflow", label: "Approval workflow" },
+      { slug: "how-ai-learns", label: "Sådan lærer AI'en" },
+      { slug: "advisor", label: "Rådgiveren" },
+      { slug: "approval-workflow", label: "Godkendelsesflow" },
     ],
   },
   {
-    heading: "Integrations",
+    heading: "Integrationer",
     items: [
-      { slug: "connecting-tools", label: "Connecting tools" },
+      { slug: "connecting-tools", label: "Forbind værktøjer" },
       { slug: "google-workspace", label: "Gmail & Google Workspace" },
       { slug: "slack", label: "Slack" },
       { slug: "microsoft-365", label: "Microsoft 365" },
@@ -50,9 +50,9 @@ const DOCS_NAV: NavGroup[] = [
   {
     heading: "Governance",
     items: [
-      { slug: "policy-engine", label: "Policy engine" },
-      { slug: "audit-trail", label: "Audit trail" },
-      { slug: "security-privacy", label: "Security & privacy" },
+      { slug: "policy-engine", label: "Politikmotor" },
+      { slug: "audit-trail", label: "Revisionsspor" },
+      { slug: "security-privacy", label: "Sikkerhed & databeskyttelse" },
     ],
   },
 ];

@@ -42,9 +42,9 @@ export function ContactForm() {
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
-        <h3 className="font-sans text-lg font-semibold text-[var(--ink)]">Thank you!</h3>
+        <h3 className="font-sans text-lg font-semibold text-[var(--ink)]">Tak!</h3>
         <p className="mt-2 text-sm text-[var(--ink-soft)]">
-          We&apos;ve received your message and will be in touch within one business day.
+          Vi har modtaget din besked og vender tilbage inden for én hverdag.
         </p>
       </div>
     );
@@ -53,47 +53,47 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Name" name="name" required placeholder="Your name" />
-        <Field label="Email" name="email" type="email" required placeholder="you@company.com" />
+        <Field label="Navn" name="name" required placeholder="Dit navn" />
+        <Field label="E-mail" name="email" type="email" required placeholder="dig@virksomhed.dk" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Company" name="company" required placeholder="Company name" />
-        <Field label="Role" name="role" placeholder="e.g. COO, VP Operations" />
+        <Field label="Virksomhed" name="company" required placeholder="Virksomhedens navn" />
+        <Field label="Rolle" name="role" placeholder="f.eks. COO, driftsdirektør" />
       </div>
 
       <div>
         <label className="mb-1.5 block font-sans text-xs font-medium text-[var(--ink-muted)]">
-          What are you interested in?
+          Hvad er du interesseret i?
         </label>
         <select
           name="interest"
           className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2.5 font-sans text-[13px] text-[var(--ink)] outline-none transition focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20"
           defaultValue=""
         >
-          <option value="" disabled>Select an option</option>
-          <option value="demo">Request a demo</option>
-          <option value="pilot">Start a pilot engagement</option>
-          <option value="enterprise">Enterprise implementation</option>
-          <option value="partnership">Partnership inquiry</option>
-          <option value="other">Something else</option>
+          <option value="" disabled>Vælg en mulighed</option>
+          <option value="demo">Anmod om en demo</option>
+          <option value="pilot">Start et pilotprojekt</option>
+          <option value="enterprise">Enterprise-implementering</option>
+          <option value="partnership">Partnerskabsforespørgsel</option>
+          <option value="other">Noget andet</option>
         </select>
       </div>
 
       <div>
         <label className="mb-1.5 block font-sans text-xs font-medium text-[var(--ink-muted)]">
-          Message
+          Besked
         </label>
         <textarea
           name="message"
           rows={4}
           required
-          placeholder="Tell us about your operations and what you're looking to improve..."
+          placeholder="Fortæl os om din drift, og hvad du gerne vil forbedre..."
           className="w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2.5 font-sans text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] outline-none transition focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20"
         />
       </div>
 
       {state === "error" && (
-        <p className="text-[13px] text-[var(--red-soft)]">Something went wrong. Please try again or email us directly.</p>
+        <p className="text-[13px] text-[var(--red-soft)]">Noget gik galt. Prøv venligst igen, eller skriv til os direkte.</p>
       )}
 
       <button
@@ -101,7 +101,7 @@ export function ContactForm() {
         disabled={state === "submitting"}
         className="w-full rounded-[10px] bg-[var(--accent)] py-3 font-sans text-sm font-semibold text-white shadow-[0_2px_8px_rgba(37,99,235,0.25)] transition hover:bg-[var(--accent-dim)] disabled:opacity-50"
       >
-        {state === "submitting" ? "Sending..." : "Send Message"}
+        {state === "submitting" ? "Sender..." : "Send besked"}
       </button>
     </form>
   );

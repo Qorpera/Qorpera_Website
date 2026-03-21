@@ -11,7 +11,7 @@ const NAV_LINKS: { href: string; da: string; en: string }[] = [
   { href: "/how-it-works", da: "Sådan virker det", en: "How it works" },
   { href: "/use-cases", da: "Eksempler", en: "Use cases" },
   { href: "/platform", da: "Platformen", en: "Platform" },
-  { href: "/documents", da: "Dokumenter", en: "Docs" },
+  { href: "/documents", da: "Dokumentation", en: "Documentation" },
 ];
 
 export function MarketingShell({ children }: { children: React.ReactNode }) {

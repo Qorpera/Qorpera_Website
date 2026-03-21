@@ -56,24 +56,24 @@ export function PlatformClient() {
       <MockupStyles />
 
       {/* ── Section 1: Department Map ──────────────────────── */}
-      <Section label="The map" title="Your business, structured for AI.">
+      <Section label="Kortet" title="Din virksomhed, struktureret til AI.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                You build the org structure: departments, team members, entity
-                types. This is the foundation the AI uses to understand scope,
-                routing, and accountability.
+                Du opbygger organisationsstrukturen: afdelinger, teammedlemmer,
+                entitetstyper. Det er fundamentet, som AI&apos;en bruger til at
+                forst\u00e5 omfang, routing og ansvarlighed.
               </p>
               <p>
-                As connectors sync, the map fills with real operational data. A
-                HubSpot contact and a Stripe customer are merged into one entity
-                with the full cross-system picture.
+                N\u00e5r forbindelser synkroniserer, fyldes kortet med reelle
+                driftsdata. En HubSpot-kontakt og en Stripe-kunde sammenflettes
+                til \u00e9n entitet med det fulde tv\u00e6rg\u00e5ende billede.
               </p>
               <p>
-                Upload documents to departments — playbooks, policies, process
-                guides. These become searchable knowledge the AI references when
-                reasoning about situations.
+                Upload dokumenter til afdelinger — playbooks, politikker,
+                procesvejledninger. Disse bliver til s\u00f8gbar viden, som AI&apos;en
+                refererer til, n\u00e5r den r\u00e6sonnerer om situationer.
               </p>
             </div>
           </FadeIn>
@@ -83,27 +83,27 @@ export function PlatformClient() {
               <div className="grid grid-cols-2 gap-2.5">
                 {[
                   {
-                    name: "Sales",
+                    name: "Salg",
                     color: "#3b82f6",
                     members: [
                       { i: "MR", bg: "bg-blue-500/15", t: "text-blue-400" },
                       { i: "JD", bg: "bg-blue-500/15", t: "text-blue-400" },
                       { i: "AK", bg: "bg-purple-500/15", t: "text-purple-400", ai: true },
                     ],
-                    stats: "3 members · 24 entities · 2 docs",
+                    stats: "3 medlemmer · 24 entiteter · 2 dok.",
                   },
                   {
-                    name: "Finance",
+                    name: "Finans",
                     color: "#22c55e",
                     members: [
                       { i: "SL", bg: "bg-green-500/15", t: "text-green-400" },
                       { i: "TM", bg: "bg-green-500/15", t: "text-green-400" },
                       { i: "AI", bg: "bg-purple-500/15", t: "text-purple-400", ai: true },
                     ],
-                    stats: "3 members · 18 entities · 5 docs",
+                    stats: "3 medlemmer · 18 entiteter · 5 dok.",
                   },
                   {
-                    name: "Operations",
+                    name: "Drift",
                     color: "#f59e0b",
                     members: [
                       { i: "DK", bg: "bg-amber-500/15", t: "text-amber-400" },
@@ -111,7 +111,7 @@ export function PlatformClient() {
                       { i: "RW", bg: "bg-amber-500/15", t: "text-amber-400" },
                       { i: "AI", bg: "bg-purple-500/15", t: "text-purple-400", ai: true },
                     ],
-                    stats: "4 members · 31 entities · 4 docs",
+                    stats: "4 medlemmer · 31 entiteter · 4 dok.",
                   },
                   {
                     name: "HR",
@@ -120,7 +120,7 @@ export function PlatformClient() {
                       { i: "JH", bg: "bg-red-500/15", t: "text-red-400" },
                       { i: "AI", bg: "bg-purple-500/15", t: "text-purple-400", ai: true },
                     ],
-                    stats: "2 members · 12 entities · 3 docs",
+                    stats: "2 medlemmer · 12 entiteter · 3 dok.",
                   },
                 ].map((dept) => (
                   <div
@@ -155,27 +155,28 @@ export function PlatformClient() {
 
       {/* ── Section 2: Situations ──────────────────────────── */}
       <Section
-        label="Situations"
-        title="Cross-system patterns, surfaced automatically."
+        label="Situationer"
+        title="M\u00f8nstre p\u00e5 tv\u00e6rs af systemer, afd\u00e6kket automatisk."
       >
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                A situation isn&apos;t a single alert — it&apos;s a multi-signal
-                pattern the AI assembles from different tools. An overdue invoice
-                from a customer who hasn&apos;t replied to two reminders, with a
-                renewal coming up. That&apos;s one situation.
+                En situation er ikke en enkelt advarsel — det er et
+                flersidet m\u00f8nster, som AI&apos;en samler fra forskellige v\u00e6rkt\u00f8jer.
+                En forfalden faktura fra en kunde, der ikke har svaret p\u00e5 to
+                p\u00e5mindelser, med en fornyelse p\u00e5 vej. D\u00e9t er \u00e9n situation.
               </p>
               <p>
-                Detection runs two ways: property-based monitoring scans entity
-                data on a schedule, and content-based detection evaluates
-                incoming emails and messages for action items in real time.
+                Detektering k\u00f8rer p\u00e5 to m\u00e5der: egenskabsbaseret overv\u00e5gning
+                scanner entitetsdata efter en tidsplan, og indholdsbaseret
+                detektering evaluerer indg\u00e5ende e-mails og beskeder for
+                handlingspunkter i realtid.
               </p>
               <p>
-                Each situation links to a trigger entity with the full evidence
-                trail — which signals fired, from which tools, and what the AI
-                recommends.
+                Hver situation er knyttet til en udl\u00f8sende entitet med det fulde
+                bevisspor — hvilke signaler der udl\u00f8stes, fra hvilke v\u00e6rkt\u00f8jer,
+                og hvad AI&apos;en anbefaler.
               </p>
             </div>
           </FadeIn>
@@ -185,10 +186,10 @@ export function PlatformClient() {
               {/* Header */}
               <div className="mb-3 flex items-center justify-between">
                 <span className="text-[13px] font-medium text-white/60">
-                  Situations
+                  Situationer
                 </span>
                 <div className="flex gap-1.5">
-                  {["All", "Urgent", "My departments"].map((f, i) => (
+                  {["Alle", "Haster", "Mine afdelinger"].map((f, i) => (
                     <span
                       key={f}
                       className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] ${
@@ -213,25 +214,25 @@ export function PlatformClient() {
                     />
                     <div className="min-w-0 flex-1">
                       <div className="text-[14px] font-medium text-white/85">
-                        Invoice #4071 — 14 days overdue
+                        Faktura #4071 — 14 dage forfalden
                       </div>
                       <div className="mt-0.5 font-mono text-[11px] text-white/25">
-                        No payment recorded · Reminder sent twice · Renewal in 60 days
+                        Ingen betaling registreret · P\u00e5mindelse sendt to gange · Fornyelse om 60 dage
                       </div>
                     </div>
                     <span className="shrink-0 rounded bg-red-500/10 px-2.5 py-1 font-mono text-[10px] text-red-400">
-                      Finance
+                      Finans
                     </span>
                     <span className="shrink-0 font-mono text-[10px] text-white/20">
-                      2m ago
+                      2 min. siden
                     </span>
                   </div>
                   {/* Evidence */}
                   <div className="mt-3 space-y-1.5 border-t border-white/[0.06] pt-3 pl-5">
                     {[
-                      { c: "#ef4444", t: "No payment since Feb 28", s: "Stripe" },
-                      { c: "#f59e0b", t: "2 reminders sent, no reply", s: "Gmail" },
-                      { c: "#3b82f6", t: "Renewal due in 60 days", s: "HubSpot" },
+                      { c: "#ef4444", t: "Ingen betaling siden 28. feb.", s: "Stripe" },
+                      { c: "#f59e0b", t: "2 p\u00e5mindelser sendt, intet svar", s: "Gmail" },
+                      { c: "#3b82f6", t: "Fornyelse om 60 dage", s: "HubSpot" },
                     ].map((sig) => (
                       <div
                         key={sig.t}
@@ -252,27 +253,27 @@ export function PlatformClient() {
                 {[
                   {
                     color: "#f59e0b",
-                    name: "Q1 report incomplete — 2 sections missing",
-                    ctx: "Due Friday · Marketing and Ops sections blank",
-                    dept: "Ops",
+                    name: "Q1-rapport ufuldst\u00e6ndig — 2 afsnit mangler",
+                    ctx: "Frist fredag · Marketing- og driftsafsnit er tomme",
+                    dept: "Drift",
                     deptColor: "#f59e0b",
-                    time: "18m ago",
+                    time: "18 min. siden",
                   },
                   {
                     color: "#3b82f6",
-                    name: "New hire starting — no equipment assigned",
-                    ctx: "Start date in 3 days · Laptop not ordered",
+                    name: "Ny ansat starter — intet udstyr tildelt",
+                    ctx: "Startdato om 3 dage · Laptop ikke bestilt",
                     dept: "HR",
                     deptColor: "#3b82f6",
-                    time: "1h ago",
+                    time: "1t siden",
                   },
                   {
                     color: "#22c55e",
-                    name: "Client meeting notes — not distributed",
-                    ctx: "Meeting was yesterday · 4 attendees waiting",
-                    dept: "Sales",
+                    name: "Kundem\u00f8denoter — ikke uddelt",
+                    ctx: "M\u00f8det var i g\u00e5r · 4 deltagere venter",
+                    dept: "Salg",
                     deptColor: "#22c55e",
-                    time: "3h ago",
+                    time: "3t siden",
                     faded: true,
                   },
                 ].map((s) => (
@@ -314,25 +315,25 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 3: Advisor ─────────────────────────────── */}
-      <Section label="Advisor" title="Ask anything about your business.">
+      <Section label="R\u00e5dgiver" title="Sp\u00f8rg om hvad som helst om din virksomhed.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                The advisor is a conversational interface to everything Qorpera
-                knows. Ask &ldquo;how are we tracking on the Q1 report?&rdquo;
-                and it pulls document status, team activity, deadlines, and
-                outstanding items into one answer.
+                R\u00e5dgiveren er en samtalegr\u00e6nseflade til alt, hvad Qorpera
+                ved. Sp\u00f8rg &ldquo;hvordan g\u00e5r det med Q1-rapporten?&rdquo;
+                og den henter dokumentstatus, teamaktivitet, deadlines og
+                udest\u00e5ende punkter i \u00e9t svar.
               </p>
               <p>
-                It uses closed-world reasoning — it only acts on evidence it can
-                retrieve, never guesses. Every answer is grounded in actual data
-                from your connected tools.
+                Den bruger lukket-verden-r\u00e6sonnement — den handler kun p\u00e5
+                evidens, den kan hente, og g\u00e6tter aldrig. Hvert svar er
+                forankret i faktiske data fra dine tilsluttede v\u00e6rkt\u00f8jer.
               </p>
               <p>
-                The advisor can also take action: send emails, reply to threads,
-                search documents — all using your personal credentials and
-                subject to policy approval.
+                R\u00e5dgiveren kan ogs\u00e5 handle: sende e-mails, svare p\u00e5 tr\u00e5de,
+                s\u00f8ge i dokumenter — alt sammen med dine personlige
+                legitimationsoplysninger og underlagt godkendelsespolitikker.
               </p>
             </div>
           </FadeIn>
@@ -344,7 +345,7 @@ export function PlatformClient() {
                 <div className="flex justify-end">
                   <div className="max-w-[85%] rounded-lg rounded-br-sm bg-[var(--accent)]/15 px-3.5 py-2.5">
                     <p className="text-[13px] text-white/80">
-                      Summarize this week&apos;s sales pipeline
+                      Opsummer denne uges salgspipeline
                     </p>
                   </div>
                 </div>
@@ -352,19 +353,19 @@ export function PlatformClient() {
                 {/* AI response */}
                 <div className="max-w-[90%] space-y-2.5">
                   <p className="text-[13px] leading-relaxed text-white/70">
-                    Here&apos;s your pipeline summary for this week:
+                    Her er din pipeline-opsummering for denne uge:
                   </p>
                   {/* Entity snapshot card */}
                   <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] p-3.5">
                     <div className="mb-2.5 text-[13px] font-medium text-white/80">
-                      Sales pipeline — Week 12
+                      Salgspipeline — Uge 12
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       {[
-                        { k: "New deals", v: "7" },
-                        { k: "Moved forward", v: "4" },
-                        { k: "Stalled", v: "2" },
-                        { k: "Revenue forecast", v: "€128K" },
+                        { k: "Nye aftaler", v: "7" },
+                        { k: "Rykket fremad", v: "4" },
+                        { k: "G\u00e5et i st\u00e5", v: "2" },
+                        { k: "Oms\u00e6tningsprognose", v: "128.000\u00a0kr." },
                       ].map((s) => (
                         <div
                           key={s.k}
@@ -380,7 +381,7 @@ export function PlatformClient() {
                       ))}
                     </div>
                     <div className="mt-2.5 flex gap-1.5">
-                      {["HubSpot", "Gmail", "Calendar"].map((src) => (
+                      {["HubSpot", "Gmail", "Kalender"].map((src) => (
                         <span
                           key={src}
                           className="rounded bg-white/[0.05] px-2 py-0.5 font-mono text-[9px] text-white/30"
@@ -396,7 +397,7 @@ export function PlatformClient() {
                 <div className="flex justify-end">
                   <div className="max-w-[85%] rounded-lg rounded-br-sm bg-[var(--accent)]/15 px-3.5 py-2.5">
                     <p className="text-[13px] text-white/80">
-                      Which deals need follow-up this week?
+                      Hvilke aftaler kr\u00e6ver opf\u00f8lgning denne uge?
                     </p>
                   </div>
                 </div>
@@ -417,7 +418,7 @@ export function PlatformClient() {
                 {/* Input bar */}
                 <div className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5">
                   <span className="flex-1 font-mono text-[12px] text-white/20">
-                    Ask anything...
+                    Sp\u00f8rg om hvad som helst...
                   </span>
                   <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--accent)]/20">
                     <svg
@@ -445,26 +446,27 @@ export function PlatformClient() {
 
       {/* ── Section 4: Approvals ───────────────────────────── */}
       <Section
-        label="Approvals"
-        title="Every AI action goes through you first."
+        label="Godkendelser"
+        title="Hver AI-handling g\u00e5r gennem dig f\u00f8rst."
       >
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                When the AI detects a situation and proposes an action, it queues
-                it for your review. You see what it wants to do, why, and the
-                evidence behind it.
+                N\u00e5r AI&apos;en opdager en situation og foresl\u00e5r en handling,
+                s\u00e6tter den den i k\u00f8 til din gennemgang. Du ser, hvad den vil
+                g\u00f8re, hvorfor, og evidensen bag.
               </p>
               <p>
-                Approve sends the action through your credentials — the AI uses
-                your OAuth tokens to send that email or update that record. Edit
-                lets you adjust before execution. Reject teaches the AI what you
-                don&apos;t want.
+                Godkend sender handlingen via dine legitimationsoplysninger —
+                AI&apos;en bruger dine OAuth-tokens til at sende den e-mail
+                eller opdatere den post. Rediger lader dig justere f\u00f8r
+                udf\u00f8relse. Afvis l\u00e6rer AI&apos;en, hvad du ikke \u00f8nsker.
               </p>
               <p>
-                Every decision feeds the learning loop. As the AI proves accurate
-                on a task type, you can gradually give it more autonomy.
+                Hver beslutning fodrer l\u00e6ringsl\u00f8kken. Efterh\u00e5nden som AI&apos;en
+                viser sig pr\u00e6cis p\u00e5 en opgavetype, kan du gradvist give den
+                mere autonomi.
               </p>
             </div>
           </FadeIn>
@@ -479,22 +481,22 @@ export function PlatformClient() {
                     style={{ animation: "pulseDot 2s ease infinite" }}
                   />
                   <span className="font-mono text-[10px] uppercase tracking-wider text-white/30">
-                    Invoice #4071 — 14 days overdue
+                    Faktura #4071 — 14 dage forfalden
                   </span>
                 </div>
                 <p className="text-[14px] leading-[1.6] text-white/80">
-                  Send a follow-up email to Nordic Health&apos;s finance contact
-                  before escalating to the automated reminder sequence.
+                  Send en opf\u00f8lgningsmail til Nordic Healths finanskontakt,
+                  inden den automatiske p\u00e5mindelsessekvens aktiveres.
                 </p>
                 <div className="mt-3 rounded-md border-l-2 border-amber-500/30 bg-white/[0.02] px-3.5 py-2.5">
                   <div className="mb-1.5 font-mono text-[10px] text-white/30">
-                    Based on 3 signals across Stripe, Gmail, and HubSpot
+                    Baseret p\u00e5 3 signaler p\u00e5 tv\u00e6rs af Stripe, Gmail og HubSpot
                   </div>
                   <div className="space-y-1">
                     {[
-                      "No payment since Feb 28 · Stripe",
-                      "2 reminders sent, no reply · Gmail",
-                      "Renewal due in 60 days · HubSpot",
+                      "Ingen betaling siden 28. feb. · Stripe",
+                      "2 p\u00e5mindelser sendt, intet svar · Gmail",
+                      "Fornyelse om 60 dage · HubSpot",
                     ].map((s) => (
                       <div
                         key={s}
@@ -508,13 +510,13 @@ export function PlatformClient() {
                 </div>
                 <div className="mt-4 flex gap-2">
                   <span className="rounded-lg bg-green-500/10 px-5 py-2 font-mono text-[12px] font-medium text-green-400 ring-1 ring-green-500/25">
-                    Approve
+                    Godkend
                   </span>
                   <span className="rounded-lg bg-blue-500/[0.07] px-5 py-2 font-mono text-[12px] font-medium text-blue-400 ring-1 ring-blue-500/20">
-                    Edit
+                    Rediger
                   </span>
                   <span className="rounded-lg bg-red-500/[0.04] px-5 py-2 font-mono text-[12px] font-medium text-red-400/50 ring-1 ring-red-500/15">
-                    Reject
+                    Afvis
                   </span>
                 </div>
               </div>
@@ -527,12 +529,12 @@ export function PlatformClient() {
                     style={{ animation: "pulseDot 2s ease infinite 0.5s" }}
                   />
                   <span className="font-mono text-[10px] uppercase tracking-wider text-white/30">
-                    Q1 report — 2 sections missing
+                    Q1-rapport — 2 afsnit mangler
                   </span>
                 </div>
                 <p className="mt-1.5 text-[13px] text-white/50">
-                  Send reminders to Marketing and Ops leads for their
-                  outstanding sections.
+                  Send p\u00e5mindelser til marketing- og driftsledere om deres
+                  udest\u00e5ende afsnit.
                 </p>
               </div>
             </Mockup>
@@ -541,24 +543,24 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 5: Connections ─────────────────────────── */}
-      <Section label="Connections" title="One click. Your tools flow in.">
+      <Section label="Forbindelser" title="Et klik. Dine v\u00e6rkt\u00f8jer str\u00f8mmer ind.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                Qorpera connects to the tools your team already uses. Personal
-                connectors — Gmail, Calendar, Drive, Outlook, Teams — are
-                authorized per user. Company connectors — HubSpot, Stripe,
-                Slack — cover the whole organization.
+                Qorpera forbinder til de v\u00e6rkt\u00f8jer, dit team allerede bruger.
+                Personlige forbindelser — Gmail, Kalender, Drive, Outlook,
+                Teams — autoriseres per bruger. Virksomhedsforbindelser —
+                HubSpot, Stripe, Slack — d\u00e6kker hele organisationen.
               </p>
               <p>
-                Data syncs continuously on a schedule. The system resolves
-                records across tools automatically — a HubSpot contact and a
-                Gmail address become one entity.
+                Data synkroniseres l\u00f8bende efter en tidsplan. Systemet matcher
+                poster p\u00e5 tv\u00e6rs af v\u00e6rkt\u00f8jer automatisk — en HubSpot-kontakt og
+                en Gmail-adresse bliver til \u00e9n entitet.
               </p>
               <p>
-                All tokens are encrypted with AES-256-GCM and decrypted only at
-                the moment of API execution. Nothing is stored in plain text.
+                Alle tokens er krypteret med AES-256-GCM og dekrypteres kun i
+                det \u00f8jeblik, API-kaldet udf\u00f8res. Intet gemmes i klartekst.
               </p>
             </div>
           </FadeIn>
@@ -571,31 +573,31 @@ export function PlatformClient() {
                     name: "Gmail",
                     color: "#ea4335",
                     connected: true,
-                    count: "2,847 emails",
+                    count: "2.847 e-mails",
                   },
                   {
                     name: "Google Drive",
                     color: "#4285f4",
                     connected: true,
-                    count: "341 docs",
+                    count: "341 dok.",
                   },
                   {
                     name: "Slack",
                     color: "#611f69",
                     connected: true,
-                    count: "12,409 messages",
+                    count: "12.409 beskeder",
                   },
                   {
                     name: "HubSpot",
                     color: "#ff7a59",
                     connected: true,
-                    count: "847 records",
+                    count: "847 poster",
                   },
                   {
                     name: "Stripe",
                     color: "#635bff",
                     connected: true,
-                    count: "1,203 payments",
+                    count: "1.203 betalinger",
                   },
                   {
                     name: "Microsoft 365",
@@ -624,18 +626,18 @@ export function PlatformClient() {
                     </div>
                     {tool.connected ? (
                       <div className="font-mono text-[10px] text-white/25">
-                        Connected · {tool.count}
+                        Tilsluttet · {tool.count}
                       </div>
                     ) : (
                       <div className="font-mono text-[10px] text-[var(--accent)]">
-                        Connect →
+                        Tilslut →
                       </div>
                     )}
                   </div>
                 ))}
               </div>
               <div className="mt-3 text-center font-mono text-[10px] text-white/15">
-                Last synced 3 min ago
+                Sidst synkroniseret for 3 min. siden
               </div>
             </Mockup>
           </FadeIn>
@@ -643,24 +645,24 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 6: AI Learning ─────────────────────────── */}
-      <Section label="Learning" title="Watch it get smarter.">
+      <Section label="L\u00e6ring" title="Se den blive klogere.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                Every employee gets a personal AI assistant, created
-                automatically when they join. It starts by watching — observing
-                situations and how your team handles them.
+                Hver medarbejder f\u00e5r en personlig AI-assistent, oprettet
+                automatisk, n\u00e5r de starter. Den begynder med at observere —
+                f\u00f8lge situationer og hvordan dit team h\u00e5ndterer dem.
               </p>
               <p>
-                As you approve proposals, the AI tracks its accuracy per task
-                type. Consecutive approvals build a track record. Rejections
-                reset the counter and provide correction.
+                N\u00e5r du godkender forslag, sporer AI&apos;en sin pr\u00e6cision per
+                opgavetype. Fortl\u00f8bende godkendelser opbygger en track record.
+                Afvisninger nulstiller t\u00e6lleren og giver korrektion.
               </p>
               <p>
-                When the AI reaches a graduation threshold on a task type, admins
-                can promote it to the next autonomy level. The progression is
-                visible per team member, per task type.
+                N\u00e5r AI&apos;en n\u00e5r en graduerings-t\u00e6rskel p\u00e5 en opgavetype, kan
+                administratorer forfremme den til n\u00e6ste autonominiveau.
+                Progressionen er synlig per teammedlem, per opgavetype.
               </p>
             </div>
           </FadeIn>
@@ -669,46 +671,46 @@ export function PlatformClient() {
             <Mockup>
               {/* Table header */}
               <div className="grid grid-cols-[1fr_auto_auto_auto] gap-x-4 border-b border-white/[0.08] pb-2.5 font-mono text-[10px] uppercase tracking-wider text-white/30">
-                <span>Team member</span>
-                <span className="text-right">Level</span>
+                <span>Teammedlem</span>
+                <span className="text-right">Niveau</span>
                 <span className="text-right">Rate</span>
-                <span className="text-right">Streak</span>
+                <span className="text-right">R\u00e6kke</span>
               </div>
 
               {/* Rows */}
               {[
                 {
                   name: "Maria R.",
-                  ai: "Maria's Assistant",
-                  task: "Invoice reminders",
-                  level: "Autonomous",
+                  ai: "Marias assistent",
+                  task: "Fakturap\u00e5mindelser",
+                  level: "Autonom",
                   levelColor: "#22c55e",
                   rate: "94%",
                   streak: "12",
                 },
                 {
                   name: "David K.",
-                  ai: "David's Assistant",
-                  task: "Deal follow-ups",
-                  level: "Notify",
+                  ai: "Davids assistent",
+                  task: "Aftaleopf\u00f8lgning",
+                  level: "Notificer",
                   levelColor: "#f59e0b",
                   rate: "78%",
                   streak: "5",
                 },
                 {
                   name: "Sarah L.",
-                  ai: "Sarah's Assistant",
-                  task: "Onboarding tasks",
-                  level: "Supervised",
+                  ai: "Sarahs assistent",
+                  task: "Onboarding-opgaver",
+                  level: "Overv\u00e5get",
                   levelColor: "#6b7280",
                   rate: "65%",
                   streak: "2",
                 },
                 {
                   name: "Jonas H.",
-                  ai: "Jonas's Assistant",
-                  task: "Weekly summaries",
-                  level: "Notify",
+                  ai: "Jonas&apos; assistent",
+                  task: "Ugentlige opsummeringer",
+                  level: "Notificer",
                   levelColor: "#f59e0b",
                   rate: "82%",
                   streak: "7",
@@ -749,24 +751,24 @@ export function PlatformClient() {
       </Section>
 
       {/* ── Section 7: Policies ────────────────────────────── */}
-      <Section label="Policies" title="You set the rules. Always.">
+      <Section label="Politikker" title="Du s\u00e6tter reglerne. Altid.">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start">
           <FadeIn className="max-w-md shrink-0">
             <div className="space-y-4 text-[var(--ink-soft)]">
               <p>
-                Policies are hard rules that override everything — including the
-                AI&apos;s autonomy level. If a policy says REQUIRE_APPROVAL on
-                email sends, every email goes through you, even if the AI is
-                autonomous on other tasks.
+                Politikker er h\u00e5rde regler, der tilsides\u00e6tter alt — inklusive
+                AI&apos;ens autonominiveau. Hvis en politik siger
+                REQUIRE_APPROVAL p\u00e5 e-mail-afsendelser, g\u00e5r hver e-mail
+                gennem dig, selv hvis AI&apos;en er autonom p\u00e5 andre opgaver.
               </p>
               <p>
-                Three rule types: ALLOW (permit action), DENY (block
-                unconditionally), REQUIRE_APPROVAL (force human review). Rules
-                are scoped to departments and action types.
+                Tre regeltyper: ALLOW (tillad handling), DENY (bloker
+                ubetinget), REQUIRE_APPROVAL (krav om menneskelig gennemgang).
+                Regler er afst\u00e5et til afdelinger og handlingstyper.
               </p>
               <p>
-                The AI evaluates policies before reasoning, not after. Governance
-                comes first.
+                AI&apos;en evaluerer politikker f\u00f8r r\u00e6sonnement, ikke efter.
+                Governance kommer f\u00f8rst.
               </p>
             </div>
           </FadeIn>
@@ -776,10 +778,10 @@ export function PlatformClient() {
               {/* Header */}
               <div className="mb-3 flex items-center gap-2">
                 <span className="text-[13px] font-medium text-white/60">
-                  Active policies
+                  Aktive politikker
                 </span>
                 <span className="rounded-full bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-white/30">
-                  5 rules
+                  5 regler
                 </span>
               </div>
 
@@ -787,32 +789,32 @@ export function PlatformClient() {
               <div className="flex flex-col gap-1.5">
                 {[
                   {
-                    action: "Send email",
-                    dept: "Sales",
+                    action: "Send e-mail",
+                    dept: "Salg",
                     verdict: "REQUIRE_APPROVAL",
                     color: "#f59e0b",
                   },
                   {
-                    action: "Update CRM record",
-                    dept: "Sales",
+                    action: "Opdater CRM-post",
+                    dept: "Salg",
                     verdict: "ALLOW",
                     color: "#22c55e",
                   },
                   {
-                    action: "Send email",
-                    dept: "Finance",
+                    action: "Send e-mail",
+                    dept: "Finans",
                     verdict: "DENY",
                     color: "#ef4444",
                   },
                   {
-                    action: "Create entity",
-                    dept: "All departments",
+                    action: "Opret entitet",
+                    dept: "Alle afdelinger",
                     verdict: "ALLOW",
                     color: "#22c55e",
                   },
                   {
-                    action: "Delete entity",
-                    dept: "All departments",
+                    action: "Slet entitet",
+                    dept: "Alle afdelinger",
                     verdict: "DENY",
                     color: "#ef4444",
                   },

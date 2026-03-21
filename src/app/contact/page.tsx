@@ -3,8 +3,8 @@ import { ContactForm } from "@/components/contact-form";
 import { MarketingFooter } from "@/components/marketing-footer";
 
 export const metadata: Metadata = {
-  title: "Contact — Qorpera",
-  description: "Request early access to Qorpera. We'll connect your tools and show you the situations Qorpera finds — live, on your data.",
+  title: "Kontakt — Qorpera",
+  description: "Ansøg om tidlig adgang til Qorpera. Vi forbinder dine værktøjer og viser dig de situationer, Qorpera finder — live, på dine data.",
 };
 
 export default function ContactPage() {
@@ -15,15 +15,15 @@ export default function ContactPage() {
           {/* Left — Info */}
           <div className="pt-4">
             <h1 className="font-sans text-4xl font-bold tracking-[-0.5px] text-[var(--ink)]">
-              See your own
+              Se din egen
               <br />
-              <span className="text-[var(--accent)]">business clearly.</span>
+              <span className="text-[var(--accent)]">virksomhed tydeligt.</span>
             </h1>
 
             <p className="mt-5 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-              We&apos;ll connect your tools, show you the situations Qorpera finds
-              in your data, and walk through what you&apos;ve been missing — live,
-              on your business.
+              Vi forbinder dine værktøjer, viser dig de situationer Qorpera finder
+              i dine data, og gennemgår hvad du har overset — live,
+              på din virksomhed.
             </p>
 
             <div className="mt-10 space-y-6">
@@ -33,8 +33,8 @@ export default function ContactPage() {
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                   </svg>
                 }
-                title="Live on Your Data"
-                description="We connect your actual tools and show you the situations Qorpera finds — in your data, not a demo environment."
+                title="Live på dine data"
+                description="Vi forbinder dine faktiske værktøjer og viser dig de situationer, Qorpera finder — i dine data, ikke et demomiljø."
               />
               <InfoRow
                 icon={
@@ -44,8 +44,8 @@ export default function ContactPage() {
                     <path d="M9 21V9" />
                   </svg>
                 }
-                title="Your Concerns, Your Language"
-                description="Tell us what keeps you up at night. The AI converts your operational concerns into situation detection — no configuration required."
+                title="Dine bekymringer, dit sprog"
+                description="Fortæl os, hvad der holder dig vågen om natten. AI&apos;en omsætter dine driftsmæssige bekymringer til situationsdetektion — ingen konfiguration nødvendig."
               />
               <InfoRow
                 icon={
@@ -53,17 +53,17 @@ export default function ContactPage() {
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   </svg>
                 }
-                title="You Stay in Control"
-                description="Full audit trails, trust gradient, and human-in-the-loop approval. The AI earns autonomy — you decide how much to delegate."
+                title="Du beholder kontrollen"
+                description="Fulde revisionsspor, tillidsgradient og godkendelse med menneske-i-kredsløbet. AI&apos;en optjener autonomi — du bestemmer, hvor meget du vil delegere."
               />
             </div>
           </div>
 
           {/* Right — Form */}
           <div className="rounded-2xl border border-[var(--border)] bg-white p-8">
-            <h2 className="font-sans text-lg font-semibold text-[var(--ink)]">Request Early Access</h2>
+            <h2 className="font-sans text-lg font-semibold text-[var(--ink)]">Ansøg om tidlig adgang</h2>
             <p className="mt-1 text-[13px] text-[var(--ink-muted)]">
-              Fill out the form and our team will get back to you within one business day.
+              Udfyld formularen, så vender vores team tilbage til dig inden for én hverdag.
             </p>
             <ContactForm />
           </div>

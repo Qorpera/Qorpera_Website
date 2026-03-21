@@ -12,24 +12,24 @@ import { QorperaLogo } from "@/components/qorpera-logo";
 
 const PRINCIPLES = [
   {
-    title: "Context over capability",
-    text: "The AI models are already smart enough. What they lack is knowledge of your specific business — your customers, your team, your processes, your policies. We build the layer that provides that context.",
+    title: "Kontekst frem for kapacitet",
+    text: "AI-modellerne er allerede smarte nok. Det, de mangler, er viden om netop din virksomhed — dine kunder, dit team, dine processer, dine politikker. Vi bygger det lag, der leverer den kontekst.",
   },
   {
-    title: "Humans build the skeleton, AI fills it in",
-    text: "AI cannot reliably map a business from unstructured text. We learned that the hard way. The right design is simple: you sketch the structure, the AI populates it with operational data from your tools.",
+    title: "Mennesker bygger skelettet, AI fylder det ud",
+    text: "AI kan ikke pålideligt kortlægge en virksomhed ud fra ustruktureret tekst. Det lærte vi på den hårde måde. Det rigtige design er enkelt: du skitserer strukturen, AI udfylder den med driftsdata fra dine værktøjer.",
   },
   {
-    title: "Trust is earned, not configured",
-    text: "Autonomy isn't a toggle. It's something the system earns one task type at a time — through demonstrated competence, transparent reasoning, and instant revocation if it gets something wrong.",
+    title: "Tillid optjenes, den konfigureres ikke",
+    text: "Autonomi er ikke en kontakt, man tænder. Det er noget, systemet optjener én opgavetype ad gangen — gennem demonstreret kompetence, gennemsigtig ræsonnering og øjeblikkelig tilbagekaldelse, hvis det begår en fejl.",
   },
   {
-    title: "Evidence, not intuition",
-    text: "Every recommendation the AI makes cites specific data points from your business. If it can't justify an action through provided evidence, it flags rather than improvises. This is what makes the system trustworthy.",
+    title: "Evidens, ikke intuition",
+    text: "Hver anbefaling AI giver, refererer til specifikke datapunkter fra din virksomhed. Hvis den ikke kan begrunde en handling med konkret evidens, markerer den det frem for at improvisere. Det er dét, der gør systemet troværdigt.",
   },
   {
-    title: "Knowledge that compounds",
-    text: "When an experienced employee leaves, their institutional knowledge walks out the door. The AI's understanding of your business compounds, transfers, and scales in ways individual expertise never can.",
+    title: "Viden, der akkumuleres",
+    text: "Når en erfaren medarbejder forlader virksomheden, forsvinder deres institutionelle viden ud ad døren. AI'ens forståelse af din virksomhed akkumuleres, overføres og skalerer på måder, individuel ekspertise aldrig kan.",
   },
 ];
 
@@ -39,35 +39,34 @@ export function AboutClient() {
   return (
     <>
       {/* ── Why we started ───────────────────────────────────── */}
-      <Section label="Our mission" title="Close the gap between what AI can do and what it actually does.">
+      <Section label="Vores mission" title="Luk hullet mellem hvad AI kan, og hvad den faktisk gør.">
         <FadeIn>
           <div className="max-w-2xl space-y-4 text-[var(--ink-soft)]">
             <p>
-              AI can already perform 85% of the tasks in business and finance
-              roles. It&apos;s being used for 20%. In office and administrative
-              roles, 90% of tasks are feasible — 25% are actually happening.
+              AI kan allerede udføre 85 % af opgaverne inden for forretning og
+              økonomi. Den bruges til 20 %. I kontor- og administrationsroller
+              er 90 % af opgaverne mulige — 25 % bliver faktisk udført.
             </p>
             <p>
-              And even that 20% overstates the reality. Most of what companies
-              count as &ldquo;AI adoption&rdquo; is assistant work — drafting
-              emails, summarizing documents, answering one-off questions. Useful,
-              but nowhere near operational. The AI isn&apos;t embedded in how the
-              business actually runs. Many companies overstate their use of AI
-              entirely, making the real level of integration even lower than the
-              numbers suggest.
+              Og selv de 20 % overvurderer virkeligheden. Det meste af det,
+              virksomheder kalder &ldquo;AI-adoption&rdquo;, er assistentarbejde
+              — at udkaste e-mails, opsummere dokumenter, besvare enkeltstående
+              spørgsmål. Nyttigt, men langt fra operationelt. AI&apos;en er ikke
+              integreret i, hvordan virksomheden faktisk kører. Mange
+              virksomheder overdriver deres brug af AI fuldstændigt, hvilket gør
+              det reelle integrationsniveau endnu lavere end tallene antyder.
             </p>
             <p>
-              We kept asking why. The models are smart enough. The research
-              confirms it. The gap is enormous — and concentrated in exactly the
-              roles that run a business: operations, finance, customer
-              management, administration.
+              Vi blev ved med at spørge hvorfor. Modellerne er smarte nok.
+              Forskningen bekræfter det. Hullet er enormt — og koncentreret i
+              præcis de roller, der driver en virksomhed: drift, økonomi,
+              kundestyring, administration.
             </p>
             <p>
-              The answer turned out to be deceptively simple. AI doesn&apos;t
-              know your business. It doesn&apos;t know who your customers are,
-              how your team is structured, what your policies require, or what
-              worked last time. Without that context, it can&apos;t do real
-              work.
+              Svaret viste sig at være bedragerisk enkelt. AI kender ikke din
+              virksomhed. Den ved ikke, hvem dine kunder er, hvordan dit team er
+              struktureret, hvad dine politikker kræver, eller hvad der virkede
+              sidst. Uden den kontekst kan den ikke udføre rigtigt arbejde.
             </p>
           </div>
         </FadeIn>
@@ -75,28 +74,30 @@ export function AboutClient() {
 
       {/* ── The insight ──────────────────────────────────────── */}
       <Section
-        label="The insight"
-        title="The solution is a digital twin of your company."
+        label="Indsigten"
+        title="Løsningen er en digital tvilling af din virksomhed."
       >
         <FadeIn>
           <div className="max-w-2xl space-y-4 text-[var(--ink-soft)]">
             <p>
-              Every company runs on dozens of tools. CRMs, invoicing systems,
-              support desks, email, Slack, spreadsheets. Each tool sees one
-              slice of the business. No tool sees the whole picture.
+              Enhver virksomhed kører på snesevis af værktøjer. CRM-systemer,
+              faktureringssystemer, supportdesks, e-mail, Slack, regneark. Hvert
+              værktøj ser én skive af virksomheden. Intet værktøj ser det
+              samlede billede.
             </p>
             <p>
-              The people making the biggest decisions — the ones steering the
-              company — have the most mediated view of what&apos;s actually
-              happening. Their understanding is assembled from reports, meetings,
-              dashboard glances, and whatever their team happens to surface.
+              De mennesker, der træffer de største beslutninger — dem, der styrer
+              virksomheden — har det mest filtrerede billede af, hvad der
+              faktisk sker. Deres forståelse er sammensat af rapporter, møder,
+              hurtige blikke på dashboards og det, deres team tilfældigvis
+              bringer op.
             </p>
             <p>
-              We realized the answer wasn&apos;t another dashboard or another
-              integration. It was a living model of the business itself — a
-              digital twin that connects every tool, understands every
-              relationship, and gives AI the organizational context to reason
-              about what&apos;s actually happening.
+              Vi indså, at svaret ikke var endnu et dashboard eller endnu en
+              integration. Det var en levende model af selve virksomheden — en
+              digital tvilling, der forbinder hvert værktøj, forstår enhver
+              relation og giver AI den organisatoriske kontekst til at ræsonnere
+              om, hvad der faktisk foregår.
             </p>
           </div>
         </FadeIn>
@@ -104,45 +105,46 @@ export function AboutClient() {
 
       {/* ── AI as a hire ────────────────────────────────────── */}
       <Section
-        label="Our approach"
-        title="Teach AI a role the same way you'd onboard a person."
+        label="Vores tilgang"
+        title="Lær AI en rolle på samme måde, som du ville onboarde en person."
       >
         <FadeIn>
           <div className="max-w-2xl space-y-4 text-[var(--ink-soft)]">
             <p>
-              Most AI tools treat integration as a technical problem — connect
-              an API, pipe some data, write a prompt. We think that
-              fundamentally misunderstands what it takes for AI to do real work
-              inside a company.
+              De fleste AI-værktøjer behandler integration som et teknisk
+              problem — tilslut en API, send noget data, skriv en prompt. Vi
+              mener, at det fundamentalt misforstår, hvad der skal til, for at
+              AI kan udføre rigtigt arbejde i en virksomhed.
             </p>
             <p>
-              When you hire someone, you don&apos;t hand them a database and
-              expect results. You orient them. You explain how the company
-              works, who the customers are, what the priorities are, what went
-              wrong last time. You give them context, let them shadow the team,
-              and gradually hand off responsibility as they prove they
-              understand the role.
+              Når du ansætter nogen, giver du dem ikke bare en database og
+              forventer resultater. Du introducerer dem. Du forklarer, hvordan
+              virksomheden fungerer, hvem kunderne er, hvad prioriteterne er,
+              hvad der gik galt sidst. Du giver dem kontekst, lader dem
+              observere teamet og overdrager gradvist ansvar, efterhånden som de
+              beviser, at de forstår rollen.
             </p>
             <p>
-              AI should work the same way. It needs to learn your business the
-              way a new hire would — by being shown the structure, given access
-              to the history, taught the policies, and allowed to build
-              competence through supervised practice before it earns autonomy.
+              AI bør fungere på samme måde. Den skal lære din virksomhed at
+              kende, som en nyansat ville — ved at blive vist strukturen, få
+              adgang til historikken, blive undervist i politikkerne og få lov
+              til at opbygge kompetence gennem superviseret praksis, før den
+              optjener autonomi.
             </p>
             <p>
-              That&apos;s what Qorpera does. You orient the AI to your company.
-              It observes, learns your patterns, and starts making
-              recommendations. You correct it when it&apos;s wrong. Over time,
-              it understands the role — not because someone wrote better
-              prompts, but because it was taught the way any good hire is
-              taught.
+              Det er det, Qorpera gør. Du introducerer AI&apos;en til din
+              virksomhed. Den observerer, lærer dine mønstre og begynder at
+              komme med anbefalinger. Du retter den, når den tager fejl. Over
+              tid forstår den rollen — ikke fordi nogen skrev bedre prompts, men
+              fordi den blev oplært på samme måde, som enhver god nyansat bliver
+              oplært.
             </p>
           </div>
         </FadeIn>
       </Section>
 
       {/* ── What we believe ──────────────────────────────────── */}
-      <Section label="Our philosophy" title="The principles behind how we build.">
+      <Section label="Vores filosofi" title="Principperne bag hvordan vi bygger.">
         <StaggerGroup className="space-y-4" stagger={0.08}>
           {PRINCIPLES.map((p) => (
             <StaggerItem key={p.title}>
@@ -161,29 +163,31 @@ export function AboutClient() {
 
       {/* ── Where we're going ────────────────────────────────── */}
       <Section
-        label="Where we're going"
-        title="From operational awareness to operational intelligence."
+        label="Hvor vi er på vej hen"
+        title="Fra operationel bevidsthed til operationel intelligens."
       >
         <FadeIn>
           <div className="max-w-2xl space-y-4 text-[var(--ink-soft)]">
             <p>
-              Today, Qorpera gives you unmediated visibility into your business.
-              It connects your tools, builds the digital twin, and surfaces the
-              situations that matter — with full cross-system context.
+              I dag giver Qorpera dig ufiltreret indsigt i din virksomhed. Den
+              forbinder dine værktøjer, bygger den digitale tvilling og bringer
+              de situationer frem, der betyder noget — med fuld kontekst på
+              tværs af systemer.
             </p>
             <p>
-              Over time, the AI earns the right to act. It starts by observing
-              and recommending. When it demonstrates consistent judgment on a
-              task type, you can let it handle that work autonomously. The
-              routine gets handled. Your team focuses on the work that actually
-              requires human judgment.
+              Over tid optjener AI&apos;en retten til at handle. Den starter med
+              at observere og anbefale. Når den demonstrerer konsekvent
+              dømmekraft på en opgavetype, kan du lade den håndtere det arbejde
+              selvstændigt. Rutinen bliver klaret. Dit team fokuserer på det
+              arbejde, der virkelig kræver menneskelig vurdering.
             </p>
             <p>
-              But the bigger vision is what happens across customers. Every
-              situation Qorpera handles — what was detected, what was tried, what
-              worked — becomes part of a shared intelligence network. A new
-              customer&apos;s AI doesn&apos;t start from zero. It arrives with
-              the operational experience of every business on the platform.
+              Men den større vision er, hvad der sker på tværs af kunder. Enhver
+              situation Qorpera håndterer — hvad der blev opdaget, hvad der blev
+              forsøgt, hvad der virkede — bliver en del af et delt
+              intelligensnetværk. En ny kundes AI starter ikke fra nul. Den
+              ankommer med den operationelle erfaring fra enhver virksomhed på
+              platformen.
             </p>
           </div>
         </FadeIn>

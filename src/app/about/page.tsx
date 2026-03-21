@@ -4,18 +4,18 @@ import { MarketingFooter } from "@/components/marketing-footer";
 import { AboutClient } from "./client";
 
 export const metadata: Metadata = {
-  title: "About — Why We Started Qorpera",
+  title: "Om os — Hvorfor vi startede Qorpera",
   description:
-    "AI is smart enough. The problem is context. Qorpera exists to give AI a living model of your business — so it can finally do real work.",
+    "AI er smart nok. Problemet er kontekst. Qorpera eksisterer for at give AI en levende model af din virksomhed — så den endelig kan udføre rigtigt arbejde.",
 };
 
 export default function AboutPage() {
   return (
     <>
       <MarketingPageShell
-        label="About us"
-        title="We believe the missing piece is context."
-        subtitle="AI is smart enough to run most of your operations. It just doesn't know your business. We started Qorpera to fix that."
+        label="Om os"
+        title="Vi mener, at den manglende brik er kontekst."
+        subtitle="AI er smart nok til at drive det meste af din drift. Den kender bare ikke din virksomhed. Vi startede Qorpera for at løse det."
       >
         <AboutClient />
       </MarketingPageShell>
