@@ -1,7 +1,22 @@
+"use client";
+
 import Link from "next/link";
 import { QorperaLogo } from "./qorpera-logo";
+import { LangToggle } from "./lang-toggle";
+import { useLang } from "@/lib/lang-context";
+
+const NAV_LINKS: { href: string; da: string; en: string }[] = [
+  { href: "/ai-check", da: "AI-Tjek", en: "AI Check" },
+  { href: "/about", da: "Om os", en: "About" },
+  { href: "/how-it-works", da: "Sådan virker det", en: "How it works" },
+  { href: "/use-cases", da: "Eksempler", en: "Use cases" },
+  { href: "/platform", da: "Platformen", en: "Platform" },
+  { href: "/documents", da: "Dokumenter", en: "Docs" },
+];
 
 export function MarketingShell({ children }: { children: React.ReactNode }) {
+  const { lang } = useLang();
+
   return (
     <div className="min-h-screen">
       <header className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--border)] bg-[rgba(250,250,250,0.85)] backdrop-blur-[20px]">
@@ -10,28 +25,22 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
             <QorperaLogo width={48} height={48} color="var(--ink)" />
             Qorpera
           </Link>
-          <nav className="flex items-center gap-8">
-            {[
-              { href: "/ai-check", label: "AI-Tjek" },
-              { href: "/about", label: "Om os" },
-              { href: "/how-it-works", label: "Sådan virker det" },
-              { href: "/use-cases", label: "Eksempler" },
-              { href: "/platform", label: "Platformen" },
-              { href: "/documents", label: "Dokumenter" },
-            ].map((link) => (
+          <nav className="flex items-center gap-6">
+            {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className="hidden font-sans text-sm font-medium text-[var(--ink-muted)] no-underline transition hover:text-[var(--ink)] sm:block"
               >
-                {link.label}
+                {link[lang]}
               </Link>
             ))}
+            <LangToggle />
             <Link
               href="/contact"
               className="rounded-lg bg-[var(--ink)] px-5 py-2 font-sans text-sm font-semibold text-white no-underline transition hover:bg-[var(--ink-soft)]"
             >
-              Kontakt os
+              {lang === "da" ? "Kontakt os" : "Contact"}
             </Link>
           </nav>
         </div>

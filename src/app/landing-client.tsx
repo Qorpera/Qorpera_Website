@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { HP } from "@/lib/homepage-i18n";
+import { useLang } from "@/lib/lang-context";
 
 /* ────────────────────────────────────────────
    Scroll-triggered fade-up animation helper
@@ -129,62 +130,27 @@ function Ms365Icon() {
    Tool data
    ──────────────────────────────────────────── */
 
-const TOOLS: { icon: React.FC; name: string; color: string; events: string }[] = [
-  { icon: GmailIcon, name: "Gmail", color: "#ea4335", events: "2,847 emails" },
-  { icon: SlackIcon, name: "Slack", color: "#611f69", events: "12,409 messages" },
-  { icon: HubSpotIcon, name: "HubSpot", color: "#ff7a59", events: "847 records" },
-  { icon: StripeIcon, name: "Stripe", color: "#635bff", events: "1,203 payments" },
-  { icon: CalendarIcon, name: "Google Calendar", color: "#4285f4", events: "634 events" },
-  { icon: Ms365Icon, name: "Microsoft 365", color: "#0078d4", events: "3,102 items" },
+const TOOLS: { icon: React.FC; name: string; color: string; evKey: string }[] = [
+  { icon: GmailIcon, name: "Gmail", color: "#ea4335", evKey: "tool_emails" },
+  { icon: SlackIcon, name: "Slack", color: "#611f69", evKey: "tool_messages" },
+  { icon: HubSpotIcon, name: "HubSpot", color: "#ff7a59", evKey: "tool_records" },
+  { icon: StripeIcon, name: "Stripe", color: "#635bff", evKey: "tool_payments" },
+  { icon: CalendarIcon, name: "Google Calendar", color: "#4285f4", evKey: "tool_events" },
+  { icon: Ms365Icon, name: "Microsoft 365", color: "#0078d4", evKey: "tool_items" },
 ];
 
-const SITUATIONS = [
-  {
-    urgency: "#ef4444",
-    name: "Churn risk — Acme Corp",
-    context: "No contact in 21 days · Overdue invoice · NPS dropped",
-    dept: "Urgent",
-    deptBg: "rgba(239,68,68,0.08)",
-    deptColor: "#ef4444",
-    time: "2m ago",
-  },
-  {
-    urgency: "#f59e0b",
-    name: "Deal stalling — Nordic Health",
-    context: "Proposal sent 12 days ago · No reply · Champion on leave",
-    dept: "Sales",
-    deptBg: "rgba(245,158,11,0.08)",
-    deptColor: "#f59e0b",
-    time: "18m ago",
-  },
-  {
-    urgency: "#3b82f6",
-    name: "New hire starting — no equipment assigned",
-    context: "Start date in 3 days · Laptop not ordered · No onboarding scheduled",
-    dept: "HR",
-    deptBg: "rgba(59,130,246,0.08)",
-    deptColor: "#3b82f6",
-    time: "1h ago",
-  },
-  {
-    urgency: "#22c55e",
-    name: "Monthly report ready — awaiting review",
-    context: "All data synced · Finance approved · Needs CEO sign-off",
-    dept: "Ops",
-    deptBg: "rgba(34,197,94,0.08)",
-    deptColor: "#22c55e",
-    time: "2h ago",
-    faded: true,
-  },
+const SITUATIONS: { urgency: string; nameKey: string; ctxKey: string; deptKey: string; deptBg: string; deptColor: string; time: string; faded?: boolean }[] = [
+  { urgency: "#ef4444", nameKey: "sit1_name", ctxKey: "sit1_ctx", deptKey: "sit1_dept", deptBg: "rgba(239,68,68,0.08)", deptColor: "#ef4444", time: "2m" },
+  { urgency: "#f59e0b", nameKey: "sit2_name", ctxKey: "sit2_ctx", deptKey: "sit2_dept", deptBg: "rgba(245,158,11,0.08)", deptColor: "#f59e0b", time: "18m" },
+  { urgency: "#3b82f6", nameKey: "sit3_name", ctxKey: "sit3_ctx", deptKey: "sit3_dept", deptBg: "rgba(59,130,246,0.08)", deptColor: "#3b82f6", time: "1h" },
+  { urgency: "#22c55e", nameKey: "sit4_name", ctxKey: "sit4_ctx", deptKey: "sit4_dept", deptBg: "rgba(34,197,94,0.08)", deptColor: "#22c55e", time: "2h", faded: true },
 ];
 
-const TABS = [
-  { num: "01", label: "Connect" },
-  { num: "02", label: "Understand" },
-  { num: "03", label: "Detect" },
-  { num: "04", label: "Propose" },
-  { num: "05", label: "Learn" },
-];
+// Add missing dept keys
+HP["sit3_dept"] = { da: "HR", en: "HR" };
+HP["sit4_dept"] = { da: "Drift", en: "Ops" };
+
+const TAB_KEYS = ["tab_connect", "tab_understand", "tab_detect", "tab_propose", "tab_learn"];
 
 /* ────────────────────────────────────────────
    LayerDemo — interactive five-layer visual
@@ -192,14 +158,17 @@ const TABS = [
 
 function LayerDemo() {
   const [active, setActive] = useState(0);
+  const { lang } = useLang();
+  const t = useCallback((key: string) => HP[key]?.[lang] ?? key, [lang]);
+  const nums = ["01", "02", "03", "04", "05"];
 
   return (
     <div className="relative mt-12 overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a1a]">
       {/* ── Tab bar ── */}
       <div className="flex border-b border-white/5">
-        {TABS.map((tab, i) => (
+        {TAB_KEYS.map((key, i) => (
           <button
-            key={tab.num}
+            key={key}
             onClick={() => setActive(i)}
             className={`flex-1 py-3.5 text-center font-mono text-[11px] tracking-[0.5px] transition-all ${
               i === active
@@ -209,9 +178,9 @@ function LayerDemo() {
             style={{ position: "relative" }}
           >
             <span className={`mb-0.5 block text-[10px] ${i === active ? "text-[var(--accent)]/60" : "opacity-40"}`}>
-              {tab.num}
+              {nums[i]}
             </span>
-            {tab.label}
+            {t(key)}
             {i === active && (
               <span
                 className="absolute bottom-0 left-[20%] right-[20%] h-[2px] rounded-t-sm bg-[var(--accent)]"
@@ -228,10 +197,10 @@ function LayerDemo() {
         {active === 0 && (
           <div className="animate-[fadeIn_300ms_ease]">
             <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              Layer 1 — Your tools connect
+              {t("s0_label")}
             </div>
             <p className="mb-6 text-[14px] leading-relaxed text-white/50">
-              Sign in to your existing tools. Every email, deal, message, and payment flows into one stream.
+              {t("s0_desc")}
             </p>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {TOOLS.map((tool, i) => {
@@ -244,7 +213,7 @@ function LayerDemo() {
                     <Icon />
                     <div className="min-w-0">
                       <div className="text-[12px] font-medium text-white/80">{tool.name}</div>
-                      <div className="font-mono text-[10px] text-white/25">{tool.events}</div>
+                      <div className="font-mono text-[10px] text-white/25">{t(tool.evKey)}</div>
                     </div>
                     {/* animated data pulse */}
                     <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -267,10 +236,10 @@ function LayerDemo() {
         {active === 1 && (
           <div className="animate-[fadeIn_300ms_ease]">
             <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              Layer 2 — Your business becomes one picture
+              {t("s1_label")}
             </div>
             <p className="mb-6 text-[14px] leading-relaxed text-white/50">
-              The same customer, vendor, or project scattered across tools is automatically linked into a single view.
+              {t("s1_desc")}
             </p>
 
             {/* Before: two separate records */}
@@ -298,7 +267,7 @@ function LayerDemo() {
             {/* Merge indicator */}
             <div className="flex items-center justify-center py-2">
               <span className="rounded-full border border-blue-500/15 bg-blue-500/[0.06] px-4 py-1 font-mono text-[11px] text-[var(--accent)]">
-                ↓ matched and merged ↓
+                {t("s1_merge")}
               </span>
             </div>
 
@@ -324,7 +293,7 @@ function LayerDemo() {
               </div>
             </div>
             <p className="mt-4 font-mono text-[11px] text-white/20">
-              One entity. Four tools. Complete picture.
+              {t("s1_result")}
             </p>
           </div>
         )}
@@ -333,28 +302,28 @@ function LayerDemo() {
         {active === 2 && (
           <div className="animate-[fadeIn_300ms_ease]">
             <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              Layer 3 — Situations surface
+              {t("s2_label")}
             </div>
             <p className="mb-6 text-[14px] leading-relaxed text-white/50">
-              The AI spots patterns across your tools that need attention — before they become problems.
+              {t("s2_desc")}
             </p>
             <div className="flex flex-col gap-2">
               {SITUATIONS.map((s) => (
                 <div
-                  key={s.name}
+                  key={s.nameKey}
                   className="flex items-center gap-3.5 rounded-[10px] border border-white/[0.06] bg-white/[0.03] px-4 py-3.5"
                   style={{ opacity: s.faded ? 0.45 : 1 }}
                 >
                   <div className="h-9 w-1 shrink-0 rounded-full" style={{ background: s.urgency }} />
                   <div className="min-w-0 flex-1">
-                    <div className="text-[14px] font-medium text-white/85">{s.name}</div>
-                    <div className="mt-0.5 font-mono text-[11px] text-white/25">{s.context}</div>
+                    <div className="text-[14px] font-medium text-white/85">{t(s.nameKey)}</div>
+                    <div className="mt-0.5 font-mono text-[11px] text-white/25">{t(s.ctxKey)}</div>
                   </div>
                   <span
                     className="shrink-0 rounded px-2.5 py-1 font-mono text-[10px]"
                     style={{ background: s.deptBg, color: s.deptColor }}
                   >
-                    {s.dept}
+                    {t(s.deptKey)}
                   </span>
                   <span className="shrink-0 font-mono text-[10px] text-white/20">{s.time}</span>
                 </div>
@@ -367,10 +336,10 @@ function LayerDemo() {
         {active === 3 && (
           <div className="animate-[fadeIn_300ms_ease]">
             <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              Layer 4 — The AI proposes what to do
+              {t("s3_label")}
             </div>
             <p className="mb-6 text-[14px] leading-relaxed text-white/50">
-              For each situation, the AI recommends a specific action. You approve, edit, or reject.
+              {t("s3_desc")}
             </p>
 
             {/* Primary proposal */}
@@ -378,26 +347,24 @@ function LayerDemo() {
               <div className="mb-2.5 flex items-center gap-2">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500" />
                 <span className="font-mono text-[10px] uppercase tracking-wider text-white/30">
-                  Churn risk — Acme Corp
+                  {t("s3_sit")}
                 </span>
               </div>
               <p className="text-[15px] leading-[1.6] text-white/80">
-                Schedule a personal check-in call with Acme Corp before sending
-                the automated overdue reminder. Their account is high-value and
-                the signals suggest frustration, not negligence.
+                {t("s3_proposal")}
               </p>
               <div className="mt-3 rounded-md border-l-2 border-amber-500/30 bg-white/[0.02] px-3.5 py-2.5 font-mono text-[11px] leading-relaxed text-white/25">
-                Based on 5 signals across Gmail, Stripe, HubSpot, and Support
+                {t("s3_basis")}
               </div>
               <div className="mt-4 flex gap-2">
                 <span className="rounded-lg bg-green-500/10 px-5 py-2 font-mono text-[12px] font-medium text-green-400 ring-1 ring-green-500/25">
-                  Approve
+                  {t("s3_approve")}
                 </span>
                 <span className="rounded-lg bg-blue-500/[0.07] px-5 py-2 font-mono text-[12px] font-medium text-blue-400 ring-1 ring-blue-500/20">
-                  Edit
+                  {t("s3_edit")}
                 </span>
                 <span className="rounded-lg bg-red-500/[0.04] px-5 py-2 font-mono text-[12px] font-medium text-red-400/50 ring-1 ring-red-500/15">
-                  Reject
+                  {t("s3_reject")}
                 </span>
               </div>
             </div>
@@ -407,11 +374,11 @@ function LayerDemo() {
               <div className="mb-2 flex items-center gap-2">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-500" />
                 <span className="font-mono text-[10px] uppercase tracking-wider text-white/30">
-                  Deal stalling — Nordic Health
+                  {t("s3_sit2")}
                 </span>
               </div>
               <p className="text-[14px] leading-[1.6] text-white/60">
-                Reach out to the secondary contact to keep momentum while the champion is away.
+                {t("s3_proposal2")}
               </p>
             </div>
           </div>
@@ -421,10 +388,10 @@ function LayerDemo() {
         {active === 4 && (
           <div className="animate-[fadeIn_300ms_ease]">
             <div className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              Layer 5 — It gets smarter
+              {t("s4_label")}
             </div>
             <p className="mb-6 text-[14px] leading-relaxed text-white/50">
-              Every decision you make teaches the system. Over time, it earns the autonomy to handle routine tasks on its own.
+              {t("s4_desc")}
             </p>
             <div className="flex gap-5">
               {/* Chart */}
@@ -464,13 +431,13 @@ function LayerDemo() {
                     <circle cx="400" cy="14" r="4" fill="#22c55e" />
                   </svg>
                   <div className="absolute bottom-2 left-4 right-4 flex justify-between font-mono text-[9px] text-white/20">
-                    <span>Week 1</span>
-                    <span>Week 2</span>
-                    <span>Week 3</span>
-                    <span>Now</span>
+                    <span>{t("s4_w1")}</span>
+                    <span>{t("s4_w2")}</span>
+                    <span>{t("s4_w3")}</span>
+                    <span>{t("s4_now")}</span>
                   </div>
                   <div className="absolute left-4 top-3 font-mono text-[9px] text-white/20">
-                    Proposal accuracy
+                    {t("s4_chart")}
                   </div>
                 </div>
               </div>
@@ -479,24 +446,24 @@ function LayerDemo() {
               <div className="flex w-[200px] shrink-0 flex-col gap-2">
                 <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3">
                   <div className="font-mono text-[10px] uppercase tracking-[0.5px] text-white/25">
-                    Accuracy
+                    {t("s4_accuracy")}
                   </div>
                   <div className="mt-1 text-[22px] font-semibold text-green-400">94%</div>
-                  <div className="mt-0.5 font-mono text-[10px] text-green-400/70">↑ from 62%</div>
+                  <div className="mt-0.5 font-mono text-[10px] text-green-400/70">{t("s4_acc_from")}</div>
                 </div>
                 <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3">
                   <div className="font-mono text-[10px] uppercase tracking-[0.5px] text-white/25">
-                    Decisions
+                    {t("s4_decisions")}
                   </div>
                   <div className="mt-1 text-[22px] font-semibold text-white/90">47</div>
-                  <div className="mt-0.5 font-mono text-[10px] text-white/25">7 handled autonomously</div>
+                  <div className="mt-0.5 font-mono text-[10px] text-white/25">{t("s4_dec_sub")}</div>
                 </div>
                 <div className="rounded-lg border border-white/[0.06] bg-white/[0.03] px-3.5 py-3">
                   <div className="font-mono text-[10px] uppercase tracking-[0.5px] text-white/25">
-                    Response time
+                    {t("s4_response")}
                   </div>
                   <div className="mt-1 text-[22px] font-semibold text-blue-400">6m</div>
-                  <div className="mt-0.5 font-mono text-[10px] text-green-400/70">↓ from 4.2 hours</div>
+                  <div className="mt-0.5 font-mono text-[10px] text-green-400/70">{t("s4_resp_sub")}</div>
                 </div>
               </div>
             </div>
@@ -527,7 +494,7 @@ function LayerDemo() {
    ──────────────────────────────────────────── */
 
 export function LandingClient() {
-  const [lang, setLang] = useState<"da" | "en">("da");
+  const { lang } = useLang();
   const t = useCallback((key: string) => HP[key]?.[lang] ?? key, [lang]);
 
   return (
@@ -537,30 +504,15 @@ export function LandingClient() {
           ═══════════════════════════════════════ */}
       <section className="px-6 pb-[100px] pt-[116px] text-center lg:px-10">
         <FadeUp>
-          <div className="mb-6 flex items-center justify-center gap-4">
-            <div className="inline-flex items-center gap-2 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
-              <span className="inline-block h-px w-6 bg-[var(--accent)]" />
-              {t("badge")}
-            </div>
-            <select
-              value={lang}
-              onChange={(e) => setLang(e.target.value as "da" | "en")}
-              className="rounded-lg border border-[var(--border)] bg-transparent px-2 py-1 font-mono text-[11px] text-[var(--ink-muted)] transition hover:border-[var(--ink-soft)]"
-              style={{ cursor: "pointer", appearance: "auto" }}
-            >
-              <option value="da">Dansk</option>
-              <option value="en">English</option>
-            </select>
+          <div className="mb-6 inline-flex items-center gap-2 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
+            <span className="inline-block h-px w-6 bg-[var(--accent)]" />
+            {t("badge")}
           </div>
         </FadeUp>
 
         <FadeUp delay={100}>
           <h1 className="mx-auto max-w-[820px] font-sans text-[clamp(40px,5.5vw,64px)] font-bold leading-[1.1] tracking-[-1.5px] text-[var(--ink)]">
             {t("hero_1")}
-            <br />
-            <span className="text-[var(--accent)]">
-              {t("hero_2")}
-            </span>
           </h1>
         </FadeUp>
 
@@ -571,12 +523,6 @@ export function LandingClient() {
         </FadeUp>
 
         <FadeUp delay={350}>
-          <p className="mx-auto mt-5 max-w-[540px] rounded-lg border border-[var(--accent)]/15 bg-[var(--accent)]/[0.04] px-4 py-2.5 font-sans text-[14px] font-medium text-[var(--accent)]">
-            {t("hero_stat")}
-          </p>
-        </FadeUp>
-
-        <FadeUp delay={400}>
           <div className="mt-10 flex flex-col items-center gap-3">
             <a
               href="/ai-check"
@@ -749,7 +695,7 @@ export function LandingClient() {
               {[
                 {
                   n: 1,
-                  time: "Week 1+",
+                  time: t("trust_o_time"),
                   title: t("trust_o_title"),
                   desc: t("trust_o_desc"),
                   card: (
@@ -757,21 +703,21 @@ export function LandingClient() {
                       <div className="mb-2 flex items-center gap-2">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#f59e0b]" />
                         <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">
-                          Situation detected
+                          {t("trust_o_sit")}
                         </span>
                       </div>
                       <p className="font-sans text-[13px] font-medium text-white/80">
-                        Invoice #4071 — 14 days overdue
+                        {t("trust_o_inv")}
                       </p>
                       <p className="mt-1 font-mono text-[11px] text-white/30">
-                        Sentiment ↓ &middot; Renewal in 60 days
+                        {t("trust_o_sig")}
                       </p>
                     </div>
                   ),
                 },
                 {
                   n: 2,
-                  time: "Weeks 2–4+",
+                  time: t("trust_p_time"),
                   title: t("trust_p_title"),
                   desc: t("trust_p_desc"),
                   card: (
@@ -779,21 +725,21 @@ export function LandingClient() {
                       <div className="mb-2 flex items-center gap-2">
                         <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                         <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">
-                          Recommended action
+                          {t("trust_p_act")}
                         </span>
                       </div>
                       <p className="font-sans text-[13px] font-medium text-white/80">
-                        Personal check-in before reminder
+                        {t("trust_p_text")}
                       </p>
                       <div className="mt-2 flex gap-1.5">
                         <span className="rounded bg-[#22c55e]/20 px-2 py-0.5 font-mono text-[10px] text-[#22c55e]">
-                          Approve
+                          {t("s3_approve")}
                         </span>
                         <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/30">
-                          Edit
+                          {t("s3_edit")}
                         </span>
                         <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/30">
-                          Reject
+                          {t("s3_reject")}
                         </span>
                       </div>
                     </div>
@@ -801,7 +747,7 @@ export function LandingClient() {
                 },
                 {
                   n: 3,
-                  time: "Month 2+",
+                  time: t("trust_a_time"),
                   title: t("trust_a_title"),
                   desc: t("trust_a_desc"),
                   card: (
@@ -809,14 +755,14 @@ export function LandingClient() {
                       <div className="mb-2 flex items-center gap-2">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
                         <span className="font-mono text-[10px] uppercase tracking-wider text-white/40">
-                          Handled automatically
+                          {t("trust_a_done")}
                         </span>
                       </div>
                       <p className="font-sans text-[13px] font-medium text-white/80">
-                        Follow-up sent &middot; CRM updated
+                        {t("trust_a_text")}
                       </p>
                       <p className="mt-1 font-mono text-[11px] text-white/30">
-                        Accuracy: 94% &middot; 47 decisions
+                        {t("trust_a_stats")}
                       </p>
                     </div>
                   ),

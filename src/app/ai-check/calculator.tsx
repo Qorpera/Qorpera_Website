@@ -14,8 +14,8 @@ import {
   getIndustryAvgScore,
   scoreBg,
   scoreTx,
-  type Lang,
 } from "@/lib/calculator-data";
+import { useLang } from "@/lib/lang-context";
 
 /* ── Types ───────────────────────────────────────────────────── */
 
@@ -74,7 +74,7 @@ const selectStyle: React.CSSProperties = {
 /* ── Component ───────────────────────────────────────────────── */
 
 export function Calculator() {
-  const [lang, setLang] = useState<Lang>("da");
+  const { lang } = useLang();
   const [step, setStep] = useState(0);
 
   const [companyName, setCompanyName] = useState("");
@@ -442,15 +442,6 @@ export function Calculator() {
             <img src="/logo-mark-black.png" alt="Qorpera" className="h-8" style={{ filter: "brightness(0)" }} />
             <span className="text-lg font-semibold tracking-[-0.02em]">Qorpera</span>
           </Link>
-          <select
-            value={lang}
-            onChange={(e) => setLang(e.target.value as Lang)}
-            className="rounded-lg border px-3 py-1.5 font-mono text-xs font-medium transition hover:border-[#3d4152]"
-            style={{ borderColor: C.border, color: C.muted, background: "transparent", cursor: "pointer", appearance: "auto" }}
-          >
-            <option value="da">Dansk</option>
-            <option value="en">English</option>
-          </select>
         </div>
 
         {/* ── Step dots ── */}

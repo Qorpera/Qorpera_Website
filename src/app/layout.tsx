@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import { MarketingShell } from "@/components/operator-shell";
+import { LangProvider } from "@/lib/lang-context";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -60,7 +61,9 @@ export default function RootLayout({
   return (
     <html lang="da" className={`${dmSans.variable} ${newsreader.variable}`}>
       <body>
-        <MarketingShell>{children}</MarketingShell>
+        <LangProvider>
+          <MarketingShell>{children}</MarketingShell>
+        </LangProvider>
       </body>
     </html>
   );
