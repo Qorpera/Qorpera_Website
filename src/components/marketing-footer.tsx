@@ -15,6 +15,10 @@ export function MarketingFooter() {
         <a href="/privacy" className="text-[var(--ink-soft)] no-underline hover:text-[var(--ink)]">
           Privatlivspolitik
         </a>
+        {" · "}
+        <a href="/terms" className="text-[var(--ink-soft)] no-underline hover:text-[var(--ink)]">
+          Handelsbetingelser
+        </a>
       </p>
     </footer>
   );
