@@ -178,10 +178,26 @@ function AnimatedWalkthrough({
    Data-driven step builder — Signal → Situation → Handling → Resultat
    ═══════════════════════════════════════════════════════════════════════ */
 
+interface ProposalAction {
+  type: "email" | "slack" | "document" | "calendar" | "jira" | "order";
+  label: string;
+  content: string;
+  via: string;
+}
+
+const ACTION_TYPE_LABEL: Record<ProposalAction["type"], string> = {
+  email: "E-mail",
+  slack: "Slack",
+  document: "Dokument",
+  calendar: "Kalender",
+  jira: "Jira",
+  order: "Bestilling",
+};
+
 interface ScenarioData {
   signals: { sys: string; color: string; text: string }[];
   situation: { title: string; desc: string; priority?: string };
-  proposal: { summary: string; items: string[] };
+  proposal: { summary: string; actions: ProposalAction[] };
   result: { label: string; detail: string };
   extraSystems?: { name: string; color: string }[];
 }
@@ -263,21 +279,37 @@ function makeSteps(d: ScenarioData): WalkthroughStep[] {
       ],
       content: (
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <span className="rounded-full bg-[#a855f7]/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#a855f7]">
-            Forslag
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="rounded-full bg-[#a855f7]/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#a855f7]">
+              Forslag
+            </span>
+            <span className="font-sans text-[11px] text-[var(--ink-muted)]">
+              {d.proposal.actions.length} handlinger udført via Qorpera
+            </span>
+          </div>
           <p className="mt-2 font-sans text-sm font-semibold text-[var(--ink)]">
             {d.proposal.summary}
           </p>
           <div className="mt-3 space-y-2">
-            {d.proposal.items.map((item, i) => (
-              <div key={i} className="flex items-start gap-2">
-                <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/10 font-sans text-[9px] font-bold text-[var(--accent)]">
-                  {i + 1}
-                </span>
-                <p className="font-sans text-[13px] text-[var(--ink-soft)]">{item}</p>
+            {d.proposal.actions.map((action, i) => (
+              <div key={i} className="rounded-lg border border-[var(--border)] bg-white px-3 py-2.5">
+                <div className="mb-1 flex items-center gap-1.5">
+                  <span className="font-sans text-[10px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+                    {ACTION_TYPE_LABEL[action.type]}
+                  </span>
+                  <span className="font-sans text-[10px] text-[var(--ink-muted)]">· {action.via}</span>
+                </div>
+                <p className="font-sans text-[12px] font-semibold text-[var(--ink)]">{action.label}</p>
+                <p className="mt-0.5 font-sans text-[12px] italic leading-relaxed text-[var(--ink-soft)]">
+                  &ldquo;{action.content}&rdquo;
+                </p>
               </div>
             ))}
+          </div>
+          <div className="mt-3 flex gap-2">
+            <span className="rounded-lg bg-[#22c55e]/10 px-3 py-1 font-sans text-[12px] font-semibold text-[#22c55e]">Godkend alle</span>
+            <span className="rounded-lg border border-[var(--border)] bg-white px-3 py-1 font-sans text-[12px] font-semibold text-[var(--ink-muted)]">Tilpas</span>
+            <span className="rounded-lg border border-[var(--border)] bg-white px-3 py-1 font-sans text-[12px] font-semibold text-[var(--ink-muted)]">Afvis</span>
           </div>
         </div>
       ),
@@ -543,7 +575,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Tabt lead — Greenfield Manufacturing", desc: "Deal-værdi: 185.000 kr. Prospect ventede svar — ingen reagerede. Konkurrent nævnt i nylig LinkedIn-post.", priority: "Høj" },
         proposal: {
           summary: "Genoptag kontakten med personlig besked",
-          items: ["Send opfølgningsmail der besvarer det ubesvarede spørgsmål", "Vedhæft opdateret tilbud med gyldighedsdato", "Sæt reminder for opfølgende opkald om 2 dage"],
+          actions: [
+            { type: "email", label: "Re: Tilbud — 50 enheder, Greenfield Manufacturing", content: "Hej Sarah — undskyld den sene tilbagevending. Leveringstiden til den sydlige lokation er 10 hverdage fra ordrebekræftelse. Jeg har vedhæftet et opdateret tilbud der dækker alle 3 lokationer med leveringsplan. Har du tid til et kort opkald torsdag?", via: "Sofies Gmail" },
+            { type: "document", label: "Opdateret tilbud — 50 enheder, 3 lokationer", content: "Tilbud #GF-2026-031. Enhedspris: 3.700 kr. Total: 185.000 kr. Levering: Nordlig 5 hverdage, Central 7 hverdage, Sydlig 10 hverdage. Gyldighed: 14 dage.", via: "Google Drive · Vedhæftet i mail" },
+            { type: "calendar", label: "Opfølgningsopkald — Sarah Chen, Greenfield", content: "Torsdag kl. 14:00, 15 min. Agenda: bekræft leveringsplan, afklar eventuelle spørgsmål, næste skridt.", via: "Google Calendar" },
+          ],
         },
         result: { label: "Mail sendt, møde booket", detail: "Prospect svarede samme dag. Møde booket til torsdag. Deal flyttet til Forhandling." },
       },
@@ -560,7 +596,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Stille frafald — Nordic Solutions ApS", desc: "Kundeværdi: 96.000 kr/år. Faldende engagement uden klager. Risiko for at fornyelsen glider.", priority: "Høj" },
         proposal: {
           summary: "Proaktiv outreach fra account manager",
-          items: ["Book check-in møde med kundens projektleder", "Forbered brugsrapport der viser uudnyttede features", "Tilbyd personlig genoptræning på ubrugte moduler"],
+          actions: [
+            { type: "email", label: "Tjek ind — Nordic Solutions", content: "Hej Anders — vi har ikke talt sammen siden onboarding, og jeg ville høre hvordan det går. Jeg kan se I primært bruger rapportmodulet — vi har 3 andre moduler der kan spare jer tid på forecasting og pipeline-tracking. Har du 20 minutter til en kort gennemgang?", via: "Jacobs Gmail" },
+            { type: "document", label: "Brugsrapport — Nordic Solutions", content: "Aktivt: Rapportmodul (daglig brug). Uudnyttet: Forecasting, Pipeline-tracking, Automatisering. Estimeret tidsbesparelse ved fuld adoption: 6 timer/uge.", via: "Google Drive · Vedhæftet i mail" },
+            { type: "calendar", label: "Check-in med Anders, Nordic Solutions", content: "Onsdag kl. 10:00, 20 min. Agenda: gennemgang af uudnyttede moduler, demo af forecasting-funktionen.", via: "Google Calendar" },
+          ],
         },
         result: { label: "Møde afholdt, engagement genoprettet", detail: "Kunden kendte ikke til tre features. Træningsmøde booket. Login-aktivitet steg 40% ugen efter." },
       },
@@ -576,7 +616,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Dobbeltarbejde — TechVenture ApS", desc: "To sælgere bearbejder samme prospect uafhængigt. Kunden har modtaget to tilbud med 12% prisforskel.", priority: "Kritisk" },
         proposal: {
           summary: "Konsolidér og tildel primær ejer",
-          items: ["Slå de to HubSpot-aktiviteter sammen under én ejer", "Send korrigerende mail til kunden med ét samlet tilbud", "Opdatér territory-regler for at forhindre overlap"],
+          actions: [
+            { type: "email", label: "Opdateret tilbud — TechVenture ApS", content: "Hej Lars — du har hørt fra to af vores folk, og det beklager vi. Maria er jeres faste kontaktperson fremover. Vedhæftet er ét samlet tilbud der erstatter de tidligere. Ring endelig direkte til Maria hvis du har spørgsmål.", via: "Marias Gmail" },
+            { type: "document", label: "Samlet tilbud — TechVenture ApS", content: "Konsolideret tilbud der erstatter #TV-001 og #TV-002. Pris: den laveste af de to oprindelige. Kontaktperson: Maria K.", via: "Google Drive · Vedhæftet i mail" },
+            { type: "slack", label: "#salg — Territory-overlap opdaget", content: "Maria og Jakob bearbejdede TechVenture uafhængigt. Maria er tildelt som primær. Territory-regler opdateret så overlap ikke gentager sig.", via: "Slack #salg" },
+          ],
         },
         result: { label: "Aktiviteter sammenlagt, én kontaktperson", detail: "Maria tildelt som primær. Jakob informeret. Nyt samlet tilbud sendt. Kunden svarede positivt." },
       },
@@ -592,7 +636,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Pipeline-stagnation — Q2 pipeline", desc: "75% af deals i proposal-stage har ingen planlagt næste handling. Pipeline-hastighed faldet til laveste i 6 mdr.", priority: "Høj" },
         proposal: {
           summary: "Deal-review med konkrete næste handlinger",
-          items: ["Generér deal-sundhedsrapport med foreslået næste handling per deal", "Flag 4 deals uden kundeaktivitet som \"Kold\"", "Book pipeline-review med salgsleder"],
+          actions: [
+            { type: "document", label: "Pipeline-sundhedsrapport — Q2", content: "12 deals i Proposal-stage. 9 uden planlagt næste handling. 4 markeret som Kold (ingen kundeaktivitet i 30+ dage). Anbefaling: luk de 4 kolde, tildel konkret næste handling til de resterende 8. Samlet pipeline i risiko: 2,1 mio. kr.", via: "Google Drive · Deles med salgsleder" },
+            { type: "calendar", label: "Pipeline-review med salgsteamet", content: "Fredag kl. 09:00, 30 min. Agenda: gennemgå de 12 stagnerede deals, beslut næste handling per deal, luk kolde deals.", via: "Google Calendar · 4 deltagere" },
+            { type: "slack", label: "#salg — 4 deals markeret som Kold", content: "4 deals i Proposal-stage har ingen kundeaktivitet i 30+ dage og er markeret som Kold i HubSpot. Gennemgås på fredag. Sælgere: tjek jeres tildelte deals inden mødet.", via: "Slack #salg" },
+          ],
         },
         result: { label: "Pipeline renset og accelereret", detail: "8 deals fik nye aktiviteter. 4 lukket som tabt (frigjort tid). Pipeline-hastighed steg 35% på 2 uger." },
       },
@@ -612,7 +660,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Kampagne uden effekt — Q2 Lead Gen", desc: "Spend-to-lead ratio 15x over benchmark. Ingen pipeline-bevægelse efter 3 uger.", priority: "Høj" },
         proposal: {
           summary: "Pausér kampagne og reallocér budget",
-          items: ["Pausér Google Ads kampagnen midlertidigt", "Analysér top 3 søgeord med høj CPC og lav konvertering", "Flyt 60% af restbudget til bedst-performende LinkedIn-kampagne"],
+          actions: [
+            { type: "slack", label: "#marketing — Kampagne-anbefaling", content: "Q2 Lead Gen på Google Ads har brugt 45.000 kr. og leveret 2 leads (mål: 25). CTR er 0,3%. Anbefaling: pausér og flyt 27.000 kr. til LinkedIn-kampagnen som kører med 3x bedre CPL.", via: "Slack #marketing" },
+            { type: "document", label: "Søgeordsanalyse — Q2 Lead Gen", content: "Top 3 søgeord med høj CPC og lav konvertering: [term A] 89 kr/klik, 0 leads. [term B] 67 kr/klik, 0 leads. [term C] 54 kr/klik, 1 lead. Anbefaling: udeluk alle 3 og reallocér.", via: "Google Sheets · Deles med marketing" },
+            { type: "email", label: "Budgetændring — Google Ads → LinkedIn", content: "Hej finans — vi flytter 27.000 kr. fra Google Ads Q2 Lead Gen til LinkedIn-kampagnen pga. underperformance. Se vedhæftede analyse. Ingen samlet budgetændring — kun omallokering.", via: "Gmail til økonomi" },
+          ],
         },
         result: { label: "Budget reallokeret, CPL halveret", detail: "Google Ads pauseret. LinkedIn-kampagne fik 40% mere budget og genererede 18 leads på 2 uger." },
       },
@@ -628,7 +680,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Content-gap — kerneemner overtaget af konkurrent", desc: "5 vigtige søgetermer tabt til konkurrent X. Estimeret tabt trafik: 3.200 besøg/mdr.", priority: "Høj" },
         proposal: {
           summary: "Prioriteret content-plan for generobrering",
-          items: ["Identificér de 3 termer med højest konverteringspotentiale", "Udarbejd briefs for 3 dybdegående artikler", "Opdatér 2 eksisterende artikler med frisk data og længere format"],
+          actions: [
+            { type: "document", label: "Content-brief #1: Komplet guide til [kerneterm]", content: "Mål: generobre position 1-5 (nuværende: side 2). Format: 2.500+ ord med data-tabeller og case study. Konkurrentens artikel: 1.800 ord, ingen originale data. Vores vinkel: primære kundedata + benchmark-tal fra Q1.", via: "Google Docs · Deles med content-teamet" },
+            { type: "document", label: "Opdateringsplan — 2 eksisterende artikler", content: "Artikel A: tilføj Q1-data, udvid fra 1.200 til 2.000 ord. Artikel B: tilføj sammenlignings-tabel og FAQ-sektion. Begge publiceres inden fredag.", via: "Google Docs" },
+            { type: "calendar", label: "Content-sprint: Generobrering af kerneemner", content: "Mandag-fredag. 3 nye briefs tildelt skribenter. Daglig 10-min standup kl. 09:30 for at tracke fremdrift.", via: "Google Calendar · 3 deltagere" },
+          ],
         },
         result: { label: "3 artikler publiceret, 2 termer genvundet", detail: "Inden for 4 uger er 2 af 5 kernesøgetermer tilbage i top 5. Organisk trafik steget 22%." },
       },
@@ -644,7 +700,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Brand-drift — inkonsistent kundekommunikation", desc: "Salgsafdelingen bruger forældede templates. 5 kundemails med forkert branding sendt denne uge.", priority: "Høj" },
         proposal: {
           summary: "Opdatér templates og notificér teamet",
-          items: ["Send opdaterede e-mail-templates til alle sælgere", "Arkivér gamle templates i delt drev", "Opsæt påmindelse om brand guidelines til salgskanalen på Slack"],
+          actions: [
+            { type: "slack", label: "#salg — Nye e-mail-templates", content: "Hej team — 5 kundemails i denne uge brugte det gamle logo og tagline. Nye templates ligger nu i det delte drev (link). Slet de gamle versioner fra jeres kladder. Spørgsmål? Skriv til marketing.", via: "Slack #salg" },
+            { type: "document", label: "Arkivering — Forældede templates", content: "3 gamle templates flyttet til mappen \"Arkiv — brug ikke\" i delt drev. Nye templates uploadet med korrekt logo, tagline og farver.", via: "Google Drive" },
+            { type: "email", label: "Brand guidelines — påmindelse", content: "Hej salgsteam — vedhæftet er de opdaterede brand guidelines (v2.3). Vigtigste ændringer: nyt logo, opdateret tagline, farvepalette. Brug kun templates fra den delte mappe. Kontakt marketing hvis I er i tvivl.", via: "Gmail til salgsteamet" },
+          ],
         },
         result: { label: "Templates opdateret, guidelines delt", detail: "Alle sælgere har nye templates. Slack-reminder sendt. Ingen brand-afvigelser den følgende uge." },
       },
@@ -664,7 +724,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Budget-blindspot — Marketing overskridelse Q1", desc: "25% over budget med 3 uger tilbage af kvartalet. Primært drevet af ikke-godkendte SaaS-køb.", priority: "Kritisk" },
         proposal: {
           summary: "Frys nye udgifter og notificér leder",
-          items: ["Send budgetrapport til afdelingsleder med detaljeret breakdown", "Fremhæv de 4 ikke-godkendte abonnementer", "Foreslå udgiftsstop for resten af kvartalet"],
+          actions: [
+            { type: "email", label: "Budgetoverskridelse Q1 — Marketing", content: "Hej Mette — Marketing har brugt 312.000 kr. af et budget på 250.000 kr. (25% over). Hovedårsag: 4 nye SaaS-abonnementer uden budgetgodkendelse (samlet 18.400 kr/kvartal). Se vedhæftede breakdown. Anbefaling: udgiftsstop for resten af Q1.", via: "Gmail til afdelingsleder" },
+            { type: "document", label: "Budgetrapport — Marketing Q1 breakdown", content: "Forbrug: 312.000 kr. Budget: 250.000 kr. Overskridelse: 62.000 kr. (25%). 4 ikke-godkendte abonnementer: Værktøj A (4.200 kr/kv), Værktøj B (5.800 kr/kv), Værktøj C (3.400 kr/kv), Værktøj D (5.000 kr/kv).", via: "Google Sheets · Vedhæftet i mail" },
+            { type: "slack", label: "#økonomi — Udgiftsstop Marketing", content: "Udgiftsstop aktiveret for Marketing resten af Q1. Ingen nye indkøb uden CFO-godkendelse. 4 ikke-godkendte SaaS-abonnementer under evaluering.", via: "Slack #økonomi" },
+          ],
         },
         result: { label: "Overskridelse stoppet, 2 abonnementer opsagt", detail: "Leder informeret. 2 af 4 ubrugte SaaS-tools opsagt. Besparelse: 18.000 kr/kvartal." },
       },
@@ -679,7 +743,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Duplikatbetaling — Vendor Nordic faktura #8892", desc: "Samme faktura betalt to gange med 7 dages mellemrum. Leverandør har ikke kontaktet jer.", priority: "Høj" },
         proposal: {
           summary: "Kræv tilbagebetaling og opdatér kontrolflow",
-          items: ["Send tilbagebetalingsanmodning til Vendor Nordic med dokumentation", "Markér duplikat i e-conomic", "Foreslå duplikat-tjek regel i betalingsflowet"],
+          actions: [
+            { type: "email", label: "Tilbagebetalingsanmodning — Faktura #8892", content: "Kære Vendor Nordic — vi har konstateret at faktura #8892 (47.500 kr.) er betalt dobbelt, den 14/2 og 21/2. Vedhæftet er dokumentation for begge transaktioner. Vi anmoder venligst om kreditnota eller tilbagebetaling inden 10 hverdage.", via: "Gmail til Vendor Nordic" },
+            { type: "document", label: "Duplikat-dokumentation — Faktura #8892", content: "Transaktion 1: 14/2, 47.500 kr., ref. #TXN-4401. Transaktion 2: 21/2, 47.500 kr., ref. #TXN-4478. Begge matcher faktura #8892. Screenshot af begge betalinger vedhæftet.", via: "Google Drive · Vedhæftet i mail" },
+            { type: "jira", label: "FIN-312: Implementér duplikat-tjek i betalingsflow", content: "Ny regel: flag automatisk hvis samme fakturanummer, beløb og leverandør betales inden for 30 dage. Prioritet: Høj. Tildelt: Finans-IT.", via: "Jira · Finans-backlog" },
+          ],
         },
         result: { label: "Tilbagebetaling modtaget", detail: "Vendor Nordic krediterede 47.500 kr. inden for 5 dage. Duplikat-tjek implementeret i betalingsflow." },
       },
@@ -695,7 +763,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Cashflow-gap — negativ saldo forventet uge 12", desc: "Likviditetsunderskud på 85.000 kr. om 14 dage. Drevet af forsinkede indbetalinger og store faste udgifter.", priority: "Kritisk" },
         proposal: {
           summary: "Accelerér indbetalinger og udskyd udgifter",
-          items: ["Send betalingspåmindelser til 3 udestående fakturaer", "Kontakt 2 Stripe-kunder om forfaldne betalinger", "Identificér udgifter der kan udskydes 2 uger"],
+          actions: [
+            { type: "email", label: "Betalingspåmindelse — 3 udestående fakturaer", content: "Hej [kunde] — vi skriver vedr. faktura #[nr] på [beløb] med forfaldsdato [dato]. Vi kan se den stadig er åben. Er der noget vi kan hjælpe med? Vi sætter pris på hurtig afregning. Betalingsinfo er vedhæftet.", via: "Gmail · Personlig mail til 3 kunder" },
+            { type: "email", label: "Forfaldne Stripe-betalinger — 2 kunder", content: "Hej [kunde] — jeres abonnementsbetaling på [beløb] er forfalden. Vi har forsøgt at trække beløbet, men betalingen fejlede. Opdatér venligst betalingsmetoden her: [link]. Kontakt os hvis der er spørgsmål.", via: "Gmail · 2 Stripe-kunder" },
+            { type: "document", label: "Likviditetsplan — Udgifter der kan udskydes", content: "3 leverandørbetalinger kan udskydes 14 dage uden kontraktbrud: Leverandør A (18.000 kr), Leverandør B (24.000 kr), Leverandør C (12.000 kr). Samlet: 54.000 kr. frigjort likviditet.", via: "Google Sheets · Deles med CFO" },
+          ],
         },
         result: { label: "Likviditet sikret, gap lukket", detail: "2 af 3 fakturaer betalt inden deadline. Én leverandørbetaling udskudt. Saldo forblev positiv." },
       },
@@ -715,7 +787,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Flaskehals — godkendelseskø vokser", desc: "23 ventende godkendelser. Enkelt godkenderpunkt (CFO) utilgængelig i 10 dage. 8 tickets er tidskritiske.", priority: "Kritisk" },
         proposal: {
           summary: "Eskaler tidskritiske og foreslå delegering",
-          items: ["Identificér de 8 tidskritiske tickets", "Foreslå midlertidig delegation til COO for beløb under 50.000 kr.", "Send samlet overblik til CFO for remote-godkendelse af resten"],
+          actions: [
+            { type: "email", label: "Godkendelseskø — 23 ventende, 8 tidskritiske", content: "Hej Thomas — 23 tickets venter godkendelse, 8 er tidskritiske. Da du er på rejse næste uge, foreslår vi at COO godkender alt under 50.000 kr. De resterende kan du gennemgå via mobil — overblik vedhæftet med ét klik per godkendelse.", via: "Gmail til CFO" },
+            { type: "slack", label: "DM til COO — Midlertidig delegation", content: "Hej Louise — Thomas er utilgængelig i 10 dage. Du er sat op som midlertidig godkender for alle tickets under 50.000 kr. 8 tidskritiske tickets venter — link til godkendelseskø her.", via: "Slack DM til COO" },
+            { type: "document", label: "Godkendelsesoverblik — 23 tickets", content: "8 tidskritiske (deadline inden fredag). 15 standard. Sorteret efter deadline. Ét klik per godkendelse via mobil-link. Samlet værdi: 890.000 kr.", via: "Google Sheets · Vedhæftet til CFO" },
+          ],
         },
         result: { label: "Kø reduceret fra 23 til 5", detail: "8 kritiske godkendt af COO. CFO godkendte 10 via mobil. Gennemsnitlig ventetid faldt til 1 dag." },
       },
@@ -731,7 +807,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Handoff-fejl — leverance til Acme faldet mellem teams", desc: "Team A markerede deres del som færdig. Team B har aldrig modtaget overlevering. Kunden venter.", priority: "Kritisk" },
         proposal: {
           summary: "Genoptag leverancen og opret handoff-task",
-          items: ["Opret task hos Team B med kontekst fra Team A's arbejde", "Notificér Team B-leder på Slack", "Send statusopdatering til kunden med ny tidsramme"],
+          actions: [
+            { type: "jira", label: "OPS-487: Leverance Acme — Team B handoff", content: "Overlevering fra Team A. Kontekst, filer og specifikationer linket. Deadline: fredag. Prioritet: Kritisk. Tildelt: Team B.", via: "Jira · Ops-backlog" },
+            { type: "slack", label: "#team-b — Handoff: Leverance Acme", content: "Hej @Kasper — Team A har afsluttet deres del af Acme-leverancen, men handoff blev aldrig registreret. Kunden venter. Kontekst og filer samlet i Jira OPS-487. Ny deadline: fredag.", via: "Slack #team-b" },
+            { type: "email", label: "Statusopdatering — Leverance Acme", content: "Hej Acme — tak for jeres tålmodighed. Jeres leverance er overdraget til vores Team B og forventes afsluttet inden fredag. I hører fra os med bekræftelse. Kontakt os direkte hvis I har spørgsmål.", via: "Gmail til kunden" },
+          ],
         },
         result: { label: "Leverance genoptaget, kunde informeret", detail: "Team B påbegyndte inden for 2 timer. Kunde modtog opdatering. Leverance gennemført med 3 dages forsinkelse (i stedet for ubestemt)." },
       },
@@ -747,7 +827,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Procesglidning — kvalitetstjek springes over", desc: "Kvalitetstjek-processen ignoreres i 70% af tilfælde. Korrelerer med stigning i kundeklager.", priority: "Høj" },
         proposal: {
           summary: "Genindør processen med synlighed",
-          items: ["Send ugentlig compliance-rapport til teamleder", "Tilføj obligatorisk tjekliste-felt i Jira-workflow", "Book 15-min genopfrisknings-session med teamet"],
+          actions: [
+            { type: "document", label: "Ugentlig compliance-rapport — Kvalitetstjek", content: "Uge 11: 30% af tickets fulgte kvalitetstjek-processen (standard: 100%). Faldende i 6 uger. 3 kundeklager korrelerer med manglende tjek. Forslag: obligatorisk felt + genopfriskning.", via: "Google Sheets · Deles med teamleder" },
+            { type: "jira", label: "OPS-501: Tilføj obligatorisk kvalitetstjek-felt", content: "Tilføj påkrævet checkbox \"Kvalitetstjek udført\" til workflow-steget før Done. Blokerer for lukning uden afkrydsning. Prioritet: Høj.", via: "Jira · Ops-backlog" },
+            { type: "calendar", label: "Genopfrisknings-session: Kvalitetsprocessen", content: "Tirsdag kl. 14:00, 15 min. Hele teamet. Agenda: gennemgang af processen, nye Jira-krav, Q&A.", via: "Google Calendar · 8 deltagere" },
+          ],
         },
         result: { label: "Compliance steget til 85%", detail: "Obligatorisk felt tilføjet. Teamleder følger op ugentligt. Kundeklager faldet til 0 i marts." },
       },
@@ -768,7 +852,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Stille opsigelse — Sarah M., Senior Developer", desc: "Markant fald i engagement over 4 uger. LinkedIn-profil-opdatering tyder på jobsøgning.", priority: "Høj" },
         proposal: {
           summary: "Proaktiv 1:1 med nærmeste leder",
-          items: ["Notificér teamleder om engagement-trend (anonymiseret signaler)", "Foreslå uformel 1:1 samtale inden for 48 timer", "Forbered talking points om udviklingsmuligheder og trivsel"],
+          actions: [
+            { type: "slack", label: "DM til @Henrik (teamleder)", content: "Hej Henrik — Qorpera har registreret et markant fald i engagement hos én af dine senior-udviklere de seneste 4 uger. En uformel 1:1 snart ville være godt. Talking points er forberedt og sat i din kalender.", via: "Slack DM" },
+            { type: "calendar", label: "1:1 Henrik ↔ Sarah M. — Uformel check-in", content: "Torsdag kl. 15:00, 30 min. Uformel samtale. Talking points: udviklingsmuligheder, trivsel, arbejdsbelastning, karrierevej.", via: "Google Calendar" },
+            { type: "document", label: "Talking points — Engagement-samtale", content: "Anonymiserede signaler: fravær +3, Slack-aktivitet -50%, 3 aflyste møder. Foreslåede emner: Er der noget der frustrerer dig? Ser du udviklingsmuligheder? Hvad kan vi gøre anderledes?", via: "Google Docs · Kun synlig for Henrik" },
+          ],
         },
         result: { label: "Samtale afholdt, medarbejder fastholdt", detail: "Lederen holdt samtale fredag. Sarah var frustreret over manglende udviklingsmuligheder. Ny rolle-plan aftalt. LinkedIn-opdatering var til netværksformål." },
         extraSystems: [{ name: "Slack", color: "#4a154b" }],
@@ -785,7 +873,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Onboarding-huller — Jonas P., 2 uger efter start", desc: "Ny medarbejder har ikke fuldført IT-onboarding. Mangler adgang til team-ressourcer. Ingen har fulgt op.", priority: "Høj" },
         proposal: {
           summary: "Færdiggør onboarding og tildel adgange",
-          items: ["Opret adgang til 3 manglende teamdrev", "Send velkomst-tjekliste til Jonas med vigtige ressourcer", "Notificér IT om ufuldstændig onboarding"],
+          actions: [
+            { type: "email", label: "Velkomst-tjekliste — Jonas P.", content: "Hej Jonas — velkommen! Vi har tildelt adgang til de 3 teamdrev du manglede (Produkt, Design, Releases). Tjekliste: 1) Gennemgå team-wikien. 2) Mød dit buddy-team i #onboarding. 3) Book intro med din leder.", via: "Gmail til Jonas" },
+            { type: "jira", label: "IT-112: Onboarding Jonas P. — Fuldstændiggør", content: "Opret adgang til teamdrev: Produkt, Design, Releases. Verificér Google Workspace-aktivering. Status: Ikke påbegyndt → I gang. Prioritet: Høj.", via: "Jira · IT-backlog" },
+            { type: "slack", label: "#it-helpdesk — Ufuldstændig onboarding", content: "Jonas P. (startet 10/3) mangler stadig adgang til 3 teamdrev og har ikke fuldført IT-onboarding. Jira-task IT-112 oprettet. Venligst prioritér i dag.", via: "Slack #it-helpdesk" },
+          ],
         },
         result: { label: "Onboarding fuldført", detail: "Alle adgange tildelt samme dag. Jonas kan nu tilgå alle team-ressourcer. IT-tjekliste opdateret." },
       },
@@ -801,7 +893,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Fraværsmønster — Kundesupport-teamet", desc: "3,5x højere fravær end normalt. Mønsteret tyder på trivsels- eller arbejdsmiljøproblem.", priority: "Høj" },
         proposal: {
           summary: "Facilitér anonym trivselsmåling",
-          items: ["Send anonym trivselsspørgeskema til teamet", "Book 1:1 med teamleder om observationer", "Forbered handleplan baseret på resultater"],
+          actions: [
+            { type: "email", label: "Anonym trivselsmåling — Kundesupport", content: "Hej team — vi gennemfører en kort, anonym trivselsmåling (5 spørgsmål, 2 minutter). Jeres svar er 100% anonyme. Link: [trivselsmåling]. Deadline: fredag kl. 16.", via: "Gmail til support-teamet" },
+            { type: "calendar", label: "1:1 HR ↔ Teamleder — Fraværsmønster", content: "Onsdag kl. 11:00, 30 min. Agenda: gennemgå fraværsdata, trivselsmåling-resultater (når klar), handleplan.", via: "Google Calendar" },
+            { type: "document", label: "Handleplan-skabelon — Trivselsindsats", content: "Skabelon klar til udfyldning efter trivselsmåling. Sektioner: identificerede problemer, foreslåede tiltag, tidsplan, ansvarlig, opfølgningsdato.", via: "Google Docs · Deles med HR + teamleder" },
+          ],
         },
         result: { label: "Årsag identificeret, handling iværksat", detail: "Trivselsmåling afslørede frustration over vagtplan-ændringer. Vagtplan revideret. Fravær normaliseret inden for 3 uger." },
       },
@@ -821,7 +917,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Licensspild — 4 ubrugte SaaS-værktøjer", desc: "48.800 kr/kvartal på værktøjer uden aktivitet. 2 fornyes automatisk om 8 dage.", priority: "Høj" },
         proposal: {
           summary: "Opsig ubrugte licenser før fornyelse",
-          items: ["Kontakt de 2 teams der oprindeligt anmodede om værktøjerne — bekræft at de ikke bruges", "Opsig de 2 med kommende fornyelse inden deadline", "Sæt review-påmindelse for de 2 øvrige"],
+          actions: [
+            { type: "slack", label: "#design + #data — Licensbekræftelse", content: "Hej team — vi har 4 SaaS-licenser uden logins i 60 dage (samlet 12.400 kr/mdr). 2 fornyes automatisk om 8 dage. Bruger I stadig [Værktøj A] og [Værktøj B]? Svar inden onsdag, ellers opsiges de.", via: "Slack #design + #data" },
+            { type: "email", label: "Opsigelse — [Værktøj A] og [Værktøj B]", content: "Kære [leverandør] — vi ønsker at opsige vores licenser for [Værktøj A] og [Værktøj B] med virkning fra næste fornyelsesdato. Kontonr: [X]. Bekræft venligst modtagelsen.", via: "Gmail til 2 leverandører" },
+            { type: "calendar", label: "Påmindelse: Review af 2 øvrige licenser", content: "Om 30 dage. Gennemgå om [Værktøj C] og [Værktøj D] stadig er inaktive. Hvis ja, opsig inden næste fornyelse.", via: "Google Calendar" },
+          ],
         },
         result: { label: "3 licenser opsagt, 1 beholdt", detail: "3 af 4 opsagt (1 bruges faktisk af én person — licens nedskaleret). Årlig besparelse: 134.000 kr." },
       },
@@ -837,7 +937,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Sikkerhedsadvarsel — brute force mod admin-panel", desc: "Systematisk angrebsforsøg mod admin-login. Ingen adgang opnået, men forsøgene er vedvarende.", priority: "Kritisk" },
         proposal: {
           summary: "Bloker IP og styrk adgangskontrol",
-          items: ["Bloker IP-adressen og tilhørende range i firewall", "Aktivér rate limiting på login-endpoint", "Send sikkerhedsnotifikation til IT-ansvarlig", "Verificér at MFA er aktiv for alle admin-konti"],
+          actions: [
+            { type: "slack", label: "#it-sikkerhed — Brute force-advarsel", content: "KRITISK: 47 fejlslagne login-forsøg mod admin-panelet fra IP 185.xx.xx.xx (Rumænien, 3 abuse-DB flags) kl. 02:00-04:30. Ingen adgang opnået. IP-range blokeret, rate limiting aktiveret. Bekræft MFA for alle admin-konti.", via: "Slack #it-sikkerhed" },
+            { type: "jira", label: "SEC-089: Firewall-regel + Rate limiting", content: "IP-range 185.xx.0.0/16 blokeret i firewall. Rate limiting aktiveret: max 5 fejlslagne login/min per IP. Verificér MFA-status for alle 12 admin-konti. Prioritet: Kritisk.", via: "Jira · Sikkerhed-backlog" },
+            { type: "email", label: "Sikkerhedsrapport — Angrebsforsøg", content: "Hej Peter (IT-ansvarlig) — vi har registreret og blokeret et brute force-angreb mod admin-panelet i nat. Alle foranstaltninger er truffet. Se fuld rapport i Jira SEC-089. Ingen data kompromitteret.", via: "Gmail til IT-ansvarlig" },
+          ],
         },
         result: { label: "IP blokeret, sikkerhed styrket", detail: "IP-range blokeret. Rate limiting aktiveret. Alle admin-konti bekræftet med MFA. Ingen yderligere forsøg." },
       },
@@ -857,7 +961,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Eskalering overset — Ticket #4521, DataFlow Solutions", desc: "Urgent ticket ubesvaret i 26 timer (SLA: 4 timer). Kunden truer med at skifte. Kontoværdi: 240.000 kr/år.", priority: "Kritisk" },
         proposal: {
           summary: "Øjeblikkelig eskalering til senioragent",
-          items: ["Tildel ticket til senior support-agent med højeste prioritet", "Send personlig undskyldningsmail til kunden med forventet løsningstid", "Notificér account manager om churn-risiko"],
+          actions: [
+            { type: "email", label: "Re: Ticket #4521 — DataFlow Solutions", content: "Kære DataFlow — vi beklager den forsinkede respons. Vores senior support-team har overtaget sagen og arbejder på en løsning nu. Forventet opdatering inden 2 timer. Jeres direkte kontakt: lena@firma.dk.", via: "Gmail til kunden" },
+            { type: "slack", label: "DM til @Lena — Eskaleret ticket", content: "Ticket #4521 (DataFlow Solutions, 240.000 kr/år) er 26 timer forsinket (SLA: 4 timer). Kunden truer med at skifte. Overtag venligst med højeste prioritet. Kontekst og historik i Zendesk.", via: "Slack DM til senior agent" },
+            { type: "slack", label: "DM til @Account Manager — Churn-risiko", content: "DataFlow Solutions (240.000 kr/år) har en kritisk support-sag der har overskredet SLA med 22 timer. Kunden nævnte leverandørskifte. Senior agent er på sagen. Overvej proaktiv outreach efter løsning.", via: "Slack DM" },
+          ],
         },
         result: { label: "Ticket løst, kunde fastholdt", detail: "Senior agent svarede inden for 30 minutter. Problem løst. Account manager fulgte op med kompensation. Kunden fornyede." },
         extraSystems: [{ name: "Slack", color: "#4a154b" }],
@@ -874,7 +982,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Gentagende problem — CSV-eksport fejler i Chrome", desc: "Systematisk fejl der rammer flere kunder. Support løser hvert tilfælde individuelt uden at koble dem.", priority: "Høj" },
         proposal: {
           summary: "Eskaler til produkt og notificér berørte kunder",
-          items: ["Opret samlet bug-report med alle 8 cases til produktteamet", "Send proaktiv besked til berørte kunder med workaround", "Tilføj kendt fejl til support-vidensbasen"],
+          actions: [
+            { type: "jira", label: "BUG-2041: CSV-eksport fejler i Chrome v122+", content: "8 kundetickets med samme fejl. Reproducerbar i Chrome v122+ ved CSV-eksport. Workaround: Firefox eller Excel-eksport. Alle 8 cases linket. Prioritet: Høj.", via: "Jira · Produkt-backlog" },
+            { type: "email", label: "Kendt fejl — CSV-eksport", content: "Hej — vi er opmærksomme på en fejl der påvirker CSV-eksport i Chrome v122+. Vores team arbejder på et fix. Workaround: brug Firefox eller \"Eksportér som Excel\". Vi giver besked når fejlen er løst.", via: "Gmail til 8 berørte kunder" },
+            { type: "document", label: "Vidensbase: CSV-eksport fejl (Chrome v122+)", content: "Kendt fejl: CSV-eksport fejler i Chrome v122+. Berørte: alle brugere med Chrome 122+. Workaround: Firefox eller Excel-eksport. Status: Under investigation. Jira: BUG-2041.", via: "Zendesk vidensbase" },
+          ],
         },
         result: { label: "Bug fixet, kunder informeret", detail: "Produktteamet deployede fix inden for 48 timer. Alle 8 kunder notificeret. Ticket-volumen for emnet faldt til 0." },
       },
@@ -894,7 +1006,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Kontraktudløb — CloudServe aftale", desc: "Automatisk fornyelse om 21 dage med 15% prisøgning. Opsigelsesvarsel: 30 dage (frist overskredet). Genforhandling mulig.", priority: "Høj" },
         proposal: {
           summary: "Kontakt leverandør om genforhandling",
-          items: ["Send genforhandlingsanmodning til CloudServe inden for 48 timer", "Forbered forbrugsdata som forhandlingsgrundlag", "Identificér alternative leverandører som backup"],
+          actions: [
+            { type: "email", label: "Genforhandling af aftale — CloudServe", content: "Kære CloudServe — vores aftale udløber om 21 dage. Vi ønsker at drøfte fornyelsesvilkårene. Vores forbrug har været stabilt i 12 måneder, og vi ser gerne en forlængelse på nuværende prisniveau mod længere binding. Kan vi mødes denne uge?", via: "Gmail til CloudServe" },
+            { type: "document", label: "Forhandlingsgrundlag — CloudServe", content: "12 måneders forbrugsdata: stabilt, ingen overskridelser. Nuværende pris: 23.000 kr/mdr. Automatisk fornyelsespris: 26.450 kr/mdr (+15%). Alternative leverandører identificeret: AltCloud (21.000 kr/mdr), NordicHost (24.500 kr/mdr).", via: "Google Sheets · Internt dokument" },
+            { type: "calendar", label: "Forhandlingsmøde — CloudServe", content: "Torsdag kl. 10:00, 45 min. Deltagere: Juridisk + Indkøb. Agenda: genforhandling af vilkår, præsentation af forbrugsdata, drøftelse af bindingsperiode.", via: "Google Calendar · 3 deltagere" },
+          ],
         },
         result: { label: "Genforhandlet, prisforhøjelse reduceret", detail: "CloudServe accepterede 5% forhøjelse i stedet for 15% mod 24-måneders binding. Årlig besparelse: 29.700 kr." },
       },
@@ -910,7 +1026,11 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
         situation: { title: "Compliance-brist — manglende samtykke-logning", desc: "Ny forordning kræver logning ved tredjepartsdatadeling. 3 integrationer overholder ikke kravet.", priority: "Kritisk" },
         proposal: {
           summary: "Implementér logning og notificér DPO",
-          items: ["Identificér de 3 ikke-compliant integration-flows", "Notificér Data Protection Officer med gap-analyse", "Udarbejd tidsplan for implementering af samtykke-logning"],
+          actions: [
+            { type: "email", label: "Compliance gap-analyse — Samtykke-logning", content: "Hej Anna (DPO) — den nye EU-dataforordning (ikraft 1/3) kræver samtykke-logning ved tredjepartsdatadeling. 3 af vores 4 integrationsflows overholder ikke kravet. Gap-analyse og tidsplan vedhæftet. Behøver din godkendelse.", via: "Gmail til DPO" },
+            { type: "document", label: "Gap-analyse: 3 ikke-compliant integrationsflows", content: "Flow 1: CRM → Marketing (mangler logning). Flow 2: Support → Analytics (mangler logning). Flow 3: HR → Payroll (mangler logning). Flow 4: Salg → Fakturering (OK). Implementeringsplan: 2 uger, tildelt backend-team.", via: "Google Docs · Vedhæftet i mail" },
+            { type: "jira", label: "LEGAL-045: Samtykke-logning i 3 integrationsflows", content: "Implementér samtykke-logning i Flow 1, 2 og 3 inden 1/4. Sprint-estimat: 8 story points. Prioritet: Kritisk. Blokerer: compliance-deadline.", via: "Jira · Backend-backlog" },
+          ],
         },
         result: { label: "Compliance genskabt, DPO informeret", detail: "Samtykke-logning implementeret i alle 3 flows inden for 2 uger. DPO bekræftede fuld compliance." },
       },
