@@ -1,527 +1,1030 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FadeIn } from "@/components/motion-primitives";
+import { MarketingPageShell } from "@/components/marketing-page-shell";
 
-/* ── Dynamic imports ── Sales ───────────────────────────────────────── */
-const ForgottenFollowup = dynamic(() => import("@/components/use-cases/forgotten-followup"), { ssr: false });
-const BrokenPromise = dynamic(() => import("@/components/use-cases/broken-promise"), { ssr: false });
-const DealAcceleration = dynamic(() => import("@/components/use-cases/deal-acceleration"), { ssr: false });
-const SalesApproach = dynamic(() => import("@/components/use-cases/sales-approach"), { ssr: false });
-const ProposalContext = dynamic(() => import("@/components/use-cases/proposal-context"), { ssr: false });
-const PhoneSales = dynamic(() => import("@/components/use-cases/phone-sales"), { ssr: false });
-
-/* ── Marketing ──────────────────────────────────────────────────────── */
-const CampaignMisfire = dynamic(() => import("@/components/use-cases/campaign-misfire"), { ssr: false });
-const BrandDrift = dynamic(() => import("@/components/use-cases/brand-drift"), { ssr: false });
-const ContentGap = dynamic(() => import("@/components/use-cases/content-gap"), { ssr: false });
-const AttributionBlind = dynamic(() => import("@/components/use-cases/attribution-blind"), { ssr: false });
-const LaunchMisalignment = dynamic(() => import("@/components/use-cases/launch-misalignment"), { ssr: false });
-
-/* ── Operations / Production ────────────────────────────────────────── */
-const Bottleneck = dynamic(() => import("@/components/use-cases/bottleneck"), { ssr: false });
-const ProductReturns = dynamic(() => import("@/components/use-cases/product-returns"), { ssr: false });
-const MovingCrew = dynamic(() => import("@/components/use-cases/moving-crew"), { ssr: false });
-const ShiftCoverage = dynamic(() => import("@/components/use-cases/shift-coverage"), { ssr: false });
-const ProcessDrift = dynamic(() => import("@/components/use-cases/process-drift"), { ssr: false });
-
-/* ── Supply Chain ───────────────────────────────────────────────────── */
-const VendorOvercharge = dynamic(() => import("@/components/use-cases/vendor-overcharge"), { ssr: false });
-const DeliveryDelay = dynamic(() => import("@/components/use-cases/delivery-delay"), { ssr: false });
-const InventoryBlindspot = dynamic(() => import("@/components/use-cases/inventory-blindspot"), { ssr: false });
-const SupplierRisk = dynamic(() => import("@/components/use-cases/supplier-risk"), { ssr: false });
-const ProcurementDelay = dynamic(() => import("@/components/use-cases/procurement-delay"), { ssr: false });
-const WarehouseChaos = dynamic(() => import("@/components/use-cases/warehouse-chaos"), { ssr: false });
-
-/* ── Finance ────────────────────────────────────────────────────────── */
-const BudgetBlindspot = dynamic(() => import("@/components/use-cases/budget-blindspot"), { ssr: false });
-const InvoiceMismatch = dynamic(() => import("@/components/use-cases/invoice-mismatch"), { ssr: false });
-const ExpenseCreep = dynamic(() => import("@/components/use-cases/expense-creep"), { ssr: false });
-const CashFlowGap = dynamic(() => import("@/components/use-cases/cash-flow-gap"), { ssr: false });
-const AuditSurprise = dynamic(() => import("@/components/use-cases/audit-surprise"), { ssr: false });
-
-/* ── HR ─────────────────────────────────────────────────────────────── */
-const EmployeeLeaving = dynamic(() => import("@/components/use-cases/employee-leaving"), { ssr: false });
-const OnboardingGap = dynamic(() => import("@/components/use-cases/onboarding-gap"), { ssr: false });
-const SkillShortage = dynamic(() => import("@/components/use-cases/skill-shortage"), { ssr: false });
-const CultureDrift = dynamic(() => import("@/components/use-cases/culture-drift"), { ssr: false });
-const BurnoutSignal = dynamic(() => import("@/components/use-cases/burnout-signal"), { ssr: false });
-
-/* ── IT ─────────────────────────────────────────────────────────────── */
-const SystemOutage = dynamic(() => import("@/components/use-cases/system-outage"), { ssr: false });
-const ShadowIt = dynamic(() => import("@/components/use-cases/shadow-it"), { ssr: false });
-const MigrationRisk = dynamic(() => import("@/components/use-cases/migration-risk"), { ssr: false });
-const SecurityGap = dynamic(() => import("@/components/use-cases/security-gap"), { ssr: false });
-const LicenseWaste = dynamic(() => import("@/components/use-cases/license-waste"), { ssr: false });
-
-/* ── Customer Support ───────────────────────────────────────────────── */
-const RecurringComplaint = dynamic(() => import("@/components/use-cases/recurring-complaint"), { ssr: false });
-const SilentChurn = dynamic(() => import("@/components/use-cases/silent-churn"), { ssr: false });
-const EscalationLoop = dynamic(() => import("@/components/use-cases/escalation-loop"), { ssr: false });
-const ResponseDelay = dynamic(() => import("@/components/use-cases/response-delay"), { ssr: false });
-const FeedbackBlackhole = dynamic(() => import("@/components/use-cases/feedback-blackhole"), { ssr: false });
-
-/* ── Legal / Compliance ─────────────────────────────────────────────── */
-const ComplianceGap = dynamic(() => import("@/components/use-cases/compliance-gap"), { ssr: false });
-const ContractRisk = dynamic(() => import("@/components/use-cases/contract-risk"), { ssr: false });
-const RegulatoryChange = dynamic(() => import("@/components/use-cases/regulatory-change"), { ssr: false });
-const IpExposure = dynamic(() => import("@/components/use-cases/ip-exposure"), { ssr: false });
-const PolicyDrift = dynamic(() => import("@/components/use-cases/policy-drift"), { ssr: false });
-
-/* ── Strategy / Management ──────────────────────────────────────────── */
-const QuarterlyReview = dynamic(() => import("@/components/use-cases/quarterly-review"), { ssr: false });
-const InvisiblePivot = dynamic(() => import("@/components/use-cases/invisible-pivot"), { ssr: false });
-const StrategicMisalignment = dynamic(() => import("@/components/use-cases/strategic-misalignment"), { ssr: false });
-const MarketSignal = dynamic(() => import("@/components/use-cases/market-signal"), { ssr: false });
-const DecisionLag = dynamic(() => import("@/components/use-cases/decision-lag"), { ssr: false });
-const KpiTheater = dynamic(() => import("@/components/use-cases/kpi-theater"), { ssr: false });
-
-/* ── General (cross-functional) ─────────────────────────────────────── */
-const UnnecessaryMeeting = dynamic(() => import("@/components/use-cases/unnecessary-meeting"), { ssr: false });
-const KnowledgeSilo = dynamic(() => import("@/components/use-cases/knowledge-silo"), { ssr: false });
-const Handoff = dynamic(() => import("@/components/use-cases/handoff"), { ssr: false });
-const DuplicateInitiative = dynamic(() => import("@/components/use-cases/duplicate-initiative"), { ssr: false });
-const QuietDeadline = dynamic(() => import("@/components/use-cases/quiet-deadline"), { ssr: false });
-const ReportNobodyReads = dynamic(() => import("@/components/use-cases/report-nobody-reads"), { ssr: false });
-const PerfectBrief = dynamic(() => import("@/components/use-cases/perfect-brief"), { ssr: false });
-
-/* ── Data ───────────────────────────────────────────────────────────── */
-
-interface UseCase {
-  id: string;
-  label: string;
-  category: string;
-  color: string;
-  summary: string;
-}
+/* ═══════════════════════════════════════════════════════════════════════
+   Category nav
+   ═══════════════════════════════════════════════════════════════════════ */
 
 const CATEGORIES = [
-  { key: "sales", label: "Sales" },
-  { key: "marketing", label: "Marketing" },
-  { key: "operations", label: "Operations" },
-  { key: "supply-chain", label: "Supply Chain" },
-  { key: "finance", label: "Finance" },
-  { key: "hr", label: "HR" },
-  { key: "it", label: "IT" },
-  { key: "support", label: "Customer Support" },
-  { key: "legal", label: "Legal / Compliance" },
-  { key: "strategy", label: "Strategy" },
+  { id: "alle", label: "Alle" },
+  { id: "salg", label: "Salg" },
+  { id: "marketing", label: "Marketing" },
+  { id: "økonomi", label: "Økonomi" },
+  { id: "drift", label: "Drift" },
+  { id: "hr", label: "HR" },
+  { id: "it", label: "IT" },
+  { id: "support", label: "Support" },
+  { id: "jura", label: "Jura" },
 ] as const;
 
-type DeptKey = (typeof CATEGORIES)[number]["key"];
-type CategoryKey = "all" | DeptKey;
-
-const CATEGORY_CASES: Record<DeptKey, UseCase[]> = {
-  sales: [
-    { id: "sales-approach", label: "Wrong Sales Approach", category: "Sales Strategy", color: "#3b82f6", summary: "The rep is working hard. High activity, low conversion. The problem isn\u2019t effort \u2014 it\u2019s strategy." },
-    { id: "deal-acceleration", label: "Deal Acceleration", category: "Sales Intelligence", color: "#22c55e", summary: "The CRM says this deal is stalled. 21 days without a stage change. But the activity tells a completely different story \u2014 it\u2019s about to close." },
-    { id: "forgotten-followup", label: "The Lead That Went Cold", category: "Sales", color: "#3b82f6", summary: "A prospect asked for a quote. They replied with a question. Nobody answered. The competitor did. \u20ac85K lost to one unanswered email." },
-    { id: "broken-promise", label: "The Broken Promise", category: "Client Relations", color: "#f59e0b", summary: "Your team promised free installation in an email. It never made it into the project plan. The client remembers. Your systems don\u2019t." },
-    { id: "proposal-context", label: "Missed Proposal Context", category: "Work Quality", color: "#22c55e", summary: "Sales is drafting a proposal highlighting a feature Engineering is deprecating. The AI knows \u2014 the author doesn\u2019t." },
-    { id: "phone-sales", label: "Script That Stopped Converting", category: "Telephone Sales", color: "#3b82f6", summary: "200 calls a day. Conversion dropped from 12% to 4%. Everyone follows the script. One rep deviated \u2014 her numbers went up 3.5x." },
-  ],
-  marketing: [
-    { id: "content-gap", label: "The Question Nobody Answered", category: "Content", color: "#8b5cf6", summary: "Prospects keep asking about implementation timelines. Sales answers manually every time. Marketing\u2019s website doesn\u2019t mention it." },
-    { id: "attribution-blind", label: "The Invisible ROI", category: "Analytics", color: "#8b5cf6", summary: "You\u2019re spending \u20ac120K a quarter on marketing. Some of it works. Some of it doesn\u2019t. But because the data lives in four different tools, nobody can tell you which is which." },
-    { id: "campaign-misfire", label: "The Campaign That Backfired", category: "Campaigns", color: "#8b5cf6", summary: "Marketing launches a campaign promising fast delivery. Operations just extended lead times by 2 weeks. \u20ac40K in ad spend driving customers to a promise you can\u2019t keep." },
-    { id: "brand-drift", label: "The Brand Nobody Recognized", category: "Brand", color: "#8b5cf6", summary: "Sales uses last year\u2019s pitch deck. Support sends outdated PDFs. The website says one thing, proposals say another. Same company, four different stories." },
-    { id: "wasted-leads", label: "The Leads That Went Nowhere", category: "Lead Management", color: "#8b5cf6", summary: "Marketing spent \u20ac8K on a campaign that generated 140 leads. Sales contacted 40. The other 100 were never followed up. Marketing thinks the campaign failed. Sales says the leads were bad. The answer is in the CRM \u2014 nobody looked." },
-  ],
-  operations: [
-    { id: "bottleneck", label: "Hidden Bottleneck", category: "Process", color: "#ef4444", summary: "One person is the approval gate on 12 workflows. Everything waits. Nobody knows why things are slow." },
-    { id: "product-returns", label: "Return Rate Nobody Investigated", category: "Quality", color: "#f59e0b", summary: "Returns on the Nordic Floor Lamp tripled this quarter. Each one processed individually. They all trace back to one supplier change." },
-    { id: "moving-crew", label: "Crew Getting Complaints", category: "Field Ops", color: "#ef4444", summary: "Three damage claims in two months. Different customers, different addresses. Same crew. Nobody connected the dots." },
-    { id: "shift-coverage", label: "The Shift Nobody Covered", category: "Workforce", color: "#f59e0b", summary: "Monday mornings and Friday afternoons. Same roles, same gaps. Each one costs 4 hours of scrambling. The pattern has been there for 6 months." },
-    { id: "process-drift", label: "The Process Nobody Follows", category: "Quality", color: "#f59e0b", summary: "The SOP says one thing. The team does another. Quality is fine \u2014 until it isn\u2019t. The workaround became the process." },
-  ],
-  "supply-chain": [
-    { id: "vendor-overcharge", label: "Vendor Overcharge", category: "Procurement", color: "#f59e0b", summary: "Your cleaning contract auto-renewed at last year\u2019s rate. Market prices dropped 20%. You\u2019re overpaying \u20ac18K a year \u2014 and nobody knows." },
-    { id: "delivery-delay", label: "The Late Delivery Chain", category: "Logistics", color: "#06b6d4", summary: "One supplier started shipping 3 days late. It cascades through 4 production steps. Final product ships a week late. Each team blames the next." },
-    { id: "inventory-blindspot", label: "The Stockroom Surprise", category: "Inventory", color: "#06b6d4", summary: "\u20ac80K in dead stock gathering dust. Meanwhile, the bestseller is on backorder. The data is in two systems that don\u2019t talk." },
-    { id: "supplier-risk", label: "The Supplier About to Fail", category: "Supplier Mgmt", color: "#06b6d4", summary: "Payment terms changed. Delivery windows stretched. Quality complaints up 40%. Your key supplier is in trouble \u2014 the signals are in three departments." },
-    { id: "procurement-delay", label: "The Approval That Took 3 Weeks", category: "Procurement", color: "#06b6d4", summary: "Urgent material order needs 4 signatures. Two approvers are traveling. Production line waits. \u20ac12K per day in idle capacity." },
-    { id: "warehouse-chaos", label: "The Warehouse That Slowed Down", category: "Fulfillment", color: "#06b6d4", summary: "Fulfillment times doubled. Everyone blames shipping. Real cause: one packing station is down, routing all orders through a single lane." },
-  ],
-  finance: [
-    { id: "budget-blindspot", label: "Budget Blindspot", category: "Budgeting", color: "#f59e0b", summary: "Q2 budget is locked and approved. But commitments are being made in emails and docs that haven\u2019t hit the books." },
-    { id: "invoice-mismatch", label: "The Invoice Nobody Checked", category: "Accounts Payable", color: "#f59e0b", summary: "Vendor invoices \u20ac4,200/month. Contract says \u20ac3,800. The difference is small enough to slip past \u2014 but adds up to \u20ac4,800/year." },
-    { id: "expense-creep", label: "The Subscriptions That Grew", category: "Cost Mgmt", color: "#f59e0b", summary: "14 SaaS tools across departments. 3 are duplicates. 2 have unused seats. Total waste: \u20ac2,400/month \u2014 each one approved by a different person." },
-    { id: "cash-flow-gap", label: "The Cash Flow Cliff", category: "Cash Flow", color: "#ef4444", summary: "Three major client payments due next month. Two are showing signs of delay. Payroll is in 12 days. The forecast doesn\u2019t reflect reality." },
-    { id: "audit-surprise", label: "The Audit Finding", category: "Compliance", color: "#ef4444", summary: "Annual audit reveals 340 expense reports missing receipts. Same 5 employees. Same category. Same issue every quarter." },
-  ],
-  hr: [
-    { id: "employee-leaving", label: "Employee About to Leave", category: "Retention", color: "#ef4444", summary: "Performance reviews say everything\u2019s fine. But email replies got shorter, ideas stopped, and optional meetings are being declined." },
-    { id: "onboarding-gap", label: "The 90-Day Dropout", category: "Onboarding", color: "#ef4444", summary: "New hires keep leaving at the 3-month mark. Exit interviews say \u2018not what I expected.\u2019 The gap is between what was promised and what was delivered." },
-    { id: "skill-shortage", label: "The Knowledge That\u2019s About to Leave", category: "Succession", color: "#ef4444", summary: "Senior engineer retires in 6 months. She\u2019s the only one who knows the billing system. No training plan. No documentation. No succession." },
-    { id: "culture-drift", label: "The Team That Went Quiet", category: "Engagement", color: "#ef4444", summary: "Team of 8 used to generate 20+ ideas per quarter. Last quarter: 2. Meeting participation down. Engagement survey says \u2018fine.\u2019" },
-    { id: "burnout-signal", label: "The Burnout Before the Breakdown", category: "Wellbeing", color: "#ef4444", summary: "Top performer. Works late, responds instantly, never says no. Login hours up 40%. Vacation days: zero. Medical leave: 4 weeks away." },
-  ],
-  it: [
-    { id: "system-outage", label: "The Outage That Keeps Happening", category: "Infrastructure", color: "#6366f1", summary: "Third time this quarter the order system crashed at 9 AM. Each time, a different team investigates. Nobody connected it to the backup job at 8:55." },
-    { id: "shadow-it", label: "The Tool Nobody Approved", category: "Security", color: "#6366f1", summary: "Sales team signed up for a file-sharing service. Customer data is in an unencrypted third-party system. Security doesn\u2019t know. 400 files uploaded." },
-    { id: "migration-risk", label: "The Migration That Broke Everything", category: "Systems", color: "#6366f1", summary: "ERP migration planned for Q3. 12 integrations depend on the old system. Three are undocumented. The migration team found out when they went live." },
-    { id: "security-gap", label: "The Access Nobody Revoked", category: "Access Mgmt", color: "#6366f1", summary: "23 former employees still have active credentials. Average time to revoke: 11 days after departure. The risk compounds daily." },
-    { id: "license-waste", label: "The Licenses Nobody Uses", category: "Asset Mgmt", color: "#6366f1", summary: "200 software licenses at \u20ac45/seat/month. 68 haven\u2019t been used in 90 days. That\u2019s \u20ac36K/year in unused seats." },
-  ],
-  support: [
-    { id: "recurring-complaint", label: "The Pattern Nobody Connected", category: "Root Cause", color: "#ef4444", summary: "Three customers complained about late Friday deliveries. Three different reps handled them. Nobody realized it\u2019s the same root cause." },
-    { id: "silent-churn", label: "Silent Churn", category: "Customer Success", color: "#ef4444", summary: "A customer walking away \u2014 detected by reading the signals humans miss across email, meetings, support, and billing." },
-    { id: "escalation-loop", label: "The Ticket That Won\u2019t Die", category: "Escalation", color: "#ef4444", summary: "Same customer. Same issue. 4 tickets over 6 months. Each time escalated. Each time \u2018resolved.\u2019 Root cause never addressed." },
-    { id: "response-delay", label: "The SLA Nobody Hit", category: "Service Levels", color: "#ef4444", summary: "Average response time: 4 hours. SLA target: 2 hours. 40% of tickets breach. The bottleneck isn\u2019t staffing \u2014 it\u2019s routing." },
-    { id: "feedback-blackhole", label: "The Feedback Nobody Read", category: "Voice of Customer", color: "#ef4444", summary: "2,000 survey responses per quarter. NPS declining. Three recurring complaints. Product team hasn\u2019t seen them." },
-  ],
-  legal: [
-    { id: "compliance-gap", label: "The Compliance Gap", category: "Regulatory", color: "#ef4444", summary: "The legal team knows about the new regulation. They updated some contracts. They missed four. 22 days to enforcement." },
-    { id: "contract-risk", label: "The Clause That Bit Back", category: "Contracts", color: "#ef4444", summary: "Standard contract has a 60-day termination clause. Sales promised 30 days. 14 contracts signed with the wrong terms." },
-    { id: "regulatory-change", label: "The Regulation Nobody Coordinated", category: "Compliance", color: "#ef4444", summary: "New data privacy regulation in 90 days. Legal drafted the update. Operations hasn\u2019t changed the process. Marketing still collects data the old way." },
-    { id: "ip-exposure", label: "The IP That Walked Out", category: "IP Protection", color: "#ef4444", summary: "Departing employee downloads 4,000 files in their last week. Product roadmaps, pricing, client lists. IT sees the spike. Nobody else knows." },
-    { id: "policy-drift", label: "The Policy Nobody Updated", category: "Policy", color: "#ef4444", summary: "Handbook says 3 remote days. Team leads allow 4. One department is fully remote. When HR enforces the written policy, 12 people file complaints." },
-  ],
-  strategy: [
-    { id: "invisible-pivot", label: "The Invisible Pivot", category: "Alignment", color: "#f59e0b", summary: "Marketing is overhauling the company\u2019s positioning. Sales is still pitching last quarter\u2019s value props. The CRM knows nothing." },
-    { id: "strategic-misalignment", label: "The Teams Going Opposite Ways", category: "Strategy", color: "#a855f7", summary: "Sales targets enterprise. Marketing targets SMB. Product builds for mid-market. Three strategies, one company." },
-    { id: "market-signal", label: "The Shift Nobody Saw", category: "Market Intel", color: "#a855f7", summary: "Competitor dropped prices 30%. Three customers asked about it. Sales mentioned it in Slack. Leadership found out 8 weeks late." },
-    { id: "decision-lag", label: "The Decision That Took 6 Weeks", category: "Decision Making", color: "#a855f7", summary: "Expansion into new region needs data from 5 reports and 3 spreadsheets. Nobody has the full picture. The meeting keeps getting rescheduled." },
-    { id: "kpi-theater", label: "The Dashboard That Lied", category: "Performance", color: "#a855f7", summary: "Green across the board. Every KPI on target. But the leading indicators tell a different story \u2014 the lag metrics just haven\u2019t caught up yet." },
-    { id: "quarterly-review", label: "Quarterly Review", category: "Leadership", color: "#a855f7", summary: "Usually takes a week to assemble. The AI already has all the data. From 5 days of gathering to 30 seconds of reviewing." },
-  ],
-};
-
-const GENERAL_CASES: UseCase[] = [
-  { id: "unnecessary-meeting", label: "Unnecessary Meeting", category: "Collaboration", color: "#f59e0b", summary: "6 people, 1 hour \u2014 for a decision that was already made in a Slack thread nobody remembered to share." },
-  { id: "knowledge-silo", label: "Knowledge Silo", category: "Knowledge", color: "#6366f1", summary: "One person holds all the context on a critical system. The bus factor is 1 \u2014 and the bus is about to leave." },
-  { id: "duplicate-initiative", label: "Duplicate Initiative", category: "Cross-Team", color: "#6366f1", summary: "Two teams building the same thing. Neither knows the other exists. Tens of thousands about to be wasted." },
-  { id: "quiet-deadline", label: "Quiet Deadline Miss", category: "Project Mgmt", color: "#f59e0b", summary: "The status board says on track. The activity says otherwise. Zero blocked tickets, zero active contributors." },
-  { id: "report-nobody-reads", label: "Report Nobody Reads", category: "Workflow", color: "#ef4444", summary: "4 hours every Friday. Beautifully formatted report. Opened by one person: the author." },
-  { id: "handoff", label: "Project Handoff", category: "Transitions", color: "#3b82f6", summary: "Projects change hands. Context is lost. The AI has every document, decision, and conversation \u2014 the handoff brief writes itself." },
-  { id: "perfect-brief", label: "The Perfect Brief", category: "Meetings", color: "#22c55e", summary: "Before every important meeting, the AI prepares a brief with everything you need to know \u2014 in 30 seconds." },
-];
-
-/* ── Component map ──────────────────────────────────────────────────── */
-
-const COMPONENTS: Record<string, React.ComponentType> = {
-  "forgotten-followup": ForgottenFollowup,
-  "broken-promise": BrokenPromise,
-  "deal-acceleration": DealAcceleration,
-  "sales-approach": SalesApproach,
-  "proposal-context": ProposalContext,
-  "phone-sales": PhoneSales,
-  "campaign-misfire": CampaignMisfire,
-  "brand-drift": BrandDrift,
-  "content-gap": ContentGap,
-  "attribution-blind": AttributionBlind,
-  "launch-misalignment": LaunchMisalignment,
-  "bottleneck": Bottleneck,
-  "product-returns": ProductReturns,
-  "moving-crew": MovingCrew,
-  "shift-coverage": ShiftCoverage,
-  "process-drift": ProcessDrift,
-  "vendor-overcharge": VendorOvercharge,
-  "delivery-delay": DeliveryDelay,
-  "inventory-blindspot": InventoryBlindspot,
-  "supplier-risk": SupplierRisk,
-  "procurement-delay": ProcurementDelay,
-  "warehouse-chaos": WarehouseChaos,
-  "budget-blindspot": BudgetBlindspot,
-  "invoice-mismatch": InvoiceMismatch,
-  "expense-creep": ExpenseCreep,
-  "cash-flow-gap": CashFlowGap,
-  "audit-surprise": AuditSurprise,
-  "employee-leaving": EmployeeLeaving,
-  "onboarding-gap": OnboardingGap,
-  "skill-shortage": SkillShortage,
-  "culture-drift": CultureDrift,
-  "burnout-signal": BurnoutSignal,
-  "system-outage": SystemOutage,
-  "shadow-it": ShadowIt,
-  "migration-risk": MigrationRisk,
-  "security-gap": SecurityGap,
-  "license-waste": LicenseWaste,
-  "recurring-complaint": RecurringComplaint,
-  "silent-churn": SilentChurn,
-  "escalation-loop": EscalationLoop,
-  "response-delay": ResponseDelay,
-  "feedback-blackhole": FeedbackBlackhole,
-  "compliance-gap": ComplianceGap,
-  "contract-risk": ContractRisk,
-  "regulatory-change": RegulatoryChange,
-  "ip-exposure": IpExposure,
-  "policy-drift": PolicyDrift,
-  "quarterly-review": QuarterlyReview,
-  "invisible-pivot": InvisiblePivot,
-  "strategic-misalignment": StrategicMisalignment,
-  "market-signal": MarketSignal,
-  "decision-lag": DecisionLag,
-  "kpi-theater": KpiTheater,
-  "unnecessary-meeting": UnnecessaryMeeting,
-  "knowledge-silo": KnowledgeSilo,
-  "handoff": Handoff,
-  "duplicate-initiative": DuplicateInitiative,
-  "quiet-deadline": QuietDeadline,
-  "report-nobody-reads": ReportNobodyReads,
-  "perfect-brief": PerfectBrief,
-};
-
-/* ── Component ──────────────────────────────────────────────────────── */
-
-const ALL_SPECIFIC_CASES = CATEGORIES.flatMap((cat) => CATEGORY_CASES[cat.key as DeptKey]);
-
-export function UseCasesClient() {
-  const [activeCategory, setActiveCategory] = useState<CategoryKey>("all");
-  const [active, setActive] = useState<string>("forgotten-followup");
-
-  const categoryCases =
-    activeCategory === "all"
-      ? ALL_SPECIFIC_CASES
-      : CATEGORY_CASES[activeCategory as DeptKey];
-  const allVisible = [...categoryCases, ...GENERAL_CASES];
-  const activeCase = allVisible.find((u) => u.id === active);
-  const ActiveComponent = COMPONENTS[active];
-
+function CategoryNav({
+  active,
+  onSelect,
+}: {
+  active: string;
+  onSelect: (id: string) => void;
+}) {
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "#0a0a1a" }}>
-      <style>{`.uc-scroll::-webkit-scrollbar{width:4px}.uc-scroll::-webkit-scrollbar-track{background:transparent}.uc-scroll::-webkit-scrollbar-thumb{background:#2a2a4a;border-radius:4px}.uc-scroll::-webkit-scrollbar-thumb:hover{background:#3a3a5a}.uc-scroll{scrollbar-width:thin;scrollbar-color:#2a2a4a transparent}`}</style>
-
-      {/* Left panel */}
-      <div
-        style={{
-          width: 300,
-          flexShrink: 0,
-          height: "85vh",
-          background: "#08080f",
-          borderRight: "1px solid rgba(255,255,255,0.12)",
-          display: "flex",
-          flexDirection: "column",
-          overflow: "hidden",
-        }}
-      >
-        {/* Header — pinned */}
-        <div style={{ padding: "20px 20px 0", flexShrink: 0 }}>
-          <div
-            style={{
-              fontSize: 13,
-              fontWeight: 600,
-              letterSpacing: 2,
-              textTransform: "uppercase",
-              color: "#e2e8f0",
-              fontFamily: "'JetBrains Mono', monospace",
-              marginBottom: 6,
-            }}
+    <div className="-mx-4 mb-12 overflow-x-auto px-4 sm:-mx-6 sm:px-6">
+      <div className="flex gap-2 pb-1">
+        {CATEGORIES.map((cat) => (
+          <button
+            key={cat.id}
+            onClick={() => onSelect(cat.id)}
+            className={`shrink-0 cursor-pointer rounded-full px-4 py-2 font-sans text-sm font-medium transition ${
+              cat.id === active
+                ? "bg-[var(--ink)] text-white"
+                : "border border-[var(--border)] bg-white text-[var(--ink-soft)] hover:border-[var(--ink-muted)] hover:text-[var(--ink)]"
+            }`}
           >
-            Use Cases
-          </div>
-          <div
-            style={{
-              fontSize: 13,
-              color: "#e2e8f0",
-              lineHeight: 1.5,
-              marginBottom: 12,
-            }}
-          >
-            Select a department to explore scenarios.
-          </div>
-
-          {/* Category dropdown */}
-          <select
-            value={activeCategory}
-            onChange={(e) => {
-              const key = e.target.value as CategoryKey;
-              setActiveCategory(key);
-              if (key === "all") {
-                setActive(ALL_SPECIFIC_CASES[0].id);
-              } else {
-                setActive(CATEGORY_CASES[key as DeptKey][0].id);
-              }
-            }}
-            style={{
-              width: "100%",
-              padding: "6px 10px",
-              borderRadius: 8,
-              border: "1px solid #1e1e3a",
-              background: "#0f0f1a",
-              color: "#e2e8f0",
-              fontSize: 15,
-              fontWeight: 500,
-              fontFamily: "'DM Sans', sans-serif",
-              cursor: "pointer",
-              outline: "none",
-              marginBottom: 12,
-              appearance: "none",
-              WebkitAppearance: "none",
-              backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")",
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "right 10px center",
-              paddingRight: 28,
-            }}
-          >
-            <option value="all" style={{ background: "#0f0f1a" }}>All Departments</option>
-            {CATEGORIES.map((cat) => (
-              <option key={cat.key} value={cat.key} style={{ background: "#0f0f1a" }}>
-                {cat.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Scrollable list */}
-        <div
-          className="uc-scroll"
-          style={{
-            flex: 1,
-            overflowY: "auto",
-            display: "flex",
-            flexDirection: "column",
-            gap: 2,
-            borderTop: "1px solid rgba(255,255,255,0.06)",
-          }}
-        >
-          {/* Category-specific cases */}
-          {categoryCases.map((uc) => {
-            const isActive = active === uc.id;
-            return (
-              <button
-                key={uc.id}
-                onClick={() => setActive(uc.id)}
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 2,
-                  padding: "7px 20px",
-                  flexShrink: 0,
-                  background: isActive ? "#2563eb10" : "transparent",
-                  border: "none",
-                  borderLeftStyle: "solid",
-                  borderLeftWidth: 3,
-                  borderLeftColor: isActive ? "#2563eb" : "transparent",
-                  cursor: "pointer",
-                  textAlign: "left",
-                  transition: "all 0.15s ease",
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: 10,
-                    fontFamily: "'JetBrains Mono', monospace",
-                    textTransform: "uppercase",
-                    letterSpacing: 1.5,
-                    color: isActive ? "#2563eb" : "#64748b",
-                  }}
-                >
-                  {uc.category}
-                </span>
-                <span
-                  style={{
-                    fontSize: 14,
-                    fontWeight: isActive ? 600 : 400,
-                    color: isActive ? "#ffffff" : "#e2e8f0",
-                    fontFamily: "'DM Sans', sans-serif",
-                  }}
-                >
-                  {uc.label}
-                </span>
-              </button>
-            );
-          })}
-
-          {/* General Usages divider */}
-          <div
-            style={{
-              padding: "14px 20px 6px",
-              flexShrink: 0,
-              borderTop: "1px solid rgba(255,255,255,0.06)",
-              marginTop: 4,
-            }}
-          >
-            <span
-              style={{
-                fontSize: 10,
-                fontWeight: 600,
-                letterSpacing: 2,
-                textTransform: "uppercase",
-                color: "#475569",
-                fontFamily: "'JetBrains Mono', monospace",
-              }}
-            >
-              General Usages
-            </span>
-          </div>
-
-          {/* General cases */}
-          {GENERAL_CASES.map((uc) => {
-            const isActive = active === uc.id;
-            return (
-              <button
-                key={uc.id}
-                onClick={() => setActive(uc.id)}
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 2,
-                  padding: "7px 20px",
-                  flexShrink: 0,
-                  background: isActive ? "#2563eb10" : "transparent",
-                  border: "none",
-                  borderLeftStyle: "solid",
-                  borderLeftWidth: 3,
-                  borderLeftColor: isActive ? "#2563eb" : "transparent",
-                  cursor: "pointer",
-                  textAlign: "left",
-                  transition: "all 0.15s ease",
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: 10,
-                    fontFamily: "'JetBrains Mono', monospace",
-                    textTransform: "uppercase",
-                    letterSpacing: 1.5,
-                    color: isActive ? "#2563eb" : "#4a5568",
-                  }}
-                >
-                  {uc.category}
-                </span>
-                <span
-                  style={{
-                    fontSize: 14,
-                    fontWeight: isActive ? 600 : 400,
-                    color: isActive ? "#ffffff" : "#94a3b8",
-                    fontFamily: "'DM Sans', sans-serif",
-                  }}
-                >
-                  {uc.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Summary — pinned at bottom */}
-        <div
-          style={{
-            flexShrink: 0,
-            padding: "12px 24px 16px",
-            borderTop: "1px solid rgba(255,255,255,0.12)",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 13,
-              color: "#f1f5f9",
-              lineHeight: 1.65,
-            }}
-          >
-            {activeCase?.summary}
-          </div>
-        </div>
-      </div>
-
-      {/* Animation area */}
-      <div style={{ flex: 1, position: "relative" }}>
-        <div key={active}>
-          <ActiveComponent />
-        </div>
+            {cat.label}
+          </button>
+        ))}
       </div>
     </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Visual primitives
+   ═══════════════════════════════════════════════════════════════════════ */
+
+function SystemBadge({ name, color }: { name: string; color: string }) {
+  return (
+    <span
+      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-sans text-[11px] font-semibold tracking-wide"
+      style={{ background: `${color}12`, color }}
+    >
+      <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: color }} />
+      {name}
+    </span>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Animated walkthrough — compact auto-advancing panel
+   ═══════════════════════════════════════════════════════════════════════ */
+
+interface WalkthroughStep {
+  title: string;
+  systems: { name: string; color: string }[];
+  content: React.ReactNode;
+}
+
+const STEP_DURATION = 10500;
+
+function AnimatedWalkthrough({
+  id,
+  heading,
+  subtitle,
+  steps,
+}: {
+  id: string;
+  heading: string;
+  subtitle: string;
+  steps: WalkthroughStep[];
+}) {
+  const [active, setActive] = useState(0);
+  const [epoch, setEpoch] = useState(0);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setActive((prev) => (prev + 1) % steps.length);
+    }, STEP_DURATION);
+    return () => clearTimeout(timer);
+  }, [active, epoch, steps.length]);
+
+  const goTo = useCallback((i: number) => {
+    setActive(i);
+    setEpoch((e) => e + 1);
+  }, []);
+
+  return (
+    <FadeIn>
+      <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white">
+        {/* Header */}
+        <div className="border-b border-[var(--border)] px-5 py-4 sm:px-6">
+          <h3 className="font-sans text-lg font-bold tracking-[-0.3px] text-[var(--ink)]">
+            {heading}
+          </h3>
+          <p className="mt-1 text-sm text-[var(--ink-muted)]">{subtitle}</p>
+        </div>
+
+        {/* Step tabs */}
+        <div className="flex overflow-x-auto border-b border-[var(--border)] px-3 sm:px-4">
+          {steps.map((step, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              className={`group relative shrink-0 cursor-pointer px-3 py-3 font-sans text-[13px] font-medium transition ${
+                i === active
+                  ? "text-[var(--accent)]"
+                  : "text-[var(--ink-muted)] hover:text-[var(--ink-soft)]"
+              }`}
+            >
+              <span className="flex items-center gap-1.5">
+                <span
+                  className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold transition ${
+                    i === active
+                      ? "bg-[var(--accent)] text-white"
+                      : "bg-[var(--surface)] text-[var(--ink-muted)] group-hover:text-[var(--ink-soft)]"
+                  }`}
+                >
+                  {i + 1}
+                </span>
+                <span className="hidden sm:inline">{step.title}</span>
+              </span>
+              {i === active && (
+                <motion.div
+                  layoutId={`tab-${id}`}
+                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--accent)]"
+                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                />
+              )}
+            </button>
+          ))}
+        </div>
+
+        {/* Content — fixed height so all panels are the same size */}
+        <div className="relative min-h-[280px] px-5 py-5 sm:px-6">
+          <div className="mb-4 flex flex-wrap gap-1.5">
+            {steps[active].systems.map((s) => (
+              <SystemBadge key={s.name} name={s.name} color={s.color} />
+            ))}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.25 }}
+            >
+              {steps[active].content}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </FadeIn>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Data-driven step builder — Signal → Situation → Handling → Resultat
+   ═══════════════════════════════════════════════════════════════════════ */
+
+interface ScenarioData {
+  signals: { sys: string; color: string; text: string }[];
+  situation: { title: string; desc: string; priority?: string };
+  proposal: { summary: string; items: string[] };
+  result: { label: string; detail: string };
+  extraSystems?: { name: string; color: string }[];
+}
+
+function makeSteps(d: ScenarioData): WalkthroughStep[] {
+  const priorityColor =
+    d.situation.priority === "Kritisk"
+      ? "#ef4444"
+      : d.situation.priority === "Høj"
+        ? "#f59e0b"
+        : "#3b82f6";
+
+  return [
+    {
+      title: "Signal",
+      systems: d.signals.map((s) => ({ name: s.sys, color: s.color })),
+      content: (
+        <div className="space-y-2.5">
+          {d.signals.map((r) => (
+            <div
+              key={r.sys + r.text}
+              className="flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
+            >
+              <span
+                className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full"
+                style={{ background: r.color }}
+              />
+              <p className="font-sans text-[13px] leading-relaxed text-[var(--ink-soft)]">
+                <span className="font-semibold text-[var(--ink)]">{r.sys}:</span> {r.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+    {
+      title: "Situation",
+      systems: [{ name: "Qorpera", color: "#2563eb" }],
+      content: (
+        <div
+          className="rounded-xl border p-5"
+          style={{
+            borderColor: `${priorityColor}33`,
+            background: `${priorityColor}08`,
+          }}
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <span
+                className="font-sans text-[11px] font-semibold uppercase tracking-widest"
+                style={{ color: priorityColor }}
+              >
+                Ny situation
+              </span>
+              <h4 className="mt-1 font-sans text-base font-bold text-[var(--ink)]">
+                {d.situation.title}
+              </h4>
+            </div>
+            {d.situation.priority && (
+              <span
+                className="shrink-0 rounded-full px-3 py-1 font-sans text-[11px] font-semibold"
+                style={{ background: `${priorityColor}15`, color: priorityColor }}
+              >
+                {d.situation.priority}
+              </span>
+            )}
+          </div>
+          <p className="mt-3 font-sans text-[13px] leading-relaxed text-[var(--ink-muted)]">
+            {d.situation.desc}
+          </p>
+        </div>
+      ),
+    },
+    {
+      title: "Handling",
+      systems: [
+        { name: "Qorpera AI", color: "#a855f7" },
+        ...(d.extraSystems ?? []),
+      ],
+      content: (
+        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+          <span className="rounded-full bg-[#a855f7]/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#a855f7]">
+            Forslag
+          </span>
+          <p className="mt-2 font-sans text-sm font-semibold text-[var(--ink)]">
+            {d.proposal.summary}
+          </p>
+          <div className="mt-3 space-y-2">
+            {d.proposal.items.map((item, i) => (
+              <div key={i} className="flex items-start gap-2">
+                <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/10 font-sans text-[9px] font-bold text-[var(--accent)]">
+                  {i + 1}
+                </span>
+                <p className="font-sans text-[13px] text-[var(--ink-soft)]">{item}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ),
+    },
+    {
+      title: "Resultat",
+      systems: [{ name: "Qorpera", color: "#2563eb" }],
+      content: (
+        <div className="space-y-2.5">
+          <div className="flex items-center gap-3 rounded-lg border border-[#22c55e]/20 bg-[#22c55e]/[0.04] px-4 py-3">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#22c55e]/15 font-sans text-xs text-[#22c55e]">
+              ✓
+            </span>
+            <p className="font-sans text-[13px] font-semibold text-[#22c55e]">{d.result.label}</p>
+          </div>
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+            <p className="font-sans text-[13px] leading-relaxed text-[var(--ink-soft)]">
+              {d.result.detail}
+            </p>
+          </div>
+        </div>
+      ),
+    },
+  ];
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Featured examples — detailed 6-step walkthroughs
+   ═══════════════════════════════════════════════════════════════════════ */
+
+const INVOICE_STEPS: WalkthroughStep[] = [
+  {
+    title: "Signaler",
+    systems: [
+      { name: "Stripe", color: "#635bff" },
+      { name: "Gmail", color: "#ea4335" },
+      { name: "HubSpot", color: "#ff7a59" },
+    ],
+    content: (
+      <div className="space-y-2.5">
+        {[
+          { sys: "Stripe", color: "#635bff", text: "Faktura #4071 — 14 dage forsinket. Beløb: 28.500 kr." },
+          { sys: "Gmail", color: "#ea4335", text: "2 rykkermails sendt (dag 3 og dag 10). Ingen svar modtaget." },
+          { sys: "HubSpot", color: "#ff7a59", text: "Kontakt: Acme ApS. Fornyelse om 60 dage. Deal-værdi: 342.000 kr/år." },
+        ].map((r) => (
+          <div key={r.sys} className="flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+            <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: r.color }} />
+            <p className="font-sans text-[13px] leading-relaxed text-[var(--ink-soft)]">
+              <span className="font-semibold text-[var(--ink)]">{r.sys}:</span> {r.text}
+            </p>
+          </div>
+        ))}
+      </div>
+    ),
+  },
+  {
+    title: "Situation",
+    systems: [{ name: "Qorpera", color: "#2563eb" }],
+    content: (
+      <div className="rounded-xl border border-[#f59e0b]/20 bg-[#f59e0b]/[0.04] p-5">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-widest text-[#f59e0b]">Ny situation</span>
+            <h4 className="mt-1 font-sans text-base font-bold text-[var(--ink)]">Faktura #4071 — forfalden med frafaldrisiko</h4>
+          </div>
+          <span className="shrink-0 rounded-full bg-[#f59e0b]/10 px-3 py-1 font-sans text-[11px] font-semibold text-[#f59e0b]">Høj prioritet</span>
+        </div>
+        <p className="mt-3 font-sans text-[13px] leading-relaxed text-[var(--ink-muted)]">Tildelt: Økonomi · Relateret kontakt: Acme ApS · 3 signaler fra 3 systemer</p>
+      </div>
+    ),
+  },
+  {
+    title: "Ræsonnement",
+    systems: [{ name: "Qorpera AI", color: "#a855f7" }],
+    content: (
+      <div className="space-y-2.5">
+        {[
+          { q: "Betalingshistorik?", a: "Betalt til tiden 11 af 12 gange. Én forsinkelse (5 dage) sidste år." },
+          { q: "Kontoværdi?", a: "342.000 kr/år. Top 15% af kundebasen." },
+          { q: "Virksomhedspolitik?", a: "Playbook: personlig opfølgning før inkasso ved kunder > 200k/år." },
+        ].map((item) => (
+          <div key={item.q} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5">
+            <p className="font-sans text-[12px] font-semibold text-[#a855f7]">{item.q}</p>
+            <p className="mt-0.5 font-sans text-[13px] text-[var(--ink-soft)]">{item.a}</p>
+          </div>
+        ))}
+        <div className="rounded-lg border border-[#a855f7]/20 bg-[#a855f7]/[0.04] px-4 py-2.5">
+          <p className="font-sans text-[12px] font-semibold text-[#a855f7]">Konklusion</p>
+          <p className="mt-0.5 font-sans text-[13px] text-[var(--ink-soft)]">
+            &ldquo;Send personlig opfølgning fra account manager. Kunden har stærk historik — sandsynligvis en forglemmelse.&rdquo;
+          </p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Forslag",
+    systems: [{ name: "Qorpera", color: "#2563eb" }],
+    content: (
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <div className="flex items-center gap-2">
+          <span className="rounded-full bg-[#a855f7]/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#a855f7]">Forslag</span>
+          <span className="font-sans text-[13px] text-[var(--ink-muted)]">Afventer godkendelse</span>
+        </div>
+        <p className="mt-3 font-sans text-sm font-semibold text-[var(--ink)]">Send personlig opfølgning til Acme ApS</p>
+        <div className="mt-3 rounded-lg border border-[var(--border)] bg-white p-3">
+          <p className="font-sans text-[13px] italic leading-relaxed text-[var(--ink-soft)]">
+            &ldquo;Hej Martin — jeg kan se, at faktura #4071 stadig er åben. Vil lige tjekke om der er noget, vi kan hjælpe med fra vores side?&rdquo;
+          </p>
+        </div>
+        <div className="mt-4 flex gap-2">
+          <span className="rounded-lg bg-[#22c55e]/10 px-4 py-1.5 font-sans text-[13px] font-semibold text-[#22c55e]">Godkend</span>
+          <span className="rounded-lg border border-[var(--border)] bg-white px-4 py-1.5 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">Tilpas</span>
+          <span className="rounded-lg border border-[var(--border)] bg-white px-4 py-1.5 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">Afvis</span>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Udført",
+    systems: [{ name: "Gmail", color: "#ea4335" }, { name: "Qorpera", color: "#2563eb" }],
+    content: (
+      <div className="space-y-2.5">
+        <div className="flex items-center gap-3 rounded-lg border border-[#22c55e]/20 bg-[#22c55e]/[0.04] px-4 py-3">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#22c55e]/15 font-sans text-xs text-[#22c55e]">✓</span>
+          <div>
+            <p className="font-sans text-[13px] font-semibold text-[#22c55e]">E-mail sendt</p>
+            <p className="font-sans text-[11px] text-[var(--ink-muted)]">Via Sofie Hansens Gmail · 14:32 · Sporbar i audit-log</p>
+          </div>
+        </div>
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+          <p className="mb-2 font-sans text-[11px] font-semibold uppercase tracking-widest text-[var(--ink-muted)]">Audit-log</p>
+          <div className="space-y-1 font-mono text-[11px] text-[var(--ink-muted)]">
+            <p>14:32:01 — Handling godkendt af Sofie Hansen</p>
+            <p>14:32:03 — E-mail sendt til martin@acme.dk</p>
+            <p>14:32:03 — Situation #4071 → afventer svar</p>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Læring",
+    systems: [{ name: "Qorpera AI", color: "#a855f7" }],
+    content: (
+      <div className="space-y-4">
+        <div>
+          <p className="font-sans text-[11px] font-semibold uppercase tracking-widest text-[var(--ink-muted)]">
+            Tillidsudvikling — &quot;Forfalden faktura med frafaldrisiko&quot;
+          </p>
+          <div className="mt-3 flex items-center gap-3">
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--border)]">
+              <div className="h-full rounded-full bg-gradient-to-r from-[#a855f7] to-[#6366f1]" style={{ width: "35%" }} />
+            </div>
+            <span className="font-sans text-[12px] font-semibold text-[#a855f7]">Foreslå</span>
+          </div>
+          <div className="mt-2 flex justify-between font-sans text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
+            <span>Observér</span>
+            <span>Foreslå</span>
+            <span>Udfør</span>
+          </div>
+        </div>
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+          <p className="font-sans text-[13px] leading-relaxed text-[var(--ink-soft)]">
+            3 godkendelser i træk. Når I er klar, kan I hæve autonominiveauet — så handler Qorpera selv og notificerer jer bagefter.
+          </p>
+        </div>
+      </div>
+    ),
+  },
+];
+
+const HIRE_STEPS: WalkthroughStep[] = [
+  {
+    title: "Signal",
+    systems: [{ name: "BambooHR", color: "#73c41d" }],
+    content: (
+      <div className="space-y-2.5">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+          <p className="font-sans text-[13px] text-[var(--ink-soft)]">
+            <span className="font-semibold text-[var(--ink)]">Ny medarbejder:</span> Anders Larsen starter mandag d. 24. Stilling: Product Designer.
+          </p>
+        </div>
+        <div className="rounded-lg border border-[#ef4444]/20 bg-[#ef4444]/[0.04] px-4 py-3">
+          <p className="font-sans text-[13px] text-[#ef4444]">IT-asset-listen er tom. Ingen laptop, ingen konti, ingen adgangskort.</p>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Situation",
+    systems: [{ name: "Qorpera", color: "#2563eb" }],
+    content: (
+      <div className="rounded-xl border border-[#f59e0b]/20 bg-[#f59e0b]/[0.04] p-5">
+        <span className="font-sans text-[11px] font-semibold uppercase tracking-widest text-[#f59e0b]">Ny situation</span>
+        <h4 className="mt-1 font-sans text-base font-bold text-[var(--ink)]">Nyansatte uden udstyr — Anders Larsen</h4>
+        <p className="mt-2 font-sans text-[13px] text-[var(--ink-muted)]">
+          Startdato om 3 hverdage. Laptop, konti (Figma, Slack, GitHub) og adgangskort mangler. Ingen IT-opgave oprettet.
+        </p>
+      </div>
+    ),
+  },
+  {
+    title: "Handling",
+    systems: [{ name: "Qorpera AI", color: "#a855f7" }, { name: "Slack", color: "#4a154b" }],
+    content: (
+      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <span className="rounded-full bg-[#a855f7]/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#a855f7]">Forslag</span>
+        <div className="mt-3 space-y-2">
+          {["Bestil MacBook Pro 14\" via IT-indkøbsflow", "Opret konti: Figma, Slack, GitHub, Google Workspace", "Bestil adgangskort via facilitetsformular", "Notificér manager (Louise) på Slack"].map((item, i) => (
+            <div key={i} className="flex items-start gap-2">
+              <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/10 font-sans text-[9px] font-bold text-[var(--accent)]">{i + 1}</span>
+              <p className="font-sans text-[13px] text-[var(--ink-soft)]">{item}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Resultat",
+    systems: [{ name: "Qorpera", color: "#2563eb" }],
+    content: (
+      <div className="space-y-2.5">
+        <div className="flex items-center gap-3 rounded-lg border border-[#22c55e]/20 bg-[#22c55e]/[0.04] px-4 py-3">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#22c55e]/15 font-sans text-xs text-[#22c55e]">✓</span>
+          <div>
+            <p className="font-sans text-[13px] font-semibold text-[#22c55e]">Godkendt fredag kl. 14:12</p>
+            <p className="font-sans text-[11px] text-[var(--ink-muted)]">Alt klart inden Anders&apos; første dag</p>
+          </div>
+        </div>
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+          <p className="font-sans text-[13px] leading-relaxed text-[var(--ink-soft)]">
+            Laptop bestilt. Konti oprettet. Adgangskort rekvireret. Louise notificeret. Anders starter mandag med alt klar.
+          </p>
+        </div>
+      </div>
+    ),
+  },
+];
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Department scenario walkthroughs
+   ═══════════════════════════════════════════════════════════════════════ */
+
+interface DeptScenario {
+  heading: string;
+  subtitle: string;
+  data: ScenarioData;
+}
+
+const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
+  /* ── Salg ─────────────────────────────────────────────────────────── */
+  salg: [
+    {
+      heading: "Tabt lead",
+      subtitle: "Salg — opfølgning glemt, deal ved at gå tabt",
+      data: {
+        signals: [
+          { sys: "HubSpot", color: "#ff7a59", text: "Deal \"Greenfield 50 enheder\" — ingen aktivitet i 21 dage. Sidste stage: Tilbud sendt." },
+          { sys: "Gmail", color: "#ea4335", text: "Prospect svarede med et spørgsmål d. 2/3. Ingen har svaret." },
+        ],
+        situation: { title: "Tabt lead — Greenfield Manufacturing", desc: "Deal-værdi: 185.000 kr. Prospect ventede svar — ingen reagerede. Konkurrent nævnt i nylig LinkedIn-post.", priority: "Høj" },
+        proposal: {
+          summary: "Genoptag kontakten med personlig besked",
+          items: ["Send opfølgningsmail der besvarer det ubesvarede spørgsmål", "Vedhæft opdateret tilbud med gyldighedsdato", "Sæt reminder for opfølgende opkald om 2 dage"],
+        },
+        result: { label: "Mail sendt, møde booket", detail: "Prospect svarede samme dag. Møde booket til torsdag. Deal flyttet til Forhandling." },
+      },
+    },
+    {
+      heading: "Stille frafald",
+      subtitle: "Salg — kunden forsvinder uden at sige noget",
+      data: {
+        signals: [
+          { sys: "Produkt", color: "#6366f1", text: "Login-aktivitet faldet 65% over 6 uger. Bruger kun én af fire moduler." },
+          { sys: "HubSpot", color: "#ff7a59", text: "Fornyelse om 45 dage. Ingen kontakt siden onboarding." },
+          { sys: "Zendesk", color: "#03363d", text: "Ingen support-henvendelser i 3 måneder — tidligere gennemsnit: 2/mdr." },
+        ],
+        situation: { title: "Stille frafald — Nordic Solutions ApS", desc: "Kundeværdi: 96.000 kr/år. Faldende engagement uden klager. Risiko for at fornyelsen glider.", priority: "Høj" },
+        proposal: {
+          summary: "Proaktiv outreach fra account manager",
+          items: ["Book check-in møde med kundens projektleder", "Forbered brugsrapport der viser uudnyttede features", "Tilbyd personlig genoptræning på ubrugte moduler"],
+        },
+        result: { label: "Møde afholdt, engagement genoprettet", detail: "Kunden kendte ikke til tre features. Træningsmøde booket. Login-aktivitet steg 40% ugen efter." },
+      },
+    },
+    {
+      heading: "Dobbeltarbejde",
+      subtitle: "Salg — to sælgere på samme prospect",
+      data: {
+        signals: [
+          { sys: "HubSpot", color: "#ff7a59", text: "Kontakt \"Lars Berg, TechVenture\" har aktiviteter fra både Maria K. og Jakob S." },
+          { sys: "Gmail", color: "#ea4335", text: "To separate tilbudsmails sendt med 3 dages mellemrum — forskellige priser." },
+        ],
+        situation: { title: "Dobbeltarbejde — TechVenture ApS", desc: "To sælgere bearbejder samme prospect uafhængigt. Kunden har modtaget to tilbud med 12% prisforskel.", priority: "Kritisk" },
+        proposal: {
+          summary: "Konsolidér og tildel primær ejer",
+          items: ["Slå de to HubSpot-aktiviteter sammen under én ejer", "Send korrigerende mail til kunden med ét samlet tilbud", "Opdatér territory-regler for at forhindre overlap"],
+        },
+        result: { label: "Aktiviteter sammenlagt, én kontaktperson", detail: "Maria tildelt som primær. Jakob informeret. Nyt samlet tilbud sendt. Kunden svarede positivt." },
+      },
+    },
+    {
+      heading: "Pipeline-stagnation",
+      subtitle: "Salg — deals sidder fast uden fremgang",
+      data: {
+        signals: [
+          { sys: "HubSpot", color: "#ff7a59", text: "12 deals i stage \"Proposal\" i over 30 dage. Samlet pipeline-værdi: 2,1 mio. kr." },
+          { sys: "Kalender", color: "#4285f4", text: "Kun 3 af de 12 har planlagte møder. 9 deals uden næste aktivitet." },
+        ],
+        situation: { title: "Pipeline-stagnation — Q2 pipeline", desc: "75% af deals i proposal-stage har ingen planlagt næste handling. Pipeline-hastighed faldet til laveste i 6 mdr.", priority: "Høj" },
+        proposal: {
+          summary: "Deal-review med konkrete næste handlinger",
+          items: ["Generér deal-sundhedsrapport med foreslået næste handling per deal", "Flag 4 deals uden kundeaktivitet som \"Kold\"", "Book pipeline-review med salgsleder"],
+        },
+        result: { label: "Pipeline renset og accelereret", detail: "8 deals fik nye aktiviteter. 4 lukket som tabt (frigjort tid). Pipeline-hastighed steg 35% på 2 uger." },
+      },
+    },
+  ],
+
+  /* ── Marketing ────────────────────────────────────────────────────── */
+  marketing: [
+    {
+      heading: "Kampagne uden effekt",
+      subtitle: "Marketing — budget brænder, pipeline flytter sig ikke",
+      data: {
+        signals: [
+          { sys: "Google Ads", color: "#4285f4", text: "Kampagne \"Q2 Lead Gen\" — 45.000 kr. spend, CTR 0.3%, 2 leads (målsætning: 25)." },
+          { sys: "HubSpot", color: "#ff7a59", text: "Ingen af de 2 leads er konverteret til opportunity. Begge bouncede efter first touch." },
+        ],
+        situation: { title: "Kampagne uden effekt — Q2 Lead Gen", desc: "Spend-to-lead ratio 15x over benchmark. Ingen pipeline-bevægelse efter 3 uger.", priority: "Høj" },
+        proposal: {
+          summary: "Pausér kampagne og reallocér budget",
+          items: ["Pausér Google Ads kampagnen midlertidigt", "Analysér top 3 søgeord med høj CPC og lav konvertering", "Flyt 60% af restbudget til bedst-performende LinkedIn-kampagne"],
+        },
+        result: { label: "Budget reallokeret, CPL halveret", detail: "Google Ads pauseret. LinkedIn-kampagne fik 40% mere budget og genererede 18 leads på 2 uger." },
+      },
+    },
+    {
+      heading: "Content-gap",
+      subtitle: "Marketing — konkurrenten dominerer jeres kerneemner",
+      data: {
+        signals: [
+          { sys: "Search Console", color: "#4285f4", text: "Ranking tabt for 5 kernetermer. Position faldet fra top 5 til side 2 over 8 uger." },
+          { sys: "Ahrefs", color: "#3b82f6", text: "Konkurrent X publicerede 12 artikler inden for jeres niche de seneste 6 uger." },
+        ],
+        situation: { title: "Content-gap — kerneemner overtaget af konkurrent", desc: "5 vigtige søgetermer tabt til konkurrent X. Estimeret tabt trafik: 3.200 besøg/mdr.", priority: "Høj" },
+        proposal: {
+          summary: "Prioriteret content-plan for generobrering",
+          items: ["Identificér de 3 termer med højest konverteringspotentiale", "Udarbejd briefs for 3 dybdegående artikler", "Opdatér 2 eksisterende artikler med frisk data og længere format"],
+        },
+        result: { label: "3 artikler publiceret, 2 termer genvundet", detail: "Inden for 4 uger er 2 af 5 kernesøgetermer tilbage i top 5. Organisk trafik steget 22%." },
+      },
+    },
+    {
+      heading: "Brand-drift",
+      subtitle: "Marketing — kommunikation glider fra guidelines",
+      data: {
+        signals: [
+          { sys: "Gmail", color: "#ea4335", text: "3 kundemails sendt med gammelt logo og forkert tagline. Afsender: salgsafdelingen." },
+          { sys: "Slack", color: "#4a154b", text: "2 medarbejdere delte uautoriserede rabatkoder i kundegruppe." },
+        ],
+        situation: { title: "Brand-drift — inkonsistent kundekommunikation", desc: "Salgsafdelingen bruger forældede templates. 5 kundemails med forkert branding sendt denne uge.", priority: "Høj" },
+        proposal: {
+          summary: "Opdatér templates og notificér teamet",
+          items: ["Send opdaterede e-mail-templates til alle sælgere", "Arkivér gamle templates i delt drev", "Opsæt påmindelse om brand guidelines til salgskanalen på Slack"],
+        },
+        result: { label: "Templates opdateret, guidelines delt", detail: "Alle sælgere har nye templates. Slack-reminder sendt. Ingen brand-afvigelser den følgende uge." },
+      },
+    },
+  ],
+
+  /* ── Økonomi ──────────────────────────────────────────────────────── */
+  økonomi: [
+    {
+      heading: "Budget-blindspot",
+      subtitle: "Økonomi — afdeling overskrider rammen ubemærket",
+      data: {
+        signals: [
+          { sys: "e-conomic", color: "#1a73e8", text: "Marketing-afdelingens forbrug: 312.000 kr. Budget: 250.000 kr. Overskridelse: 25%." },
+          { sys: "Stripe", color: "#635bff", text: "4 nye SaaS-abonnementer oprettet denne måned — ingen budgetgodkendelse registreret." },
+        ],
+        situation: { title: "Budget-blindspot — Marketing overskridelse Q1", desc: "25% over budget med 3 uger tilbage af kvartalet. Primært drevet af ikke-godkendte SaaS-køb.", priority: "Kritisk" },
+        proposal: {
+          summary: "Frys nye udgifter og notificér leder",
+          items: ["Send budgetrapport til afdelingsleder med detaljeret breakdown", "Fremhæv de 4 ikke-godkendte abonnementer", "Foreslå udgiftsstop for resten af kvartalet"],
+        },
+        result: { label: "Overskridelse stoppet, 2 abonnementer opsagt", detail: "Leder informeret. 2 af 4 ubrugte SaaS-tools opsagt. Besparelse: 18.000 kr/kvartal." },
+      },
+    },
+    {
+      heading: "Duplikatbetaling",
+      subtitle: "Økonomi — samme faktura betalt to gange",
+      data: {
+        signals: [
+          { sys: "e-conomic", color: "#1a73e8", text: "Faktura #8892 fra Vendor Nordic — betalt 14/2 og 21/2. Beløb: 47.500 kr. begge gange." },
+        ],
+        situation: { title: "Duplikatbetaling — Vendor Nordic faktura #8892", desc: "Samme faktura betalt to gange med 7 dages mellemrum. Leverandør har ikke kontaktet jer.", priority: "Høj" },
+        proposal: {
+          summary: "Kræv tilbagebetaling og opdatér kontrolflow",
+          items: ["Send tilbagebetalingsanmodning til Vendor Nordic med dokumentation", "Markér duplikat i e-conomic", "Foreslå duplikat-tjek regel i betalingsflowet"],
+        },
+        result: { label: "Tilbagebetaling modtaget", detail: "Vendor Nordic krediterede 47.500 kr. inden for 5 dage. Duplikat-tjek implementeret i betalingsflow." },
+      },
+    },
+    {
+      heading: "Cashflow-gap",
+      subtitle: "Økonomi — likviditetshul nærmer sig",
+      data: {
+        signals: [
+          { sys: "e-conomic", color: "#1a73e8", text: "Forventet saldo om 14 dage: -85.000 kr. 3 store fakturaer udestående." },
+          { sys: "Stripe", color: "#635bff", text: "2 kunder med forfaldne abonnementsbetalinger — samlet: 62.000 kr." },
+        ],
+        situation: { title: "Cashflow-gap — negativ saldo forventet uge 12", desc: "Likviditetsunderskud på 85.000 kr. om 14 dage. Drevet af forsinkede indbetalinger og store faste udgifter.", priority: "Kritisk" },
+        proposal: {
+          summary: "Accelerér indbetalinger og udskyd udgifter",
+          items: ["Send betalingspåmindelser til 3 udestående fakturaer", "Kontakt 2 Stripe-kunder om forfaldne betalinger", "Identificér udgifter der kan udskydes 2 uger"],
+        },
+        result: { label: "Likviditet sikret, gap lukket", detail: "2 af 3 fakturaer betalt inden deadline. Én leverandørbetaling udskudt. Saldo forblev positiv." },
+      },
+    },
+  ],
+
+  /* ── Drift ────────────────────────────────────────────────────────── */
+  drift: [
+    {
+      heading: "Flaskehals",
+      subtitle: "Drift — godkendelseskø blokerer fremdrift",
+      data: {
+        signals: [
+          { sys: "Jira", color: "#0052cc", text: "Godkendelseskø: 23 tickets i \"Awaiting Approval\". Gennemsnitlig ventetid: 4.2 dage." },
+          { sys: "Kalender", color: "#4285f4", text: "Godkender (CFO) har ingen ledige slots denne uge. Rejse næste uge." },
+        ],
+        situation: { title: "Flaskehals — godkendelseskø vokser", desc: "23 ventende godkendelser. Enkelt godkenderpunkt (CFO) utilgængelig i 10 dage. 8 tickets er tidskritiske.", priority: "Kritisk" },
+        proposal: {
+          summary: "Eskaler tidskritiske og foreslå delegering",
+          items: ["Identificér de 8 tidskritiske tickets", "Foreslå midlertidig delegation til COO for beløb under 50.000 kr.", "Send samlet overblik til CFO for remote-godkendelse af resten"],
+        },
+        result: { label: "Kø reduceret fra 23 til 5", detail: "8 kritiske godkendt af COO. CFO godkendte 10 via mobil. Gennemsnitlig ventetid faldt til 1 dag." },
+      },
+    },
+    {
+      heading: "Handoff-fejl",
+      subtitle: "Drift — opgave falder mellem to teams",
+      data: {
+        signals: [
+          { sys: "Slack", color: "#4a154b", text: "Kunde nævner \"ventende leverance\" i #support — ingen internt ansvarlig." },
+          { sys: "Jira", color: "#0052cc", text: "Task \"Leverance Acme\" afsluttet af Team A. Ingen tilsvarende task hos Team B." },
+        ],
+        situation: { title: "Handoff-fejl — leverance til Acme faldet mellem teams", desc: "Team A markerede deres del som færdig. Team B har aldrig modtaget overlevering. Kunden venter.", priority: "Kritisk" },
+        proposal: {
+          summary: "Genoptag leverancen og opret handoff-task",
+          items: ["Opret task hos Team B med kontekst fra Team A's arbejde", "Notificér Team B-leder på Slack", "Send statusopdatering til kunden med ny tidsramme"],
+        },
+        result: { label: "Leverance genoptaget, kunde informeret", detail: "Team B påbegyndte inden for 2 timer. Kunde modtog opdatering. Leverance gennemført med 3 dages forsinkelse (i stedet for ubestemt)." },
+      },
+    },
+    {
+      heading: "Procesglidning",
+      subtitle: "Drift — teamet stopper med at følge standardprocessen",
+      data: {
+        signals: [
+          { sys: "Jira", color: "#0052cc", text: "Kun 30% af tickets følger kvalitetstjek-processen (standard: 100%). Faldende trend over 6 uger." },
+          { sys: "Qorpera", color: "#2563eb", text: "3 kundeklager relateret til kvalitetsmangler denne måned — op fra 0 i januar." },
+        ],
+        situation: { title: "Procesglidning — kvalitetstjek springes over", desc: "Kvalitetstjek-processen ignoreres i 70% af tilfælde. Korrelerer med stigning i kundeklager.", priority: "Høj" },
+        proposal: {
+          summary: "Genindør processen med synlighed",
+          items: ["Send ugentlig compliance-rapport til teamleder", "Tilføj obligatorisk tjekliste-felt i Jira-workflow", "Book 15-min genopfrisknings-session med teamet"],
+        },
+        result: { label: "Compliance steget til 85%", detail: "Obligatorisk felt tilføjet. Teamleder følger op ugentligt. Kundeklager faldet til 0 i marts." },
+      },
+    },
+  ],
+
+  /* ── HR ───────────────────────────────────────────────────────────── */
+  hr: [
+    {
+      heading: "Stille opsigelse",
+      subtitle: "HR — medarbejder er på vej ud af døren",
+      data: {
+        signals: [
+          { sys: "BambooHR", color: "#73c41d", text: "3 sygedage de seneste 4 uger (normalt: 0-1). Ingen ferieansøgninger planlagt." },
+          { sys: "Slack", color: "#4a154b", text: "Aktivitet faldet 50%. Ingen beskeder i teamkanaler i 2 uger." },
+          { sys: "Kalender", color: "#4285f4", text: "Aflyste 3 team-møder i træk. LinkedIn-profil opdateret i går." },
+        ],
+        situation: { title: "Stille opsigelse — Sarah M., Senior Developer", desc: "Markant fald i engagement over 4 uger. LinkedIn-profil-opdatering tyder på jobsøgning.", priority: "Høj" },
+        proposal: {
+          summary: "Proaktiv 1:1 med nærmeste leder",
+          items: ["Notificér teamleder om engagement-trend (anonymiseret signaler)", "Foreslå uformel 1:1 samtale inden for 48 timer", "Forbered talking points om udviklingsmuligheder og trivsel"],
+        },
+        result: { label: "Samtale afholdt, medarbejder fastholdt", detail: "Lederen holdt samtale fredag. Sarah var frustreret over manglende udviklingsmuligheder. Ny rolle-plan aftalt. LinkedIn-opdatering var til netværksformål." },
+        extraSystems: [{ name: "Slack", color: "#4a154b" }],
+      },
+    },
+    {
+      heading: "Onboarding-huller",
+      subtitle: "HR — ny medarbejder mangler adgange 2 uger efter start",
+      data: {
+        signals: [
+          { sys: "BambooHR", color: "#73c41d", text: "Medarbejder \"Jonas P.\" startede 10/3. IT-onboarding markeret som \"Ikke påbegyndt\"." },
+          { sys: "Google Workspace", color: "#4285f4", text: "Konto oprettet, men ingen aktivitet i Docs eller Drive. Mangler adgang til 3 teamdrev." },
+        ],
+        situation: { title: "Onboarding-huller — Jonas P., 2 uger efter start", desc: "Ny medarbejder har ikke fuldført IT-onboarding. Mangler adgang til team-ressourcer. Ingen har fulgt op.", priority: "Høj" },
+        proposal: {
+          summary: "Færdiggør onboarding og tildel adgange",
+          items: ["Opret adgang til 3 manglende teamdrev", "Send velkomst-tjekliste til Jonas med vigtige ressourcer", "Notificér IT om ufuldstændig onboarding"],
+        },
+        result: { label: "Onboarding fuldført", detail: "Alle adgange tildelt samme dag. Jonas kan nu tilgå alle team-ressourcer. IT-tjekliste opdateret." },
+      },
+    },
+    {
+      heading: "Fraværsmønster",
+      subtitle: "HR — uforklaret fraværsmønster i team",
+      data: {
+        signals: [
+          { sys: "BambooHR", color: "#73c41d", text: "Kundesupport-teamet: 14 sygedage denne måned (normalt: 4). 3 af 6 medarbejdere." },
+          { sys: "Kalender", color: "#4285f4", text: "Sygedagene falder primært mandag og fredag." },
+        ],
+        situation: { title: "Fraværsmønster — Kundesupport-teamet", desc: "3,5x højere fravær end normalt. Mønsteret tyder på trivsels- eller arbejdsmiljøproblem.", priority: "Høj" },
+        proposal: {
+          summary: "Facilitér anonym trivselsmåling",
+          items: ["Send anonym trivselsspørgeskema til teamet", "Book 1:1 med teamleder om observationer", "Forbered handleplan baseret på resultater"],
+        },
+        result: { label: "Årsag identificeret, handling iværksat", detail: "Trivselsmåling afslørede frustration over vagtplan-ændringer. Vagtplan revideret. Fravær normaliseret inden for 3 uger." },
+      },
+    },
+  ],
+
+  /* ── IT ───────────────────────────────────────────────────────────── */
+  it: [
+    {
+      heading: "Licensspild",
+      subtitle: "IT — betalte værktøjer ingen bruger",
+      data: {
+        signals: [
+          { sys: "SaaS-overblik", color: "#6366f1", text: "4 værktøjer med aktive licenser og 0 logins de seneste 60 dage. Samlet: 12.400 kr/mdr." },
+          { sys: "e-conomic", color: "#1a73e8", text: "Automatisk fornyelse for 2 af 4 om 8 dage." },
+        ],
+        situation: { title: "Licensspild — 4 ubrugte SaaS-værktøjer", desc: "48.800 kr/kvartal på værktøjer uden aktivitet. 2 fornyes automatisk om 8 dage.", priority: "Høj" },
+        proposal: {
+          summary: "Opsig ubrugte licenser før fornyelse",
+          items: ["Kontakt de 2 teams der oprindeligt anmodede om værktøjerne — bekræft at de ikke bruges", "Opsig de 2 med kommende fornyelse inden deadline", "Sæt review-påmindelse for de 2 øvrige"],
+        },
+        result: { label: "3 licenser opsagt, 1 beholdt", detail: "3 af 4 opsagt (1 bruges faktisk af én person — licens nedskaleret). Årlig besparelse: 134.000 kr." },
+      },
+    },
+    {
+      heading: "Sikkerhedsadvarsel",
+      subtitle: "IT — uautoriseret adgangsforsøg",
+      data: {
+        signals: [
+          { sys: "Auth-log", color: "#ef4444", text: "47 fejlslagne login-forsøg mod admin-panelet fra ukendt IP i Rumænien. Tidsrum: 02:00-04:30." },
+          { sys: "Cloudflare", color: "#f48120", text: "IP-adressen er flagget i 3 abuse-databaser." },
+        ],
+        situation: { title: "Sikkerhedsadvarsel — brute force mod admin-panel", desc: "Systematisk angrebsforsøg mod admin-login. Ingen adgang opnået, men forsøgene er vedvarende.", priority: "Kritisk" },
+        proposal: {
+          summary: "Bloker IP og styrk adgangskontrol",
+          items: ["Bloker IP-adressen og tilhørende range i firewall", "Aktivér rate limiting på login-endpoint", "Send sikkerhedsnotifikation til IT-ansvarlig", "Verificér at MFA er aktiv for alle admin-konti"],
+        },
+        result: { label: "IP blokeret, sikkerhed styrket", detail: "IP-range blokeret. Rate limiting aktiveret. Alle admin-konti bekræftet med MFA. Ingen yderligere forsøg." },
+      },
+    },
+  ],
+
+  /* ── Support ──────────────────────────────────────────────────────── */
+  support: [
+    {
+      heading: "Eskalering overset",
+      subtitle: "Support — kritisk ticket ligger ubehandlet",
+      data: {
+        signals: [
+          { sys: "Zendesk", color: "#03363d", text: "Ticket #4521 (prioritet: Urgent) — ubesvaret i 26 timer. SLA-grænse: 4 timer." },
+          { sys: "Gmail", color: "#ea4335", text: "Kunden har sendt 3 opfølgningsmails. Seneste: \"Vi overvejer at skifte leverandør.\"" },
+        ],
+        situation: { title: "Eskalering overset — Ticket #4521, DataFlow Solutions", desc: "Urgent ticket ubesvaret i 26 timer (SLA: 4 timer). Kunden truer med at skifte. Kontoværdi: 240.000 kr/år.", priority: "Kritisk" },
+        proposal: {
+          summary: "Øjeblikkelig eskalering til senioragent",
+          items: ["Tildel ticket til senior support-agent med højeste prioritet", "Send personlig undskyldningsmail til kunden med forventet løsningstid", "Notificér account manager om churn-risiko"],
+        },
+        result: { label: "Ticket løst, kunde fastholdt", detail: "Senior agent svarede inden for 30 minutter. Problem løst. Account manager fulgte op med kompensation. Kunden fornyede." },
+        extraSystems: [{ name: "Slack", color: "#4a154b" }],
+      },
+    },
+    {
+      heading: "Gentagende problem",
+      subtitle: "Support — samme fejl rapporteres igen og igen",
+      data: {
+        signals: [
+          { sys: "Zendesk", color: "#03363d", text: "8 tickets de seneste 14 dage med emnet \"Eksport fejler\". Alle fra forskellige kunder." },
+          { sys: "Qorpera", color: "#2563eb", text: "Mønster identificeret: alle 8 bruger Chrome v122+ og eksporterer til CSV." },
+        ],
+        situation: { title: "Gentagende problem — CSV-eksport fejler i Chrome", desc: "Systematisk fejl der rammer flere kunder. Support løser hvert tilfælde individuelt uden at koble dem.", priority: "Høj" },
+        proposal: {
+          summary: "Eskaler til produkt og notificér berørte kunder",
+          items: ["Opret samlet bug-report med alle 8 cases til produktteamet", "Send proaktiv besked til berørte kunder med workaround", "Tilføj kendt fejl til support-vidensbasen"],
+        },
+        result: { label: "Bug fixet, kunder informeret", detail: "Produktteamet deployede fix inden for 48 timer. Alle 8 kunder notificeret. Ticket-volumen for emnet faldt til 0." },
+      },
+    },
+  ],
+
+  /* ── Jura ──────────────────────────────────────────────────────────── */
+  jura: [
+    {
+      heading: "Kontraktudløb",
+      subtitle: "Jura — fornyelse glemmes, vilkår forringes",
+      data: {
+        signals: [
+          { sys: "Kontrakt-system", color: "#14b8a6", text: "Leverandøraftale med CloudServe udløber om 21 dage. Automatisk fornyelse med 15% prisstiging." },
+          { sys: "e-conomic", color: "#1a73e8", text: "Nuværende betaling: 23.000 kr/mdr. Ny pris ved automatisk fornyelse: 26.450 kr/mdr." },
+        ],
+        situation: { title: "Kontraktudløb — CloudServe aftale", desc: "Automatisk fornyelse om 21 dage med 15% prisøgning. Opsigelsesvarsel: 30 dage (frist overskredet). Genforhandling mulig.", priority: "Høj" },
+        proposal: {
+          summary: "Kontakt leverandør om genforhandling",
+          items: ["Send genforhandlingsanmodning til CloudServe inden for 48 timer", "Forbered forbrugsdata som forhandlingsgrundlag", "Identificér alternative leverandører som backup"],
+        },
+        result: { label: "Genforhandlet, prisforhøjelse reduceret", detail: "CloudServe accepterede 5% forhøjelse i stedet for 15% mod 24-måneders binding. Årlig besparelse: 29.700 kr." },
+      },
+    },
+    {
+      heading: "Compliance-brist",
+      subtitle: "Jura — lovændring, praksis følger ikke med",
+      data: {
+        signals: [
+          { sys: "Regulativ-feed", color: "#14b8a6", text: "Ny EU-dataforordning trådt i kraft 1/3. Krav: samtykke-logning ved tredjepartsdata." },
+          { sys: "Qorpera", color: "#2563eb", text: "Intern praksis: ingen samtykke-logning i 3 af 4 integrations-flows." },
+        ],
+        situation: { title: "Compliance-brist — manglende samtykke-logning", desc: "Ny forordning kræver logning ved tredjepartsdatadeling. 3 integrationer overholder ikke kravet.", priority: "Kritisk" },
+        proposal: {
+          summary: "Implementér logning og notificér DPO",
+          items: ["Identificér de 3 ikke-compliant integration-flows", "Notificér Data Protection Officer med gap-analyse", "Udarbejd tidsplan for implementering af samtykke-logning"],
+        },
+        result: { label: "Compliance genskabt, DPO informeret", detail: "Samtykke-logning implementeret i alle 3 flows inden for 2 uger. DPO bekræftede fuld compliance." },
+      },
+    },
+  ],
+};
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Department view — stacked walkthroughs
+   ═══════════════════════════════════════════════════════════════════════ */
+
+function DepartmentView({ deptId }: { deptId: string }) {
+  const scenarios = DEPT_WALKTHROUGHS[deptId];
+  if (!scenarios) return null;
+  const label = CATEGORIES.find((c) => c.id === deptId)?.label ?? deptId;
+
+  return (
+    <div>
+      <div className="mb-8 flex items-center gap-2">
+        <h3 className="font-sans text-xl font-bold text-[var(--ink)]">{label}</h3>
+        <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 font-sans text-[12px] font-medium text-[var(--ink-muted)]">
+          {scenarios.length} {scenarios.length === 1 ? "scenarie" : "scenarier"}
+        </span>
+      </div>
+      <div className="space-y-6">
+        {scenarios.map((s, i) => (
+          <AnimatedWalkthrough
+            key={s.heading}
+            id={`${deptId}-${i}`}
+            heading={s.heading}
+            subtitle={s.subtitle}
+            steps={makeSteps(s.data)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Main page component
+   ═══════════════════════════════════════════════════════════════════════ */
+
+export function UseCasesClient() {
+  const [activeCategory, setActiveCategory] = useState("alle");
+
+  return (
+    <MarketingPageShell
+      label="Eksempler"
+      title="Se hvordan Qorpera håndterer en reel situation."
+      subtitle="Fra det øjeblik signalet fanges, til opgaven er løst."
+    >
+      <CategoryNav active={activeCategory} onSelect={setActiveCategory} />
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeCategory}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          {activeCategory === "alle" ? (
+            <div className="space-y-12">
+              {/* Featured examples */}
+              <div className="space-y-6">
+                <AnimatedWalkthrough
+                  id="invoice"
+                  heading="Den forfaldne faktura"
+                  subtitle="Økonomi + Salg — fra signal til løsning i 6 trin"
+                  steps={INVOICE_STEPS}
+                />
+                <AnimatedWalkthrough
+                  id="newhire"
+                  heading="Den nyansatte uden udstyr"
+                  subtitle="HR + IT — opdaget og løst inden første arbejdsdag"
+                  steps={HIRE_STEPS}
+                />
+              </div>
+              {/* All departments */}
+              {CATEGORIES.filter((c) => c.id !== "alle").map((cat) => {
+                const scenarios = DEPT_WALKTHROUGHS[cat.id];
+                if (!scenarios) return null;
+                return (
+                  <div key={cat.id}>
+                    <div className="mb-6 flex items-center gap-2">
+                      <h3 className="font-sans text-xl font-bold text-[var(--ink)]">{cat.label}</h3>
+                      <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 font-sans text-[12px] font-medium text-[var(--ink-muted)]">
+                        {scenarios.length}
+                      </span>
+                    </div>
+                    <div className="space-y-6">
+                      {scenarios.map((s, i) => (
+                        <AnimatedWalkthrough
+                          key={s.heading}
+                          id={`all-${cat.id}-${i}`}
+                          heading={s.heading}
+                          subtitle={s.subtitle}
+                          steps={makeSteps(s.data)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <DepartmentView deptId={activeCategory} />
+          )}
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Spacer before MarketingCta */}
+      <div className="h-20" />
+    </MarketingPageShell>
   );
 }
