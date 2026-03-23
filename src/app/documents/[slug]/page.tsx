@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DOC_PAGES } from "../content";
+import { DocBody } from "../doc-body";
 
 export function generateStaticParams() {
   return Object.keys(DOC_PAGES).map((slug) => ({ slug }));
@@ -28,5 +29,5 @@ export default async function DocSubPage({
   const { slug } = await params;
   const page = DOC_PAGES[slug];
   if (!page) notFound();
-  return <>{page.body}</>;
+  return <DocBody da={page.body.da} en={page.body.en} />;
 }
