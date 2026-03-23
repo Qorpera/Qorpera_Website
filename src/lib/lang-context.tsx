@@ -14,7 +14,15 @@ export function LangProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = localStorage.getItem("qorpera-lang");
-    if (stored === "da" || stored === "en") setLangState(stored);
+    if (stored === "da" || stored === "en") {
+      setLangState(stored);
+    } else {
+      // Auto-detect from browser on first visit
+      const browserLang = navigator.language?.toLowerCase() ?? "";
+      const detected = browserLang.startsWith("da") ? "da" : "en";
+      setLangState(detected);
+      localStorage.setItem("qorpera-lang", detected);
+    }
   }, []);
 
   function setLang(l: Lang) {

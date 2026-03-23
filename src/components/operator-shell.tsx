@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { QorperaLogo } from "./qorpera-logo";
-import { LangToggle } from "./lang-toggle";
 import { useLang } from "@/lib/lang-context";
 
 const NAV_LINKS: { href: string; da: string; en: string }[] = [
@@ -40,7 +39,6 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
             >
               {lang === "da" ? "Log ind" : "Log in"}
             </a>
-            <LangToggle />
             <a
               href="https://app.qorpera.com/register"
               className="rounded-lg bg-[var(--ink)] px-5 py-2 font-sans text-sm font-semibold text-white no-underline transition hover:bg-[var(--ink-soft)]"
