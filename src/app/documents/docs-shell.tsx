@@ -3,56 +3,60 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { useLang } from "@/lib/lang-context";
+import { DC } from "@/lib/docs-i18n";
 
 /* ── Navigation data ─────────────────────────────────────────── */
 
 interface NavItem {
   slug: string;
-  label: string;
+  da: string;
+  en: string;
 }
 
 interface NavGroup {
-  heading: string;
+  da: string;
+  en: string;
   items: NavItem[];
 }
 
 const DOCS_NAV: NavGroup[] = [
   {
-    heading: "Qorpera Platformen",
+    da: "Qorpera Platformen", en: "Qorpera Platform",
     items: [
-      { slug: "", label: "Platformoverblik" },
-      { slug: "platform-architecture", label: "Platformarkitektur" },
-      { slug: "getting-started", label: "Kom i gang" },
-      { slug: "business-graph", label: "Vidensgraf" },
-      { slug: "situation-detection", label: "Situationsdetektering" },
-      { slug: "trust-gradient", label: "Tillidsgradienten" },
+      { slug: "", da: "Platformoverblik", en: "Platform Overview" },
+      { slug: "platform-architecture", da: "Platformarkitektur", en: "Platform Architecture" },
+      { slug: "getting-started", da: "Kom i gang", en: "Getting Started" },
+      { slug: "business-graph", da: "Vidensgraf", en: "Knowledge Graph" },
+      { slug: "situation-detection", da: "Situationsdetektering", en: "Situation Detection" },
+      { slug: "trust-gradient", da: "Tillidsgradienten", en: "Trust Gradient" },
     ],
   },
   {
-    heading: "Din AI",
+    da: "Din AI", en: "Your AI",
     items: [
-      { slug: "how-ai-learns", label: "Sådan lærer Qorpera" },
-      { slug: "advisor", label: "Rådgiveren" },
-      { slug: "approval-workflow", label: "Godkendelsesflow" },
+      { slug: "how-ai-learns", da: "Sådan lærer Qorpera", en: "How Qorpera Learns" },
+      { slug: "advisor", da: "Rådgiveren", en: "The Advisor" },
+      { slug: "approval-workflow", da: "Godkendelsesflow", en: "Approval Workflow" },
     ],
   },
   {
-    heading: "Integrationer",
+    da: "Integrationer", en: "Integrations",
     items: [
-      { slug: "connecting-tools", label: "Forbind værktøjer" },
-      { slug: "google-workspace", label: "Gmail & Google Workspace" },
-      { slug: "slack", label: "Slack" },
-      { slug: "microsoft-365", label: "Microsoft 365" },
-      { slug: "hubspot", label: "HubSpot" },
-      { slug: "stripe", label: "Stripe" },
+      { slug: "connecting-tools", da: "Forbind værktøjer", en: "Connect Tools" },
+      { slug: "google-workspace", da: "Gmail & Google Workspace", en: "Gmail & Google Workspace" },
+      { slug: "slack", da: "Slack", en: "Slack" },
+      { slug: "microsoft-365", da: "Microsoft 365", en: "Microsoft 365" },
+      { slug: "hubspot", da: "HubSpot", en: "HubSpot" },
+      { slug: "stripe", da: "Stripe", en: "Stripe" },
     ],
   },
   {
-    heading: "Governance",
+    da: "Governance", en: "Governance",
     items: [
-      { slug: "policy-engine", label: "Politikmotor" },
-      { slug: "audit-trail", label: "Revisionsspor" },
-      { slug: "security-privacy", label: "Sikkerhed & databeskyttelse" },
+      { slug: "policy-engine", da: "Politikmotor", en: "Policy Engine" },
+      { slug: "audit-trail", da: "Revisionsspor", en: "Audit Trail" },
+      { slug: "security-privacy", da: "Sikkerhed & databeskyttelse", en: "Security & Data Protection" },
     ],
   },
 ];
@@ -66,15 +70,16 @@ function slugToHref(slug: string) {
 /* ── Tabs ─────────────────────────────────────────────────────── */
 
 const TABS = [
-  { label: "Funktioner", href: "/documents" },
-  { label: "Kom i gang", href: "/documents/getting-started" },
-  { label: "Arkitektur", href: "/documents/platform-architecture" },
-  { label: "Nyheder", href: "#" },
+  { da: "Funktioner", en: "Features", href: "/documents" },
+  { da: "Kom i gang", en: "Getting started", href: "/documents/getting-started" },
+  { da: "Arkitektur", en: "Architecture", href: "/documents/platform-architecture" },
+  { da: "Nyheder", en: "News", href: "#" },
 ];
 
 /* ── Auto TOC ─────────────────────────────────────────────────── */
 
 function AutoTOC() {
+  const { lang } = useLang();
   const pathname = usePathname();
   const [headings, setHeadings] = useState<{ id: string; text: string }[]>([]);
   const [activeId, setActiveId] = useState("");
@@ -126,7 +131,7 @@ function AutoTOC() {
     <aside className="hidden w-[200px] shrink-0 xl:block">
       <nav className="sticky top-[136px] py-10 pr-4">
         <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]">
-          På denne side
+          {DC["toc_heading"]?.[lang] ?? "On this page"}
         </p>
         <div className="space-y-0.5 border-l border-[var(--border)]">
           {headings.map((item) => (
@@ -154,6 +159,7 @@ function AutoTOC() {
 /* ── Nav footer (prev / next) ────────────────────────────────── */
 
 function DocNavFooter() {
+  const { lang } = useLang();
   const pathname = usePathname();
   const currentSlug =
     pathname === "/documents" ? "" : pathname.replace("/documents/", "");
@@ -187,7 +193,7 @@ function DocNavFooter() {
               strokeLinejoin="round"
             />
           </svg>
-          {prev.label}
+          {prev[lang]}
         </Link>
       ) : (
         <div />
@@ -198,9 +204,9 @@ function DocNavFooter() {
           className="group inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[var(--ink)] no-underline transition hover:text-[var(--accent)]"
         >
           <span className="text-[11px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]">
-            Næste
+            {DC["nav_next"]?.[lang] ?? "Next"}
           </span>
-          {next.label}
+          {next[lang]}
           <svg
             className="h-4 w-4 transition group-hover:translate-x-0.5"
             fill="none"
@@ -225,6 +231,7 @@ function DocNavFooter() {
 /* ── Shell ────────────────────────────────────────────────────── */
 
 export function DocsShell({ children }: { children: React.ReactNode }) {
+  const { lang } = useLang();
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -242,7 +249,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex max-w-[1400px] items-center gap-1 overflow-x-auto px-6 lg:px-10">
           {TABS.map((tab) => (
             <Link
-              key={tab.label}
+              key={tab.href}
               href={tab.href}
               className={`
                 relative shrink-0 px-4 py-3 font-sans text-[13px] font-medium no-underline transition
@@ -253,7 +260,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
                 }
               `}
             >
-              {tab.label}
+              {tab[lang]}
             </Link>
           ))}
         </div>
@@ -309,9 +316,9 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
         >
           <nav className="space-y-5">
             {DOCS_NAV.map((group) => (
-              <div key={group.heading}>
+              <div key={group.da}>
                 <p className="mb-1 font-sans text-[11px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]">
-                  {group.heading}
+                  {group[lang]}
                 </p>
                 <div className="space-y-px">
                   {group.items.map((item) => (
@@ -327,7 +334,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
                         }
                       `}
                     >
-                      {item.label}
+                      {item[lang]}
                     </Link>
                   ))}
                 </div>

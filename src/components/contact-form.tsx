@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
+import { useLang } from "@/lib/lang-context";
+import { SH } from "@/lib/shared-i18n";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
 export function ContactForm() {
+  const { lang } = useLang();
+  const t = useCallback((key: string) => SH[key]?.[lang] ?? key, [lang]);
   const [state, setState] = useState<FormState>("idle");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -42,9 +46,9 @@ export function ContactForm() {
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
-        <h3 className="font-sans text-lg font-semibold text-[var(--ink)]">Tak for jeres henvendelse!</h3>
+        <h3 className="font-sans text-lg font-semibold text-[var(--ink)]">{t("form_success_title")}</h3>
         <p className="mt-2 text-sm text-[var(--ink-soft)]">
-          Vi har modtaget jeres besked og vender tilbage inden for én hverdag.
+          {t("form_success_body")}
         </p>
       </div>
     );
@@ -53,46 +57,46 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-6 space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Dit navn" name="name" required placeholder="Fulde navn" />
-        <Field label="E-mail" name="email" type="email" required placeholder="dig@virksomhed.dk" />
+        <Field label={t("form_name")} name="name" required placeholder={t("form_name_placeholder")} />
+        <Field label={t("form_email")} name="email" type="email" required placeholder={t("form_email_placeholder")} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Virksomhed" name="company" required placeholder="Virksomhedens navn" />
-        <Field label="Rolle" name="role" placeholder="f.eks. CEO, COO, driftschef" />
+        <Field label={t("form_company")} name="company" required placeholder={t("form_company_placeholder")} />
+        <Field label={t("form_role")} name="role" placeholder={t("form_role_placeholder")} />
       </div>
 
       <div>
         <label className="mb-1.5 block font-sans text-xs font-medium text-[var(--ink-muted)]">
-          Hvad vil I gerne?
+          {t("form_interest_label")}
         </label>
         <select
           name="interest"
           className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2.5 font-sans text-[13px] text-[var(--ink)] outline-none transition focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20"
           defaultValue=""
         >
-          <option value="" disabled>Vælg en mulighed</option>
-          <option value="demo">Se en demo</option>
-          <option value="pilot">Start pilotprojekt</option>
-          <option value="pricing">Forstå priser</option>
-          <option value="other">Andet</option>
+          <option value="" disabled>{t("form_interest_default")}</option>
+          <option value="demo">{t("form_interest_demo")}</option>
+          <option value="pilot">{t("form_interest_pilot")}</option>
+          <option value="pricing">{t("form_interest_pricing")}</option>
+          <option value="other">{t("form_interest_other")}</option>
         </select>
       </div>
 
       <div>
         <label className="mb-1.5 block font-sans text-xs font-medium text-[var(--ink-muted)]">
-          Besked
+          {t("form_message")}
         </label>
         <textarea
           name="message"
           rows={4}
           required
-          placeholder="Fortæl kort om jeres drift og hvad I gerne vil have bedre styr på..."
+          placeholder={t("form_message_placeholder")}
           className="w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2.5 font-sans text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] outline-none transition focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20"
         />
       </div>
 
       {state === "error" && (
-        <p className="text-[13px] text-[var(--red-soft)]">Noget gik galt. Prøv igen, eller skriv direkte til os.</p>
+        <p className="text-[13px] text-[var(--red-soft)]">{t("form_error")}</p>
       )}
 
       <button
@@ -100,7 +104,7 @@ export function ContactForm() {
         disabled={state === "submitting"}
         className="w-full rounded-[10px] bg-[var(--accent)] py-3 font-sans text-sm font-semibold text-white shadow-[0_2px_8px_rgba(37,99,235,0.25)] transition hover:bg-[var(--accent-dim)] disabled:opacity-50"
       >
-        {state === "submitting" ? "Sender..." : "Book en gennemgang"}
+        {state === "submitting" ? t("form_submitting") : t("form_submit")}
       </button>
     </form>
   );

@@ -4,29 +4,33 @@ import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FadeIn } from "@/components/motion-primitives";
 import { MarketingPageShell } from "@/components/marketing-page-shell";
+import { useLang, type Lang } from "@/lib/lang-context";
+import { UC } from "@/lib/use-cases-i18n";
 
 /* ═══════════════════════════════════════════════════════════════════════
    Category nav
    ═══════════════════════════════════════════════════════════════════════ */
 
 const CATEGORIES = [
-  { id: "alle", label: "Alle" },
-  { id: "salg", label: "Salg" },
-  { id: "marketing", label: "Marketing" },
-  { id: "økonomi", label: "Økonomi" },
-  { id: "drift", label: "Drift" },
-  { id: "hr", label: "HR" },
-  { id: "it", label: "IT" },
-  { id: "support", label: "Support" },
-  { id: "jura", label: "Jura" },
+  { id: "alle", da: "Alle", en: "All" },
+  { id: "salg", da: "Salg", en: "Sales" },
+  { id: "marketing", da: "Marketing", en: "Marketing" },
+  { id: "økonomi", da: "Økonomi", en: "Finance" },
+  { id: "drift", da: "Drift", en: "Operations" },
+  { id: "hr", da: "HR", en: "HR" },
+  { id: "it", da: "IT", en: "IT" },
+  { id: "support", da: "Support", en: "Support" },
+  { id: "jura", da: "Jura", en: "Legal" },
 ] as const;
 
 function CategoryNav({
   active,
   onSelect,
+  lang,
 }: {
   active: string;
   onSelect: (id: string) => void;
+  lang: Lang;
 }) {
   return (
     <div className="-mx-4 mb-12 overflow-x-auto px-4 sm:-mx-6 sm:px-6">
@@ -41,7 +45,7 @@ function CategoryNav({
                 : "border border-[var(--border)] bg-white text-[var(--ink-soft)] hover:border-[var(--ink-muted)] hover:text-[var(--ink)]"
             }`}
           >
-            {cat.label}
+            {cat[lang]}
           </button>
         ))}
       </div>
@@ -1043,16 +1047,18 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
    ═══════════════════════════════════════════════════════════════════════ */
 
 function DepartmentView({ deptId }: { deptId: string }) {
+  const { lang } = useLang();
   const scenarios = DEPT_WALKTHROUGHS[deptId];
   if (!scenarios) return null;
-  const label = CATEGORIES.find((c) => c.id === deptId)?.label ?? deptId;
+  const cat = CATEGORIES.find((c) => c.id === deptId);
+  const label = cat ? cat[lang] : deptId;
 
   return (
     <div>
       <div className="mb-8 flex items-center gap-2">
         <h3 className="font-sans text-xl font-bold text-[var(--ink)]">{label}</h3>
         <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 font-sans text-[12px] font-medium text-[var(--ink-muted)]">
-          {scenarios.length} {scenarios.length === 1 ? "scenarie" : "scenarier"}
+          {scenarios.length} {scenarios.length === 1 ? (lang === "da" ? "scenarie" : "scenario") : (lang === "da" ? "scenarier" : "scenarios")}
         </span>
       </div>
       <div className="space-y-6">
@@ -1075,15 +1081,16 @@ function DepartmentView({ deptId }: { deptId: string }) {
    ═══════════════════════════════════════════════════════════════════════ */
 
 export function UseCasesClient() {
+  const { lang } = useLang();
   const [activeCategory, setActiveCategory] = useState("alle");
 
   return (
     <MarketingPageShell
-      label="Eksempler"
-      title="Se hvordan Qorpera håndterer en reel situation."
-      subtitle="Fra det øjeblik signalet fanges, til opgaven er løst."
+      label={lang === "da" ? "Eksempler" : "Use cases"}
+      title={lang === "da" ? "Se hvordan Qorpera håndterer en reel situation." : "See how Qorpera handles a real situation."}
+      subtitle={lang === "da" ? "Fra det øjeblik signalet fanges, til opgaven er løst." : "From the moment the signal is caught, to the task being resolved."}
     >
-      <CategoryNav active={activeCategory} onSelect={setActiveCategory} />
+      <CategoryNav active={activeCategory} onSelect={setActiveCategory} lang={lang} />
 
       <AnimatePresence mode="wait">
         <motion.div
@@ -1117,7 +1124,7 @@ export function UseCasesClient() {
                 return (
                   <div key={cat.id}>
                     <div className="mb-6 flex items-center gap-2">
-                      <h3 className="font-sans text-xl font-bold text-[var(--ink)]">{cat.label}</h3>
+                      <h3 className="font-sans text-xl font-bold text-[var(--ink)]">{cat[lang]}</h3>
                       <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 font-sans text-[12px] font-medium text-[var(--ink-muted)]">
                         {scenarios.length}
                       </span>

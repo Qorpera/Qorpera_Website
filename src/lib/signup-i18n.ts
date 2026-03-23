@@ -1,0 +1,16 @@
+type L = { da: string; en: string };
+
+export const SU: Record<string, L> = {
+  title:             { da: "Opret jeres virksomhed",                                                                          en: "Create your company" },
+  subtitle:          { da: "Indtast jeres CVR-nummer og e-mail, s\u00e5 klarg\u00f8r vi jeres konto. Platformen \u00e5bner p\u00e5", en: "Enter your CVR number and email, and we\u2019ll set up your account. The platform opens at" },
+  cvr_label:         { da: "CVR-nummer",                                                                                      en: "CVR number" },
+  cvr_help:          { da: "8-cifret dansk CVR-nummer",                                                                       en: "8-digit Danish CVR number" },
+  email_label:       { da: "Arbejdsmail",                                                                                     en: "Work email" },
+  email_placeholder: { da: "dig@virksomhed.dk",                                                                               en: "you@company.dk" },
+  submit:            { da: "Opret konto",                                                                                     en: "Create account" },
+  disclaimer_pre:    { da: "Ved at oprette accepterer du vores",                                                               en: "By creating an account you accept our" },
+  disclaimer_link:   { da: "privatlivspolitik",                                                                                en: "privacy policy" },
+  success_title:     { da: "Vi klarg\u00f8r jeres konto",                                                                     en: "We\u2019re setting up your account" },
+  success_body_pre:  { da: "I modtager en mail p\u00e5",                                                                      en: "You\u2019ll receive an email at" },
+  success_body_post: { da: "med adgang til platformen, s\u00e5 snart den er klar.",                                            en: "with access to the platform as soon as it\u2019s ready." },
+};

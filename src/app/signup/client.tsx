@@ -1,8 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
+import { useLang } from "@/lib/lang-context";
+import { SU } from "@/lib/signup-i18n";
 
 export function SignupClient() {
+  const { lang } = useLang();
+  const t = useCallback((key: string) => SU[key]?.[lang] ?? key, [lang]);
+
   const [cvr, setCvr] = useState("");
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -16,11 +21,10 @@ export function SignupClient() {
   return (
     <div className="text-center">
       <h1 className="font-sans text-3xl font-bold tracking-[-0.5px] text-[var(--ink)]">
-        Opret jeres virksomhed
+        {t("title")}
       </h1>
       <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-        Indtast jeres CVR-nummer og e-mail, så klargør vi jeres konto.
-        Platformen åbner på{" "}
+        {t("subtitle")}{" "}
         <span className="font-medium text-[var(--ink)]">app.qorpera.com</span>.
       </p>
 
@@ -37,7 +41,7 @@ export function SignupClient() {
               htmlFor="cvr"
               className="block font-sans text-[13px] font-medium text-[var(--ink)]"
             >
-              CVR-nummer
+              {t("cvr_label")}
             </label>
             <input
               id="cvr"
@@ -50,7 +54,7 @@ export function SignupClient() {
               className="mt-1 w-full rounded-lg border border-[var(--border)] bg-white px-4 py-2.5 font-sans text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-glow)]"
             />
             <p className="mt-1 text-[12px] text-[var(--ink-muted)]">
-              8-cifret dansk CVR-nummer
+              {t("cvr_help")}
             </p>
           </div>
 
@@ -59,13 +63,13 @@ export function SignupClient() {
               htmlFor="email"
               className="block font-sans text-[13px] font-medium text-[var(--ink)]"
             >
-              Arbejdsmail
+              {t("email_label")}
             </label>
             <input
               id="email"
               type="email"
               required
-              placeholder="dig@virksomhed.dk"
+              placeholder={t("email_placeholder")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="mt-1 w-full rounded-lg border border-[var(--border)] bg-white px-4 py-2.5 font-sans text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-glow)]"
@@ -76,16 +80,16 @@ export function SignupClient() {
             type="submit"
             className="mt-2 w-full rounded-lg bg-[var(--ink)] px-6 py-3 font-sans text-sm font-semibold text-white transition hover:bg-[var(--ink-soft)]"
           >
-            Opret konto
+            {t("submit")}
           </button>
 
           <p className="text-center text-[12px] text-[var(--ink-muted)]">
-            Ved at oprette accepterer du vores{" "}
+            {t("disclaimer_pre")}{" "}
             <a
               href="/privacy"
               className="text-[var(--ink-soft)] underline hover:text-[var(--ink)]"
             >
-              privatlivspolitik
+              {t("disclaimer_link")}
             </a>
             .
           </p>
@@ -108,11 +112,10 @@ export function SignupClient() {
             </svg>
           </div>
           <h2 className="mt-4 font-sans text-lg font-semibold text-[var(--ink)]">
-            Vi klargør jeres konto
+            {t("success_title")}
           </h2>
           <p className="mt-2 text-sm text-[var(--ink-soft)]">
-            I modtager en mail på <strong>{email}</strong> med adgang til
-            platformen, så snart den er klar.
+            {t("success_body_pre")} <strong>{email}</strong> {t("success_body_post")}
           </p>
         </div>
       )}
