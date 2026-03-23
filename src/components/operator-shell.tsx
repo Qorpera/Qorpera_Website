@@ -35,12 +35,18 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
             <LangToggle />
-            <Link
-              href="/signup"
+            <a
+              href="https://app.qorpera.com/login"
+              className="hidden font-sans text-sm font-medium text-[var(--ink-muted)] no-underline transition hover:text-[var(--ink)] sm:block"
+            >
+              {lang === "da" ? "Log ind" : "Log in"}
+            </a>
+            <a
+              href="https://app.qorpera.com/register"
               className="rounded-lg bg-[var(--ink)] px-5 py-2 font-sans text-sm font-semibold text-white no-underline transition hover:bg-[var(--ink-soft)]"
             >
-              {lang === "da" ? "Kom i gang" : "Get started"}
-            </Link>
+              {lang === "da" ? "Prøv gratis" : "Try free"}
+            </a>
           </nav>
         </div>
       </header>

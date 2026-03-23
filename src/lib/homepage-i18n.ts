@@ -3,9 +3,9 @@ type L = { da: string; en: string };
 export const HP: Record<string, L> = {
   // Hero — outcome-focused, not tech-focused (Brief 02 + 05)
   hero_1:         { da: "Proaktiv AI Integration",                                      en: "Proactive AI Integration" },
-  hero_sub:       { da: "Qorpera overvåger jeres systemer, opdager situationer der kræver handling, og foreslår næste skridt — før I selv når at spørge. Proaktivt, på jeres betingelser.", en: "Qorpera monitors your systems, detects situations that need action, and recommends the next step — before you even ask. Proactively, on your terms." },
-  hero_cta:       { da: "Beregn jeres AI-potentiale — gratis →",                         en: "Calculate your AI potential — free →" },
-  hero_cta_sub:   { da: "Gratis. 2 minutter. Ingen login.",                             en: "Free. 2 minutes. No login." },
+  hero_sub:       { da: "Forbind dine værktøjer. Se hvad AI finder i din virksomhed. Gratis.",                                                                                       en: "Connect your tools. See what AI finds in your business. Free." },
+  hero_cta:       { da: "Prøv Qorpera gratis →",                                        en: "Try Qorpera free →" },
+  hero_cta_sub:   { da: "Gratis at komme i gang. Ingen kreditkort.",                    en: "Free to get started. No credit card." },
   hero_see:       { da: "Sådan virker det ↓",                                           en: "How it works ↓" },
 
   // Why this matters
@@ -110,6 +110,6 @@ export const HP: Record<string, L> = {
 
   // Final CTA — concrete, not abstract
   cta_title:      { da: "Klar til at se jeres virksomhed tydeligt?",                      en: "Ready to see your business clearly?" },
-  cta_sub:        { da: "Opret jeres virksomhed, forbind jeres værktøjer og se hvad Qorpera finder — live, på jeres data.", en: "Register your business, connect your tools, and see what Qorpera finds — live, on your data." },
-  cta_btn:        { da: "Opret jeres virksomhed →",                                      en: "Register your business →" },
+  cta_sub:        { da: "Forbind jeres værktøjer og se hvad Qorpera finder — live, på jeres data. Gratis at komme i gang.", en: "Connect your tools and see what Qorpera finds — live, on your data. Free to get started." },
+  cta_btn:        { da: "Start gratis →",                                                en: "Start free →" },
 };

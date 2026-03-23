@@ -80,7 +80,7 @@ export function LandingClient() {
         <FadeUp delay={350}>
           <div className="mt-10 flex flex-col items-center gap-3">
             <a
-              href="/ai-check"
+              href="https://app.qorpera.com/register"
               className="rounded-[12px] bg-[var(--accent)] px-10 py-4 font-sans text-[18px] font-semibold text-white no-underline shadow-[0_4px_16px_rgba(37,99,235,0.3)] transition hover:-translate-y-px hover:bg-[var(--accent-dim)] hover:shadow-[0_6px_24px_rgba(37,99,235,0.35)]"
             >
               {t("hero_cta")}
@@ -265,7 +265,7 @@ export function LandingClient() {
           <FadeUp delay={100}>
             <div className="mt-10">
               <a
-                href="/signup"
+                href="https://app.qorpera.com/register"
                 className="inline-block rounded-[10px] bg-white px-8 py-3.5 font-sans text-base font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-px hover:bg-[#f0f0f0]"
               >
                 {t("cta_btn")}

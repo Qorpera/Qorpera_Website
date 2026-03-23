@@ -9,8 +9,8 @@ export const SH: Record<string, L> = {
 
   // CTA
   cta_heading:     { da: "Klar til at se jeres virksomhed tydeligt?",                                                                      en: "Ready to see your business clearly?" },
-  cta_body:        { da: "Opret jeres virksomhed, forbind jeres værktøjer og se hvad Qorpera finder — live, på jeres data.",                en: "Create your company, connect your tools, and see what Qorpera finds — live, on your data." },
-  cta_button:      { da: "Opret jeres virksomhed \u2192",                                                                                  en: "Create your company \u2192" },
+  cta_body:        { da: "Forbind jeres v\u00e6rkt\u00f8jer og se hvad Qorpera finder \u2014 live, p\u00e5 jeres data. Gratis at komme i gang.", en: "Connect your tools and see what Qorpera finds \u2014 live, on your data. Free to get started." },
+  cta_button:      { da: "Start gratis \u2192",                                                                                            en: "Start free \u2192" },
 
   // Contact form
   form_success_title:      { da: "Tak for jeres henvendelse!",                                                              en: "Thank you for reaching out!" },

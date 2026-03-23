@@ -318,7 +318,7 @@ export default function RecurringComplaint() {
               </div>
             </Fade>
             <Fade show delay={2200} duration={600}>
-              <a href="/contact" style={{ display:"inline-block", padding:"18px 50px", borderRadius:10, background:"linear-gradient(135deg, #2563eb, #1d4ed8)", color:"#fff", fontSize:19, fontWeight:600, textDecoration:"none" }}>Get Qorpera &rarr;</a>
+              <a href="https://app.qorpera.com/register" style={{ display:"inline-block", padding:"18px 50px", borderRadius:10, background:"linear-gradient(135deg, #2563eb, #1d4ed8)", color:"#fff", fontSize:19, fontWeight:600, textDecoration:"none" }}>Get Qorpera &rarr;</a>
             </Fade>
           </div>
         )}
@@ -331,7 +331,7 @@ export default function RecurringComplaint() {
           </button>
         )}
         {currentSceneIndex === SCENES.length - 1 ? (
-          <a href="/contact" style={{ display: "inline-block", padding: "8px 24px", borderRadius: 8, background: "linear-gradient(135deg, #2563eb, #1d4ed8)", color: "#fff", fontSize: 14, fontWeight: 600, fontFamily: "'DM Sans', sans-serif", textDecoration: "none" }}>
+          <a href="https://app.qorpera.com/register" style={{ display: "inline-block", padding: "8px 24px", borderRadius: 8, background: "linear-gradient(135deg, #2563eb, #1d4ed8)", color: "#fff", fontSize: 14, fontWeight: 600, fontFamily: "'DM Sans', sans-serif", textDecoration: "none" }}>
             Get Qorpera &rarr;
           </a>
         ) : (

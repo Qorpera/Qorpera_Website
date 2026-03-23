@@ -20,7 +20,7 @@ export function MarketingCta() {
         </p>
         <div className="mt-10">
           <Link
-            href="/signup"
+            href="https://app.qorpera.com/register"
             className="inline-block rounded-[10px] bg-white px-8 py-3.5 font-sans text-base font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-px hover:bg-[#f0f0f0]"
           >
             {t("cta_button")}
