@@ -14,6 +14,7 @@ import {
   getIndustryAvgScore,
   scoreBg,
   scoreTx,
+  barColor,
 } from "@/lib/calculator-data";
 import { useLang } from "@/lib/lang-context";
 
@@ -37,7 +38,7 @@ interface ReportRow {
 
 /* ── Constants ───────────────────────────────────────────────── */
 
-const HOURS_PER_WEEK = 37.5;
+const DEFAULT_HOURS_PER_WEEK = 37.5;
 const ACCENT = "#2563eb";
 
 const C = {
@@ -71,6 +72,8 @@ const selectStyle: React.CSSProperties = {
   backgroundPosition: "right 14px center",
 };
 
+const errBorder: React.CSSProperties = { borderColor: "#ef4444" };
+
 /* ── Component ───────────────────────────────────────────────── */
 
 export function Calculator() {
@@ -87,8 +90,11 @@ export function Calculator() {
 
   const [emailUnlocked, setEmailUnlocked] = useState(false);
   const [gateEmail, setGateEmail] = useState("");
+  const [emailError, setEmailError] = useState(false);
   const [llmNarrative, setLlmNarrative] = useState<string | null>(null);
   const [narrativeLoading, setNarrativeLoading] = useState(false);
+
+  const [errors, setErrors] = useState<Record<string, boolean>>({});
 
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzeSteps, setAnalyzeSteps] = useState<boolean[]>([false, false, false, false, false]);
@@ -101,10 +107,13 @@ export function Calculator() {
 
   function goStep(n: number) {
     if (n === 1) {
-      if (!companyName.trim()) { alert(t("v_name")); return; }
-      if (!industry) { alert(t("v_industry")); return; }
-      if (!empCount || parseInt(empCount) < 1) { alert(t("v_employees")); return; }
-      if (!countryCode) { alert(t("v_country")); return; }
+      const errs: Record<string, boolean> = {};
+      if (!companyName.trim()) errs.name = true;
+      if (!industry) errs.industry = true;
+      if (!empCount || parseInt(empCount) < 1) errs.employees = true;
+      if (!countryCode) errs.country = true;
+      setErrors(errs);
+      if (Object.keys(errs).length > 0) return;
       loadTemplate(industry, parseInt(empCount));
     }
     if (n === 2) {
@@ -168,14 +177,20 @@ export function Calculator() {
 
   /* ── Report data ───────────────────────────────────────────── */
 
+  // Country-specific config (must precede reportRows calculation)
+  const cur = CURRENCY_MAP[countryCode] ?? { symbol: "€", rate: 1.0, code: "EUR", hrsPerWeek: 40, wageMult: 1.0 };
+  const countryHrs = cur.hrsPerWeek ?? DEFAULT_HOURS_PER_WEEK;
+  const wageMult = cur.wageMult ?? 1.0;
+
   const reportRows: ReportRow[] = companyRoles
     .filter((r) => r.count > 0 && ROLE_MAP[r.id])
     .map((r) => {
       const role = ROLE_MAP[r.id];
-      const hrsPerWeek = HOURS_PER_WEEK * (role.score / 10);
-      const freedK = role.wage * (role.score / 10);
+      const hrsPerWeek = countryHrs * (role.score / 10);
+      const adjustedWage = role.wage * wageMult;
+      const freedK = adjustedWage * (role.score / 10);
       return {
-        name: role.name[lang], count: r.count, score: role.score, wage: role.wage,
+        name: role.name[lang], count: r.count, score: role.score, wage: adjustedWage,
         hrsPerWeek, totalHrsWeek: hrsPerWeek * r.count, freedK, totalFreedK: freedK * r.count,
       };
     })
@@ -191,9 +206,6 @@ export function Calculator() {
   const industryAvg = getIndustryAvgScore(industry);
   const scoreDiff = weightedScore - industryAvg;
   const loc = lang === "da" ? "da-DK" : "en";
-
-  // Currency conversion
-  const cur = CURRENCY_MAP[countryCode] ?? { symbol: "€", rate: 1.0, code: "EUR" };
   function fmtMoney(eurK: number): string {
     const amount = eurK * 1000 * cur.rate;
     const useNordic = ["DKK", "SEK", "NOK"].includes(cur.code);
@@ -230,7 +242,9 @@ export function Calculator() {
   /* ── Email gate submit ─────────────────────────────────────── */
 
   function submitGateEmail() {
-    if (!gateEmail.trim()) return;
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRe.test(gateEmail.trim())) { setEmailError(true); return; }
+    setEmailError(false);
     fetch("/api/calculator-lead", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -242,6 +256,8 @@ export function Calculator() {
         country: countryCode,
         weightedScore: Math.round(weightedScore * 10) / 10,
         totalHours: Math.round(totalHrsWeek),
+        capacityValue: fmtMoney(totalFreedK),
+        lang,
       }),
     }).catch(() => {});
     setEmailUnlocked(true);
@@ -279,58 +295,75 @@ export function Calculator() {
   function generatePDF() {
     const doc = new jsPDF({ unit: "mm", format: "a4" });
     const pw = 210;
+    const ph = 297;
     const margin = 20;
     const cw = pw - margin * 2;
-    let y = 20;
+    let y = 0;
 
     const blue = "#2563eb";
+    const emerald = "#059669";
     const ink = "#0f1117";
     const muted = "#6b7089";
 
-    // Header
-    doc.setFontSize(22);
-    doc.setTextColor(ink);
-    doc.text("Qorpera", margin, y);
-    doc.setFontSize(10);
-    doc.setTextColor(muted);
-    doc.text("AI Exposure Report", margin + 48, y);
-    y += 6;
-    doc.setDrawColor(blue);
-    doc.setLineWidth(0.5);
-    doc.line(margin, y, margin + cw, y);
-    y += 10;
+    // ── Branded header bar ──
+    doc.setFillColor(15, 17, 23); // dark ink
+    doc.rect(0, 0, pw, 28, "F");
+    // Blue accent strip at bottom of header
+    doc.setFillColor(37, 99, 235);
+    doc.rect(0, 28, pw, 1.5, "F");
+    // Brand name
+    doc.setFontSize(18);
+    doc.setTextColor(255, 255, 255);
+    doc.text("qorpera", margin, 14);
+    // Report label
+    doc.setFontSize(9);
+    doc.setTextColor(160, 170, 190);
+    doc.text(lang === "da" ? "AI-eksponeringsrapport" : "AI Exposure Report", margin, 22);
+    // Date right-aligned
+    doc.setFontSize(8);
+    doc.setTextColor(160, 170, 190);
+    const dateStr = new Date().toLocaleDateString(loc);
+    doc.text(dateStr, pw - margin - doc.getTextWidth(dateStr), 22);
+    y = 38;
 
-    // Company info
-    doc.setFontSize(12);
+    // ── Company info ──
+    doc.setFontSize(16);
     doc.setTextColor(ink);
     doc.text(companyName, margin, y);
     doc.setFontSize(9);
     doc.setTextColor(muted);
-    doc.text(`${TEMPLATES[industry]?.label[lang] ?? industry}  ·  ${totalEmp} ${lang === "da" ? "medarbejdere" : "employees"}  ·  ${new Date().toLocaleDateString(loc)}`, margin, y + 5);
-    y += 14;
+    doc.text(`${TEMPLATES[industry]?.label[lang] ?? industry}  ·  ${totalEmp} ${lang === "da" ? "medarbejdere" : "employees"}`, margin, y + 6);
+    y += 16;
 
-    // Headline metrics
+    // ── Headline metrics card ──
     doc.setFillColor(245, 247, 255);
-    doc.roundedRect(margin, y, cw, 28, 3, 3, "F");
-    doc.setFontSize(24);
+    doc.roundedRect(margin, y, cw, 30, 3, 3, "F");
+    // Left: hours
+    doc.setFontSize(28);
     doc.setTextColor(blue);
-    doc.text(`~${Math.round(totalHrsWeek)} ${lang === "da" ? "timer/uge" : "hrs/week"}`, margin + 6, y + 12);
-    doc.setFontSize(11);
+    doc.text(`~${Math.round(totalHrsWeek)}`, margin + 6, y + 14);
+    doc.setFontSize(9);
     doc.setTextColor(ink);
-    doc.text(fmtMoney(totalFreedK), margin + 6, y + 22);
+    doc.text(lang === "da" ? "AI-adresserbare timer/uge" : "AI-addressable hrs/week", margin + 6, y + 22);
+    // Center: value
+    const cx = margin + cw / 3 + 6;
+    doc.setFontSize(14);
+    doc.setTextColor(emerald);
+    doc.text(fmtMoney(totalFreedK), cx, y + 14);
     doc.setFontSize(8);
     doc.setTextColor(muted);
-    doc.text(lang === "da" ? "estimeret årlig besparelse" : "estimated annual savings", margin + 6 + doc.getTextWidth(fmtMoney(totalFreedK)) + 3, y + 22);
-
-    // Right side metrics
-    doc.setFontSize(10);
+    doc.text(lang === "da" ? "årlig kapacitetsværdi" : "annual capacity value", cx, y + 22);
+    // Right: score + hrs/person
+    const rx = margin + (cw * 2) / 3 + 6;
+    doc.setFontSize(14);
     doc.setTextColor(ink);
-    const rx = margin + cw - 60;
-    doc.text(`${weightedScore.toFixed(1)}/10 ${lang === "da" ? "gns. score" : "avg. score"}`, rx, y + 12);
-    doc.text(`${perEmpHrs.toFixed(1)} ${lang === "da" ? "timer/person" : "hrs/person"}`, rx, y + 22);
-    y += 36;
+    doc.text(`${weightedScore.toFixed(1)}/10`, rx, y + 14);
+    doc.setFontSize(8);
+    doc.setTextColor(muted);
+    doc.text(`${lang === "da" ? "gns. score" : "avg. score"}  ·  ${perEmpHrs.toFixed(1)} ${lang === "da" ? "t/person" : "h/person"}`, rx, y + 22);
+    y += 38;
 
-    // Role breakdown table
+    // ── Role breakdown table ──
     doc.setFontSize(9);
     doc.setTextColor(blue);
     doc.text(lang === "da" ? "FORDELING PR. ROLLE" : "BREAKDOWN BY ROLE", margin, y);
@@ -338,17 +371,17 @@ export function Calculator() {
 
     // Table header
     doc.setFillColor(15, 17, 23);
-    doc.rect(margin, y, cw, 7, "F");
+    doc.roundedRect(margin, y, cw, 7, 1.5, 1.5, "F");
     doc.setFontSize(7);
     doc.setTextColor(255, 255, 255);
     doc.text(lang === "da" ? "Rolle" : "Role", margin + 3, y + 5);
-    doc.text("#", margin + 90, y + 5);
-    doc.text("Score", margin + 105, y + 5);
-    doc.text(lang === "da" ? "Timer/uge" : "Hrs/week", margin + 125, y + 5);
-    doc.text(lang === "da" ? "Total" : "Total", margin + 150, y + 5);
+    doc.text("#", margin + 85, y + 5);
+    doc.text("Score", margin + 98, y + 5);
+    doc.text(lang === "da" ? "Timer/uge" : "Hrs/week", margin + 118, y + 5);
+    doc.text(lang === "da" ? "Total timer" : "Total hrs", margin + 142, y + 5);
     y += 7;
 
-    // Table rows
+    // Table rows with score bars
     doc.setFontSize(7);
     reportRows.forEach((r, i) => {
       if (y > 265) {
@@ -356,35 +389,56 @@ export function Calculator() {
         y = 20;
       }
       if (i % 2 === 0) {
-        doc.setFillColor(250, 250, 250);
+        doc.setFillColor(250, 250, 252);
         doc.rect(margin, y, cw, 6, "F");
       }
       doc.setTextColor(ink);
-      doc.text(r.name.length > 38 ? r.name.substring(0, 38) + "…" : r.name, margin + 3, y + 4.5);
-      doc.text(String(r.count), margin + 90, y + 4.5);
+      doc.text(r.name.length > 34 ? r.name.substring(0, 34) + "…" : r.name, margin + 3, y + 4.5);
+      doc.text(String(r.count), margin + 85, y + 4.5);
+      // Score with mini bar
+      const barX = margin + 96;
+      const barW = 18;
+      doc.setFillColor(240, 240, 242);
+      doc.roundedRect(barX, y + 1.5, barW, 2.5, 1, 1, "F");
+      doc.setFillColor(37, 99, 235);
+      doc.roundedRect(barX, y + 1.5, barW * (r.score / 10), 2.5, 1, 1, "F");
       doc.setTextColor(blue);
-      doc.text(`${r.score}/10`, margin + 105, y + 4.5);
+      doc.text(`${r.score}`, barX + barW + 2, y + 4.5);
       doc.setTextColor(ink);
-      doc.text(`${r.hrsPerWeek.toFixed(1)}h`, margin + 125, y + 4.5);
-      doc.text(`${r.totalHrsWeek.toFixed(1)}h`, margin + 150, y + 4.5);
+      doc.text(`${r.hrsPerWeek.toFixed(1)}h`, margin + 118, y + 4.5);
+      doc.text(`${r.totalHrsWeek.toFixed(1)}h`, margin + 142, y + 4.5);
       y += 6;
     });
-    y += 6;
+    y += 8;
 
-    // Industry benchmark
-    if (y > 240) { doc.addPage(); y = 20; }
+    // ── Industry benchmark with visual bars ──
+    if (y > 235) { doc.addPage(); y = 20; }
     doc.setFontSize(9);
     doc.setTextColor(blue);
     doc.text(lang === "da" ? "BRANCHEBENCHMARK" : "INDUSTRY BENCHMARK", margin, y);
     y += 6;
-    doc.setFontSize(9);
+    // Your company bar
+    doc.setFontSize(8);
     doc.setTextColor(ink);
     doc.text(`${lang === "da" ? "Din virksomhed" : "Your company"}: ${weightedScore.toFixed(1)}/10`, margin, y);
-    doc.text(`${lang === "da" ? "Branchegennemsnit" : "Industry average"}: ${industryAvg.toFixed(1)}/10`, margin, y + 5);
-    y += 14;
+    y += 3;
+    doc.setFillColor(240, 240, 242);
+    doc.roundedRect(margin, y, cw, 4, 1.5, 1.5, "F");
+    doc.setFillColor(37, 99, 235);
+    doc.roundedRect(margin, y, cw * (weightedScore / 10), 4, 1.5, 1.5, "F");
+    y += 7;
+    // Industry avg bar
+    doc.setTextColor(muted);
+    doc.text(`${lang === "da" ? "Branchegennemsnit" : "Industry avg."} (${TEMPLATES[industry]?.label[lang] ?? industry}): ${industryAvg.toFixed(1)}/10`, margin, y);
+    y += 3;
+    doc.setFillColor(240, 240, 242);
+    doc.roundedRect(margin, y, cw, 4, 1.5, 1.5, "F");
+    doc.setFillColor(200, 200, 210);
+    doc.roundedRect(margin, y, cw * (industryAvg / 10), 4, 1.5, 1.5, "F");
+    y += 10;
 
-    // Narrative
-    if (y > 230) { doc.addPage(); y = 20; }
+    // ── Narrative ──
+    if (y > 225) { doc.addPage(); y = 20; }
     doc.setFontSize(9);
     doc.setTextColor(blue);
     doc.text(lang === "da" ? "HVAD BETYDER DETTE" : "WHAT THIS MEANS", margin, y);
@@ -395,29 +449,40 @@ export function Calculator() {
     doc.text(narrativeLines, margin, y);
     y += narrativeLines.length * 3.5 + 8;
 
-    // Methodology footer
+    // ── Methodology footer ──
     if (y > 255) { doc.addPage(); y = 20; }
-    doc.setDrawColor(200, 200, 200);
+    doc.setDrawColor(220, 220, 225);
     doc.line(margin, y, margin + cw, y);
     y += 5;
     doc.setFontSize(6);
     doc.setTextColor(muted);
     const methodText = lang === "da"
-      ? "Metode: AI-eksponeringsscorer fra Karpathy/BLS (marts 2026). 342 erhverv scoret 0-10. Lønninger justeret via Eurostat 2024. Sektorvalidering fra Anthropic."
-      : "Methodology: AI exposure scores from Karpathy/BLS (March 2026). 342 occupations scored 0-10. Wages via Eurostat 2024. Sector validation from Anthropic.";
+      ? "Metode: AI-eksponeringsscorer fra Karpathy/BLS (marts 2026). 342 erhverv scoret 0-10. Lønninger justeret via Eurostat 2024, multipliceret med landespecifikke lønniveauer. Sektorvalidering fra Anthropic."
+      : "Methodology: AI exposure scores from Karpathy/BLS (March 2026). 342 occupations scored 0-10. Wages via Eurostat 2024, adjusted with country-specific wage multipliers. Sector validation from Anthropic.";
     const methodLines = doc.splitTextToSize(methodText, cw);
     doc.text(methodLines, margin, y);
     y += methodLines.length * 2.5 + 6;
 
-    // CTA
-    doc.setFontSize(8);
+    // ── CTA ──
+    doc.setFillColor(245, 247, 255);
+    doc.roundedRect(margin, y, cw, 12, 2, 2, "F");
+    doc.setFontSize(9);
     doc.setTextColor(blue);
     doc.text(lang === "da"
       ? "Vil du handle på disse tal? Besøg qorpera.com eller kontakt jonas@qorpera.com"
       : "Want to act on these numbers? Visit qorpera.com or contact jonas@qorpera.com",
-      margin, y);
+      margin + 4, y + 7.5);
 
-    // Download
+    // ── Footer on every page ──
+    const totalPages = doc.getNumberOfPages();
+    for (let p = 1; p <= totalPages; p++) {
+      doc.setPage(p);
+      doc.setFontSize(7);
+      doc.setTextColor(muted);
+      doc.text("qorpera.com", margin, ph - 10);
+      doc.text(`${p}/${totalPages}`, pw - margin - 10, ph - 10);
+    }
+
     const safeName = companyName.trim().replace(/[^a-zA-Z0-9æøåÆØÅ_-]/g, "_") || "company";
     doc.save(`${safeName}-ai-exposure-report.pdf`);
   }
@@ -458,6 +523,10 @@ export function Calculator() {
             ═══════════════════════════════════ */}
         {step === 0 && (
           <div className="animate-[fadeCalcIn_0.4s_ease]">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5" style={{ borderColor: "rgba(37,99,235,0.2)", background: "rgba(37,99,235,0.04)" }}>
+              <span className="h-1.5 w-1.5 rounded-full" style={{ background: "#22c55e" }} />
+              <span className="text-[12px] font-semibold" style={{ color: ACCENT }}>3,400+ {t("hero_proof")}</span>
+            </div>
             <h1 className="mb-3 text-[clamp(28px,5vw,42px)] font-bold leading-[1.15] tracking-[-0.03em]" style={{ color: C.ink }}>
               {t("hero_1")}
               <br />
@@ -468,36 +537,40 @@ export function Calculator() {
             </p>
 
             <div className="mb-5">
-              <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: C.muted }}>
-                {t("company_name")}
+              <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: errors.name ? "#ef4444" : C.muted }}>
+                {t("company_name")} *
               </label>
-              <input type="text" value={companyName} onChange={(e) => setCompanyName(e.target.value)} placeholder={t("company_ph")} style={inputStyle} />
+              <input type="text" value={companyName} onChange={(e) => { setCompanyName(e.target.value); setErrors((p) => ({ ...p, name: false })); }} placeholder={t("company_ph")} style={{ ...inputStyle, ...(errors.name ? errBorder : {}) }} />
+              {errors.name && <p className="mt-1 text-[12px] text-[#ef4444]">{t("v_name")}</p>}
             </div>
 
             <div className="mb-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("industry")}</label>
-                <select value={industry} onChange={(e) => setIndustry(e.target.value)} style={selectStyle}>
+                <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: errors.industry ? "#ef4444" : C.muted }}>{t("industry")} *</label>
+                <select value={industry} onChange={(e) => { setIndustry(e.target.value); setErrors((p) => ({ ...p, industry: false })); }} style={{ ...selectStyle, ...(errors.industry ? errBorder : {}) }}>
                   <option value="">{t("industry_ph")}</option>
                   {Object.entries(TEMPLATES).map(([k, v]) => (
                     <option key={k} value={k}>{v.label[lang]}</option>
                   ))}
                 </select>
+                {errors.industry && <p className="mt-1 text-[12px] text-[#ef4444]">{t("v_industry")}</p>}
               </div>
               <div>
-                <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("employees")}</label>
-                <input type="number" value={empCount} onChange={(e) => setEmpCount(e.target.value)} placeholder={t("employees_ph")} min={1} max={10000} style={inputStyle} />
+                <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: errors.employees ? "#ef4444" : C.muted }}>{t("employees")} *</label>
+                <input type="number" value={empCount} onChange={(e) => { setEmpCount(e.target.value); setErrors((p) => ({ ...p, employees: false })); }} placeholder={t("employees_ph")} min={1} max={10000} style={{ ...inputStyle, ...(errors.employees ? errBorder : {}) }} />
+                {errors.employees && <p className="mt-1 text-[12px] text-[#ef4444]">{t("v_employees")}</p>}
               </div>
             </div>
 
             <div className="mb-5">
-              <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("country")}</label>
-              <select value={countryCode} onChange={(e) => setCountryCode(e.target.value)} style={selectStyle}>
+              <label className="mb-1.5 block text-[13px] font-medium uppercase tracking-[0.5px]" style={{ color: errors.country ? "#ef4444" : C.muted }}>{t("country")} *</label>
+              <select value={countryCode} onChange={(e) => { setCountryCode(e.target.value); setErrors((p) => ({ ...p, country: false })); }} style={{ ...selectStyle, ...(errors.country ? errBorder : {}) }}>
                 <option value="">{t("country_ph")}</option>
                 {COUNTRIES.map((c) => (
                   <option key={c.code} value={c.code}>{c.name[lang]}</option>
                 ))}
               </select>
+              {errors.country && <p className="mt-1 text-[12px] text-[#ef4444]">{t("v_country")}</p>}
             </div>
 
             <div className="mt-8 flex items-center justify-end border-t pt-6" style={{ borderColor: C.border }}>
@@ -702,7 +775,7 @@ export function Calculator() {
                     <span>{t("r_ai_share")}</span>
                     <span className="text-right">{t("r_hrs_col")}</span>
                   </div>
-                  {reportRows.map((r) => (
+                  {(emailUnlocked ? reportRows : reportRows.slice(0, 3)).map((r) => (
                     <div
                       key={r.name}
                       className="grid items-center gap-2 border-b py-2.5 text-[13px]"
@@ -717,7 +790,7 @@ export function Calculator() {
                         <div
                           className="h-full rounded transition-all"
                           data-bar-width={`${r.score * 10}%`}
-                          style={{ width: "0%", background: scoreBg(r.score), transitionDuration: "600ms" }}
+                          style={{ width: "0%", background: barColor(r.score), transitionDuration: "600ms" }}
                         />
                       </div>
                       <span className="text-right font-mono font-semibold" style={{ color: ACCENT }}>
@@ -725,6 +798,32 @@ export function Calculator() {
                       </span>
                     </div>
                   ))}
+                  {!emailUnlocked && reportRows.length > 3 && (
+                    <div className="relative">
+                      {/* Blurred preview of next rows */}
+                      <div className="pointer-events-none select-none" style={{ filter: "blur(5px)", opacity: 0.4 }}>
+                        {reportRows.slice(3, 6).map((r) => (
+                          <div
+                            key={r.name}
+                            className="grid items-center gap-2 border-b py-2.5 text-[13px]"
+                            style={{ gridTemplateColumns: "1fr 60px 1fr 80px", borderColor: C.border }}
+                          >
+                            <span style={{ color: C.ink }}>{r.name} <span className="text-[11px]" style={{ color: C.muted }}>&times;{r.count}</span></span>
+                            <span className="text-center font-mono text-xs" style={{ color: C.soft }}>{r.score}/10</span>
+                            <div className="h-2 overflow-hidden rounded" style={{ background: "#f0f0f2" }}>
+                              <div className="h-full rounded" style={{ width: `${r.score * 10}%`, background: barColor(r.score) }} />
+                            </div>
+                            <span className="text-right font-mono font-semibold" style={{ color: ACCENT }}>{r.hrsPerWeek.toFixed(1)}h</span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="rounded-lg bg-white/90 px-4 py-2 text-[13px] font-semibold shadow-sm" style={{ color: ACCENT }}>
+                          +{reportRows.length - 3} {lang === "da" ? "roller mere" : "more roles"} ↓
+                        </span>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* ── EMAIL GATE ── */}
@@ -750,22 +849,25 @@ export function Calculator() {
                         <span style={{ color: ACCENT }}>✓</span> {t("gate_get4")}
                       </li>
                     </ul>
-                    <div className="mx-auto flex max-w-[400px] gap-2">
-                      <input
-                        type="email"
-                        value={gateEmail}
-                        onChange={(e) => setGateEmail(e.target.value)}
-                        placeholder={t("gate_email_ph")}
-                        onKeyDown={(e) => e.key === "Enter" && submitGateEmail()}
-                        style={{ ...inputStyle, flex: 1 }}
-                      />
-                      <button
-                        onClick={submitGateEmail}
-                        className="shrink-0 rounded-[10px] px-6 py-3 text-[15px] font-semibold text-white transition hover:-translate-y-px"
-                        style={{ background: ACCENT, boxShadow: "0 2px 8px rgba(37,99,235,0.25)" }}
-                      >
-                        {t("gate_btn")}
-                      </button>
+                    <div className="mx-auto max-w-[400px]">
+                      <div className="flex gap-2">
+                        <input
+                          type="email"
+                          value={gateEmail}
+                          onChange={(e) => { setGateEmail(e.target.value); setEmailError(false); }}
+                          placeholder={t("gate_email_ph")}
+                          onKeyDown={(e) => e.key === "Enter" && submitGateEmail()}
+                          style={{ ...inputStyle, flex: 1, ...(emailError ? errBorder : {}) }}
+                        />
+                        <button
+                          onClick={submitGateEmail}
+                          className="shrink-0 rounded-[10px] px-6 py-3 text-[15px] font-semibold text-white transition hover:-translate-y-px"
+                          style={{ background: ACCENT, boxShadow: "0 2px 8px rgba(37,99,235,0.25)" }}
+                        >
+                          {t("gate_btn")}
+                        </button>
+                      </div>
+                      {emailError && <p className="mt-1.5 text-center text-[12px] text-[#ef4444]">{lang === "da" ? "Indtast venligst en gyldig e-mailadresse." : "Please enter a valid email address."}</p>}
                     </div>
                   </div>
                 )}
@@ -822,7 +924,8 @@ export function Calculator() {
 
                     {/* Benchmark */}
                     <div className="mb-8 rounded-[10px] border p-5" style={{ background: C.card, borderColor: C.border }}>
-                      <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_benchmark")}</h3>
+                      <h3 className="mb-1 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_benchmark")}</h3>
+                      <p className="mb-4 text-[11px]" style={{ color: C.muted, opacity: 0.7 }}>{t("r_bench_note")}</p>
                       <div className="flex flex-col gap-3">
                         <div>
                           <div className="mb-1 flex items-center justify-between text-xs">
@@ -861,7 +964,13 @@ export function Calculator() {
                         className="inline-block rounded-[10px] px-9 py-3.5 text-base font-semibold text-white no-underline transition hover:-translate-y-px"
                         style={{ background: ACCENT, boxShadow: "0 2px 12px rgba(37,99,235,0.25)" }}
                       >
-                        {t("r_cta_btn")}
+                        {(() => {
+                          const topName = reportRows[0]?.name;
+                          if (!topName || topName.length > 28) return t("r_cta_btn");
+                          return lang === "da"
+                            ? `Se hvordan Qorpera håndterer ${topName}-opgaver →`
+                            : `See how Qorpera handles ${topName} tasks →`;
+                        })()}
                       </a>
                     </div>
                   </>

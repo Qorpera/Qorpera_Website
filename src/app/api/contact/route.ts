@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { sendContactNotification } from "@/lib/email";
 
 export async function POST(req: Request) {
   try {
@@ -17,9 +18,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
-    // For MVP: log the inquiry. In production, this would send an email
-    // or write to a CRM via connectors.
     console.log("[Contact Inquiry]", { name, email, company, role: body.role, interest: body.interest, message });
+
+    // Send notification email to team
+    sendContactNotification({
+      name,
+      email,
+      company,
+      role: body.role,
+      interest: body.interest,
+      message,
+    }).catch((err) => console.error("[contact] Email send failed:", err));
 
     return NextResponse.json({ ok: true });
   } catch {

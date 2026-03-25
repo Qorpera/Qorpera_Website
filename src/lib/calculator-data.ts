@@ -202,9 +202,10 @@ export const COUNTRIES: Country[] = [
 
 export const UI: Record<string, L> = {
   // Step 0 — Company info
-  hero_1:          { da: "Hvor meget af dit teams tid",                                   en: "How much of your team's time" },
-  hero_2:          { da: "kunne AI allerede assistere med",                               en: "could AI already assist with" },
-  hero_sub:        { da: "Baseret på offentlig forskning fra Karpathy/BLS og Anthropic scorer vi dine roller mod 342 erhvervs AI-eksponeringsdata. Gratis. 2 minutter. Ingen login.", en: "Based on published research from Karpathy/BLS and Anthropic, we score your roles against AI exposure data for 342 occupations. Free. 2 minutes. No login." },
+  hero_1:          { da: "Dine konkurrenter sparer allerede",                             en: "Your competitors are already saving" },
+  hero_2:          { da: "timer med AI — gør du",                                        en: "hours with AI — are you" },
+  hero_sub:        { da: "Vi scorer dine roller mod 342 erhvervs AI-eksponeringsdata baseret på forskning fra Karpathy/BLS og Anthropic. Gratis. 2 minutter. Ingen login.", en: "We score your roles against AI exposure data for 342 occupations based on research from Karpathy/BLS and Anthropic. Free. 2 minutes. No login." },
+  hero_proof:      { da: "virksomheder har brugt analysen", en: "companies have used this analysis" },
   company_name:    { da: "Virksomhedsnavn",                                               en: "Company name" },
   company_ph:      { da: "Dit virksomhedsnavn",                                           en: "Your company name" },
   industry:        { da: "Branche",                                                       en: "Industry" },
@@ -245,7 +246,7 @@ export const UI: Record<string, L> = {
   // Report
   r_hero_line:     { da: "timer om ugen bruges på opgaver AI allerede kan assistere med",  en: "hours per week spent on tasks AI could already assist with" },
   r_hero_sub:      { da: "Svarende til ca.",                                               en: "Equivalent to approximately" },
-  r_hero_sub2:     { da: "i årlig omdirigeret kapacitet",                                  en: "per year in redirected capacity" },
+  r_hero_sub2:     { da: "i årlig AI-adresserbar kapacitet",                               en: "per year in AI-addressable capacity" },
   r_emp_analyzed:  { da: "Analyserede medarbejdere",                                       en: "Employees analyzed" },
   r_across:        { da: "fordelt på",                                                     en: "across" },
   r_roles:         { da: "roller",                                                         en: "roles" },
@@ -260,6 +261,7 @@ export const UI: Record<string, L> = {
   r_hrs_col:       { da: "Timer/uge",                                                      en: "Hrs/week" },
   r_summary:       { da: "Hvad betyder dette",                                             en: "What this means" },
   r_benchmark:     { da: "Branchebenchmark",                                               en: "Industry benchmark" },
+  r_bench_note:    { da: "Baseret på typisk rollefordeling for branchen",                  en: "Based on typical role distribution for the industry" },
   r_your_company:  { da: "Din virksomhed",                                                 en: "Your company" },
   r_ind_avg:       { da: "Branchegennemsnit",                                              en: "Industry average" },
   r_above:         { da: "over gennemsnittet",                                             en: "above average" },
@@ -278,14 +280,14 @@ export const UI: Record<string, L> = {
 
   // Email gate
   gate_title:      { da: "Lås den fulde rapport op",                                       en: "Unlock the full report" },
-  gate_get1:       { da: "Besparelser i lokal valuta",                                      en: "Savings in local currency" },
-  gate_get2:       { da: "Personlig analyse af dine roller",                                en: "Personalized analysis of your roles" },
+  gate_get1:       { da: "Værdien af AI-adresserbar tid i lokal valuta",                      en: "Value of AI-addressable time in local currency" },
+  gate_get2:       { da: "Fuld rollefordeling med alle dine stillinger",                     en: "Full role breakdown with all your positions" },
   gate_get3:       { da: "Branchebenchmark",                                                en: "Industry benchmark" },
   gate_get4:       { da: "PDF-rapport til download",                                        en: "Downloadable PDF report" },
   gate_email_ph:   { da: "din@email.dk",                                                    en: "you@company.com" },
   gate_btn:        { da: "Lås rapporten op →",                                              en: "Unlock the report →" },
-  r_savings:       { da: "Estimeret årlig besparelse",                                      en: "Estimated annual savings" },
-  r_savings_sub:   { da: "i omdirigeret kapacitet baseret på nuværende lønomkostninger",    en: "in redirected capacity based on current wage costs" },
+  r_savings:       { da: "Årlig værdi af AI-adresserbar tid",                                en: "Annual value of AI-addressable time" },
+  r_savings_sub:   { da: "potentiel kapacitet baseret på nuværende lønomkostninger — ikke en besparelse, men en mulighed", en: "potential capacity based on current wage costs — not a saving, but an opportunity" },
   r_download_pdf:  { da: "Download PDF-rapport",                                           en: "Download PDF report" },
 
   // Validation
@@ -300,15 +302,26 @@ export const UI: Record<string, L> = {
 
 /* ── Currency map ─────────────────────────────────────────── */
 
-export const CURRENCY_MAP: Record<string, { symbol: string; rate: number; code: string }> = {
-  DK: { symbol: "kr.", rate: 7.46, code: "DKK" },
-  SE: { symbol: "kr", rate: 11.49, code: "SEK" },
-  NO: { symbol: "kr", rate: 11.80, code: "NOK" },
-  GB: { symbol: "£", rate: 0.86, code: "GBP" },
-  US: { symbol: "$", rate: 1.08, code: "USD" },
-  CH: { symbol: "CHF", rate: 0.97, code: "CHF" },
+export const CURRENCY_MAP: Record<string, { symbol: string; rate: number; code: string; hrsPerWeek: number; wageMult: number }> = {
+  DK: { symbol: "kr.", rate: 7.46, code: "DKK", hrsPerWeek: 37.5, wageMult: 1.35 },
+  SE: { symbol: "kr",  rate: 11.49, code: "SEK", hrsPerWeek: 40,   wageMult: 1.25 },
+  NO: { symbol: "kr",  rate: 11.80, code: "NOK", hrsPerWeek: 37.5, wageMult: 1.45 },
+  FI: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 37.5, wageMult: 1.15 },
+  DE: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 38,   wageMult: 1.15 },
+  NL: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 36,   wageMult: 1.20 },
+  BE: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 38,   wageMult: 1.10 },
+  FR: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 35,   wageMult: 1.05 },
+  GB: { symbol: "£",   rate: 0.86,  code: "GBP", hrsPerWeek: 37.5, wageMult: 1.20 },
+  IE: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 39,   wageMult: 1.25 },
+  US: { symbol: "$",   rate: 1.08,  code: "USD", hrsPerWeek: 40,   wageMult: 1.55 },
+  ES: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.85 },
+  IT: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.90 },
+  AT: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 38,   wageMult: 1.15 },
+  CH: { symbol: "CHF", rate: 0.97,  code: "CHF", hrsPerWeek: 42,   wageMult: 1.85 },
+  PL: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.55 },
+  PT: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.65 },
 };
-// Default (all other EU countries): € with rate 1.0
+// Default (unlisted countries): € with rate 1.0, 40 hrs, 1.0 wage mult
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -324,15 +337,22 @@ export function getIndustryAvgScore(templateKey: string): number {
 }
 
 export function scoreBg(s: number): string {
-  if (s >= 9) return "#2563eb";
-  if (s >= 7) return "#60a5fa";
-  if (s >= 5) return "#fbbf24";
-  if (s >= 3) return "#d1d5db";
-  return "#e5e7eb";
+  if (s >= 9) return "#059669"; // emerald-600 — high opportunity
+  if (s >= 7) return "#10b981"; // emerald-500
+  if (s >= 5) return "#f59e0b"; // amber-500 — moderate
+  if (s >= 3) return "#d1d5db"; // gray-300 — low
+  return "#e5e7eb";             // gray-200
 }
 
 export function scoreTx(s: number): string {
   if (s >= 9) return "#ffffff";
-  if (s >= 7) return "#0f1117";
+  if (s >= 7) return "#ffffff";
   return "#0f1117";
+}
+
+/** Bar color in report — uses blue accent for the visual bars */
+export function barColor(s: number): string {
+  if (s >= 7) return "#2563eb";
+  if (s >= 5) return "#60a5fa";
+  return "#94a3b8";
 }
