@@ -7,6 +7,12 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    const origin = request.headers.get("origin") || request.headers.get("referer") || "";
+    const allowed = origin.includes("qorpera.com") || origin.includes("localhost");
+    if (!allowed) {
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    }
+
     const body = await request.json();
     const {
       companyName,

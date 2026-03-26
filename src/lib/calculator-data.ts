@@ -205,7 +205,7 @@ export const UI: Record<string, L> = {
   hero_1:          { da: "Dine konkurrenter sparer allerede",                             en: "Your competitors are already saving" },
   hero_2:          { da: "timer med AI — gør du",                                        en: "hours with AI — are you" },
   hero_sub:        { da: "Vi scorer dine roller mod 342 erhvervs AI-eksponeringsdata baseret på forskning fra Karpathy/BLS og Anthropic. Gratis. 2 minutter. Ingen login.", en: "We score your roles against AI exposure data for 342 occupations based on research from Karpathy/BLS and Anthropic. Free. 2 minutes. No login." },
-  hero_proof:      { da: "virksomheder har brugt analysen", en: "companies have used this analysis" },
+  hero_badge:      { da: "Baseret på 342 erhvervs AI-eksponeringsdata", en: "Based on AI exposure data for 342 occupations" },
   company_name:    { da: "Virksomhedsnavn",                                               en: "Company name" },
   company_ph:      { da: "Dit virksomhedsnavn",                                           en: "Your company name" },
   industry:        { da: "Branche",                                                       en: "Industry" },

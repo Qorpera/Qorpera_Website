@@ -17,6 +17,7 @@ import {
   barColor,
 } from "@/lib/calculator-data";
 import { useLang } from "@/lib/lang-context";
+import { Turnstile } from "@/components/turnstile";
 
 /* ── Types ───────────────────────────────────────────────────── */
 
@@ -91,6 +92,7 @@ export function Calculator() {
   const [emailUnlocked, setEmailUnlocked] = useState(false);
   const [gateEmail, setGateEmail] = useState("");
   const [emailError, setEmailError] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [llmNarrative, setLlmNarrative] = useState<string | null>(null);
   const [narrativeLoading, setNarrativeLoading] = useState(false);
 
@@ -166,7 +168,8 @@ export function Calculator() {
     let i = 0;
     const iv = setInterval(() => {
       if (i < 5) {
-        setAnalyzeSteps((prev) => { const next = [...prev]; next[i] = true; return next; });
+        const idx = i;
+        setAnalyzeSteps((prev) => { const next = [...prev]; next[idx] = true; return next; });
         i++;
       } else {
         clearInterval(iv);
@@ -244,6 +247,7 @@ export function Calculator() {
   function submitGateEmail() {
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRe.test(gateEmail.trim())) { setEmailError(true); return; }
+    if (!turnstileToken) return; // Silently wait — widget hasn't completed yet
     setEmailError(false);
     fetch("/api/calculator-lead", {
       method: "POST",
@@ -258,6 +262,7 @@ export function Calculator() {
         totalHours: Math.round(totalHrsWeek),
         capacityValue: fmtMoney(totalFreedK),
         lang,
+        turnstileToken,
       }),
     }).catch(() => {});
     setEmailUnlocked(true);
@@ -524,8 +529,7 @@ export function Calculator() {
         {step === 0 && (
           <div className="animate-[fadeCalcIn_0.4s_ease]">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1.5" style={{ borderColor: "rgba(37,99,235,0.2)", background: "rgba(37,99,235,0.04)" }}>
-              <span className="h-1.5 w-1.5 rounded-full" style={{ background: "#22c55e" }} />
-              <span className="text-[12px] font-semibold" style={{ color: ACCENT }}>3,400+ {t("hero_proof")}</span>
+              <span className="text-[12px] font-semibold" style={{ color: ACCENT }}>{t("hero_badge")}</span>
             </div>
             <h1 className="mb-3 text-[clamp(28px,5vw,42px)] font-bold leading-[1.15] tracking-[-0.03em]" style={{ color: C.ink }}>
               {t("hero_1")}
@@ -868,6 +872,10 @@ export function Calculator() {
                         </button>
                       </div>
                       {emailError && <p className="mt-1.5 text-center text-[12px] text-[#ef4444]">{lang === "da" ? "Indtast venligst en gyldig e-mailadresse." : "Please enter a valid email address."}</p>}
+                      <Turnstile
+                        onToken={(token) => setTurnstileToken(token)}
+                        onExpire={() => setTurnstileToken(null)}
+                      />
                     </div>
                   </div>
                 )}

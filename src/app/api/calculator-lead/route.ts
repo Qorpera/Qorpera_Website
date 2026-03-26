@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { promises as fs } from "fs";
 import path from "path";
 import { sendReportEmail } from "@/lib/email";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "calculator-leads.json");
@@ -9,6 +10,11 @@ const DATA_FILE = path.join(DATA_DIR, "calculator-leads.json");
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+
+    const valid = await verifyTurnstile(body.turnstileToken);
+    if (!valid) {
+      return NextResponse.json({ ok: false, error: "bot_detected" }, { status: 403 });
+    }
 
     const lead = {
       email: String(body.email ?? ""),

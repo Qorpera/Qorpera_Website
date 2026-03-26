@@ -3,6 +3,7 @@
 import { useState, useCallback } from "react";
 import { useLang } from "@/lib/lang-context";
 import { SH } from "@/lib/shared-i18n";
+import { Turnstile } from "@/components/turnstile";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -10,6 +11,7 @@ export function ContactForm() {
   const { lang } = useLang();
   const t = useCallback((key: string) => SH[key]?.[lang] ?? key, [lang]);
   const [state, setState] = useState<FormState>("idle");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -23,7 +25,13 @@ export function ContactForm() {
       role: (form.elements.namedItem("role") as HTMLInputElement).value,
       interest: (form.elements.namedItem("interest") as HTMLSelectElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+      turnstileToken,
     };
+
+    if (!turnstileToken) {
+      setState("error");
+      return;
+    }
 
     try {
       const res = await fetch("/api/contact", {
@@ -98,6 +106,11 @@ export function ContactForm() {
       {state === "error" && (
         <p className="text-[13px] text-[var(--red-soft)]">{t("form_error")}</p>
       )}
+
+      <Turnstile
+        onToken={(token) => setTurnstileToken(token)}
+        onExpire={() => setTurnstileToken(null)}
+      />
 
       <button
         type="submit"
