@@ -48,17 +48,19 @@ function MethodologySection() {
           Hvad er AI-eksponering?
         </h3>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          AI-eksponering er et mål for, hvor stor en andel af opgaverne i en given stilling der allerede kan
-          håndteres &mdash; eller væsentligt assisteres &mdash; af nuværende AI-teknologi. Begrebet stammer
+          AI-eksponering m&aring;ler, i hvilken grad AI omformer et givet erhverv. Begrebet stammer
           fra et forskningsprojekt af Andrej Karpathy (marts 2026), som systematisk scorede 342 erhverv
-          på en skala fra 0 til 10 mod Bureau of Labor Statistics&apos; detaljerede jobbeskrivelser.
+          mod Bureau of Labor Statistics&apos; detaljerede jobbeskrivelser. Den prim&aelig;re heuristik er,
+          om arbejdsproduktet er fundamentalt digitalt &mdash; hvis jobbet kan udf&oslash;res helt fra en
+          hjemmekontor p&aring; en computer, er eksponeringen iboende h&oslash;j.
         </p>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          Scoren afspejler <em>ikke</em> en forudsigelse om jobtab. Den viser, hvor stor en del af
-          arbejdstiden der potentielt kan omdirigeres fra manuelle, repetitive eller videnintensive opgaver
-          til mere strategisk arbejde &mdash; forudsat at virksomheden implementerer de rette AI-værktøjer.
-          Sektorvalideringen er suppleret med data fra Anthropics rapport &ldquo;Labor market impacts of AI&rdquo;
-          (marts 2026).
+          Scoren er <em>ikke</em> en forudsigelse om jobtab, en andel af automatiserbare timer eller et
+          m&aring;l for aktuel AI-adoption. Den er en retningsindikator for, <em>hvor</em> AI vil have
+          st&oslash;rst indflydelse &mdash; ikke <em>hvor meget</em>. Sektorvalideringen er suppleret med
+          data fra Anthropics rapport &ldquo;Labor market impacts of AI&rdquo; (marts 2026) og ILO&apos;s
+          vurdering (marts 2026), der understreger at eksponeringsm&aring;l fanger &ldquo;teknologisk
+          modtagelighed, ikke arbejdsmarkedsresultater.&rdquo;
         </p>
 
         {/* Danish context */}
@@ -94,10 +96,10 @@ function MethodologySection() {
 
         {/* How the calculator works */}
         <h3 className="mb-3 mt-10 font-sans text-xl font-semibold text-[var(--ink)]">
-          Sådan fungerer beregningen
+          S&aring;dan fungerer analysen
         </h3>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          Analysen følger en struktureret metode i fem trin:
+          Analysen f&oslash;lger en struktureret metode i fire trin:
         </p>
         <ol className="mb-6 list-inside list-decimal space-y-2 text-[15px] leading-relaxed text-[var(--ink-soft)]">
           <li>
@@ -105,24 +107,28 @@ function MethodologySection() {
             som skaleres til dit medarbejderantal.
           </li>
           <li>
-            <strong>Rollejustering:</strong> Du tilpasser fordelingen, så den matcher dit faktiske team.
+            <strong>Rollejustering:</strong> Du tilpasser fordelingen, s&aring; den matcher dit faktiske team.
           </li>
           <li>
             <strong>AI-eksponeringsscore per rolle:</strong> Hver rolle matches mod Karpathys 342-erhvervs
-            datasæt og tildeles en score fra 0&ndash;10.
+            datas&aelig;t og klassificeres i fire overlap-niveauer:
+            <span className="mt-2 block">
+              <strong style={{ color: "#22c55e" }}>Begr&aelig;nset</strong> (0&ndash;3) &mdash; AI ber&oslash;rer kun perifere opgaver.{" "}
+              <strong style={{ color: "#eab308" }}>Betydeligt</strong> (4&ndash;5) &mdash; Centrale dele transformeres allerede.{" "}
+              <strong style={{ color: "#f97316" }}>H&oslash;jt</strong> (6&ndash;7) &mdash; St&oslash;rstedelen af output er i AI&apos;s kernezone.{" "}
+              <strong style={{ color: "#ef4444" }}>Kritisk</strong> (8&ndash;10) &mdash; Hele arbejdsgangen st&aring;r overfor omstrukturering.
+            </span>
           </li>
           <li>
-            <strong>Timer/uge-beregning:</strong> Score &times; 37,5 timers arbejdsuge &divide; 10 giver
-            AI-adresserbare timer per person per uge.
-          </li>
-          <li>
-            <strong>Besparelsesestimat:</strong> EU-medianløn per rolle (Eurostat Structure of Earnings
-            Survey 2024) &times; eksponeringsscore giver den potentielle økonomiske værdi i lokal valuta.
+            <strong>Branchebenchmark:</strong> Jeres teamsammens&aelig;tning sammenlignes med den typiske
+            rollefordeling for jeres branche for at vise, om I er mere eller mindre eksponeret end gennemsnittet.
           </li>
         </ol>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          Beregningen antager en standard dansk arbejdsuge på 37,5 timer. Løndata er justeret til
-          EU-medianniveau via Eurostat og konverteret til den valuta, der passer til dit valgte land.
+          Vi viser bevidst <em>ikke</em> timer, kroner eller procenter. Karpathys score m&aring;ler, i hvilken
+          grad AI omformer et erhverv &mdash; ikke en lineær andel af automatiserbare timer. En 9/10 score
+          betyder ikke, at 90% af arbejdstiden kan automatiseres; det betyder, at rollen st&aring;r overfor
+          grundl&aelig;ggende forandring i, hvordan arbejdet udf&oslash;res.
         </p>
 
         {/* What this means */}
@@ -130,15 +136,15 @@ function MethodologySection() {
           Hvad betyder det for din virksomhed?
         </h3>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          Resultatet er ikke en trussel &mdash; det er en mulighed. De timer, AI kan assistere med, er
-          timer, dine medarbejdere i dag bruger på opgaver, der ikke kræver menneskelig dømmekraft:
-          dataindtastning, rapportgenerering, mødeplanlægning, statusopdateringer, første-linje
-          kundesvar og lignende.
+          Resultatet er ikke en trussel &mdash; det er en retningsindikator. Roller med H&oslash;jt eller
+          Kritisk AI-overlap er i de samme zoner som oversættere, bogholdere og softwareudviklere &mdash;
+          erhverv, der allerede oplever markant AI-drevet omstrukturering. Det betyder ikke, at jobbene
+          forsvinder, men at <em>m&aring;den</em> arbejdet udf&oslash;res p&aring; &aelig;ndrer sig fundamentalt.
         </p>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          Virksomheder, der handler på denne indsigt nu, opbygger en operationel fordel, som sene
-          adoptører ikke kan kopiere. Det handler ikke om at erstatte mennesker, men om at lade dem
-          fokusere på det arbejde, der faktisk skaber værdi.
+          37% af danske virksomheder med 10&ndash;49 ansatte bruger allerede AI, men 70% sidder fast ved
+          ChatGPT til simpel tekstgenerering. Virksomheder der kommer videre end basale AI-v&aelig;rkt&oslash;jer
+          ser 2&ndash;3&times; produktivitetseffekten. Vinduet for konkurrencefordel er &aring;bent nu.
         </p>
 
         {/* About Qorpera */}
