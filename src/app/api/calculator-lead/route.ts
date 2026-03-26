@@ -23,8 +23,8 @@ export async function POST(request: NextRequest) {
       employeeCount: Number(body.employeeCount ?? 0),
       country: String(body.country ?? ""),
       weightedScore: Number(body.weightedScore ?? 0),
-      totalHours: Number(body.totalHours ?? 0),
-      capacityValue: String(body.capacityValue ?? ""),
+      highCriticalCount: Number(body.highCriticalCount ?? 0),
+      totalRoleCategories: Number(body.totalRoleCategories ?? 0),
       lang: String(body.lang ?? "da"),
       submittedAt: new Date().toISOString(),
     };
@@ -48,9 +48,8 @@ export async function POST(request: NextRequest) {
         companyName: lead.companyName,
         industry: lead.industry,
         employeeCount: lead.employeeCount,
-        totalHours: lead.totalHours,
-        weightedScore: lead.weightedScore,
-        capacityValue: lead.capacityValue || undefined,
+        highCriticalCount: lead.highCriticalCount,
+        totalRoleCategories: lead.totalRoleCategories,
         lang: lead.lang,
       }).catch((err) => console.error("[calculator-lead] Email send failed:", err));
     }

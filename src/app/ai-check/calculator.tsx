@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback } from "react";
 import Link from "next/link";
 import { jsPDF } from "jspdf";
 import {
@@ -9,12 +9,12 @@ import {
   TEMPLATES,
   TOOLS,
   COUNTRIES,
-  CURRENCY_MAP,
   UI,
   getIndustryAvgScore,
-  scoreBg,
-  scoreTx,
-  barColor,
+  TIERS,
+  getTier,
+  CATEGORY_ANCHORS,
+  type TierKey,
 } from "@/lib/calculator-data";
 import { useLang } from "@/lib/lang-context";
 import { Turnstile } from "@/components/turnstile";
@@ -30,16 +30,12 @@ interface ReportRow {
   name: string;
   count: number;
   score: number;
-  wage: number;
-  hrsPerWeek: number;
-  totalHrsWeek: number;
-  freedK: number;
-  totalFreedK: number;
+  tier: TierKey;
+  cat: string;
 }
 
 /* ── Constants ───────────────────────────────────────────────── */
 
-const DEFAULT_HOURS_PER_WEEK = 37.5;
 const ACCENT = "#2563eb";
 
 const C = {
@@ -75,6 +71,14 @@ const selectStyle: React.CSSProperties = {
 
 const errBorder: React.CSSProperties = { borderColor: "#ef4444" };
 
+function hexToRgb(hex: string) {
+  return {
+    r: parseInt(hex.slice(1, 3), 16),
+    g: parseInt(hex.slice(3, 5), 16),
+    b: parseInt(hex.slice(5, 7), 16),
+  };
+}
+
 /* ── Component ───────────────────────────────────────────────── */
 
 export function Calculator() {
@@ -101,7 +105,6 @@ export function Calculator() {
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzeSteps, setAnalyzeSteps] = useState<boolean[]>([false, false, false, false, false]);
   const [reportReady, setReportReady] = useState(false);
-  const barsRef = useRef<HTMLDivElement>(null);
 
   const t = useCallback((key: string) => UI[key]?.[lang] ?? key, [lang]);
 
@@ -180,53 +183,32 @@ export function Calculator() {
 
   /* ── Report data ───────────────────────────────────────────── */
 
-  // Country-specific config (must precede reportRows calculation)
-  const cur = CURRENCY_MAP[countryCode] ?? { symbol: "€", rate: 1.0, code: "EUR", hrsPerWeek: 40, wageMult: 1.0 };
-  const countryHrs = cur.hrsPerWeek ?? DEFAULT_HOURS_PER_WEEK;
-  const wageMult = cur.wageMult ?? 1.0;
-
   const reportRows: ReportRow[] = companyRoles
     .filter((r) => r.count > 0 && ROLE_MAP[r.id])
     .map((r) => {
       const role = ROLE_MAP[r.id];
-      const hrsPerWeek = countryHrs * (role.score / 10);
-      const adjustedWage = role.wage * wageMult;
-      const freedK = adjustedWage * (role.score / 10);
       return {
-        name: role.name[lang], count: r.count, score: role.score, wage: adjustedWage,
-        hrsPerWeek, totalHrsWeek: hrsPerWeek * r.count, freedK, totalFreedK: freedK * r.count,
+        name: role.name[lang],
+        count: r.count,
+        score: role.score,
+        tier: getTier(role.score),
+        cat: role.cat,
       };
     })
-    .sort((a, b) => b.totalHrsWeek - a.totalHrsWeek);
+    .sort((a, b) => b.score - a.score);
 
   const totalEmp = reportRows.reduce((s, r) => s + r.count, 0);
-  const totalHrsWeek = reportRows.reduce((s, r) => s + r.totalHrsWeek, 0);
-  const totalFreedK = reportRows.reduce((s, r) => s + r.totalFreedK, 0);
   const weightedScore = totalEmp > 0 ? reportRows.reduce((s, r) => s + r.score * r.count, 0) / totalEmp : 0;
-  const highExpEmp = reportRows.filter((r) => r.score >= 7).reduce((s, r) => s + r.count, 0);
-  const highExpPct = totalEmp > 0 ? Math.round((highExpEmp / totalEmp) * 100) : 0;
-  const perEmpHrs = totalEmp > 0 ? totalHrsWeek / totalEmp : 0;
   const industryAvg = getIndustryAvgScore(industry);
   const scoreDiff = weightedScore - industryAvg;
-  const loc = lang === "da" ? "da-DK" : "en";
-  function fmtMoney(eurK: number): string {
-    const amount = eurK * 1000 * cur.rate;
-    const useNordic = ["DKK", "SEK", "NOK"].includes(cur.code);
-    if (useNordic) {
-      // Danish/Nordic: no decimals, period as thousands separator
-      const formatted = Math.round(amount).toLocaleString("da-DK", { maximumFractionDigits: 0 });
-      return `${cur.symbol} ${formatted}`;
-    }
-    return `${cur.symbol}${Math.round(amount).toLocaleString("en", { maximumFractionDigits: 0 })}`;
-  }
 
-  useEffect(() => {
-    if (!reportReady || !barsRef.current) return;
-    const bars = barsRef.current.querySelectorAll<HTMLDivElement>("[data-bar-width]");
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => { bars.forEach((b) => { b.style.width = b.dataset.barWidth ?? "0%"; }); });
-    });
-  }, [reportReady]);
+  const highCriticalRoles = reportRows.filter((r) => r.tier === "high" || r.tier === "critical");
+  const highCriticalCount = highCriticalRoles.length;
+  const highCriticalEmp = highCriticalRoles.reduce((s, r) => s + r.count, 0);
+  const highCriticalPct = totalEmp > 0 ? Math.round((highCriticalEmp / totalEmp) * 100) : 0;
+
+  const companyTier = getTier(weightedScore);
+  const industryTier = getTier(industryAvg);
 
   /* ── Narrative ─────────────────────────────────────────────── */
 
@@ -237,9 +219,9 @@ export function Calculator() {
     const cmp = scoreDiff > 0.3 ? t("r_above") : scoreDiff < -0.3 ? t("r_below") : t("r_at");
 
     if (lang === "da") {
-      return `Baseret på offentlige AI-eksponeringsdata bruger ${companyName}\u2019s team estimeret ~${Math.round(totalHrsWeek)} timer om ugen på opgaver, hvor nuværende AI-teknologi allerede kan assistere. De roller med størst AI-overlap er ${top3Str}. Dette er ikke en forudsigelse om jobtab \u2014 det er en indikation af, hvor jeres team har mulighed for at arbejde smartere. Sammenlignet med branchegennemsnittet for ${indLabel} (${industryAvg.toFixed(1)}/10) ligger jeres virksomhed ${cmp}.`;
+      return `Baseret p\u00e5 AI-eksponeringsdata for 342 erhverv har ${highCriticalCount} ud af ${reportRows.length} rollekategorier i ${companyName}\u2019s team H\u00f8jt eller Kritisk AI-overlap. De mest eksponerede roller er ${top3Str} \u2014 alle i dom\u00e6ner hvor AI allerede transformerer arbejdsgange markant. Dette er ikke en forudsigelse om jobtab \u2014 det er en indikation af, hvor jeres team st\u00e5r overfor fundamental forandring. Sammenlignet med branchegennemsnittet for ${indLabel} ligger jeres virksomhed ${cmp}.`;
     }
-    return `Based on published AI exposure data, ${companyName}\u2019s team spends an estimated ~${Math.round(totalHrsWeek)} hours per week on tasks where current AI technology could already assist. The roles with the greatest AI overlap are ${top3Str}. This isn\u2019t a prediction of job loss \u2014 it\u2019s an indication of where your team has the opportunity to work smarter. Compared to the ${indLabel} industry average (${industryAvg.toFixed(1)}/10), your company is ${cmp}.`;
+    return `Based on AI exposure data for 342 occupations, ${highCriticalCount} out of ${reportRows.length} role categories on ${companyName}\u2019s team have High or Critical AI overlap. The most exposed roles are ${top3Str} \u2014 all in domains where AI is already fundamentally transforming workflows. This isn\u2019t a prediction of job loss \u2014 it\u2019s an indication of where your team faces fundamental change. Compared to the ${indLabel} industry average, your company is ${cmp}.`;
   }
 
   /* ── Email gate submit ─────────────────────────────────────── */
@@ -247,7 +229,7 @@ export function Calculator() {
   function submitGateEmail() {
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRe.test(gateEmail.trim())) { setEmailError(true); return; }
-    if (!turnstileToken) return; // Silently wait — widget hasn't completed yet
+    if (!turnstileToken) return;
     setEmailError(false);
     fetch("/api/calculator-lead", {
       method: "POST",
@@ -259,15 +241,15 @@ export function Calculator() {
         employeeCount: parseInt(empCount) || 0,
         country: countryCode,
         weightedScore: Math.round(weightedScore * 10) / 10,
-        totalHours: Math.round(totalHrsWeek),
-        capacityValue: fmtMoney(totalFreedK),
+        highCriticalCount,
+        totalRoleCategories: reportRows.length,
         lang,
         turnstileToken,
       }),
     }).catch(() => {});
     setEmailUnlocked(true);
 
-    // Fetch LLM narrative (fire-and-forget, falls back to template)
+    // Fetch LLM narrative
     setNarrativeLoading(true);
     fetch("/api/generate-narrative", {
       method: "POST",
@@ -279,10 +261,10 @@ export function Calculator() {
         reportRows: reportRows.map((r) => ({
           name: r.name,
           count: r.count,
-          score: r.score,
-          hrsPerWeek: r.hrsPerWeek,
+          tier: r.tier,
         })),
-        totalHrsWeek,
+        highCriticalCount,
+        totalRoleCategories: reportRows.length,
         weightedScore,
         industryAvg,
       }),
@@ -306,28 +288,23 @@ export function Calculator() {
     let y = 0;
 
     const blue = "#2563eb";
-    const emerald = "#059669";
     const ink = "#0f1117";
     const muted = "#6b7089";
 
     // ── Branded header bar ──
-    doc.setFillColor(15, 17, 23); // dark ink
+    doc.setFillColor(15, 17, 23);
     doc.rect(0, 0, pw, 28, "F");
-    // Blue accent strip at bottom of header
     doc.setFillColor(37, 99, 235);
     doc.rect(0, 28, pw, 1.5, "F");
-    // Brand name
     doc.setFontSize(18);
     doc.setTextColor(255, 255, 255);
     doc.text("qorpera", margin, 14);
-    // Report label
     doc.setFontSize(9);
     doc.setTextColor(160, 170, 190);
-    doc.text(lang === "da" ? "AI-eksponeringsrapport" : "AI Exposure Report", margin, 22);
-    // Date right-aligned
-    doc.setFontSize(8);
-    doc.setTextColor(160, 170, 190);
+    doc.text(lang === "da" ? "Transformationsparathed" : "Transformation Readiness Assessment", margin, 22);
+    const loc = lang === "da" ? "da-DK" : "en";
     const dateStr = new Date().toLocaleDateString(loc);
+    doc.setFontSize(8);
     doc.text(dateStr, pw - margin - doc.getTextWidth(dateStr), 22);
     y = 38;
 
@@ -337,36 +314,23 @@ export function Calculator() {
     doc.text(companyName, margin, y);
     doc.setFontSize(9);
     doc.setTextColor(muted);
-    doc.text(`${TEMPLATES[industry]?.label[lang] ?? industry}  ·  ${totalEmp} ${lang === "da" ? "medarbejdere" : "employees"}`, margin, y + 6);
+    doc.text(`${TEMPLATES[industry]?.label[lang] ?? industry}  \u00b7  ${totalEmp} ${lang === "da" ? "medarbejdere" : "employees"}`, margin, y + 6);
     y += 16;
 
-    // ── Headline metrics card ──
+    // ── Headline card ──
     doc.setFillColor(245, 247, 255);
-    doc.roundedRect(margin, y, cw, 30, 3, 3, "F");
-    // Left: hours
-    doc.setFontSize(28);
+    doc.roundedRect(margin, y, cw, 22, 3, 3, "F");
+    doc.setFontSize(22);
     doc.setTextColor(blue);
-    doc.text(`~${Math.round(totalHrsWeek)}`, margin + 6, y + 14);
+    const numW = doc.getTextWidth(`${highCriticalCount} `);
+    doc.text(`${highCriticalCount}`, margin + 6, y + 12);
+    doc.setFontSize(10);
+    doc.setTextColor(ink);
+    doc.text(`${lang === "da" ? "ud af" : "out of"} ${reportRows.length}`, margin + 6 + numW, y + 12);
     doc.setFontSize(9);
-    doc.setTextColor(ink);
-    doc.text(lang === "da" ? "AI-adresserbare timer/uge" : "AI-addressable hrs/week", margin + 6, y + 22);
-    // Center: value
-    const cx = margin + cw / 3 + 6;
-    doc.setFontSize(14);
-    doc.setTextColor(emerald);
-    doc.text(fmtMoney(totalFreedK), cx, y + 14);
-    doc.setFontSize(8);
     doc.setTextColor(muted);
-    doc.text(lang === "da" ? "årlig kapacitetsværdi" : "annual capacity value", cx, y + 22);
-    // Right: score + hrs/person
-    const rx = margin + (cw * 2) / 3 + 6;
-    doc.setFontSize(14);
-    doc.setTextColor(ink);
-    doc.text(`${weightedScore.toFixed(1)}/10`, rx, y + 14);
-    doc.setFontSize(8);
-    doc.setTextColor(muted);
-    doc.text(`${lang === "da" ? "gns. score" : "avg. score"}  ·  ${perEmpHrs.toFixed(1)} ${lang === "da" ? "t/person" : "h/person"}`, rx, y + 22);
-    y += 38;
+    doc.text(lang === "da" ? "rollekategorier har H\u00f8jt eller Kritisk AI-overlap" : "role categories have High or Critical AI overlap", margin + 6, y + 18);
+    y += 30;
 
     // ── Role breakdown table ──
     doc.setFontSize(9);
@@ -374,72 +338,66 @@ export function Calculator() {
     doc.text(lang === "da" ? "FORDELING PR. ROLLE" : "BREAKDOWN BY ROLE", margin, y);
     y += 5;
 
-    // Table header
     doc.setFillColor(15, 17, 23);
     doc.roundedRect(margin, y, cw, 7, 1.5, 1.5, "F");
     doc.setFontSize(7);
     doc.setTextColor(255, 255, 255);
     doc.text(lang === "da" ? "Rolle" : "Role", margin + 3, y + 5);
-    doc.text("#", margin + 85, y + 5);
-    doc.text("Score", margin + 98, y + 5);
-    doc.text(lang === "da" ? "Timer/uge" : "Hrs/week", margin + 118, y + 5);
-    doc.text(lang === "da" ? "Total timer" : "Total hrs", margin + 142, y + 5);
+    doc.text(lang === "da" ? "Antal" : "Count", margin + 90, y + 5);
+    doc.text("AI-overlap", margin + 115, y + 5);
     y += 7;
 
-    // Table rows with score bars
     doc.setFontSize(7);
     reportRows.forEach((r, i) => {
-      if (y > 265) {
-        doc.addPage();
-        y = 20;
-      }
+      if (y > 265) { doc.addPage(); y = 20; }
       if (i % 2 === 0) {
         doc.setFillColor(250, 250, 252);
         doc.rect(margin, y, cw, 6, "F");
       }
       doc.setTextColor(ink);
-      doc.text(r.name.length > 34 ? r.name.substring(0, 34) + "…" : r.name, margin + 3, y + 4.5);
-      doc.text(String(r.count), margin + 85, y + 4.5);
-      // Score with mini bar
-      const barX = margin + 96;
-      const barW = 18;
-      doc.setFillColor(240, 240, 242);
-      doc.roundedRect(barX, y + 1.5, barW, 2.5, 1, 1, "F");
-      doc.setFillColor(37, 99, 235);
-      doc.roundedRect(barX, y + 1.5, barW * (r.score / 10), 2.5, 1, 1, "F");
-      doc.setTextColor(blue);
-      doc.text(`${r.score}`, barX + barW + 2, y + 4.5);
-      doc.setTextColor(ink);
-      doc.text(`${r.hrsPerWeek.toFixed(1)}h`, margin + 118, y + 4.5);
-      doc.text(`${r.totalHrsWeek.toFixed(1)}h`, margin + 142, y + 4.5);
+      const nameStr = r.name.length > 36 ? r.name.substring(0, 36) + "\u2026" : r.name;
+      doc.text(nameStr, margin + 3, y + 4.5);
+      doc.text(`\u00d7${r.count}`, margin + 90, y + 4.5);
+
+      const tier = TIERS[r.tier];
+      const rgb = hexToRgb(tier.pillBg);
+      doc.setFillColor(rgb.r, rgb.g, rgb.b);
+      const tierLabel = tier.label[lang];
+      const badgeW = doc.getTextWidth(tierLabel) + 4;
+      doc.roundedRect(margin + 115, y + 0.8, badgeW, 4.5, 1.2, 1.2, "F");
+      const textRgb = hexToRgb(tier.pillText);
+      doc.setTextColor(textRgb.r, textRgb.g, textRgb.b);
+      doc.setFontSize(6.5);
+      doc.text(tierLabel, margin + 117, y + 4.2);
+      doc.setFontSize(7);
+
       y += 6;
     });
     y += 8;
 
-    // ── Industry benchmark with visual bars ──
+    // ── Benchmark ──
     if (y > 235) { doc.addPage(); y = 20; }
     doc.setFontSize(9);
     doc.setTextColor(blue);
     doc.text(lang === "da" ? "BRANCHEBENCHMARK" : "INDUSTRY BENCHMARK", margin, y);
     y += 6;
-    // Your company bar
+
+    const compT = TIERS[companyTier];
+    const indT = TIERS[industryTier];
     doc.setFontSize(8);
     doc.setTextColor(ink);
-    doc.text(`${lang === "da" ? "Din virksomhed" : "Your company"}: ${weightedScore.toFixed(1)}/10`, margin, y);
-    y += 3;
-    doc.setFillColor(240, 240, 242);
-    doc.roundedRect(margin, y, cw, 4, 1.5, 1.5, "F");
-    doc.setFillColor(37, 99, 235);
-    doc.roundedRect(margin, y, cw * (weightedScore / 10), 4, 1.5, 1.5, "F");
-    y += 7;
-    // Industry avg bar
+    doc.text(`${lang === "da" ? "Din virksomhed" : "Your company"}: ${compT.label[lang]} AI-overlap`, margin, y);
+    y += 5;
+    doc.text(`${lang === "da" ? "Branchegennemsnit" : "Industry avg."} (${TEMPLATES[industry]?.label[lang] ?? industry}): ${indT.label[lang]} AI-overlap`, margin, y);
+    y += 5;
     doc.setTextColor(muted);
-    doc.text(`${lang === "da" ? "Branchegennemsnit" : "Industry avg."} (${TEMPLATES[industry]?.label[lang] ?? industry}): ${industryAvg.toFixed(1)}/10`, margin, y);
-    y += 3;
-    doc.setFillColor(240, 240, 242);
-    doc.roundedRect(margin, y, cw, 4, 1.5, 1.5, "F");
-    doc.setFillColor(200, 200, 210);
-    doc.roundedRect(margin, y, cw * (industryAvg / 10), 4, 1.5, 1.5, "F");
+    if (scoreDiff > 0.3) {
+      doc.text(lang === "da" ? "Jeres team er mere eksponeret end branchegennemsnittet" : "Your team is more exposed than the industry average", margin, y);
+    } else if (scoreDiff < -0.3) {
+      doc.text(lang === "da" ? "Jeres team er mindre eksponeret end branchegennemsnittet" : "Your team is less exposed than the industry average", margin, y);
+    } else {
+      doc.text(lang === "da" ? "Jeres team er p\u00e5 linje med branchegennemsnittet" : "Your team is in line with the industry average", margin, y);
+    }
     y += 10;
 
     // ── Narrative ──
@@ -454,6 +412,22 @@ export function Calculator() {
     doc.text(narrativeLines, margin, y);
     y += narrativeLines.length * 3.5 + 8;
 
+    // ── Urgency stats ──
+    if (y > 245) { doc.addPage(); y = 20; }
+    doc.setFontSize(9);
+    doc.setTextColor(blue);
+    doc.text(lang === "da" ? "AI-ADOPTION I DANMARK" : "AI ADOPTION IN DENMARK", margin, y);
+    y += 5;
+    doc.setFontSize(7.5);
+    doc.setTextColor(ink);
+    const urgencyLines = doc.splitTextToSize(t("r_urgency_text"), cw);
+    doc.text(urgencyLines, margin, y);
+    y += urgencyLines.length * 3 + 3;
+    doc.setFontSize(6.5);
+    doc.setTextColor(muted);
+    doc.text(t("r_urgency_source"), margin, y);
+    y += 8;
+
     // ── Methodology footer ──
     if (y > 255) { doc.addPage(); y = 20; }
     doc.setDrawColor(220, 220, 225);
@@ -461,21 +435,19 @@ export function Calculator() {
     y += 5;
     doc.setFontSize(6);
     doc.setTextColor(muted);
-    const methodText = lang === "da"
-      ? "Metode: AI-eksponeringsscorer fra Karpathy/BLS (marts 2026). 342 erhverv scoret 0-10. Lønninger justeret via Eurostat 2024, multipliceret med landespecifikke lønniveauer. Sektorvalidering fra Anthropic."
-      : "Methodology: AI exposure scores from Karpathy/BLS (March 2026). 342 occupations scored 0-10. Wages via Eurostat 2024, adjusted with country-specific wage multipliers. Sector validation from Anthropic.";
-    const methodLines = doc.splitTextToSize(methodText, cw);
+    const methodLines = doc.splitTextToSize(t("r_source"), cw);
     doc.text(methodLines, margin, y);
     y += methodLines.length * 2.5 + 6;
 
     // ── CTA ──
+    if (y > 270) { doc.addPage(); y = 20; }
     doc.setFillColor(245, 247, 255);
     doc.roundedRect(margin, y, cw, 12, 2, 2, "F");
     doc.setFontSize(9);
     doc.setTextColor(blue);
     doc.text(lang === "da"
-      ? "Vil du handle på disse tal? Besøg qorpera.com eller kontakt jonas@qorpera.com"
-      : "Want to act on these numbers? Visit qorpera.com or contact jonas@qorpera.com",
+      ? "Vil du handle p\u00e5 dette? Bes\u00f8g qorpera.com eller kontakt jonas@qorpera.com"
+      : "Want to act on this? Visit qorpera.com or contact jonas@qorpera.com",
       margin + 4, y + 7.5);
 
     // ── Footer on every page ──
@@ -488,8 +460,8 @@ export function Calculator() {
       doc.text(`${p}/${totalPages}`, pw - margin - 10, ph - 10);
     }
 
-    const safeName = companyName.trim().replace(/[^a-zA-Z0-9æøåÆØÅ_-]/g, "_") || "company";
-    doc.save(`${safeName}-ai-exposure-report.pdf`);
+    const safeName = companyName.trim().replace(/[^a-zA-Z0-9\u00e6\u00f8\u00e5\u00c6\u00d8\u00c5_-]/g, "_") || "company";
+    doc.save(`${safeName}-transformation-readiness.pdf`);
   }
 
   /* ── Render ────────────────────────────────────────────────── */
@@ -607,6 +579,7 @@ export function Calculator() {
               {companyRoles.map((cr, i) => {
                 const role = ROLE_MAP[cr.id];
                 if (!role) return null;
+                const tier = TIERS[getTier(role.score)];
                 return (
                   <div
                     key={cr.id}
@@ -616,10 +589,10 @@ export function Calculator() {
                     <div className="flex items-center gap-2 overflow-hidden">
                       <span className="truncate" style={{ color: C.ink }}>{role.name[lang]}</span>
                       <span
-                        className="shrink-0 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold"
-                        style={{ background: scoreBg(role.score), color: scoreTx(role.score) }}
+                        className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                        style={{ background: tier.pillBg, color: tier.pillText }}
                       >
-                        {role.score}/10
+                        {tier.label[lang]}
                       </span>
                     </div>
                     <input
@@ -644,7 +617,7 @@ export function Calculator() {
               <select value={addRoleId} onChange={(e) => setAddRoleId(e.target.value)} className="flex-1 text-[13px]" style={{ ...selectStyle, padding: "8px 10px" }}>
                 <option value="">{t("add_role")}</option>
                 {ROLES.filter((r) => !usedRoleIds.has(r.id)).map((r) => (
-                  <option key={r.id} value={r.id}>{r.name[lang]} ({r.score}/10)</option>
+                  <option key={r.id} value={r.id}>{r.name[lang]} ({TIERS[getTier(r.score)].label[lang]})</option>
                 ))}
               </select>
               <button
@@ -718,7 +691,7 @@ export function Calculator() {
                           color: analyzeSteps[i] ? "#ffffff" : "transparent",
                         }}
                       >
-                        ✓
+                        &#10003;
                       </span>
                       {label}
                     </div>
@@ -728,7 +701,7 @@ export function Calculator() {
             )}
 
             {reportReady && (
-              <div className="animate-[fadeCalcIn_0.6s_ease]" ref={barsRef}>
+              <div className="animate-[fadeCalcIn_0.6s_ease]">
                 {/* ── FREE RESULTS (always visible) ── */}
 
                 {/* Hero */}
@@ -740,11 +713,22 @@ export function Calculator() {
                     className="pointer-events-none absolute -right-20 -top-20 h-[200px] w-[200px] rounded-full"
                     style={{ background: "radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%)" }}
                   />
-                  <div className="font-mono text-[clamp(48px,10vw,72px)] font-bold leading-none" style={{ color: ACCENT }}>
-                    ~{Math.round(totalHrsWeek)}
+                  <div className="flex items-baseline justify-center gap-2">
+                    <span className="font-mono text-[clamp(48px,10vw,72px)] font-bold leading-none" style={{ color: ACCENT }}>
+                      {highCriticalCount}
+                    </span>
+                    <span className="text-lg" style={{ color: C.muted }}>
+                      {t("r_hero_of")}
+                    </span>
+                    <span className="font-mono text-[clamp(48px,10vw,72px)] font-bold leading-none" style={{ color: C.ink }}>
+                      {reportRows.length}
+                    </span>
                   </div>
-                  <div className="mt-2 text-lg font-medium" style={{ color: C.ink }}>
-                    {t("r_hero_line")}
+                  <div className="mt-3 text-lg font-medium" style={{ color: C.ink }}>
+                    {lang === "da"
+                      ? <>rollekategorier i jeres team har <span className="font-bold" style={{ color: TIERS.high.pillBg }}>H&#248;jt</span> eller <span className="font-bold" style={{ color: TIERS.critical.pillBg }}>Kritisk</span> AI-overlap</>
+                      : <>role categories on your team have <span className="font-bold" style={{ color: TIERS.high.pillBg }}>High</span> or <span className="font-bold" style={{ color: TIERS.critical.pillBg }}>Critical</span> AI overlap</>
+                    }
                   </div>
                 </div>
 
@@ -756,14 +740,14 @@ export function Calculator() {
                     <div className="mt-1 text-xs" style={{ color: C.muted }}>{t("r_across")} {reportRows.length} {t("r_roles")}</div>
                   </div>
                   <div className="rounded-[10px] border p-4" style={{ background: C.card, borderColor: C.border }}>
-                    <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_avg_exposure")}</div>
-                    <div className="font-mono text-2xl font-bold" style={{ color: ACCENT }}>{weightedScore.toFixed(1)}/10</div>
-                    <div className="mt-1 text-xs" style={{ color: C.muted }}>{highExpPct}% {t("r_high_pct")}</div>
+                    <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_role_cats")}</div>
+                    <div className="font-mono text-2xl font-bold" style={{ color: ACCENT }}>{reportRows.length}</div>
+                    <div className="mt-1 text-xs" style={{ color: C.muted }}>{t("r_in_team")}</div>
                   </div>
                   <div className="rounded-[10px] border p-4" style={{ background: C.card, borderColor: C.border }}>
-                    <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_hrs_person")}</div>
-                    <div className="font-mono text-2xl font-bold" style={{ color: ACCENT }}>{perEmpHrs.toFixed(1)}</div>
-                    <div className="mt-1 text-xs" style={{ color: C.muted }}>{t("r_hrs_sub")}</div>
+                    <div className="mb-1.5 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_transform")}</div>
+                    <div className="font-mono text-2xl font-bold" style={{ color: TIERS.critical.pillBg }}>{highCriticalCount}</div>
+                    <div className="mt-1 text-xs" style={{ color: C.muted }}>{highCriticalPct}% {t("r_transform_sub")}</div>
                   </div>
                 </div>
 
@@ -771,63 +755,73 @@ export function Calculator() {
                 <div className="mb-8">
                   <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_breakdown")}</h3>
                   <div
-                    className="grid items-center gap-2 border-b pb-2 text-[11px] font-semibold uppercase tracking-[0.5px]"
-                    style={{ gridTemplateColumns: "1fr 60px 1fr 80px", color: C.muted, borderColor: C.border }}
+                    className="flex items-center justify-between border-b pb-2 text-[11px] font-semibold uppercase tracking-[0.5px]"
+                    style={{ color: C.muted, borderColor: C.border }}
                   >
                     <span>{t("r_role")}</span>
-                    <span className="text-center">{t("r_score")}</span>
-                    <span>{t("r_ai_share")}</span>
-                    <span className="text-right">{t("r_hrs_col")}</span>
+                    <span>{t("r_overlap")}</span>
                   </div>
-                  {(emailUnlocked ? reportRows : reportRows.slice(0, 3)).map((r) => (
-                    <div
-                      key={r.name}
-                      className="grid items-center gap-2 border-b py-2.5 text-[13px]"
-                      style={{ gridTemplateColumns: "1fr 60px 1fr 80px", borderColor: C.border }}
-                    >
-                      <span style={{ color: C.ink }}>
-                        {r.name}{" "}
-                        <span className="text-[11px]" style={{ color: C.muted }}>&times;{r.count}</span>
-                      </span>
-                      <span className="text-center font-mono text-xs" style={{ color: C.soft }}>{r.score}/10</span>
-                      <div className="h-2 overflow-hidden rounded" style={{ background: "#f0f0f2" }}>
-                        <div
-                          className="h-full rounded transition-all"
-                          data-bar-width={`${r.score * 10}%`}
-                          style={{ width: "0%", background: barColor(r.score), transitionDuration: "600ms" }}
-                        />
+                  {(emailUnlocked ? reportRows : reportRows.slice(0, 3)).map((r) => {
+                    const tier = TIERS[r.tier];
+                    return (
+                      <div key={r.name} className="border-b py-3" style={{ borderColor: C.border }}>
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="text-[13px]" style={{ color: C.ink }}>
+                            {r.name}{" "}
+                            <span className="text-[11px]" style={{ color: C.muted }}>&times;{r.count}</span>
+                          </div>
+                          <span
+                            className="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+                            style={{ background: tier.pillBg, color: tier.pillText }}
+                          >
+                            {tier.label[lang]}
+                          </span>
+                        </div>
+                        {(r.tier === "high" || r.tier === "critical") && CATEGORY_ANCHORS[r.cat] && (
+                          <div className="mt-1 text-[11px]" style={{ color: C.muted }}>
+                            {t("r_anchor_same")} {CATEGORY_ANCHORS[r.cat][lang]}
+                          </div>
+                        )}
                       </div>
-                      <span className="text-right font-mono font-semibold" style={{ color: ACCENT }}>
-                        {r.hrsPerWeek.toFixed(1)}h
-                      </span>
-                    </div>
-                  ))}
+                    );
+                  })}
                   {!emailUnlocked && reportRows.length > 3 && (
                     <div className="relative">
-                      {/* Blurred preview of next rows */}
                       <div className="pointer-events-none select-none" style={{ filter: "blur(5px)", opacity: 0.4 }}>
-                        {reportRows.slice(3, 6).map((r) => (
-                          <div
-                            key={r.name}
-                            className="grid items-center gap-2 border-b py-2.5 text-[13px]"
-                            style={{ gridTemplateColumns: "1fr 60px 1fr 80px", borderColor: C.border }}
-                          >
-                            <span style={{ color: C.ink }}>{r.name} <span className="text-[11px]" style={{ color: C.muted }}>&times;{r.count}</span></span>
-                            <span className="text-center font-mono text-xs" style={{ color: C.soft }}>{r.score}/10</span>
-                            <div className="h-2 overflow-hidden rounded" style={{ background: "#f0f0f2" }}>
-                              <div className="h-full rounded" style={{ width: `${r.score * 10}%`, background: barColor(r.score) }} />
+                        {reportRows.slice(3, 6).map((r) => {
+                          const tier = TIERS[r.tier];
+                          return (
+                            <div key={r.name} className="border-b py-3" style={{ borderColor: C.border }}>
+                              <div className="flex items-center justify-between gap-2">
+                                <div className="text-[13px]" style={{ color: C.ink }}>
+                                  {r.name} <span className="text-[11px]" style={{ color: C.muted }}>&times;{r.count}</span>
+                                </div>
+                                <span className="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold" style={{ background: tier.pillBg, color: tier.pillText }}>
+                                  {tier.label[lang]}
+                                </span>
+                              </div>
                             </div>
-                            <span className="text-right font-mono font-semibold" style={{ color: ACCENT }}>{r.hrsPerWeek.toFixed(1)}h</span>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                       <div className="absolute inset-0 flex items-center justify-center">
                         <span className="rounded-lg bg-white/90 px-4 py-2 text-[13px] font-semibold shadow-sm" style={{ color: ACCENT }}>
-                          +{reportRows.length - 3} {lang === "da" ? "roller mere" : "more roles"} ↓
+                          +{reportRows.length - 3} {lang === "da" ? "roller mere" : "more roles"} &darr;
                         </span>
                       </div>
                     </div>
                   )}
+                </div>
+
+                {/* Urgency stats (free) */}
+                <div className="mb-8 rounded-[10px] border p-5" style={{ background: C.card, borderColor: C.border }}>
+                  <h3 className="mb-2 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_urgency_title")}</h3>
+                  <p className="text-[14px] leading-relaxed" style={{ color: C.soft }}>
+                    {t("r_urgency_text")}
+                  </p>
+                  <p className="mt-2 text-[11px]" style={{ color: C.muted, opacity: 0.7 }}>
+                    {t("r_urgency_source")}
+                  </p>
                 </div>
 
                 {/* ── EMAIL GATE ── */}
@@ -841,16 +835,16 @@ export function Calculator() {
                     </h3>
                     <ul className="mx-auto mb-6 max-w-[360px] space-y-2 text-sm" style={{ color: C.soft }}>
                       <li className="flex items-center gap-2">
-                        <span style={{ color: ACCENT }}>✓</span> {t("gate_get1")}
+                        <span style={{ color: ACCENT }}>&#10003;</span> {t("gate_get1")}
                       </li>
                       <li className="flex items-center gap-2">
-                        <span style={{ color: ACCENT }}>✓</span> {t("gate_get2")}
+                        <span style={{ color: ACCENT }}>&#10003;</span> {t("gate_get2")}
                       </li>
                       <li className="flex items-center gap-2">
-                        <span style={{ color: ACCENT }}>✓</span> {t("gate_get3")}
+                        <span style={{ color: ACCENT }}>&#10003;</span> {t("gate_get3")}
                       </li>
                       <li className="flex items-center gap-2">
-                        <span style={{ color: ACCENT }}>✓</span> {t("gate_get4")}
+                        <span style={{ color: ACCENT }}>&#10003;</span> {t("gate_get4")}
                       </li>
                     </ul>
                     <div className="mx-auto max-w-[400px]">
@@ -883,30 +877,14 @@ export function Calculator() {
                 {/* ── GATED RESULTS (email required) ── */}
                 {emailUnlocked && (
                   <>
-                    {/* Savings card */}
-                    <div
-                      className="relative mb-8 overflow-hidden rounded-2xl border p-8 text-center"
-                      style={{ borderColor: "rgba(37,99,235,0.2)", background: "rgba(37,99,235,0.03)" }}
-                    >
-                      <div className="mb-1 text-[11px] font-medium uppercase tracking-[0.5px]" style={{ color: C.muted }}>
-                        {t("r_savings")}
-                      </div>
-                      <div className="font-mono text-[clamp(36px,8vw,56px)] font-bold leading-none" style={{ color: ACCENT }}>
-                        {fmtMoney(totalFreedK)}
-                      </div>
-                      <div className="mt-2 text-sm" style={{ color: C.muted }}>
-                        {t("r_savings_sub")}
-                      </div>
-                    </div>
-
                     {/* Narrative */}
                     <div className="mb-8 rounded-[10px] border p-5" style={{ background: C.card, borderColor: C.border }}>
-                      <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_summary")}</h3>
+                      <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_narrative")}</h3>
                       {narrativeLoading ? (
                         <div className="flex items-center gap-2 py-3">
                           <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#2563eb] border-t-transparent" />
                           <span className="text-[13px]" style={{ color: C.muted }}>
-                            {lang === "da" ? "Genererer personlig analyse..." : "Generating personalized analysis..."}
+                            {lang === "da" ? "Genererer transformationsanalyse..." : "Generating transformation analysis..."}
                           </span>
                         </div>
                       ) : (
@@ -935,30 +913,30 @@ export function Calculator() {
                       <h3 className="mb-1 text-sm font-semibold uppercase tracking-[0.5px]" style={{ color: C.muted }}>{t("r_benchmark")}</h3>
                       <p className="mb-4 text-[11px]" style={{ color: C.muted, opacity: 0.7 }}>{t("r_bench_note")}</p>
                       <div className="flex flex-col gap-3">
-                        <div>
-                          <div className="mb-1 flex items-center justify-between text-xs">
-                            <span style={{ color: C.muted }}>{t("r_your_company")}</span>
-                            <span className="font-mono font-semibold" style={{ color: ACCENT }}>{weightedScore.toFixed(1)}/10</span>
-                          </div>
-                          <div className="h-2.5 overflow-hidden rounded" style={{ background: "#f0f0f2" }}>
-                            <div className="h-full rounded transition-all duration-700" style={{ width: `${weightedScore * 10}%`, background: ACCENT }} />
-                          </div>
+                        <div className="flex items-center justify-between rounded-lg border px-4 py-3" style={{ borderColor: C.border }}>
+                          <span className="text-sm" style={{ color: C.ink }}>{t("r_your_company")}</span>
+                          <span
+                            className="rounded-full px-3 py-1 text-[12px] font-semibold"
+                            style={{ background: TIERS[companyTier].pillBg, color: TIERS[companyTier].pillText }}
+                          >
+                            {TIERS[companyTier].label[lang]}
+                          </span>
                         </div>
-                        <div>
-                          <div className="mb-1 flex items-center justify-between text-xs">
-                            <span style={{ color: C.muted }}>{t("r_ind_avg")} ({TEMPLATES[industry]?.label[lang]})</span>
-                            <span className="font-mono font-semibold" style={{ color: C.muted }}>{industryAvg.toFixed(1)}/10</span>
-                          </div>
-                          <div className="h-2.5 overflow-hidden rounded" style={{ background: "#f0f0f2" }}>
-                            <div className="h-full rounded transition-all duration-700" style={{ width: `${industryAvg * 10}%`, background: "#d1d5db" }} />
-                          </div>
+                        <div className="flex items-center justify-between rounded-lg border px-4 py-3" style={{ borderColor: C.border }}>
+                          <span className="text-sm" style={{ color: C.muted }}>{t("r_ind_avg")} ({TEMPLATES[industry]?.label[lang]})</span>
+                          <span
+                            className="rounded-full px-3 py-1 text-[12px] font-semibold"
+                            style={{ background: TIERS[industryTier].pillBg, color: TIERS[industryTier].pillText }}
+                          >
+                            {TIERS[industryTier].label[lang]}
+                          </span>
                         </div>
                       </div>
                       <p className="mt-3 text-xs" style={{ color: C.muted }}>
                         {scoreDiff > 0.3
-                          ? `${Math.abs(scoreDiff).toFixed(1)} ${lang === "da" ? "point" : "points"} ${t("r_above")}`
+                          ? lang === "da" ? "Jeres team er mere eksponeret end branchegennemsnittet" : "Your team is more exposed than the industry average"
                           : scoreDiff < -0.3
-                            ? `${Math.abs(scoreDiff).toFixed(1)} ${lang === "da" ? "point" : "points"} ${t("r_below")}`
+                            ? lang === "da" ? "Jeres team er mindre eksponeret end branchegennemsnittet" : "Your team is less exposed than the industry average"
                             : t("r_at")}
                       </p>
                     </div>
@@ -972,19 +950,13 @@ export function Calculator() {
                         className="inline-block rounded-[10px] px-9 py-3.5 text-base font-semibold text-white no-underline transition hover:-translate-y-px"
                         style={{ background: ACCENT, boxShadow: "0 2px 12px rgba(37,99,235,0.25)" }}
                       >
-                        {(() => {
-                          const topName = reportRows[0]?.name;
-                          if (!topName || topName.length > 28) return t("r_cta_btn");
-                          return lang === "da"
-                            ? `Se hvordan Qorpera håndterer ${topName}-opgaver →`
-                            : `See how Qorpera handles ${topName} tasks →`;
-                        })()}
+                        {t("r_cta_btn")}
                       </a>
                     </div>
                   </>
                 )}
 
-                {/* Tool readiness — static badges */}
+                {/* Tool readiness */}
                 <div className="mb-8 rounded-[10px] border p-5" style={{ background: C.card, borderColor: C.border }}>
                   <h3 className="mb-2 text-sm font-semibold" style={{ color: C.ink }}>{t("r_tool_ready")}</h3>
                   <p className="mb-3 text-[13px]" style={{ color: C.muted }}>{t("r_tool_text")}</p>

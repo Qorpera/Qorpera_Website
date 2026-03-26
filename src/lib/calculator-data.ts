@@ -12,7 +12,7 @@ export interface Role {
   id: string;
   name: L;
   score: number; // 0-10 AI exposure
-  wage: number;  // thousands EUR/year
+  wage: number;  // thousands EUR/year (kept for data completeness)
   cat: string;
 }
 
@@ -202,9 +202,9 @@ export const COUNTRIES: Country[] = [
 
 export const UI: Record<string, L> = {
   // Step 0 — Company info
-  hero_1:          { da: "Dine konkurrenter sparer allerede",                             en: "Your competitors are already saving" },
-  hero_2:          { da: "timer med AI — gør du",                                        en: "hours with AI — are you" },
-  hero_sub:        { da: "Vi scorer dine roller mod 342 erhvervs AI-eksponeringsdata baseret på forskning fra Karpathy/BLS og Anthropic. Gratis. 2 minutter. Ingen login.", en: "We score your roles against AI exposure data for 342 occupations based on research from Karpathy/BLS and Anthropic. Free. 2 minutes. No login." },
+  hero_1:          { da: "Se hvor eksponeret dit team er",                                    en: "See how exposed your team is" },
+  hero_2:          { da: "for AI-transformation",                                             en: "to AI transformation" },
+  hero_sub:        { da: "Vi mapper dine roller mod AI-eksponeringsdata for 342 erhverv baseret på forskning fra Karpathy/BLS og Anthropic. Gratis. 2 minutter. Ingen login.", en: "We map your roles against AI exposure data for 342 occupations based on research from Karpathy/BLS and Anthropic. Free. 2 minutes. No login." },
   hero_badge:      { da: "Baseret på 342 erhvervs AI-eksponeringsdata", en: "Based on AI exposure data for 342 occupations" },
   company_name:    { da: "Virksomhedsnavn",                                               en: "Company name" },
   company_ph:      { da: "Dit virksomhedsnavn",                                           en: "Your company name" },
@@ -224,104 +224,106 @@ export const UI: Record<string, L> = {
   add_btn:         { da: "Tilføj",                                                        en: "Add" },
   total_assigned:  { da: "Medarbejdere fordelt i alt:",                                    en: "Total employees assigned:" },
   back:            { da: "← Tilbage",                                                     en: "← Back" },
-  next_tools:      { da: "Næste: Dine værktøjer →",                                       en: "Next: Your tools →" },
-
-  // Step 2 — Tools + email
-  tools_1:         { da: "Hvilke værktøjer",                                              en: "What tools does" },
-  tools_2:         { da: "bruger I",                                                      en: "your company use" },
-  tools_sub:       { da: "Vælg de værktøjer jeres virksomhed bruger i dag. Dette hjælper os med at vurdere jeres AI-parathed.", en: "Select the tools your company uses today. This helps us assess your AI readiness." },
-  email_label:     { da: "E-mail (valgfrit)",                                             en: "Email (optional)" },
-  email_ph:        { da: "din@email.dk",                                                  en: "you@company.com" },
-  email_note:      { da: "Modtag rapporten på mail med handlingsanbefalinger",             en: "Receive the report by email with action recommendations" },
   generate:        { da: "Generer rapport →",                                             en: "Generate report →" },
 
   // Analyzing
   analyzing:       { da: "Analyserer",                                                    en: "Analyzing" },
   a_step1:         { da: "Matcher roller mod 342 erhvervs AI-eksponeringsdata",            en: "Matching roles against 342-occupation AI exposure dataset" },
-  a_step2:         { da: "Estimerer AI-adresserbare timer per rolle",                      en: "Estimating AI-addressable hours per role" },
-  a_step3:         { da: "Beregner samlet tid der kan omdirigeres",                        en: "Computing total redirectable time" },
+  a_step2:         { da: "Klassificerer AI-overlap i fire niveauer",                       en: "Classifying AI overlap into four tiers" },
+  a_step3:         { da: "Identificerer kritiske transformationszoner",                    en: "Identifying critical transformation zones" },
   a_step4:         { da: "Sammenligner med branchegennemsnit",                             en: "Comparing against industry benchmarks" },
   a_step5:         { da: "Sammensætter din rapport",                                      en: "Assembling your report" },
 
-  // Report
-  r_hero_line:     { da: "timer om ugen bruges på opgaver AI allerede kan assistere med",  en: "hours per week spent on tasks AI could already assist with" },
-  r_hero_sub:      { da: "Svarende til ca.",                                               en: "Equivalent to approximately" },
-  r_hero_sub2:     { da: "i årlig AI-adresserbar kapacitet",                               en: "per year in AI-addressable capacity" },
+  // Report — hero
+  r_hero_of:       { da: "ud af",                                                         en: "out of" },
+
+  // Report — stats
   r_emp_analyzed:  { da: "Analyserede medarbejdere",                                       en: "Employees analyzed" },
   r_across:        { da: "fordelt på",                                                     en: "across" },
   r_roles:         { da: "roller",                                                         en: "roles" },
-  r_avg_exposure:  { da: "Gns. AI-eksponering",                                            en: "Avg. AI overlap" },
-  r_high_pct:      { da: "af medarbejderne i roller med høj AI-relevans",                   en: "of staff in high AI-relevance roles" },
-  r_hrs_person:    { da: "Timer/uge pr. person",                                            en: "Hours/week per person" },
-  r_hrs_sub:       { da: "gennemsnitlig AI-adresserbar tid",                                en: "average AI-addressable time" },
+  r_role_cats:     { da: "Rollekategorier",                                                en: "Role categories" },
+  r_in_team:       { da: "i dit team",                                                     en: "on your team" },
+  r_transform:     { da: "I transformationszone",                                          en: "In transformation zone" },
+  r_transform_sub: { da: "af medarbejderne i Højt eller Kritisk overlap",                   en: "of employees in High or Critical overlap" },
+
+  // Report — breakdown
   r_breakdown:     { da: "Fordeling pr. rolle",                                            en: "Breakdown by role" },
   r_role:          { da: "Rolle",                                                          en: "Role" },
-  r_score:         { da: "Score",                                                          en: "Score" },
-  r_ai_share:      { da: "AI-adresserbar andel",                                           en: "AI-addressable share" },
-  r_hrs_col:       { da: "Timer/uge",                                                      en: "Hrs/week" },
-  r_summary:       { da: "Hvad betyder dette",                                             en: "What this means" },
+  r_count:         { da: "Antal",                                                          en: "Count" },
+  r_overlap:       { da: "AI-overlap",                                                     en: "AI overlap" },
+  r_anchor_same:   { da: "I samme eksponeringszone som",                                   en: "In the same exposure zone as" },
+
+  // Report — urgency stats
+  r_urgency_title: { da: "AI-adoption i Danmark",                                          en: "AI adoption in Denmark" },
+  r_urgency_text:  { da: "37% af danske virksomheder med 10\u201349 ansatte bruger allerede AI \u2014 op fra 10% i 2023. Men 70% sidder fast ved ChatGPT til tekstgenerering. Virksomheder der kommer videre end basale AI-v\u00e6rkt\u00f8jer ser 2\u20133\u00d7 produktivitetseffekten.", en: "37% of Danish companies with 10\u201349 employees already use AI \u2014 up from 10% in 2023. But 70% are stuck at ChatGPT for text generation. Companies that move beyond basic AI tools see 2\u20133\u00d7 the productivity impact." },
+  r_urgency_source: { da: "Kilder: Danmarks Statistik 2025, Dansk Erhverv, LSE 2025",      en: "Sources: Statistics Denmark 2025, Dansk Erhverv, LSE 2025" },
+
+  // Report — benchmark
   r_benchmark:     { da: "Branchebenchmark",                                               en: "Industry benchmark" },
-  r_bench_note:    { da: "Baseret på typisk rollefordeling for branchen",                  en: "Based on typical role distribution for the industry" },
-  r_your_company:  { da: "Din virksomhed",                                                 en: "Your company" },
-  r_ind_avg:       { da: "Branchegennemsnit",                                              en: "Industry average" },
-  r_above:         { da: "over gennemsnittet",                                             en: "above average" },
-  r_below:         { da: "under gennemsnittet",                                            en: "below average" },
-  r_at:            { da: "p\u00e5 gennemsnittet",                                          en: "at average" },
+  r_bench_note:    { da: "Baseret p\u00e5 typisk rollefordeling for branchen",              en: "Based on typical role distribution for the industry" },
+  r_your_company:  { da: "Din virksomhed",                                                  en: "Your company" },
+  r_ind_avg:       { da: "Branchegennemsnit",                                               en: "Industry average" },
+  r_above:         { da: "over gennemsnittet",                                              en: "above average" },
+  r_below:         { da: "under gennemsnittet",                                             en: "below average" },
+  r_at:            { da: "p\u00e5 gennemsnittet",                                           en: "at average" },
+
+  // Report — narrative
+  r_narrative:     { da: "Hvad betyder dette for jer",                                      en: "What this means for you" },
+
+  // Report — tool readiness
   r_tool_ready:    { da: "V\u00e6rkt\u00f8jsparathed",                                     en: "Tool readiness" },
   r_tool_text:     { da: "Disse v\u00e6rkt\u00f8jer kan forbindes direkte:",                en: "These tools can connect directly:" },
-  r_selected:      { da: "Jeres v\u00e6rkt\u00f8jer",                                      en: "Your tools" },
-  r_not_selected:  { da: "Ogs\u00e5 tilg\u00e6ngelige",                                    en: "Also available" },
-  r_cta_title:     { da: "Klar til at handle p\u00e5 dette?",                               en: "Ready to act on this?" },
-  r_cta_text:      { da: "Qorpera forbinder til dine eksisterende v\u00e6rkt\u00f8jer og l\u00e6rer, hvordan din virksomhed fungerer. Intet nyt system at l\u00e6re. Ingen disruption. Du beholder fuld kontrol over, hvad AI m\u00e5 og ikke m\u00e5.", en: "Qorpera connects to your existing tools and learns how your business actually works. Nothing new to learn. No disruption. You keep full control over what AI can and can't do." },
-  r_cta_btn:       { da: "Start gratis \u2192",                                               en: "Start free \u2192" },
-  r_source:        { da: "Metode: AI-eksponeringsscorer fra Karpathy/BLS (marts 2026) \u2014 342 erhverv scoret 0-10 mod Bureau of Labor Statistics jobbeskrivelser. L\u00f8nninger justeret til EU-median via Eurostat Structure of Earnings Survey 2024. Frigjort kapacitet pr. rolle = EU-medianl\u00f8n \u00d7 (Karpathy-eksponeringsscore \u00f7 10). Dette repr\u00e6senterer AI\u2019s teoretiske kapacitet til at h\u00e5ndtere opgaver i hver rolle, ikke en forudsigelse om jobtab. Sektorvalidering fra Anthropic, \u201cLabor market impacts of AI,\u201d marts 2026.",
-                     en: "Methodology: AI exposure scores from Karpathy/BLS (March 2026) \u2014 342 occupations scored 0-10 against Bureau of Labor Statistics job duty descriptions. Wages adjusted to EU median using Eurostat Structure of Earnings Survey 2024. Freed capacity per role = EU median salary \u00d7 (Karpathy exposure score \u00f7 10). This represents AI\u2019s theoretical capability to handle tasks in each role, not a prediction of job loss. Sector-level validation from Anthropic, \u201cLabor market impacts of AI,\u201d March 2026." },
-  r_start_over:    { da: "Start forfra",                                                  en: "Start over" },
+
+  // Report — CTA
+  r_cta_title:     { da: "Klar til at handle p\u00e5 dette?",                              en: "Ready to act on this?" },
+  r_cta_text:      { da: "Qorpera forbinder til dine eksisterende v\u00e6rkt\u00f8jer og l\u00e6rer, hvordan din virksomhed fungerer. Intet nyt system at l\u00e6re. Ingen disruption. Du beholder fuld kontrol over, hvad AI m\u00e5 og ikke m\u00e5.", en: "Qorpera connects to your existing tools and learns how your business actually works. Nothing new to learn. No disruption. You keep full control over what AI can and can\u2019t do." },
+  r_cta_btn:       { da: "Start gratis \u2192",                                            en: "Start free \u2192" },
+
+  // Report — methodology
+  r_source:        { da: "Metode: AI-eksponeringsscorer fra Karpathy/BLS (marts 2026) \u2014 342 erhverv scoret 0-10 mod Bureau of Labor Statistics jobbeskrivelser, mappet til fire overlap-niveauer (Begr\u00e6nset, Betydeligt, H\u00f8jt, Kritisk). Scorerne m\u00e5ler i hvilken grad AI omformer et erhverv \u2014 ikke en forudsigelse om jobtab eller en andel af automatiserbare timer. Sektorvalidering fra Anthropic, \u201cLabor market impacts of AI,\u201d marts 2026. Adoptionsdata fra Danmarks Statistik 2025 og Dansk Erhverv.", en: "Methodology: AI exposure scores from Karpathy/BLS (March 2026) \u2014 342 occupations scored 0-10 against Bureau of Labor Statistics job duty descriptions, mapped to four overlap tiers (Limited, Significant, High, Critical). Scores measure the degree to which AI is reshaping an occupation \u2014 not a prediction of job loss or a percentage of automatable hours. Sector-level validation from Anthropic, \u201cLabor market impacts of AI,\u201d March 2026. Adoption data from Statistics Denmark 2025 and Dansk Erhverv." },
+  r_start_over:    { da: "Start forfra",                                                    en: "Start over" },
+  r_download_pdf:  { da: "Download PDF-rapport",                                            en: "Download PDF report" },
 
   // Email gate
-  gate_title:      { da: "Lås den fulde rapport op",                                       en: "Unlock the full report" },
-  gate_get1:       { da: "Værdien af AI-adresserbar tid i lokal valuta",                      en: "Value of AI-addressable time in local currency" },
-  gate_get2:       { da: "Fuld rollefordeling med alle dine stillinger",                     en: "Full role breakdown with all your positions" },
-  gate_get3:       { da: "Branchebenchmark",                                                en: "Industry benchmark" },
-  gate_get4:       { da: "PDF-rapport til download",                                        en: "Downloadable PDF report" },
-  gate_email_ph:   { da: "din@email.dk",                                                    en: "you@company.com" },
-  gate_btn:        { da: "Lås rapporten op →",                                              en: "Unlock the report →" },
-  r_savings:       { da: "Årlig værdi af AI-adresserbar tid",                                en: "Annual value of AI-addressable time" },
-  r_savings_sub:   { da: "potentiel kapacitet baseret på nuværende lønomkostninger — ikke en besparelse, men en mulighed", en: "potential capacity based on current wage costs — not a saving, but an opportunity" },
-  r_download_pdf:  { da: "Download PDF-rapport",                                           en: "Download PDF report" },
+  gate_title:      { da: "Se hvad det betyder for jeres branche",                           en: "See what it means for your industry" },
+  gate_get1:       { da: "AI-genereret transformationsanalyse for jeres branche",            en: "AI-generated transformation analysis for your industry" },
+  gate_get2:       { da: "Fuld rollefordeling med alle jeres stillinger",                    en: "Full role breakdown with all your positions" },
+  gate_get3:       { da: "Branchebenchmark",                                                 en: "Industry benchmark" },
+  gate_get4:       { da: "PDF-rapport til download",                                         en: "Downloadable PDF report" },
+  gate_email_ph:   { da: "din@email.dk",                                                     en: "you@company.com" },
+  gate_btn:        { da: "L\u00e5s rapporten op \u2192",                                     en: "Unlock the report \u2192" },
 
   // Validation
-  v_mismatch:      { da: "Du angav {n} medarbejdere. Justér rollefordelingen så den matcher dit team.", en: "You entered {n} employees. Adjust the role breakdown to match your team." },
-  v_assigned:      { da: "Fordelt:",                                                      en: "Assigned:" },
-  v_entered:       { da: "Angivet:",                                                      en: "Entered:" },
-  v_name:          { da: "Indtast venligst virksomhedsnavn.",                              en: "Please enter your company name." },
-  v_industry:      { da: "Vælg venligst en branche.",                                     en: "Please select an industry." },
-  v_employees:     { da: "Indtast venligst antal medarbejdere.",                           en: "Please enter the number of employees." },
-  v_country:       { da: "Vælg venligst et land.",                                        en: "Please select a country." },
+  v_mismatch:      { da: "Du angav {n} medarbejdere. Just\u00e9r rollefordelingen s\u00e5 den matcher dit team.", en: "You entered {n} employees. Adjust the role breakdown to match your team." },
+  v_assigned:      { da: "Fordelt:",                                                       en: "Assigned:" },
+  v_entered:       { da: "Angivet:",                                                       en: "Entered:" },
+  v_name:          { da: "Indtast venligst virksomhedsnavn.",                               en: "Please enter your company name." },
+  v_industry:      { da: "V\u00e6lg venligst en branche.",                                  en: "Please select an industry." },
+  v_employees:     { da: "Indtast venligst antal medarbejdere.",                             en: "Please enter the number of employees." },
+  v_country:       { da: "V\u00e6lg venligst et land.",                                     en: "Please select a country." },
 };
 
-/* ── Currency map ─────────────────────────────────────────── */
+/* ── Currency map (used by lead API for country context) ──── */
 
 export const CURRENCY_MAP: Record<string, { symbol: string; rate: number; code: string; hrsPerWeek: number; wageMult: number }> = {
   DK: { symbol: "kr.", rate: 7.46, code: "DKK", hrsPerWeek: 37.5, wageMult: 1.35 },
   SE: { symbol: "kr",  rate: 11.49, code: "SEK", hrsPerWeek: 40,   wageMult: 1.25 },
   NO: { symbol: "kr",  rate: 11.80, code: "NOK", hrsPerWeek: 37.5, wageMult: 1.45 },
-  FI: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 37.5, wageMult: 1.15 },
-  DE: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 38,   wageMult: 1.15 },
-  NL: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 36,   wageMult: 1.20 },
-  BE: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 38,   wageMult: 1.10 },
-  FR: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 35,   wageMult: 1.05 },
-  GB: { symbol: "£",   rate: 0.86,  code: "GBP", hrsPerWeek: 37.5, wageMult: 1.20 },
-  IE: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 39,   wageMult: 1.25 },
+  FI: { symbol: "\u20ac",   rate: 1.0,   code: "EUR", hrsPerWeek: 37.5, wageMult: 1.15 },
+  DE: { symbol: "\u20ac",   rate: 1.0,   code: "EUR", hrsPerWeek: 38,   wageMult: 1.15 },
+  NL: { symbol: "\u20ac",   rate: 1.0,   code: "EUR", hrsPerWeek: 36,   wageMult: 1.20 },
+  BE: { symbol: "\u20ac",   rate: 1.0,   code: "EUR", hrsPerWeek: 38,   wageMult: 1.10 },
+  FR: { symbol: "\u20ac",   rate: 1.0,   code: "EUR", hrsPerWeek: 35,   wageMult: 1.05 },
+  GB: { symbol: "\u00a3",   rate: 0.86,  code: "GBP", hrsPerWeek: 37.5, wageMult: 1.20 },
+  IE: { symbol: "\u20ac",   rate: 1.0,   code: "EUR", hrsPerWeek: 39,   wageMult: 1.25 },
   US: { symbol: "$",   rate: 1.08,  code: "USD", hrsPerWeek: 40,   wageMult: 1.55 },
-  ES: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.85 },
-  IT: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.90 },
-  AT: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 38,   wageMult: 1.15 },
+  ES: { symbol: "\u20ac",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.85 },
+  IT: { symbol: "\u20ac",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.90 },
+  AT: { symbol: "\u20ac",   rate: 1.0,   code: "EUR", hrsPerWeek: 38,   wageMult: 1.15 },
   CH: { symbol: "CHF", rate: 0.97,  code: "CHF", hrsPerWeek: 42,   wageMult: 1.85 },
-  PL: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.55 },
-  PT: { symbol: "€",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.65 },
+  PL: { symbol: "\u20ac",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.55 },
+  PT: { symbol: "\u20ac",   rate: 1.0,   code: "EUR", hrsPerWeek: 40,   wageMult: 0.65 },
 };
-// Default (unlisted countries): € with rate 1.0, 40 hrs, 1.0 wage mult
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -336,23 +338,84 @@ export function getIndustryAvgScore(templateKey: string): number {
   return totalCount > 0 ? weightedSum / totalCount : 5;
 }
 
-export function scoreBg(s: number): string {
-  if (s >= 9) return "#059669"; // emerald-600 — high opportunity
-  if (s >= 7) return "#10b981"; // emerald-500
-  if (s >= 5) return "#f59e0b"; // amber-500 — moderate
-  if (s >= 3) return "#d1d5db"; // gray-300 — low
-  return "#e5e7eb";             // gray-200
+/* ── Tier system ──────────────────────────────────────────── */
+
+export type TierKey = "limited" | "significant" | "high" | "critical";
+
+export interface Tier {
+  key: TierKey;
+  label: L;
+  description: L;
+  pillBg: string;
+  pillText: string;
 }
 
-export function scoreTx(s: number): string {
-  if (s >= 9) return "#ffffff";
-  if (s >= 7) return "#ffffff";
-  return "#0f1117";
+export const TIERS: Record<TierKey, Tier> = {
+  limited: {
+    key: "limited",
+    label: { da: "Begrænset", en: "Limited" },
+    description: {
+      da: "AI berører kun perifere opgaver. Kerneopgaverne kræver fysisk tilstedeværelse eller manuelt håndværk.",
+      en: "AI only touches peripheral tasks. Core duties require physical presence or manual craft.",
+    },
+    pillBg: "#22c55e",
+    pillText: "#ffffff",
+  },
+  significant: {
+    key: "significant",
+    label: { da: "Betydeligt", en: "Significant" },
+    description: {
+      da: "Centrale dele af dette arbejde bliver allerede transformeret af AI. Informationsbehandling og koordinering er i AI\u2019s kernezone.",
+      en: "Core parts of this work are already being transformed by AI. Information processing and coordination are in AI\u2019s sweet spot.",
+    },
+    pillBg: "#eab308",
+    pillText: "#422006",
+  },
+  high: {
+    key: "high",
+    label: { da: "Højt", en: "High" },
+    description: {
+      da: "Størstedelen af denne rolles output er i domæner, hvor AI udvikler sig hurtigt. Medarbejdere med AI-værktøjer er markant mere produktive.",
+      en: "Most of this role\u2019s output is in domains where AI is advancing rapidly. Employees with AI tools are significantly more productive.",
+    },
+    pillBg: "#f97316",
+    pillText: "#ffffff",
+  },
+  critical: {
+    key: "critical",
+    label: { da: "Kritisk", en: "Critical" },
+    description: {
+      da: "Hele arbejdsgangen foregår i AI\u2019s stærkeste domæne. Rollen står overfor grundlæggende omstrukturering.",
+      en: "The entire workflow is in AI\u2019s strongest domain. The role faces fundamental restructuring.",
+    },
+    pillBg: "#ef4444",
+    pillText: "#ffffff",
+  },
+};
+
+export function getTier(score: number): TierKey {
+  if (score <= 3) return "limited";
+  if (score <= 5) return "significant";
+  if (score <= 7) return "high";
+  return "critical";
 }
 
-/** Bar color in report — uses blue accent for the visual bars */
-export function barColor(s: number): string {
-  if (s >= 7) return "#2563eb";
-  if (s >= 5) return "#60a5fa";
-  return "#94a3b8";
-}
+export const CATEGORY_ANCHORS: Record<string, L> = {
+  management:    { da: "finansrådgivere og forsikringsagenter",                             en: "financial advisors and insurance agents" },
+  business:      { da: "revisorer, finansanalytikere og compliance-ansvarlige",             en: "accountants, financial analysts, and compliance officers" },
+  office:        { da: "sekretærer, bogholdere og kontormedarbejdere",                     en: "secretaries, bookkeepers, and office clerks" },
+  sales:         { da: "forsikringsagenter og markedsanalytikere",                         en: "insurance agents and market research analysts" },
+  tech:          { da: "softwareudviklere, dataanalytikere og systemadministratorer",      en: "software developers, data analysts, and systems administrators" },
+  arts:          { da: "oversættere, copywriters og grafiske designere",                   en: "translators, copywriters, and graphic designers" },
+  legal:         { da: "advokater, advokatfuldmægtige og compliance-ansvarlige",           en: "lawyers, paralegals, and compliance officers" },
+  transport:     { da: "chauffører, lagermedarbejdere og logistikoperatører",              en: "drivers, warehouse workers, and logistics operators" },
+  construction:  { da: "teknikere og projektledere i byggebranchen",                       en: "technicians and construction project managers" },
+  healthcare:    { da: "sygeplejersker og lægesekretærer",                                 en: "nurses and medical assistants" },
+  production:    { da: "kvalitetskontrollører og maskinoperatører",                        en: "quality inspectors and machine operators" },
+  maintenance:   { da: "vedligeholdelsesteknikere og servicepersonale",                    en: "maintenance technicians and service staff" },
+  food:          { da: "kokke, tjenere og restaurantchefer",                               en: "cooks, servers, and restaurant managers" },
+  cleaning:      { da: "rengøringsassistenter og servicepersonale",                        en: "cleaners and service staff" },
+  protective:    { da: "sikkerhedsvagter og overvågningspersonale",                        en: "security guards and surveillance staff" },
+  education:     { da: "lærere og undervisere",                                            en: "teachers and instructors" },
+  engineering:   { da: "arkitekter og ingeniører",                                         en: "architects and engineers" },
+};

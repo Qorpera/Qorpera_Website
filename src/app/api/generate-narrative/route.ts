@@ -19,34 +19,33 @@ export async function POST(request: NextRequest) {
       industry,
       lang = "da",
       reportRows,
-      totalHrsWeek,
-      weightedScore,
-      industryAvg,
+      highCriticalCount,
+      totalRoleCategories,
     } = body;
 
     const rolesSummary = (reportRows ?? [])
       .slice(0, 8)
       .map(
-        (r: { name: string; count: number; score: number; hrsPerWeek: number }) =>
-          `${r.name} (×${r.count}, score ${r.score}/10, ${r.hrsPerWeek.toFixed(1)} hrs/week)`
+        (r: { name: string; count: number; tier: string }) =>
+          `${r.name} (\u00d7${r.count}, ${r.tier} AI overlap)`
       )
       .join("\n");
 
-    const systemPrompt = `You are a business analyst writing a short, personalized AI exposure narrative for a company.
-Write exactly 200 words. Be specific to the company and their roles.
+    const systemPrompt = `You are a business analyst writing a short, personalized AI transformation narrative for a company.
+Write 200-300 words. Be specific to the company and their roles.
 Language: ${lang === "da" ? "Danish" : "English"}.
-Tone: professional, opportunity-focused, not threatening. Do not predict job losses.
-Highlight the top 2-3 highest-exposure roles and describe what work those roles could offload.
-Give one specific operational scenario for the ${industry} industry.`;
+Tone: professional, opportunity-focused, not threatening. Do not predict job losses or cite specific hours, percentages, or monetary values.
+Focus on: (1) What AI transformation typically looks like for their highest-exposure roles — describe how workflows change in practice, (2) One specific operational scenario for the ${industry} industry showing current workflow vs. AI-integrated workflow, (3) A brief bridge to how companies successfully navigate this transition.
+Do NOT mention specific scores, hours per week, or monetary values. Use the tier labels (Limited, Significant, High, Critical) when referencing exposure levels.`;
 
     const userPrompt = `Company: ${companyName}
 Industry: ${industry}
-Total AI-addressable hours/week: ~${Math.round(totalHrsWeek)}
-Weighted AI exposure score: ${weightedScore.toFixed(1)}/10
-Industry average: ${industryAvg.toFixed(1)}/10
+Team: ${totalRoleCategories} role categories, ${highCriticalCount} at High or Critical AI overlap
 
 Role breakdown:
-${rolesSummary}`;
+${rolesSummary}
+
+Describe what AI transformation looks like in practice for their highest-exposure roles in the ${industry} industry.`;
 
     const res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
@@ -57,7 +56,7 @@ ${rolesSummary}`;
       },
       body: JSON.stringify({
         model: "claude-haiku-4-5-20251001",
-        max_tokens: 400,
+        max_tokens: 500,
         system: systemPrompt,
         messages: [{ role: "user", content: userPrompt }],
       }),
