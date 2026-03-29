@@ -244,13 +244,13 @@ export const UI: Record<string, L> = {
   r_role_cats:     { da: "Rollekategorier",                                                en: "Role categories" },
   r_in_team:       { da: "i dit team",                                                     en: "on your team" },
   r_transform:     { da: "I transformationszone",                                          en: "In transformation zone" },
-  r_transform_sub: { da: "af medarbejderne i Højt eller Kritisk overlap",                   en: "of employees in High or Critical overlap" },
+  r_transform_sub: { da: "af medarbejderne i Stor omstilling eller Grundlæggende ændring",  en: "of employees in Major shift or Fundamental change" },
 
   // Report — breakdown
   r_breakdown:     { da: "Fordeling pr. rolle",                                            en: "Breakdown by role" },
   r_role:          { da: "Rolle",                                                          en: "Role" },
   r_count:         { da: "Antal",                                                          en: "Count" },
-  r_overlap:       { da: "AI-overlap",                                                     en: "AI overlap" },
+  r_overlap:       { da: "AI-transformation",                                               en: "AI transformation" },
   r_anchor_same:   { da: "I samme eksponeringszone som",                                   en: "In the same exposure zone as" },
 
   // Report — urgency stats
@@ -275,12 +275,12 @@ export const UI: Record<string, L> = {
   r_tool_text:     { da: "Disse v\u00e6rkt\u00f8jer kan forbindes direkte:",                en: "These tools can connect directly:" },
 
   // Report — CTA
-  r_cta_title:     { da: "Klar til at handle p\u00e5 dette?",                              en: "Ready to act on this?" },
-  r_cta_text:      { da: "Qorpera forbinder til dine eksisterende v\u00e6rkt\u00f8jer og l\u00e6rer, hvordan din virksomhed fungerer. Intet nyt system at l\u00e6re. Ingen disruption. Du beholder fuld kontrol over, hvad AI m\u00e5 og ikke m\u00e5.", en: "Qorpera connects to your existing tools and learns how your business actually works. Nothing new to learn. No disruption. You keep full control over what AI can and can\u2019t do." },
+  r_cta_title:     { da: "Klar til at hj\u00e6lpe jeres team tilpasse sig?",              en: "Ready to help your team adapt?" },
+  r_cta_text:      { da: "Qorpera giver hvert teammedlem en AI-companion der l\u00e6rer deres arbejde. Ingen teknisk baggrund n\u00f8dvendig. Forbind jeres eksisterende v\u00e6rkt\u00f8jer, og jeres team er i gang inden for timer.", en: "Qorpera gives every team member an AI companion that learns their work. No technical background needed. Connect your existing tools, and your team is up and running within hours." },
   r_cta_btn:       { da: "Start gratis \u2192",                                            en: "Start free \u2192" },
 
   // Report — methodology
-  r_source:        { da: "Metode: AI-eksponeringsscorer fra Karpathy/BLS (marts 2026) \u2014 342 erhverv scoret 0-10 mod Bureau of Labor Statistics jobbeskrivelser, mappet til fire overlap-niveauer (Begr\u00e6nset, Betydeligt, H\u00f8jt, Kritisk). Scorerne m\u00e5ler i hvilken grad AI omformer et erhverv \u2014 ikke en forudsigelse om jobtab eller en andel af automatiserbare timer. Sektorvalidering fra Anthropic, \u201cLabor market impacts of AI,\u201d marts 2026. Adoptionsdata fra Danmarks Statistik 2025 og Dansk Erhverv.", en: "Methodology: AI exposure scores from Karpathy/BLS (March 2026) \u2014 342 occupations scored 0-10 against Bureau of Labor Statistics job duty descriptions, mapped to four overlap tiers (Limited, Significant, High, Critical). Scores measure the degree to which AI is reshaping an occupation \u2014 not a prediction of job loss or a percentage of automatable hours. Sector-level validation from Anthropic, \u201cLabor market impacts of AI,\u201d March 2026. Adoption data from Statistics Denmark 2025 and Dansk Erhverv." },
+  r_source:        { da: "Metode: AI-eksponeringsscorer fra Karpathy/BLS (marts 2026) \u2014 342 erhverv scoret 0-10 mod Bureau of Labor Statistics jobbeskrivelser, mappet til fire overlap-niveauer (Gradvis forandring, M\u00e6rkbar transformation, Stor omstilling, Grundl\u00e6ggende \u00e6ndring). Scorerne m\u00e5ler i hvilken grad AI omformer et erhverv \u2014 ikke en forudsigelse om jobtab eller en andel af automatiserbare timer. Sektorvalidering fra Anthropic, \u201cLabor market impacts of AI,\u201d marts 2026. Adoptionsdata fra Danmarks Statistik 2025 og Dansk Erhverv.", en: "Methodology: AI exposure scores from Karpathy/BLS (March 2026) \u2014 342 occupations scored 0-10 against Bureau of Labor Statistics job duty descriptions, mapped to four overlap tiers (Gradual change, Notable transformation, Major shift, Fundamental change). Scores measure the degree to which AI is reshaping an occupation \u2014 not a prediction of job loss or a percentage of automatable hours. Sector-level validation from Anthropic, \u201cLabor market impacts of AI,\u201d March 2026. Adoption data from Statistics Denmark 2025 and Dansk Erhverv." },
   r_start_over:    { da: "Start forfra",                                                    en: "Start over" },
   r_download_pdf:  { da: "Download PDF-rapport",                                            en: "Download PDF report" },
 
@@ -353,40 +353,40 @@ export interface Tier {
 export const TIERS: Record<TierKey, Tier> = {
   limited: {
     key: "limited",
-    label: { da: "Begrænset", en: "Limited" },
+    label: { da: "Gradvis forandring", en: "Gradual change" },
     description: {
-      da: "AI berører kun perifere opgaver. Kerneopgaverne kræver fysisk tilstedeværelse eller manuelt håndværk.",
-      en: "AI only touches peripheral tasks. Core duties require physical presence or manual craft.",
+      da: "AI berører kun perifere opgaver. Rollen ændrer sig langsomt.",
+      en: "AI only touches peripheral tasks. The role changes slowly.",
     },
     pillBg: "#22c55e",
     pillText: "#ffffff",
   },
   significant: {
     key: "significant",
-    label: { da: "Betydeligt", en: "Significant" },
+    label: { da: "Mærkbar transformation", en: "Notable transformation" },
     description: {
-      da: "Centrale dele af dette arbejde bliver allerede transformeret af AI. Informationsbehandling og koordinering er i AI\u2019s kernezone.",
-      en: "Core parts of this work are already being transformed by AI. Information processing and coordination are in AI\u2019s sweet spot.",
+      da: "Centrale dele af arbejdet forandres. Nye kompetencer med AI bliver vigtige.",
+      en: "Core parts of the work are changing. New AI competencies become important.",
     },
     pillBg: "#eab308",
     pillText: "#422006",
   },
   high: {
     key: "high",
-    label: { da: "Højt", en: "High" },
+    label: { da: "Stor omstilling", en: "Major shift" },
     description: {
-      da: "Størstedelen af denne rolles output er i domæner, hvor AI udvikler sig hurtigt. Medarbejdere med AI-værktøjer er markant mere produktive.",
-      en: "Most of this role\u2019s output is in domains where AI is advancing rapidly. Employees with AI tools are significantly more productive.",
+      da: "Størstedelen af det daglige arbejde er i AI\u2019s kernezone. Rollen vil se markant anderledes ud. Medarbejdere der tilpasser sig trives.",
+      en: "Most of the daily work is in AI\u2019s sweet spot. The role will look significantly different. Employees who adapt thrive.",
     },
     pillBg: "#f97316",
     pillText: "#ffffff",
   },
   critical: {
     key: "critical",
-    label: { da: "Kritisk", en: "Critical" },
+    label: { da: "Grundlæggende ændring", en: "Fundamental change" },
     description: {
-      da: "Hele arbejdsgangen foregår i AI\u2019s stærkeste domæne. Rollen står overfor grundlæggende omstrukturering.",
-      en: "The entire workflow is in AI\u2019s strongest domain. The role faces fundamental restructuring.",
+      da: "Hele arbejdsformen er under forandring. Tidlig tilpasning er afgørende.",
+      en: "The entire way of working is changing. Early adaptation is essential.",
     },
     pillBg: "#ef4444",
     pillText: "#ffffff",

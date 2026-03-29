@@ -8,9 +8,9 @@ export const SH: Record<string, L> = {
   footer_terms:    { da: "Handelsbetingelser",                                          en: "Terms of Service" },
 
   // CTA
-  cta_heading:     { da: "Klar til at se jeres virksomhed tydeligt?",                                                                      en: "Ready to see your business clearly?" },
-  cta_body:        { da: "Forbind jeres v\u00e6rkt\u00f8jer og se hvad Qorpera finder \u2014 live, p\u00e5 jeres data. Gratis at komme i gang.", en: "Connect your tools and see what Qorpera finds \u2014 live, on your data. Free to get started." },
-  cta_button:      { da: "Start gratis \u2192",                                                                                            en: "Start free \u2192" },
+  cta_heading:     { da: "Klar til at transformere hvordan jeres team arbejder?",                                                           en: "Ready to transform how your team works?" },
+  cta_body:        { da: "Giv dit team en AI-companion der l\u00e6rer deres faktiske arbejde. 10 minutter at s\u00e6tte op, ingen tekniske kompetencer kr\u00e6vet.", en: "Give your team an AI companion that learns their actual work. 10 minutes to set up, no technical skills needed." },
+  cta_button:      { da: "Kom i gang med dit team \u2192",                                                                                 en: "Get your team started \u2192" },
 
   // Contact form
   form_success_title:      { da: "Tak for jeres henvendelse!",                                                              en: "Thank you for reaching out!" },
@@ -30,7 +30,7 @@ export const SH: Record<string, L> = {
   form_interest_pricing:   { da: "Forst\u00e5 priser",                                                                      en: "Understand pricing" },
   form_interest_other:     { da: "Andet",                                                                                   en: "Other" },
   form_message:            { da: "Besked",                                                                                  en: "Message" },
-  form_message_placeholder:{ da: "Fort\u00e6l kort om jeres drift og hvad I gerne vil have bedre styr p\u00e5...",           en: "Tell us briefly about your operations and what you\u2019d like better control over..." },
+  form_message_placeholder:{ da: "Fort\u00e6l kort om jeres team og hvilke roller I gerne vil starte med...",              en: "Tell us briefly about your team and what roles you\u2019d like to start with..." },
   form_error:              { da: "Noget gik galt. Pr\u00f8v igen, eller skriv direkte til os.",                              en: "Something went wrong. Please try again, or contact us directly." },
   form_submitting:         { da: "Sender...",                                                                                en: "Sending..." },
   form_submit:             { da: "Book en gennemgang",                                                                       en: "Book a walkthrough" },

@@ -3,22 +3,22 @@ import Link from "next/link";
 import { Calculator } from "./calculator";
 
 export const metadata: Metadata = {
-  title: { absolute: "AI-eksponeringsanalyse for din virksomhed — Qorpera" },
+  title: { absolute: "Hvordan transformerer AI rollerne i din virksomhed? — Qorpera" },
   description:
-    "Gratis AI-analyse baseret på 342 erhvervs eksponeringsdata. Se hvor mange timer om ugen AI allerede kan assistere dit team. 2 minutter, ingen login.",
+    "Gratis AI-transformationsanalyse baseret på 342 erhvervs data. Se hvilke roller der ændrer sig mest og hvordan dit team tilpasser sig. 2 minutter, ingen login.",
   openGraph: {
-    title: "Hvor meget af din virksomhed kan AI allerede klare?",
+    title: "Hvordan transformerer AI rollerne i din virksomhed?",
     description:
-      "Gratis AI-eksponeringsanalyse. Få din personlige rapport på 2 minutter.",
+      "Gratis AI-transformationsanalyse baseret på 342 erhvervs data. Se hvilke roller der ændrer sig mest og hvordan dit team tilpasser sig. 2 minutter, ingen login.",
     siteName: "Qorpera",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Qorpera AI Exposure Calculator" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hvor meget af din virksomhed kan AI allerede klare?",
+    title: "Hvordan transformerer AI rollerne i din virksomhed?",
     description:
-      "Gratis AI-eksponeringsanalyse. Få din personlige rapport på 2 minutter.",
+      "Gratis AI-transformationsanalyse baseret på 342 erhvervs data. Se hvilke roller der ændrer sig mest og hvordan dit team tilpasser sig. 2 minutter, ingen login.",
     images: ["/og-image.png"],
   },
 };
@@ -45,14 +45,13 @@ function MethodologySection() {
 
         {/* What is AI exposure? */}
         <h3 className="mb-3 mt-10 font-sans text-xl font-semibold text-[var(--ink)]">
-          Hvad er AI-eksponering?
+          Hvad er AI-transformation?
         </h3>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          AI-eksponering m&aring;ler, i hvilken grad AI omformer et givet erhverv. Begrebet stammer
+          AI-transformation m&aring;ler, i hvilken grad AI omformer et givet erhverv. Begrebet stammer
           fra et forskningsprojekt af Andrej Karpathy (marts 2026), som systematisk scorede 342 erhverv
-          mod Bureau of Labor Statistics&apos; detaljerede jobbeskrivelser. Den prim&aelig;re heuristik er,
-          om arbejdsproduktet er fundamentalt digitalt &mdash; hvis jobbet kan udf&oslash;res helt fra en
-          hjemmekontor p&aring; en computer, er eksponeringen iboende h&oslash;j.
+          mod Bureau of Labor Statistics&apos; detaljerede jobbeskrivelser. Scoren viser ikke om jobbet
+          forsvinder &mdash; men om m&aring;den arbejdet udf&oslash;res p&aring; &aelig;ndrer sig.
         </p>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
           Scoren er <em>ikke</em> en forudsigelse om jobtab, en andel af automatiserbare timer eller et
@@ -113,10 +112,10 @@ function MethodologySection() {
             <strong>AI-eksponeringsscore per rolle:</strong> Hver rolle matches mod Karpathys 342-erhvervs
             datas&aelig;t og klassificeres i fire overlap-niveauer:
             <span className="mt-2 block">
-              <strong style={{ color: "#22c55e" }}>Begr&aelig;nset</strong> (0&ndash;3) &mdash; AI ber&oslash;rer kun perifere opgaver.{" "}
-              <strong style={{ color: "#eab308" }}>Betydeligt</strong> (4&ndash;5) &mdash; Centrale dele transformeres allerede.{" "}
-              <strong style={{ color: "#f97316" }}>H&oslash;jt</strong> (6&ndash;7) &mdash; St&oslash;rstedelen af output er i AI&apos;s kernezone.{" "}
-              <strong style={{ color: "#ef4444" }}>Kritisk</strong> (8&ndash;10) &mdash; Hele arbejdsgangen st&aring;r overfor omstrukturering.
+              <strong style={{ color: "#22c55e" }}>Gradvis forandring</strong> (0&ndash;3) &mdash; AI ber&oslash;rer kun perifere opgaver. Rollen &aelig;ndrer sig langsomt.{" "}
+              <strong style={{ color: "#eab308" }}>M&aelig;rkbar transformation</strong> (4&ndash;5) &mdash; Centrale dele af arbejdet forandres. Nye kompetencer med AI bliver vigtige.{" "}
+              <strong style={{ color: "#f97316" }}>Stor omstilling</strong> (6&ndash;7) &mdash; St&oslash;rstedelen af det daglige arbejde er i AI&apos;s kernezone. Medarbejdere der tilpasser sig trives.{" "}
+              <strong style={{ color: "#ef4444" }}>Grundl&aelig;ggende &aelig;ndring</strong> (8&ndash;10) &mdash; Hele arbejdsformen er under forandring. Tidlig tilpasning er afg&oslash;rende.
             </span>
           </li>
           <li>
@@ -136,15 +135,11 @@ function MethodologySection() {
           Hvad betyder det for din virksomhed?
         </h3>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          Resultatet er ikke en trussel &mdash; det er en retningsindikator. Roller med H&oslash;jt eller
-          Kritisk AI-overlap er i de samme zoner som oversættere, bogholdere og softwareudviklere &mdash;
-          erhverv, der allerede oplever markant AI-drevet omstrukturering. Det betyder ikke, at jobbene
-          forsvinder, men at <em>m&aring;den</em> arbejdet udf&oslash;res p&aring; &aelig;ndrer sig fundamentalt.
-        </p>
-        <p className="mb-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          37% af danske virksomheder med 10&ndash;49 ansatte bruger allerede AI, men 70% sidder fast ved
-          ChatGPT til simpel tekstgenerering. Virksomheder der kommer videre end basale AI-v&aelig;rkt&oslash;jer
-          ser 2&ndash;3&times; produktivitetseffekten. Vinduet for konkurrencefordel er &aring;bent nu.
+          Resultatet er en transformationskurve for jeres team. Roller med Stor omstilling eller
+          Grundl&aelig;ggende &aelig;ndring er i samme zone som overs&aelig;ttere, bogholdere og softwareudviklere &mdash;
+          erhverv, hvor m&aring;den arbejdet udf&oslash;res p&aring; allerede er fundamentalt anderledes end for to &aring;r
+          siden. Ikke fordi jobbene forsvandt, men fordi de blev transformeret. De medarbejdere der tilpassede
+          sig trives. Det handler om at hj&aelig;lpe jeres team g&oslash;re det samme.
         </p>
 
         {/* About Qorpera */}
@@ -152,11 +147,11 @@ function MethodologySection() {
           Om Qorpera
         </h3>
         <p className="mb-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-          Qorpera bygger bro mellem AI&apos;s kapacitet og din virksomheds virkelighed. Platformen
-          opbygger en organisatorisk videngraf &mdash; en struktureret model af, hvordan din virksomhed
-          faktisk fungerer &mdash; og bruger den til at lade AI-agenter håndtere operationelle opgaver
-          med fuld kontrol og gennemsigtighed. Ingen disruption, intet nyt system at lære. Du bestemmer,
-          hvad AI må og ikke må.
+          Qorpera er hvordan dit team bliver eksperter i at arbejde med AI &mdash; p&aring; deres faktiske
+          job. Platformen forbinder jeres v&aelig;rkt&oslash;jer, giver hver medarbejder en AI-companion der
+          l&aelig;rer deres arbejde, og bygger kompetence op gennem rigtige daglige beslutninger. Ingen
+          tekniske foruds&aelig;tninger. Ingen generiske kurser. AI der kender jeres virksomhed, der
+          hj&aelig;lper jeres team.
         </p>
         <p className="text-[15px] leading-relaxed text-[var(--ink-soft)]">
           <Link href="/" className="font-medium text-[var(--accent)] no-underline hover:underline">

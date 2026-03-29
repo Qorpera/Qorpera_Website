@@ -1,8 +1,8 @@
 type L = { da: string; en: string };
 
 export const SU: Record<string, L> = {
-  title:             { da: "Opret jeres virksomhed",                                                                          en: "Create your company" },
-  subtitle:          { da: "Indtast jeres CVR-nummer og e-mail, s\u00e5 klarg\u00f8r vi jeres konto. Platformen \u00e5bner p\u00e5", en: "Enter your CVR number and email, and we\u2019ll set up your account. The platform opens at" },
+  title:             { da: "Kom i gang med AI for dit team",                                                                   en: "Get your team started with AI" },
+  subtitle:          { da: "Indtast jeres CVR-nummer og e-mail. Jeres teams AI-companion begynder at l\u00e6re jeres virksomhed inden for minutter.", en: "Enter your CVR number and email. Your team\u2019s AI companion starts learning your business within minutes." },
   cvr_label:         { da: "CVR-nummer",                                                                                      en: "CVR number" },
   cvr_help:          { da: "8-cifret dansk CVR-nummer",                                                                       en: "8-digit Danish CVR number" },
   email_label:       { da: "Arbejdsmail",                                                                                     en: "Work email" },

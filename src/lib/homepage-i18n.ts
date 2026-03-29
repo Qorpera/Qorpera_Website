@@ -2,16 +2,16 @@ type L = { da: string; en: string };
 
 export const HP: Record<string, L> = {
   // Hero — outcome-focused, not tech-focused (Brief 02 + 05)
-  hero_1:         { da: "Proaktiv AI Integration",                                      en: "Proactive AI Integration" },
-  hero_sub:       { da: "Forbind dine værktøjer. Se hvad AI finder i din virksomhed. Gratis.",                                                                                       en: "Connect your tools. See what AI finds in your business. Free." },
-  hero_cta:       { da: "Prøv Qorpera gratis →",                                        en: "Try Qorpera free →" },
+  hero_1:         { da: "Transformér dit team med AI",                                   en: "Transform your team with AI" },
+  hero_sub:       { da: "Gør alle på dit team til eksperter i at arbejde med AI, ingen teknisk baggrund nødvendig.",                                                                  en: "Make everyone on your team experts at working with AI, no technical background needed." },
+  hero_cta:       { da: "Kom i gang med dit team →",                                    en: "Get your team started →" },
   hero_cta_sub:   { da: "Gratis at komme i gang. Ingen kreditkort.",                    en: "Free to get started. No credit card." },
   hero_see:       { da: "Sådan virker det ↓",                                           en: "How it works ↓" },
 
   // Why this matters
-  gap_badge:      { da: "Hvorfor Qorpera",                                                en: "Why Qorpera" },
-  gap_p1:         { da: "AI er smart nok. Men den ved ikke hvad der foregår i din virksomhed. En medarbejder ved, at mailen fra kunden hænger sammen med den opgave de lige har afsluttet. AI'en ved det ikke endnu — fordi den ikke har fået overblikket. Uden den viden kan den kun reagere på det, I beder den om, med den begrænsede kontekst I manuelt har givet den.", en: "AI is smart enough. But it doesn't know what's happening in your business. An employee knows that the customer's email relates to the task they just completed. The AI doesn't — because your tools don't talk to each other. Without that knowledge, it can only react to what you ask it, with the limited context you've manually provided." },
-  gap_p2:         { da: "Qorpera giver jeres virksomhed den samme bevidsthed som en medarbejder har. Vi forbinder jeres værktøjer og bygger ét samlet billede af virksomheden — så Qorpera kan handle ud fra hvad der faktisk sker.", en: "Qorpera gives your business the same awareness an employee has. We connect your tools and build one unified picture of the business — so Qorpera can act on what's actually happening." },
+  gap_badge:      { da: "Den egentlige barriere",                                        en: "The real barrier" },
+  gap_p1:         { da: "Jeres teams job er under forandring. Alle roller — kundechefer, økonomi, drift, HR — bliver omformet af AI. Men for de fleste er AI-oplevelsen begrænset til at stille ChatGPT spørgsmål. Ikke fordi de mangler ambition, men fordi ingen værktøjer forbinder AI med deres faktiske arbejde, deres faktiske kunder, deres faktiske daglige beslutninger.", en: "Your team's jobs are transforming. Every role — account managers, finance, operations, HR — is being reshaped by AI. But most people's AI experience is limited to asking ChatGPT questions. Not because they lack ambition, but because no tool connects AI to their actual work, their actual customers, their actual daily decisions." },
+  gap_p2:         { da: "Qorpera ændrer det. Vi forbinder til jeres værktøjer, lærer hvordan hver persons job faktisk fungerer, og giver hvert teammedlem en AI-companion der hjælper dem — på deres rigtige arbejde, ikke generiske prompts. Jeres team bliver eksperter i at arbejde med AI. Uanset teknisk baggrund.", en: "Qorpera changes that. It connects to your tools, learns how each person's job actually works, and gives every team member an AI companion that helps them — on their real work, not generic prompts. Your team becomes expert at working with AI. Regardless of their technical background." },
   gap_source:     { da: "Kilde:",                                                       en: "Source:" },
 
   // Five layers — tabs
@@ -85,31 +85,31 @@ export const HP: Record<string, L> = {
 
   // Five layers section headings — clearer, more concrete
   layers_badge:   { da: "Sådan virker det",                                              en: "How it works" },
-  layers_title:   { da: "Fem lag. Fra data til handling.",                                en: "Five layers. From data to action." },
-  layers_sub:     { da: "Qorpera forbinder jeres værktøjer, bygger et samlet billede af virksomheden, opdager situationer der kræver handling, og lærer fra hver eneste beslutning.", en: "Qorpera connects your tools, builds a unified picture of the business, detects situations that need action, and learns from every decision." },
+  layers_title:   { da: "Dit teams AI-rejse, trin for trin.",                              en: "Your team's AI journey, step by step." },
+  layers_sub:     { da: "Enhver medarbejder får en AI-companion der lærer deres arbejde, finder det vigtige, og bliver dygtigere i takt med at jeres team opbygger tillid.", en: "Every employee gets an AI companion that learns their work, surfaces what matters, and grows more capable as your team builds confidence." },
   layers_note:    { da: "Alle lag kører kontinuerligt, på tværs af alle afdelinger.",    en: "Every layer runs continuously, across every department." },
   layers_link:    { da: "Se den fulde arkitektur →",                                     en: "See the full architecture →" },
 
   // Trust — prose style, like the about page
   trust_badge:    { da: "Tillid optjenes",                                               en: "Trust is earned" },
-  trust_title:    { da: "Qorpera starter med nul ansvar.",                                 en: "Qorpera starts with zero responsibility." },
+  trust_title:    { da: "Jeres team leder. AI følger.",                                    en: "Your team leads. AI follows." },
   trust_p1:       { da: "Tænk på, hvordan I onboarder en ny medarbejder. I giver dem ikke adgang til alt fra dag ét. I viser dem rundt på kontoret, vejleder dem om deres arbejdsopgaver, lader dem observere hvordan opgaverne udføres, og giver dem gradvist mere ansvar.", en: "Think about how you onboard a new hire. You don't give them full access from day one. You show them around the office, guide them through their tasks, let them observe how work gets done, and gradually give them more responsibility." },
-  trust_p2:       { da: "Qorpera fungerer på samme måde. Den starter med at observere — forbinder jeres værktøjer og viser jer hvad den ser. Derefter begynder den at foreslå handlinger baseret på evidens fra jeres data. I godkender, afviser, eller vejleder.", en: "Qorpera works the same way. It starts by observing — connects your tools and shows you what it sees. Then it starts proposing actions based on evidence from your data. You approve, reject, or guide." },
-  trust_p3:       { da: "Over tid optjener den retten til at handle selv — én opgavetype ad gangen. I bestemmer tempoet, og I kan trække det tilbage når som helst.", en: "Over time it earns the right to act on its own — one task type at a time. You set the pace, and you can revoke it at any time." },
+  trust_p2:       { da: "Qorpera fungerer på samme måde. Den starter med at vise jeres team, hvad den bemærker — mønstre, risici, muligheder på tværs af jeres værktøjer. Derefter begynder den at foreslå handlinger med evidens. Jeres team vurderer, retter og opbygger ægte forståelse for, hvordan AI ser deres arbejde.", en: "Qorpera works the same way. It starts by showing your team what it notices — patterns, risks, opportunities across your tools. Then it starts proposing actions with evidence. Your team evaluates, corrects, and builds real understanding of how AI sees their work." },
+  trust_p3:       { da: "Over tid lærer jeres team præcis, hvilke opgaver AI klarer godt. Dem automatiserer I — én type ad gangen, kun efter jeres team siger god for det. Resultatet er ikke bare effektivitet. Det er et team der reelt forstår, hvordan man arbejder med AI.", en: "Over time, your team learns exactly which tasks AI handles well. Those get automated — one type at a time, only after your team says so. The result isn't just efficiency. It's a team that genuinely understands how to work with AI." },
 
   // Use cases — shorter, more direct
   uc_badge:       { da: "I praksis",                                                     en: "In practice" },
-  uc_title:       { da: "Konkrete situationer Qorpera fanger.",                          en: "Real situations Qorpera catches." },
-  uc_sub:         { da: "Salg, finans, drift, HR, IT — se hvordan Qorpera opdager mønstre i jeres data og foreslår handlinger.", en: "Sales, finance, operations, HR, IT — see how Qorpera detects patterns in your data and recommends actions." },
+  uc_title:       { da: "Se hvordan jeres team arbejder med AI — i praksis.",             en: "See how your team works with AI — in practice." },
+  uc_sub:         { da: "Salg, finans, drift, HR, IT — rigtige eksempler på medarbejdere der arbejder med AI på daglige beslutninger.", en: "Sales, finance, operations, HR, IT — real examples of employees working alongside AI on daily decisions." },
   uc_btn:         { da: "Se eksempler →",                                                en: "See examples →" },
 
   // AI Check CTA — outcome-focused (Brief 01: "Se hvor meget tid din virksomhed kan spare")
-  aic_title:      { da: "Se hvor meget tid jeres team bruger på opgaver AI allerede kan klare.",  en: "See how much time your team spends on tasks AI can already handle." },
-  aic_sub:        { da: "Gratis analyse baseret på 342 erhvervs AI-eksponeringsdata. Jeres branche, jeres roller, jeres tal.", en: "Free analysis based on AI exposure data for 342 occupations. Your industry, your roles, your numbers." },
-  aic_btn:        { da: "Start gratis analyse →",                                       en: "Start free analysis →" },
+  aic_title:      { da: "Se hvordan AI transformerer hver rolle i din virksomhed.",               en: "See how AI will transform each role at your company." },
+  aic_sub:        { da: "Gratis transformationsanalyse baseret på 342 erhverv. Se hvilke roller der ændrer sig mest — og hvordan jeres team tilpasser sig.", en: "Free transformation analysis based on 342 occupations. See which roles will change most — and how your team can adapt." },
+  aic_btn:        { da: "Se jeres teams AI-parathed →",                                  en: "See your team's AI readiness →" },
 
   // Final CTA — concrete, not abstract
-  cta_title:      { da: "Klar til at se jeres virksomhed tydeligt?",                      en: "Ready to see your business clearly?" },
-  cta_sub:        { da: "Forbind jeres værktøjer og se hvad Qorpera finder — live, på jeres data. Gratis at komme i gang.", en: "Connect your tools and see what Qorpera finds — live, on your data. Free to get started." },
-  cta_btn:        { da: "Start gratis →",                                                en: "Start free →" },
+  cta_title:      { da: "Klar til at transformere hvordan jeres team arbejder?",           en: "Ready to transform how your team works?" },
+  cta_sub:        { da: "Giv dit team en AI-companion der lærer deres faktiske arbejde. 10 minutter at sætte op, ingen tekniske kompetencer krævet.", en: "Give your team an AI companion that learns their actual work. 10 minutes to set up, no technical skills needed." },
+  cta_btn:        { da: "Kom i gang med dit team →",                                     en: "Get your team started →" },
 };

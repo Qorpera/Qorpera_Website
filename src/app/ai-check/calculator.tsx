@@ -219,9 +219,9 @@ export function Calculator() {
     const cmp = scoreDiff > 0.3 ? t("r_above") : scoreDiff < -0.3 ? t("r_below") : t("r_at");
 
     if (lang === "da") {
-      return `Baseret p\u00e5 AI-eksponeringsdata for 342 erhverv har ${highCriticalCount} ud af ${reportRows.length} rollekategorier i ${companyName}\u2019s team H\u00f8jt eller Kritisk AI-overlap. De mest eksponerede roller er ${top3Str} \u2014 alle i dom\u00e6ner hvor AI allerede transformerer arbejdsgange markant. Dette er ikke en forudsigelse om jobtab \u2014 det er en indikation af, hvor jeres team st\u00e5r overfor fundamental forandring. Sammenlignet med branchegennemsnittet for ${indLabel} ligger jeres virksomhed ${cmp}.`;
+      return `Baseret p\u00e5 AI-eksponeringsdata for 342 erhverv har ${highCriticalCount} ud af ${reportRows.length} rollekategorier i ${companyName}\u2019s team Stor omstilling eller Grundl\u00e6ggende \u00e6ndring. De mest eksponerede roller er ${top3Str} \u2014 alle i dom\u00e6ner hvor AI allerede transformerer arbejdsgange markant. Dette er ikke en forudsigelse om jobtab \u2014 det er en indikation af, hvor jeres team st\u00e5r overfor fundamental forandring. Sammenlignet med branchegennemsnittet for ${indLabel} ligger jeres virksomhed ${cmp}.`;
     }
-    return `Based on AI exposure data for 342 occupations, ${highCriticalCount} out of ${reportRows.length} role categories on ${companyName}\u2019s team have High or Critical AI overlap. The most exposed roles are ${top3Str} \u2014 all in domains where AI is already fundamentally transforming workflows. This isn\u2019t a prediction of job loss \u2014 it\u2019s an indication of where your team faces fundamental change. Compared to the ${indLabel} industry average, your company is ${cmp}.`;
+    return `Based on AI exposure data for 342 occupations, ${highCriticalCount} out of ${reportRows.length} role categories on ${companyName}\u2019s team have Major shift or Fundamental change. The most exposed roles are ${top3Str} \u2014 all in domains where AI is already fundamentally transforming workflows. This isn\u2019t a prediction of job loss \u2014 it\u2019s an indication of where your team faces fundamental change. Compared to the ${indLabel} industry average, your company is ${cmp}.`;
   }
 
   /* ── Email gate submit ─────────────────────────────────────── */
@@ -329,7 +329,7 @@ export function Calculator() {
     doc.text(`${lang === "da" ? "ud af" : "out of"} ${reportRows.length}`, margin + 6 + numW, y + 12);
     doc.setFontSize(9);
     doc.setTextColor(muted);
-    doc.text(lang === "da" ? "rollekategorier har H\u00f8jt eller Kritisk AI-overlap" : "role categories have High or Critical AI overlap", margin + 6, y + 18);
+    doc.text(lang === "da" ? "rollekategorier har Stor omstilling eller Grundl\u00e6ggende \u00e6ndring" : "role categories have Major shift or Fundamental change", margin + 6, y + 18);
     y += 30;
 
     // ── Role breakdown table ──
@@ -726,8 +726,8 @@ export function Calculator() {
                   </div>
                   <div className="mt-3 text-lg font-medium" style={{ color: C.ink }}>
                     {lang === "da"
-                      ? <>rollekategorier i jeres team har <span className="font-bold" style={{ color: TIERS.high.pillBg }}>H&#248;jt</span> eller <span className="font-bold" style={{ color: TIERS.critical.pillBg }}>Kritisk</span> AI-overlap</>
-                      : <>role categories on your team have <span className="font-bold" style={{ color: TIERS.high.pillBg }}>High</span> or <span className="font-bold" style={{ color: TIERS.critical.pillBg }}>Critical</span> AI overlap</>
+                      ? <>rollekategorier i jeres team har <span className="font-bold" style={{ color: TIERS.high.pillBg }}>Stor omstilling</span> eller <span className="font-bold" style={{ color: TIERS.critical.pillBg }}>Grundl&#230;ggende &#230;ndring</span></>
+                      : <>role categories on your team have <span className="font-bold" style={{ color: TIERS.high.pillBg }}>Major shift</span> or <span className="font-bold" style={{ color: TIERS.critical.pillBg }}>Fundamental change</span></>
                     }
                   </div>
                 </div>
