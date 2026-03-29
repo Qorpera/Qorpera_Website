@@ -38,7 +38,6 @@ export function AboutClient() {
             <p>{t("problem_p1")}</p>
             <p>{t("problem_p2")}</p>
             <p>{t("problem_p3")}</p>
-            <p>{t("problem_p4")}</p>
           </div>
         </FadeIn>
       </Section>

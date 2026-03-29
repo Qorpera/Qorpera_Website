@@ -66,7 +66,7 @@ export function LandingClient() {
           ═══════════════════════════════════════ */}
       <section className="px-6 pb-[80px] pt-[116px] text-center lg:px-10">
         <FadeUp delay={100}>
-          <h1 className="mx-auto max-w-[820px] font-sans text-[clamp(40px,5.5vw,64px)] font-bold leading-[1.1] tracking-[-1.5px] text-[var(--ink)]">
+          <h1 className="mx-auto max-w-[960px] font-sans text-[clamp(38px,5vw,58px)] font-bold leading-[1.1] tracking-[-1.5px] text-[var(--ink)]">
             {t("hero_1")}
           </h1>
         </FadeUp>
