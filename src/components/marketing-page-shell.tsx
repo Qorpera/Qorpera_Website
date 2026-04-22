@@ -14,7 +14,7 @@ export function MarketingPageShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6">
+    <div className="mx-auto max-w-7xl px-6 lg:px-10">
       <header className="pb-16 pt-12 sm:pt-20">
         <FadeIn>
           <p className="font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">

@@ -246,7 +246,7 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
     <>
       {/* Tab bar */}
       <div className="sticky top-16 z-30 border-b border-[var(--border)] bg-white">
-        <div className="mx-auto flex max-w-[1400px] items-center gap-1 overflow-x-auto px-6 lg:px-10">
+        <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-6 lg:px-10">
           {TABS.map((tab) => (
             <Link
               key={tab.href}

@@ -4,14 +4,14 @@
   --ink: #0f1117;
   --ink-soft: #3d4152;
   --ink-muted: #6b7089;
-  --surface: #fafafa;
+  --surface: #ece8de;
   --surface-warm: #f5f4f1;
   --accent: #2563eb;
   --accent-dim: #1e40af;
   --accent-glow: rgba(37, 99, 235, 0.08);
   --red-soft: #ef4444;
   --green-soft: #22c55e;
-  --border: #e5e5e7;
+  --border: #d8d3c4;
   --radius: 12px;
   --font-display: var(--font-dm-sans), 'DM Sans', sans-serif;
   --font-body: var(--font-newsreader), 'Newsreader', Georgia, serif;

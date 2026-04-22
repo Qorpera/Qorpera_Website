@@ -5,12 +5,12 @@ import { createContext, useContext, useState, useEffect, type ReactNode } from "
 export type Lang = "da" | "en";
 
 const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({
-  lang: "da",
+  lang: "en",
   setLang: () => {},
 });
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("da");
+  const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
     const stored = localStorage.getItem("qorpera-lang");

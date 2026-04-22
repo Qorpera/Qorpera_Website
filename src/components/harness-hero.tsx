@@ -58,19 +58,33 @@ const SCATTER: Dot[] = [
   { x: 1050, y: 250, r: 3, o: 0.88, c: "#d4a886" },
 ];
 
-export function HarnessHero() {
+export function HarnessHero({
+  asBackground = false,
+}: {
+  /** When true: fills parent (no max-w, no shadow, no rounding), and the
+      SVG uses object-cover-style aspect handling so it always covers. */
+  asBackground?: boolean;
+} = {}) {
   return (
     <div
-      className="mx-auto w-full max-w-[920px] overflow-hidden rounded-[24px]"
-      style={{
-        boxShadow:
-          "0 1px 2px rgba(15,17,23,0.05), 0 14px 32px -8px rgba(15,17,23,0.12)",
-      }}
+      className={
+        asBackground
+          ? "h-full w-full"
+          : "mx-auto w-full max-w-[920px] overflow-hidden rounded-[24px]"
+      }
+      style={
+        asBackground
+          ? undefined
+          : {
+              boxShadow:
+                "0 1px 2px rgba(15,17,23,0.05), 0 14px 32px -8px rgba(15,17,23,0.12)",
+            }
+      }
     >
       <svg
         viewBox="0 0 1200 720"
-        preserveAspectRatio="xMidYMid meet"
-        className="block h-auto w-full"
+        preserveAspectRatio={asBackground ? "xMidYMid slice" : "xMidYMid meet"}
+        className={asBackground ? "block h-full w-full" : "block h-auto w-full"}
         role="img"
         aria-label="A warm paper card showing a world of harness shapes — a dashed outlined frame, a muted stone blob, a dark ink blob, a peach sphere, and scattered marks — with Qorpera at the centre as a dark disc bearing the Qorpera logo."
       >
@@ -246,13 +260,12 @@ export function HarnessHero() {
           <line x1="415" y1="360" x2="427" y2="360" stroke="#0f1117" strokeWidth="1.2" strokeLinecap="round" />
         </g>
 
-        {/* Central disc — matches the card bg so the logo floats, held only by the shadow */}
+        {/* Central disc — matches the card bg so the logo sits on the paper without a lifted halo */}
         <circle
           cx="600"
           cy="360"
           r="115"
           fill="#ebe2ca"
-          filter="url(#qh-hero-disc-shadow)"
         />
 
         {/* Qorpera logo, black, centered on disc */}
