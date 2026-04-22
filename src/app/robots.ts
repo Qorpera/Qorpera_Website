@@ -13,6 +13,7 @@ export default function robots(): MetadataRoute.Robots {
           "/use-cases",
           "/signup",
           "/documents",
+          "/blog",
         ],
         disallow: [
           "/_next/static/media/",

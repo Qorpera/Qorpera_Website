@@ -9,6 +9,7 @@ const NAV_LINKS: { href: string; da: string; en: string }[] = [
   { href: "/about", da: "Om", en: "About" },
   { href: "/use-cases", da: "Eksempler", en: "Use cases" },
   { href: "/platform", da: "Platformen", en: "Platform" },
+  { href: "/blog", da: "Blog", en: "Blog" },
   { href: "/documents", da: "Dokumentation", en: "Documentation" },
 ];
 
