@@ -3,7 +3,7 @@ import { LlmAgentArchitecturePost } from "./client";
 import { MarketingFooter } from "@/components/marketing-footer";
 import { getPost } from "@/lib/blog-posts";
 
-const post = getPost("llm-agent-architecture")!;
+const post = getPost("Harnesses-for-Knowledge-Work")!;
 
 export const metadata: Metadata = {
   title: post.titleSeo,

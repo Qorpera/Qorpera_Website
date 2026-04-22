@@ -2,6 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  async redirects() {
+    return [
+      {
+        source: "/blog/llm-agent-architecture",
+        destination: "/blog/Harnesses-for-Knowledge-Work",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

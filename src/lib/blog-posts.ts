@@ -18,7 +18,7 @@ export type BlogPost = {
 
 export const POSTS: BlogPost[] = [
   {
-    slug: "llm-agent-architecture",
+    slug: "Harnesses-for-Knowledge-Work",
     title: "Harnesses for Knowledge Work",
     titleSeo: "Harnesses for Knowledge Work — Architecture Beyond Chat and Code",
     kicker: "Engineering",

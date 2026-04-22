@@ -5,7 +5,7 @@ import { HarnessDiagram } from "@/components/harness-diagram";
 import { HarnessHero } from "@/components/harness-hero";
 import { getPost } from "@/lib/blog-posts";
 
-const post = getPost("llm-agent-architecture")!;
+const post = getPost("Harnesses-for-Knowledge-Work")!;
 
 export function LlmAgentArchitecturePost() {
   return (
