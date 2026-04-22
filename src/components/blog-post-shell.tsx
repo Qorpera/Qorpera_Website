@@ -87,7 +87,7 @@ const TEXT_COL = "mx-auto max-w-[720px]";
 export function Lead({ children }: { children: React.ReactNode }) {
   return (
     <div className={TEXT_COL}>
-      <p className="mb-8 font-serif text-[22px] leading-[1.5] tracking-[-0.005em] text-[var(--ink)]">
+      <p className="mb-8 font-serif text-[22px] leading-[1.45] tracking-[-0.01em] text-[var(--ink)]">
         {children}
       </p>
     </div>
@@ -97,7 +97,7 @@ export function Lead({ children }: { children: React.ReactNode }) {
 export function Para({ children }: { children: React.ReactNode }) {
   return (
     <div className={TEXT_COL}>
-      <p className="mb-6 font-serif text-[18px] leading-[1.72] text-[var(--ink-soft)]">
+      <p className="mb-6 font-serif text-[18px] leading-[1.62] tracking-[-0.006em] text-[var(--ink-soft)]">
         {children}
       </p>
     </div>
@@ -145,7 +145,7 @@ export function H3({
 export function List({ children }: { children: React.ReactNode }) {
   return (
     <div className={TEXT_COL}>
-      <ul className="mb-7 list-disc space-y-2.5 pl-5 font-serif text-[18px] leading-[1.72] text-[var(--ink-soft)] marker:text-[var(--ink-muted)]">
+      <ul className="mb-7 list-disc space-y-2.5 pl-5 font-serif text-[18px] leading-[1.62] tracking-[-0.006em] text-[var(--ink-soft)] marker:text-[var(--ink-muted)]">
         {children}
       </ul>
     </div>

@@ -19,22 +19,23 @@ export type BlogPost = {
 export const POSTS: BlogPost[] = [
   {
     slug: "llm-agent-architecture",
-    title: "Harnesses for Business Applications",
-    titleSeo: "Harnesses for Business Applications",
+    title: "Harnesses for Knowledge Work",
+    titleSeo: "Harnesses for Knowledge Work — Architecture Beyond Chat and Code",
     kicker: "Engineering",
-    deck: "Frontier models are the cortex. Qorpera is the body.",
+    deck: "The harness conversation of 2026 has been all about coding. Knowledge Work is next.",
     publishedOn: "Apr 22, 2026",
     publishedIso: "2026-04-22",
-    readingTime: "12 min read",
+    readingTime: "11 min read",
     description:
-      "How Qorpera wraps frontier LLMs in a business-grade harness — memory, skills, protocols, and the six cross-cutting capabilities that make an AI agent reliable.",
+      "The first principle of a knowledge-work harness: the user isn’t watching. Here’s what that permission unlocks — and what it demands of the architecture.",
     keywords: [
-      "LLM agent architecture",
+      "AI agent architecture",
+      "knowledge work AI",
+      "async AI agents",
       "AI agent memory",
-      "context engineering",
-      "agentic AI",
-      "closed-world reasoning",
       "LLM harness",
+      "agentic AI",
+      "context engineering",
     ],
   },
 ];
