@@ -306,10 +306,12 @@ export function Calculator() {
   const [companyRoles, setCompanyRoles] = useState<CompanyRole[]>([]);
   const [addRoleId, setAddRoleId] = useState("");
 
-  const [emailUnlocked, setEmailUnlocked] = useState(false);
-  const [gateEmail, setGateEmail] = useState("");
-  const [emailError, setEmailError] = useState(false);
+  // Contact email is collected up-front in Step 0 alongside the other fields.
+  // The old "email gate" mid-report pattern was confusing: silent button
+  // failures and users expecting to be asked before the analysis ran.
+  const [contactEmail, setContactEmail] = useState("");
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [llmNarrative, setLlmNarrative] = useState<string | null>(null);
   const [narrativeLoading, setNarrativeLoading] = useState(false);
 
@@ -329,7 +331,80 @@ export function Calculator() {
 
   const t = useCallback((key: string) => UI[key]?.[lang] ?? key, [lang]);
 
+  // Lead capture + narrative generation fire once when the report is ready.
+  // Using an effect keyed to `reportReady` (not a direct call from goStep(2))
+  // so derived values like weightedScore and reportRows are stable — this
+  // matters in self mode where companyRoles was just set synchronously.
+  const leadFiredRef = useRef(false);
+  useEffect(() => {
+    if (!reportReady || leadFiredRef.current) return;
+    leadFiredRef.current = true;
+    submitLead();
+    // submitLead reads many component-scoped values; not including them in
+    // the dep array is intentional — we fire exactly once per report cycle.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reportReady]);
+
   /* ── Navigation ────────────────────────────────────────── */
+
+  /**
+   * Shared Step-0 validation. Email + Turnstile are required on every mode
+   * because the report is emailed out and we want the lead captured before
+   * we spend Haiku / Opus on an analysis.
+   */
+  function validateContact(errs: Record<string, boolean>): boolean {
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRe.test(contactEmail.trim())) errs.email = true;
+    if (!turnstileToken) errs.turnstile = true;
+    return Object.keys(errs).length === 0;
+  }
+
+  /** Fire the lead capture + narrative generation the moment analysis starts. */
+  function submitLead() {
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRe.test(contactEmail.trim()) || !turnstileToken) return;
+    fetch("/api/calculator-lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: contactEmail.trim(),
+        companyName: companyName.trim(),
+        industry,
+        employeeCount: parseInt(empCount) || 0,
+        weightedScore: Math.round(weightedScore * 10) / 10,
+        highCriticalCount,
+        totalRoleCategories: reportRows.length,
+        lang,
+        turnstileToken,
+      }),
+    }).catch(() => {});
+
+    setNarrativeLoading(true);
+    fetch("/api/generate-narrative", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        companyName: companyName.trim(),
+        industry,
+        lang,
+        reportRows: reportRows.map((r) => ({
+          name: r.name,
+          count: r.count,
+          tier: r.tier,
+        })),
+        highCriticalCount,
+        totalRoleCategories: reportRows.length,
+        weightedScore,
+        industryAvg,
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.narrative) setLlmNarrative(data.narrative);
+      })
+      .catch(() => {})
+      .finally(() => setNarrativeLoading(false));
+  }
 
   function goStep(n: number) {
     if (n === 1) {
@@ -337,6 +412,7 @@ export function Calculator() {
       if (mode === "company" && !companyName.trim()) errs.name = true;
       if (!industry) errs.industry = true;
       if (!empCount || parseInt(empCount) < 1) errs.employees = true;
+      validateContact(errs);
       setErrors(errs);
       if (Object.keys(errs).length > 0) return;
       // Team mode has no name input — default so the report has something to render.
@@ -347,18 +423,20 @@ export function Calculator() {
     }
     if (n === 2) {
       if (mode === "self") {
-        // Self-mode validation (skip team composition)
         const errs: Record<string, boolean> = {};
         if (!selfRoleId) errs.selfRole = true;
         if (!industry) errs.industry = true;
+        validateContact(errs);
         setErrors(errs);
         if (Object.keys(errs).length > 0) return;
-        // Self has no name input — use the role label as display name.
         const roleLabel = ROLE_MAP[selfRoleId]?.name[lang] ?? "";
         setCompanyName(roleLabel);
         setCompanyRoles([{ id: selfRoleId, count: 1 }]);
         setEmpCount("1");
       }
+      // Lead capture + narrative kickoff happens from a useEffect watching
+      // `reportReady` — by then derived fields (weightedScore, reportRows,
+      // etc.) are stable, even in self-mode where companyRoles was just set.
       runAnalysis();
       setStep(2);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -475,57 +553,6 @@ export function Calculator() {
     return `Based on AI exposure data for 342 occupations, ${highCriticalCount} out of ${reportRows.length} role categories on ${companyName}’s team have Major shift or Fundamental change. The most exposed roles are ${top3Str} — all in domains where AI is already fundamentally transforming workflows. This isn’t a prediction of job loss — it’s an indication of where your team faces fundamental change. Compared to the ${indLabel} industry average, your company is ${cmp}.`;
   }
 
-  /* ── Email gate submit ─────────────────────────────────── */
-
-  function submitGateEmail() {
-    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRe.test(gateEmail.trim())) { setEmailError(true); return; }
-    if (!turnstileToken) return;
-    setEmailError(false);
-    fetch("/api/calculator-lead", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: gateEmail.trim(),
-        companyName: companyName.trim(),
-        industry,
-        employeeCount: parseInt(empCount) || 0,
-        weightedScore: Math.round(weightedScore * 10) / 10,
-        highCriticalCount,
-        totalRoleCategories: reportRows.length,
-        lang,
-        turnstileToken,
-      }),
-    }).catch(() => {});
-    setEmailUnlocked(true);
-
-    setNarrativeLoading(true);
-    fetch("/api/generate-narrative", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        companyName: companyName.trim(),
-        industry,
-        lang,
-        reportRows: reportRows.map((r) => ({
-          name: r.name,
-          count: r.count,
-          tier: r.tier,
-        })),
-        highCriticalCount,
-        totalRoleCategories: reportRows.length,
-        weightedScore,
-        industryAvg,
-      }),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.narrative) setLlmNarrative(data.narrative);
-      })
-      .catch(() => {})
-      .finally(() => setNarrativeLoading(false));
-  }
-
   /* ── Wiki-sample CTA handler ─────────────────────────── */
 
   async function startWikiSample(provider: "google" | "microsoft") {
@@ -546,7 +573,7 @@ export function Calculator() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: gateEmail.trim(),
+          email: contactEmail.trim(),
           companyName: companyName.trim() || (TEMPLATES[industry]?.label[lang] ?? ""),
           industry,
           lang,
@@ -958,8 +985,43 @@ export function Calculator() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end border-t border-[var(--border)] pt-10">
-              <button onClick={() => goStep(1)} className={primaryBtn}>
+            {/* Contact + verification — required up-front so the report
+                is emailed out and the Haiku/Opus pipeline is rate-limited. */}
+            <div className="mb-6">
+              <label className={errors.email ? labelErrClass : labelClass}>
+                {lang === "da" ? "E-mail" : "Email"} *
+              </label>
+              <input
+                type="email"
+                value={contactEmail}
+                onChange={(e) => { setContactEmail(e.target.value); setErrors((p) => ({ ...p, email: false })); }}
+                placeholder={lang === "da" ? "din@virksomhed.dk" : "you@company.com"}
+                className={`${inputClass} ${errors.email ? errBorder : ""}`}
+              />
+              {errors.email && (
+                <p className="mt-1.5 font-sans text-[12px] text-[#ef4444]">
+                  {lang === "da" ? "Indtast venligst en gyldig e-mailadresse." : "Please enter a valid email address."}
+                </p>
+              )}
+            </div>
+
+            <Turnstile
+              onToken={(token) => { setTurnstileToken(token); setErrors((p) => ({ ...p, turnstile: false })); }}
+              onExpire={() => setTurnstileToken(null)}
+              resetKey={turnstileReset}
+            />
+            {errors.turnstile && (
+              <p className="mb-3 font-sans text-[12px] text-[#ef4444]">
+                {lang === "da" ? "Vent venligst på verifikationen før du fortsætter." : "Please wait for the verification before continuing."}
+              </p>
+            )}
+
+            <div className="mt-6 flex items-center justify-end border-t border-[var(--border)] pt-10">
+              <button
+                onClick={() => goStep(1)}
+                className={`${primaryBtn} disabled:cursor-not-allowed disabled:opacity-60`}
+                disabled={!turnstileToken}
+              >
                 {t("next_team")}
               </button>
             </div>
@@ -1023,10 +1085,41 @@ export function Calculator() {
               {errors.industry && <p className="mt-1.5 font-sans text-[12px] text-[#ef4444]">{t("v_industry")}</p>}
             </div>
 
-            <div className="mb-4" />
+            <div className="mb-6">
+              <label className={errors.email ? labelErrClass : labelClass}>
+                {lang === "da" ? "E-mail" : "Email"} *
+              </label>
+              <input
+                type="email"
+                value={contactEmail}
+                onChange={(e) => { setContactEmail(e.target.value); setErrors((p) => ({ ...p, email: false })); }}
+                placeholder={lang === "da" ? "din@email.dk" : "you@company.com"}
+                className={`${inputClass} ${errors.email ? errBorder : ""}`}
+              />
+              {errors.email && (
+                <p className="mt-1.5 font-sans text-[12px] text-[#ef4444]">
+                  {lang === "da" ? "Indtast venligst en gyldig e-mailadresse." : "Please enter a valid email address."}
+                </p>
+              )}
+            </div>
 
-            <div className="flex items-center justify-end border-t border-[var(--border)] pt-10">
-              <button onClick={() => goStep(2)} className={primaryBtn}>
+            <Turnstile
+              onToken={(token) => { setTurnstileToken(token); setErrors((p) => ({ ...p, turnstile: false })); }}
+              onExpire={() => setTurnstileToken(null)}
+              resetKey={turnstileReset}
+            />
+            {errors.turnstile && (
+              <p className="mb-3 font-sans text-[12px] text-[#ef4444]">
+                {lang === "da" ? "Vent venligst på verifikationen før du fortsætter." : "Please wait for the verification before continuing."}
+              </p>
+            )}
+
+            <div className="mt-6 flex items-center justify-end border-t border-[var(--border)] pt-10">
+              <button
+                onClick={() => goStep(2)}
+                className={`${primaryBtn} disabled:cursor-not-allowed disabled:opacity-60`}
+                disabled={!turnstileToken}
+              >
                 {t("self_generate")}
               </button>
             </div>
@@ -1248,7 +1341,7 @@ export function Calculator() {
                     <span className="text-right">{t("r_overlap")}</span>
                   </div>
                   <ul className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
-                    {(emailUnlocked ? reportRows : reportRows.slice(0, 3)).map((r) => {
+                    {reportRows.map((r) => {
                       const tier = TIERS[r.tier];
                       return (
                         <li key={r.name} className="grid items-center py-4" style={{ gridTemplateColumns: "1fr 60px 180px" }}>
@@ -1275,31 +1368,6 @@ export function Calculator() {
                       );
                     })}
                   </ul>
-                  {!emailUnlocked && reportRows.length > 3 && (
-                    <div className="relative mt-0">
-                      <div className="pointer-events-none select-none" style={{ filter: "blur(5px)", opacity: 0.35 }}>
-                        {reportRows.slice(3, 6).map((r) => {
-                          const tier = TIERS[r.tier];
-                          return (
-                            <div key={r.name} className="grid items-center border-b border-[var(--border)] py-4" style={{ gridTemplateColumns: "1fr 60px 180px" }}>
-                              <div className="font-sans text-[15px] text-[var(--ink)]">{r.name}</div>
-                              <span className="text-right font-mono text-[14px] text-[var(--ink-soft)]">×{r.count}</span>
-                              <div className="text-right">
-                                <span className="inline-block rounded-full px-2.5 py-1 font-sans text-[11px] font-semibold" style={{ background: tier.pillBg, color: tier.pillText }}>
-                                  {tier.label[lang]}
-                                </span>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="rounded-full border border-[var(--ink)] bg-[var(--surface-warm)] px-4 py-1.5 font-sans text-[12px] font-semibold text-[var(--ink)]">
-                          +{reportRows.length - 3} {lang === "da" ? "roller mere" : "more roles"} ↓
-                        </span>
-                      </div>
-                    </div>
-                  )}
                 </section>
 
                 {/* ── Urgency pulled quote ── */}
@@ -1317,55 +1385,10 @@ export function Calculator() {
                   </blockquote>
                 </section>
 
-                {/* ── EMAIL GATE ── */}
-                {!emailUnlocked && (
-                  <section className="mb-14 border-y-[3px] border-[var(--ink)] py-10">
-                    <p className="mb-3 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
-                      {lang === "da" ? "Lås op" : "Unlock"}
-                    </p>
-                    <h3 className="mb-5 max-w-[520px] font-sans text-[clamp(26px,3.4vw,36px)] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
-                      {renderEmphasis(`${t("gate_title")}`)}
-                    </h3>
-                    <ul className="mb-7 space-y-2.5 font-serif text-[16px] leading-[1.55] text-[var(--ink-soft)]">
-                      {[t("gate_get1"), t("gate_get2"), t("gate_get3"), t("gate_get4")].map((text, i) => (
-                        <li key={i} className="flex items-baseline gap-3">
-                          <span style={{ color: KICKER_RED }} className="shrink-0 font-sans text-[14px] font-bold">✓</span>
-                          <span>{text}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="max-w-[480px]">
-                      <div className="flex gap-2">
-                        <input
-                          type="email"
-                          value={gateEmail}
-                          onChange={(e) => { setGateEmail(e.target.value); setEmailError(false); }}
-                          placeholder={t("gate_email_ph")}
-                          onKeyDown={(e) => e.key === "Enter" && submitGateEmail()}
-                          className={`${inputClass} flex-1 ${emailError ? errBorder : ""}`}
-                        />
-                        <button onClick={submitGateEmail} className={primaryBtn}>
-                          {t("gate_btn")}
-                        </button>
-                      </div>
-                      {emailError && (
-                        <p className="mt-2 font-sans text-[12px] text-[#ef4444]">
-                          {lang === "da" ? "Indtast venligst en gyldig e-mailadresse." : "Please enter a valid email address."}
-                        </p>
-                      )}
-                      <Turnstile
-                        onToken={(token) => setTurnstileToken(token)}
-                        onExpire={() => setTurnstileToken(null)}
-                      />
-                    </div>
-                  </section>
-                )}
-
-                {/* ── GATED RESULTS ── */}
-                {emailUnlocked && (
-                  <>
-                    {/* Narrative */}
-                    <section className="mb-14">
+                {/* Email was collected up-front in Step 0, so the full report
+                    is shown here unconditionally — no mid-report gate. */}
+                {/* Narrative */}
+                <section className="mb-14">
                       <p className="mb-4 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
                         {t("r_narrative")}
                       </p>
@@ -1508,8 +1531,6 @@ export function Calculator() {
                         {t("r_cta_btn")}
                       </a>
                     </section>
-                  </>
-                )}
 
                 {/* Tool readiness */}
                 <section className="mb-12">
@@ -1539,10 +1560,13 @@ export function Calculator() {
                       setStep(0);
                       setReportReady(false);
                       setAnalyzing(false);
-                      setEmailUnlocked(false);
-                      setGateEmail("");
+                      setContactEmail("");
+                      setTurnstileToken(null);
+                      setTurnstileReset((n) => n + 1);
                       setSelfRoleId("");
                       setCompanyRoles([]);
+                      setLlmNarrative(null);
+                      leadFiredRef.current = false;
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
                     className="font-sans text-[14px] font-medium text-[var(--ink)] underline underline-offset-[4px] decoration-[var(--ink)]/30 transition hover:decoration-[var(--ink)]"
