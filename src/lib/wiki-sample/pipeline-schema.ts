@@ -159,7 +159,7 @@ export interface EvidenceDatabase {
        *  available to the investigator as part of its context. */
       reasons: string[];
       /** Lightweight type guess for downstream prompt tuning. */
-      docType: "proposal" | "report" | "contract" | "plan" | "deck" | "analysis" | "other";
+      docType: "proposal" | "report" | "contract" | "plan" | "deck" | "analysis" | "note" | "other";
     }[];
   };
 }
