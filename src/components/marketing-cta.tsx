@@ -1,32 +1,31 @@
 "use client";
 
 import { useCallback } from "react";
-import Link from "next/link";
 import { useLang } from "@/lib/lang-context";
 import { SH } from "@/lib/shared-i18n";
+import { FadeIn } from "@/components/motion-primitives";
 
 export function MarketingCta() {
   const { lang } = useLang();
   const t = useCallback((key: string) => SH[key]?.[lang] ?? key, [lang]);
 
   return (
-    <section className="bg-[var(--ink)] px-6 py-[100px] text-center text-white lg:px-10">
-      <div className="mx-auto max-w-[520px]">
-        <h2 className="font-sans text-[clamp(28px,3.5vw,44px)] font-bold tracking-[-0.5px]">
-          {t("cta_heading")}
-        </h2>
-        <p className="mt-4 text-lg leading-[1.6] text-white/40">
-          {t("cta_body")}
-        </p>
-        <div className="mt-10">
-          <Link
-            href="https://app.qorpera.com/register"
-            className="inline-block rounded-[10px] bg-white px-8 py-3.5 font-sans text-base font-semibold text-[var(--ink)] no-underline transition hover:-translate-y-px hover:bg-[#f0f0f0]"
-          >
-            {t("cta_button")}
-          </Link>
+    <section className="border-t border-[var(--border)] px-6 py-24 text-center md:py-32 lg:px-10">
+      <FadeIn>
+        <div className="mx-auto max-w-[620px]">
+          <p className="font-serif text-[clamp(22px,2.5vw,30px)] italic leading-[1.35] text-[var(--ink)]">
+            {t("cta_heading")}
+          </p>
+          <p className="mt-8 font-sans text-[15px] font-medium">
+            <a
+              href="https://app.qorpera.com/register"
+              className="text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 hover:underline"
+            >
+              {t("cta_button")}
+            </a>
+          </p>
         </div>
-      </div>
+      </FadeIn>
     </section>
   );
 }

@@ -6,6 +6,30 @@ import { FadeIn } from "@/components/motion-primitives";
 import { MarketingPageShell } from "@/components/marketing-page-shell";
 import { useLang, type Lang } from "@/lib/lang-context";
 import { UC } from "@/lib/use-cases-i18n";
+import { ConnectorMark } from "@/components/connector-logos";
+
+/* Highlight numbers, IDs (#nnnn), percentages, currency amounts, and similar
+   concrete data points inside situation headlines. */
+const HIGHLIGHT_RE =
+  /(#\d+|\d+[.,\d]*\s?(?:%|kr|DKK|dage|days|uger|weeks|mdr|måneder|months|timer|hours|min|år|years|mio|Q[1-4])|\d+[.,\d]*(?=\s|$|\.|,|—))/gi;
+
+function highlightImportant(text: string): React.ReactNode[] {
+  const parts: React.ReactNode[] = [];
+  let last = 0;
+  let match: RegExpExecArray | null;
+  const re = new RegExp(HIGHLIGHT_RE);
+  while ((match = re.exec(text)) !== null) {
+    if (match.index > last) parts.push(text.slice(last, match.index));
+    parts.push(
+      <span key={`${match.index}-${match[0]}`} className="text-[#d25845]">
+        {match[0]}
+      </span>,
+    );
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return parts;
+}
 
 /* ═══════════════════════════════════════════════════════════════════════
    Category nav
@@ -57,15 +81,83 @@ function CategoryNav({
    Visual primitives
    ═══════════════════════════════════════════════════════════════════════ */
 
-function SystemBadge({ name, color }: { name: string; color: string }) {
+const RED = "#d25845";
+
+function SourcesRow({ systems }: { systems: { name: string; color: string }[] }) {
+  if (!systems.length) return null;
   return (
-    <span
-      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-sans text-[11px] font-semibold tracking-wide"
-      style={{ background: `${color}12`, color }}
-    >
-      <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: color }} />
-      {name}
-    </span>
+    <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[var(--ink)]">
+      <span className="text-[var(--ink)]/60">Sources</span>
+      {systems.map((s, i) => (
+        <span key={s.name + i} className="flex items-center gap-1.5">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--ink)]" />
+          {s.name}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/* Small helpers used by step content blocks below */
+
+function SignalRow({ sys, text }: { sys: string; text: string }) {
+  return (
+    <div className="flex items-start gap-4 border-b border-[var(--border)] py-4 last:border-b-0">
+      <ConnectorMark name={sys} size={28} />
+      <p className="font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+        {text}
+      </p>
+    </div>
+  );
+}
+
+function SituationCard({
+  title,
+  desc,
+  priority,
+}: {
+  title: string;
+  desc: string;
+  priority?: string;
+}) {
+  const isHigh = priority === "Høj" || priority === "High";
+  const isCritical = priority === "Kritisk" || priority === "Critical";
+  return (
+    <div className="rounded-xl border border-[var(--ink)]/15 bg-white p-5">
+      <div className="flex items-start justify-between gap-4">
+        <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
+          New situation
+        </p>
+        {priority && (isHigh || isCritical) && (
+          <span className="flex items-center gap-1.5 font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#d25845]" />
+            {priority}
+          </span>
+        )}
+      </div>
+      <h4 className="mt-2 font-sans text-[19px] font-bold leading-[1.2] tracking-[-0.01em] text-[var(--ink)]">
+        {highlightImportant(title)}
+      </h4>
+      <p className="mt-3 font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+        {highlightImportant(desc)}
+      </p>
+    </div>
+  );
+}
+
+function ApprovalRow() {
+  return (
+    <div className="mt-5 flex flex-wrap items-center gap-2">
+      <span className="rounded-lg bg-[var(--ink)] px-4 py-1.5 font-sans text-[13px] font-semibold text-white">
+        Approve
+      </span>
+      <span className="rounded-lg border border-[var(--ink)]/25 px-4 py-1.5 font-sans text-[13px] font-semibold text-[var(--ink)]">
+        Adjust
+      </span>
+      <span className="rounded-lg border border-[var(--ink)]/25 px-4 py-1.5 font-sans text-[13px] font-semibold text-[var(--ink)]">
+        Reject
+      </span>
+    </div>
   );
 }
 
@@ -109,57 +201,59 @@ function AnimatedWalkthrough({
 
   return (
     <FadeIn>
-      <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-white">
-        {/* Header */}
-        <div className="border-b border-[var(--border)] px-5 py-4 sm:px-6">
-          <h3 className="font-sans text-lg font-bold tracking-[-0.3px] text-[var(--ink)]">
+      <div className="overflow-hidden rounded-2xl border border-[var(--ink)]/20 bg-[var(--surface-warm)]">
+        {/* Header — editorial */}
+        <div className="border-b border-[var(--ink)]/15 px-6 py-5 sm:px-8">
+          <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
+            In My Work
+          </p>
+          <h3 className="mt-1 font-sans text-[22px] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
             {heading}
           </h3>
-          <p className="mt-1 text-sm text-[var(--ink-muted)]">{subtitle}</p>
+          <p className="mt-1 font-serif text-[14px] italic leading-[1.5] text-[var(--ink)]/65">
+            {subtitle}
+          </p>
         </div>
 
-        {/* Step tabs */}
-        <div className="flex overflow-x-auto border-b border-[var(--border)] px-3 sm:px-4">
-          {steps.map((step, i) => (
-            <button
-              key={i}
-              onClick={() => goTo(i)}
-              className={`group relative shrink-0 cursor-pointer px-3 py-3 font-sans text-[13px] font-medium transition ${
-                i === active
-                  ? "text-[var(--accent)]"
-                  : "text-[var(--ink-muted)] hover:text-[var(--ink-soft)]"
-              }`}
-            >
-              <span className="flex items-center gap-1.5">
-                <span
-                  className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold transition ${
-                    i === active
-                      ? "bg-[var(--accent)] text-white"
-                      : "bg-[var(--surface)] text-[var(--ink-muted)] group-hover:text-[var(--ink-soft)]"
-                  }`}
-                >
-                  {i + 1}
+        {/* Step tabs — ink underline, numbered */}
+        <div className="flex overflow-x-auto border-b border-[var(--ink)]/15 px-4 sm:px-6">
+          {steps.map((step, i) => {
+            const isActive = i === active;
+            return (
+              <button
+                key={i}
+                onClick={() => goTo(i)}
+                className={`group relative shrink-0 cursor-pointer px-3 py-3.5 font-sans text-[13px] font-semibold transition ${
+                  isActive
+                    ? "text-[var(--ink)]"
+                    : "text-[var(--ink)]/45 hover:text-[var(--ink)]/75"
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <span
+                    className={`font-sans text-[11px] font-semibold tracking-[1.5px] ${
+                      isActive ? "text-[#d25845]" : "text-[var(--ink)]/35"
+                    }`}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="hidden sm:inline">{step.title}</span>
                 </span>
-                <span className="hidden sm:inline">{step.title}</span>
-              </span>
-              {i === active && (
-                <motion.div
-                  layoutId={`tab-${id}`}
-                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--accent)]"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
-              )}
-            </button>
-          ))}
+                {isActive && (
+                  <motion.div
+                    layoutId={`tab-${id}`}
+                    className="absolute inset-x-0 bottom-0 h-[3px] bg-[var(--ink)]"
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Content — fixed height so all panels are the same size */}
-        <div className="relative min-h-[280px] px-5 py-5 sm:px-6">
-          <div className="mb-4 flex flex-wrap gap-1.5">
-            {steps[active].systems.map((s) => (
-              <SystemBadge key={s.name} name={s.name} color={s.color} />
-            ))}
-          </div>
+        {/* Content */}
+        <div className="relative min-h-[320px] px-6 py-7 sm:px-8">
+          <SourcesRow systems={steps[active].systems} />
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -207,133 +301,94 @@ interface ScenarioData {
 }
 
 function makeSteps(d: ScenarioData): WalkthroughStep[] {
-  const priorityColor =
-    d.situation.priority === "Kritisk"
-      ? "#ef4444"
-      : d.situation.priority === "Høj"
-        ? "#f59e0b"
-        : "#3b82f6";
-
   return [
     {
-      title: "Signal",
+      title: "Signals",
       systems: d.signals.map((s) => ({ name: s.sys, color: s.color })),
       content: (
-        <div className="space-y-2.5">
-          {d.signals.map((r) => (
-            <div
-              key={r.sys + r.text}
-              className="flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3"
-            >
-              <span
-                className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full"
-                style={{ background: r.color }}
-              />
-              <p className="font-sans text-[13px] leading-relaxed text-[var(--ink-soft)]">
-                <span className="font-semibold text-[var(--ink)]">{r.sys}:</span> {r.text}
-              </p>
-            </div>
-          ))}
+        <div>
+          <p className="mb-3 font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[var(--ink)]/50">
+            What Qorpera saw
+          </p>
+          <div>
+            {d.signals.map((r) => (
+              <SignalRow key={r.sys + r.text} sys={r.sys} text={r.text} />
+            ))}
+          </div>
         </div>
       ),
     },
     {
       title: "Situation",
-      systems: [{ name: "Qorpera", color: "#2563eb" }],
+      systems: [{ name: "Qorpera", color: RED }],
       content: (
-        <div
-          className="rounded-xl border p-5"
-          style={{
-            borderColor: `${priorityColor}33`,
-            background: `${priorityColor}08`,
-          }}
-        >
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <span
-                className="font-sans text-[11px] font-semibold uppercase tracking-widest"
-                style={{ color: priorityColor }}
-              >
-                Ny situation
-              </span>
-              <h4 className="mt-1 font-sans text-base font-bold text-[var(--ink)]">
-                {d.situation.title}
-              </h4>
-            </div>
-            {d.situation.priority && (
-              <span
-                className="shrink-0 rounded-full px-3 py-1 font-sans text-[11px] font-semibold"
-                style={{ background: `${priorityColor}15`, color: priorityColor }}
-              >
-                {d.situation.priority}
-              </span>
-            )}
-          </div>
-          <p className="mt-3 font-sans text-[13px] leading-relaxed text-[var(--ink-muted)]">
-            {d.situation.desc}
-          </p>
-        </div>
+        <SituationCard
+          title={d.situation.title}
+          desc={d.situation.desc}
+          priority={d.situation.priority}
+        />
       ),
     },
     {
-      title: "Handling",
-      systems: [
-        { name: "Qorpera AI", color: "#a855f7" },
-        ...(d.extraSystems ?? []),
-      ],
+      title: "Proposal",
+      systems: [{ name: "Qorpera", color: RED }, ...(d.extraSystems ?? [])],
       content: (
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-          <div className="flex items-center gap-2">
-            <span className="rounded-full bg-[#a855f7]/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#a855f7]">
-              Forslag
-            </span>
-            <span className="font-sans text-[11px] text-[var(--ink-muted)]">
-              {d.proposal.actions.length} handlinger udført via Qorpera
+        <div className="rounded-xl border border-[var(--ink)]/15 bg-white p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
+              Proposed actions
+            </p>
+            <span className="font-sans text-[11.5px] uppercase tracking-[1.5px] text-[var(--ink)]/50">
+              {d.proposal.actions.length} ·{" "}
+              {d.proposal.actions.length === 1 ? "action" : "actions"}
             </span>
           </div>
-          <p className="mt-2 font-sans text-sm font-semibold text-[var(--ink)]">
+          <h4 className="mt-2 font-sans text-[18px] font-bold leading-[1.2] tracking-[-0.01em] text-[var(--ink)]">
             {d.proposal.summary}
-          </p>
-          <div className="mt-3 space-y-2">
+          </h4>
+          <ol className="mt-5 space-y-4">
             {d.proposal.actions.map((action, i) => (
-              <div key={i} className="rounded-lg border border-[var(--border)] bg-white px-3 py-2.5">
-                <div className="mb-1 flex items-center gap-1.5">
-                  <span className="font-sans text-[10px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+              <li
+                key={i}
+                className="border-t border-[var(--border)] pt-4"
+              >
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-sans text-[11px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
                     {ACTION_TYPE_LABEL[action.type]}
                   </span>
-                  <span className="font-sans text-[10px] text-[var(--ink-muted)]">· {action.via}</span>
+                  <span className="font-sans text-[12px] text-[var(--ink)]/55">
+                    {action.via}
+                  </span>
                 </div>
-                <p className="font-sans text-[12px] font-semibold text-[var(--ink)]">{action.label}</p>
-                <p className="mt-0.5 font-sans text-[12px] italic leading-relaxed text-[var(--ink-soft)]">
+                <p className="mt-1 font-sans text-[14px] font-semibold text-[var(--ink)]">
+                  {action.label}
+                </p>
+                <p className="mt-1 font-serif text-[15px] italic leading-[1.55] text-[var(--ink)]/75">
                   &ldquo;{action.content}&rdquo;
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
-          <div className="mt-3 flex gap-2">
-            <span className="rounded-lg bg-[#22c55e]/10 px-3 py-1 font-sans text-[12px] font-semibold text-[#22c55e]">Godkend alle</span>
-            <span className="rounded-lg border border-[var(--border)] bg-white px-3 py-1 font-sans text-[12px] font-semibold text-[var(--ink-muted)]">Tilpas</span>
-            <span className="rounded-lg border border-[var(--border)] bg-white px-3 py-1 font-sans text-[12px] font-semibold text-[var(--ink-muted)]">Afvis</span>
-          </div>
+          </ol>
+          <ApprovalRow />
         </div>
       ),
     },
     {
-      title: "Resultat",
-      systems: [{ name: "Qorpera", color: "#2563eb" }],
+      title: "Result",
+      systems: [{ name: "Qorpera", color: RED }],
       content: (
-        <div className="space-y-2.5">
-          <div className="flex items-center gap-3 rounded-lg border border-[#22c55e]/20 bg-[#22c55e]/[0.04] px-4 py-3">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#22c55e]/15 font-sans text-xs text-[#22c55e]">
+        <div>
+          <div className="flex items-center gap-3 border-b border-[var(--ink)]/15 pb-4">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--ink)] text-[13px] text-[var(--ink)]">
               ✓
             </span>
-            <p className="font-sans text-[13px] font-semibold text-[#22c55e]">{d.result.label}</p>
-          </div>
-          <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-            <p className="font-sans text-[13px] leading-relaxed text-[var(--ink-soft)]">
-              {d.result.detail}
+            <p className="font-sans text-[15px] font-bold text-[var(--ink)]">
+              {d.result.label}
             </p>
           </div>
+          <p className="mt-4 font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+            {d.result.detail}
+          </p>
         </div>
       ),
     },
@@ -346,141 +401,218 @@ function makeSteps(d: ScenarioData): WalkthroughStep[] {
 
 const INVOICE_STEPS: WalkthroughStep[] = [
   {
-    title: "Signaler",
+    title: "Signals",
     systems: [
-      { name: "Stripe", color: "#635bff" },
-      { name: "Gmail", color: "#ea4335" },
-      { name: "HubSpot", color: "#ff7a59" },
+      { name: "Stripe", color: RED },
+      { name: "Gmail", color: RED },
+      { name: "HubSpot", color: RED },
     ],
     content: (
-      <div className="space-y-2.5">
-        {[
-          { sys: "Stripe", color: "#635bff", text: "Faktura #4071 — 14 dage forsinket. Beløb: 28.500 kr." },
-          { sys: "Gmail", color: "#ea4335", text: "2 rykkermails sendt (dag 3 og dag 10). Ingen svar modtaget." },
-          { sys: "HubSpot", color: "#ff7a59", text: "Kontakt: Acme ApS. Fornyelse om 60 dage. Deal-værdi: 342.000 kr/år." },
-        ].map((r) => (
-          <div key={r.sys} className="flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-            <span className="mt-0.5 inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: r.color }} />
-            <p className="font-sans text-[13px] leading-relaxed text-[var(--ink-soft)]">
-              <span className="font-semibold text-[var(--ink)]">{r.sys}:</span> {r.text}
-            </p>
-          </div>
-        ))}
+      <div>
+        <p className="mb-3 font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[var(--ink)]/50">
+          What Qorpera saw
+        </p>
+        <div>
+          <SignalRow
+            sys="Stripe"
+            text="Invoice #4071 — 14 days overdue. Amount: 28,500 DKK."
+          />
+          <SignalRow
+            sys="Gmail"
+            text="2 reminder emails sent (day 3 and day 10). No reply received."
+          />
+          <SignalRow
+            sys="HubSpot"
+            text="Contact: Acme ApS. Renewal in 60 days. Deal value: 342,000 DKK / year."
+          />
+        </div>
       </div>
     ),
   },
   {
     title: "Situation",
-    systems: [{ name: "Qorpera", color: "#2563eb" }],
+    systems: [{ name: "Qorpera", color: RED }],
     content: (
-      <div className="rounded-xl border border-[#f59e0b]/20 bg-[#f59e0b]/[0.04] p-5">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <span className="font-sans text-[11px] font-semibold uppercase tracking-widest text-[#f59e0b]">Ny situation</span>
-            <h4 className="mt-1 font-sans text-base font-bold text-[var(--ink)]">Faktura #4071 — forfalden med frafaldrisiko</h4>
-          </div>
-          <span className="shrink-0 rounded-full bg-[#f59e0b]/10 px-3 py-1 font-sans text-[11px] font-semibold text-[#f59e0b]">Høj prioritet</span>
-        </div>
-        <p className="mt-3 font-sans text-[13px] leading-relaxed text-[var(--ink-muted)]">Tildelt: Økonomi · Relateret kontakt: Acme ApS · 3 signaler fra 3 systemer</p>
-      </div>
+      <SituationCard
+        title="Invoice #4071 — overdue, churn risk"
+        desc="Assigned to Finance · Related contact: Acme ApS · 3 signals from 3 systems."
+        priority="High"
+      />
     ),
   },
   {
-    title: "Ræsonnement",
-    systems: [{ name: "Qorpera AI", color: "#a855f7" }],
+    title: "Reasoning",
+    systems: [{ name: "Qorpera", color: RED }],
     content: (
-      <div className="space-y-2.5">
-        {[
-          { q: "Betalingshistorik?", a: "Betalt til tiden 11 af 12 gange. Én forsinkelse (5 dage) sidste år." },
-          { q: "Kontoværdi?", a: "342.000 kr/år. Top 15% af kundebasen." },
-          { q: "Virksomhedspolitik?", a: "Playbook: personlig opfølgning før inkasso ved kunder > 200k/år." },
-        ].map((item) => (
-          <div key={item.q} className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5">
-            <p className="font-sans text-[12px] font-semibold text-[#a855f7]">{item.q}</p>
-            <p className="mt-0.5 font-sans text-[13px] text-[var(--ink-soft)]">{item.a}</p>
-          </div>
-        ))}
-        <div className="rounded-lg border border-[#a855f7]/20 bg-[#a855f7]/[0.04] px-4 py-2.5">
-          <p className="font-sans text-[12px] font-semibold text-[#a855f7]">Konklusion</p>
-          <p className="mt-0.5 font-sans text-[13px] text-[var(--ink-soft)]">
-            &ldquo;Send personlig opfølgning fra account manager. Kunden har stærk historik — sandsynligvis en forglemmelse.&rdquo;
-          </p>
-        </div>
-      </div>
-    ),
-  },
-  {
-    title: "Forslag",
-    systems: [{ name: "Qorpera", color: "#2563eb" }],
-    content: (
-      <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-        <div className="flex items-center gap-2">
-          <span className="rounded-full bg-[#a855f7]/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#a855f7]">Forslag</span>
-          <span className="font-sans text-[13px] text-[var(--ink-muted)]">Afventer godkendelse</span>
-        </div>
-        <p className="mt-3 font-sans text-sm font-semibold text-[var(--ink)]">Send personlig opfølgning til Acme ApS</p>
-        <div className="mt-3 rounded-lg border border-[var(--border)] bg-white p-3">
-          <p className="font-sans text-[13px] italic leading-relaxed text-[var(--ink-soft)]">
-            &ldquo;Hej Martin — jeg kan se, at faktura #4071 stadig er åben. Vil lige tjekke om der er noget, vi kan hjælpe med fra vores side?&rdquo;
-          </p>
-        </div>
-        <div className="mt-4 flex gap-2">
-          <span className="rounded-lg bg-[#22c55e]/10 px-4 py-1.5 font-sans text-[13px] font-semibold text-[#22c55e]">Godkend</span>
-          <span className="rounded-lg border border-[var(--border)] bg-white px-4 py-1.5 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">Tilpas</span>
-          <span className="rounded-lg border border-[var(--border)] bg-white px-4 py-1.5 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">Afvis</span>
-        </div>
-      </div>
-    ),
-  },
-  {
-    title: "Udført",
-    systems: [{ name: "Gmail", color: "#ea4335" }, { name: "Qorpera", color: "#2563eb" }],
-    content: (
-      <div className="space-y-2.5">
-        <div className="flex items-center gap-3 rounded-lg border border-[#22c55e]/20 bg-[#22c55e]/[0.04] px-4 py-3">
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#22c55e]/15 font-sans text-xs text-[#22c55e]">✓</span>
-          <div>
-            <p className="font-sans text-[13px] font-semibold text-[#22c55e]">E-mail sendt</p>
-            <p className="font-sans text-[11px] text-[var(--ink-muted)]">Via Sofie Hansens Gmail · 14:32 · Sporbar i audit-log</p>
-          </div>
-        </div>
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-          <p className="mb-2 font-sans text-[11px] font-semibold uppercase tracking-widest text-[var(--ink-muted)]">Audit-log</p>
-          <div className="space-y-1 font-mono text-[11px] text-[var(--ink-muted)]">
-            <p>14:32:01 — Handling godkendt af Sofie Hansen</p>
-            <p>14:32:03 — E-mail sendt til martin@acme.dk</p>
-            <p>14:32:03 — Situation #4071 → afventer svar</p>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    title: "Læring",
-    systems: [{ name: "Qorpera AI", color: "#a855f7" }],
-    content: (
-      <div className="space-y-4">
-        <div>
-          <p className="font-sans text-[11px] font-semibold uppercase tracking-widest text-[var(--ink-muted)]">
-            Tillidsudvikling — &quot;Forfalden faktura med frafaldrisiko&quot;
-          </p>
-          <div className="mt-3 flex items-center gap-3">
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--border)]">
-              <div className="h-full rounded-full bg-gradient-to-r from-[#a855f7] to-[#6366f1]" style={{ width: "35%" }} />
+      <div>
+        <p className="mb-3 font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[var(--ink)]/50">
+          How it reached the proposal
+        </p>
+        <dl>
+          {[
+            {
+              q: "Payment history?",
+              a: "On time 11 of 12 times. One 5-day delay last year.",
+            },
+            {
+              q: "Account value?",
+              a: "342,000 DKK / year. Top 15% of the customer base.",
+            },
+            {
+              q: "Company policy?",
+              a: "Playbook: personal follow-up before collections on customers > 200k / year.",
+            },
+          ].map((item) => (
+            <div
+              key={item.q}
+              className="border-b border-[var(--border)] py-3 last:border-b-0"
+            >
+              <dt className="font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
+                {item.q}
+              </dt>
+              <dd className="mt-1 font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+                {item.a}
+              </dd>
             </div>
-            <span className="font-sans text-[12px] font-semibold text-[#a855f7]">Foreslå</span>
-          </div>
-          <div className="mt-2 flex justify-between font-sans text-[10px] uppercase tracking-widest text-[var(--ink-muted)]">
-            <span>Observér</span>
-            <span>Foreslå</span>
-            <span>Udfør</span>
-          </div>
+          ))}
+        </dl>
+        <p className="mt-5 font-serif text-[17px] italic leading-[1.5] text-[var(--ink)]">
+          &ldquo;Send a personal follow-up from the account manager. The customer
+          has a strong history — likely an oversight.&rdquo;
+        </p>
+      </div>
+    ),
+  },
+  {
+    title: "Proposal",
+    systems: [{ name: "Qorpera", color: RED }, { name: "Gmail", color: RED }],
+    content: (
+      <div className="rounded-xl border border-[var(--ink)]/15 bg-white p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
+            Proposed action
+          </p>
+          <span className="font-sans text-[11.5px] uppercase tracking-[1.5px] text-[var(--ink)]/50">
+            Awaiting approval
+          </span>
         </div>
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-          <p className="font-sans text-[13px] leading-relaxed text-[var(--ink-soft)]">
-            3 godkendelser i træk. Når I er klar, kan I hæve autonominiveauet — så handler Qorpera selv og notificerer jer bagefter.
+        <h4 className="mt-2 font-sans text-[18px] font-bold leading-[1.2] tracking-[-0.01em] text-[var(--ink)]">
+          Send personal follow-up to Acme ApS
+        </h4>
+        <div className="mt-5 border-t border-[var(--border)] pt-4">
+          <div className="flex flex-wrap items-baseline gap-x-3">
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
+              E-mail
+            </span>
+            <span className="font-sans text-[12px] text-[var(--ink)]/55">
+              via Sofie&rsquo;s Gmail → martin@acme.dk
+            </span>
+          </div>
+          <p className="mt-2 font-serif text-[16px] italic leading-[1.55] text-[var(--ink)]">
+            &ldquo;Hi Martin — I can see invoice #4071 is still open. Just
+            wanted to check if there&rsquo;s anything we can help with from our
+            side?&rdquo;
           </p>
         </div>
+        <ApprovalRow />
+      </div>
+    ),
+  },
+  {
+    title: "Done",
+    systems: [{ name: "Gmail", color: RED }, { name: "Qorpera", color: RED }],
+    content: (
+      <div>
+        <div className="flex items-center gap-3 border-b border-[var(--ink)]/15 pb-4">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--ink)] text-[13px] text-[var(--ink)]">
+            ✓
+          </span>
+          <div>
+            <p className="font-sans text-[15px] font-bold text-[var(--ink)]">
+              Email sent
+            </p>
+            <p className="font-sans text-[12px] text-[var(--ink)]/55">
+              via Sofie Hansen&rsquo;s Gmail · 14:32 · traceable in audit log
+            </p>
+          </div>
+        </div>
+        <div className="mt-5">
+          <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[var(--ink)]/50">
+            Audit log
+          </p>
+          <div className="mt-2 space-y-1 font-mono text-[12px] text-[var(--ink)]/70">
+            <p>14:32:01 — action approved by Sofie Hansen</p>
+            <p>14:32:03 — email sent to martin@acme.dk</p>
+            <p>14:32:03 — situation #4071 → awaiting reply</p>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: "Learning",
+    systems: [{ name: "Qorpera", color: RED }],
+    content: (
+      <div>
+        <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[var(--ink)]/50">
+          Saved as learning material
+        </p>
+        <div className="mt-4 grid grid-cols-1 items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
+          {/* Source card */}
+          <div className="rounded-xl border border-[var(--ink)]/15 bg-white p-4">
+            <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
+              This case
+            </p>
+            <p className="mt-1 font-sans text-[14px] font-bold text-[var(--ink)]">
+              Invoice #4071 — Acme ApS
+            </p>
+            <p className="mt-1 font-serif text-[13px] italic leading-[1.5] text-[var(--ink)]/70">
+              Overdue, high-value, strong history → personal follow-up
+              approved.
+            </p>
+          </div>
+
+          {/* Arrow */}
+          <div className="flex items-center justify-center text-[var(--ink)]/60 md:pt-2">
+            <svg
+              width="44"
+              height="20"
+              viewBox="0 0 44 20"
+              aria-hidden="true"
+              className="md:rotate-0 rotate-90"
+            >
+              <path
+                d="M2 10 H 36 M30 4 L 38 10 L 30 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          {/* Org wiki card */}
+          <div className="rounded-xl border border-[var(--ink)]/15 bg-[var(--surface)] p-4">
+            <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
+              Added to Org Wiki
+            </p>
+            <p className="mt-1 font-sans text-[14px] font-bold text-[var(--ink)]">
+              Pattern · overdue-invoice / high-value
+            </p>
+            <ul className="mt-2 space-y-0.5 font-sans text-[12px] leading-[1.55] text-[var(--ink)]/70">
+              <li>· Linked to Acme ApS</li>
+              <li>· Linked to &ldquo;Collections playbook&rdquo;</li>
+              <li>· Reused next time a similar signal appears</li>
+            </ul>
+          </div>
+        </div>
+
+        <p className="mt-6 font-serif text-[16px] italic leading-[1.55] text-[var(--ink)]">
+          Every approved — or corrected — case becomes part of what Qorpera
+          knows about your business. The longer you use it, the sharper it
+          gets.
+        </p>
       </div>
     ),
   },
@@ -1043,115 +1175,207 @@ const DEPT_WALKTHROUGHS: Record<string, DeptScenario[]> = {
 };
 
 /* ═══════════════════════════════════════════════════════════════════════
-   Department view — stacked walkthroughs
+   Tile grid + tab nav — editorial redesign
    ═══════════════════════════════════════════════════════════════════════ */
 
-function DepartmentView({ deptId }: { deptId: string }) {
-  const { lang } = useLang();
-  const scenarios = DEPT_WALKTHROUGHS[deptId];
-  if (!scenarios) return null;
-  const cat = CATEGORIES.find((c) => c.id === deptId);
-  const label = cat ? cat[lang] : deptId;
+import { DEPT_THUMBS } from "@/components/usecases-thumbnails";
 
+type FlatScenario = {
+  id: string;
+  deptId: string;
+  heading: string;
+  subtitle: string;
+  data: ScenarioData;
+};
+
+function Tile({
+  scenario,
+  deptLabel,
+  onOpen,
+}: {
+  scenario: FlatScenario;
+  deptLabel: string;
+  onOpen: () => void;
+}) {
+  const Thumb = DEPT_THUMBS[scenario.deptId];
   return (
-    <div>
-      <div className="mb-8 flex items-center gap-2">
-        <h3 className="font-sans text-xl font-bold text-[var(--ink)]">{label}</h3>
-        <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 font-sans text-[12px] font-medium text-[var(--ink-muted)]">
-          {scenarios.length} {scenarios.length === 1 ? (lang === "da" ? "scenarie" : "scenario") : (lang === "da" ? "scenarier" : "scenarios")}
-        </span>
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group flex flex-col text-left"
+    >
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-[var(--border)] transition group-hover:border-[var(--ink)]">
+        {Thumb && <Thumb />}
+        <div className="pointer-events-none absolute left-4 top-4">
+          <span className="font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
+            {deptLabel}
+          </span>
+        </div>
       </div>
-      <div className="space-y-6">
-        {scenarios.map((s, i) => (
-          <AnimatedWalkthrough
-            key={s.heading}
-            id={`${deptId}-${i}`}
-            heading={s.heading}
-            subtitle={s.subtitle}
-            steps={makeSteps(s.data)}
-          />
-        ))}
-      </div>
-    </div>
+      <h3 className="mt-5 font-sans text-[20px] font-bold leading-[1.2] tracking-[-0.01em] text-[var(--ink)]">
+        {scenario.heading}
+      </h3>
+      <p className="mt-2 font-serif text-[15px] italic leading-[1.5] text-[var(--ink)]/70">
+        {scenario.subtitle}
+      </p>
+      <span className="mt-3 font-sans text-[13px] font-semibold text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 group-hover:underline">
+        {scenario.subtitle.length > 0 ? "See it in action →" : "→"}
+      </span>
+    </button>
   );
 }
-
-/* ═══════════════════════════════════════════════════════════════════════
-   Main page component
-   ═══════════════════════════════════════════════════════════════════════ */
 
 export function UseCasesClient() {
   const { lang } = useLang();
   const [activeCategory, setActiveCategory] = useState("alle");
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const deptLabel = (id: string): string => {
+    const cat = CATEGORIES.find((c) => c.id === id);
+    return cat ? cat[lang] : id;
+  };
+
+  const scenarios: FlatScenario[] =
+    activeCategory === "alle"
+      ? CATEGORIES.filter((c) => c.id !== "alle").flatMap((c) =>
+          (DEPT_WALKTHROUGHS[c.id] ?? []).map((s, i) => ({
+            id: `${c.id}-${i}`,
+            deptId: c.id,
+            heading: s.heading,
+            subtitle: s.subtitle,
+            data: s.data,
+          })),
+        )
+      : (DEPT_WALKTHROUGHS[activeCategory] ?? []).map((s, i) => ({
+          id: `${activeCategory}-${i}`,
+          deptId: activeCategory,
+          heading: s.heading,
+          subtitle: s.subtitle,
+          data: s.data,
+        }));
 
   return (
-    <MarketingPageShell
-      label={lang === "da" ? "Eksempler" : "Use cases"}
-      title={lang === "da" ? "Se hvordan Qorpera håndterer en reel situation." : "See how Qorpera handles a real situation."}
-      subtitle={lang === "da" ? "Fra det øjeblik signalet fanges, til opgaven er løst." : "From the moment the signal is caught, to the task being resolved."}
-    >
-      <CategoryNav active={activeCategory} onSelect={setActiveCategory} lang={lang} />
+    <div className="mx-auto w-full max-w-7xl px-6 pb-24 pt-10 sm:pt-16 lg:px-10">
+      {/* ── Hero ───────────────────────────────────────────── */}
+      <header className="border-b-[3px] border-[var(--ink)] pb-5 text-center md:pb-6">
+        <FadeIn>
+          <h1
+            className="font-sans text-[clamp(32px,4.5vw,56px)] font-black leading-[1] tracking-[-0.04em] text-[var(--ink)]"
+            style={{ WebkitTextStroke: "1.5px currentColor" }}
+          >
+            {lang === "da" ? "EKSEMPLER" : "USE CASES"}
+          </h1>
+        </FadeIn>
+      </header>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeCategory}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-        >
-          {activeCategory === "alle" ? (
-            <div className="space-y-12">
-              {/* Featured examples */}
-              <div className="space-y-6">
-                <AnimatedWalkthrough
-                  id="invoice"
-                  heading="Den forfaldne faktura"
-                  subtitle="Økonomi + Salg — fra signal til løsning i 6 trin"
-                  steps={INVOICE_STEPS}
-                />
-                <AnimatedWalkthrough
-                  id="newhire"
-                  heading="Den nyansatte uden udstyr"
-                  subtitle="HR + IT — opdaget og løst inden første arbejdsdag"
-                  steps={HIRE_STEPS}
-                />
-              </div>
-              {/* All departments */}
-              {CATEGORIES.filter((c) => c.id !== "alle").map((cat) => {
-                const scenarios = DEPT_WALKTHROUGHS[cat.id];
-                if (!scenarios) return null;
+      {/* ── Featured walkthrough ───────────────────────────── */}
+      <section className="pt-14 pb-16 md:pt-20 md:pb-24">
+        <FadeIn>
+          <div className="mx-auto max-w-5xl">
+            <p className="mb-5 font-sans text-[clamp(28px,3.2vw,40px)] font-bold tracking-[-0.02em] text-[var(--ink)]">
+              {lang === "da" ? "Et fuldt eksempel" : "A full example"}
+            </p>
+            <AnimatedWalkthrough
+              id="invoice"
+              heading={
+                lang === "da"
+                  ? "Den forfaldne faktura"
+                  : "The overdue invoice"
+              }
+              subtitle={
+                lang === "da"
+                  ? "Økonomi + Salg — fra signal til løsning i 6 trin"
+                  : "Finance + Sales — from signal to resolution in 6 steps"
+              }
+              steps={INVOICE_STEPS}
+            />
+          </div>
+        </FadeIn>
+      </section>
+
+      {/* ── Tabs + grid ────────────────────────────────────── */}
+      <section className="border-t border-[var(--border)] pt-16 md:pt-20">
+        <FadeIn>
+          <p className="mb-8 font-sans text-[18px] font-semibold uppercase tracking-[1.5px] text-[var(--ink)]">
+            {lang === "da" ? "Efter afdeling" : "By department"}
+          </p>
+        </FadeIn>
+        <div className="-mx-2 mb-12 flex flex-wrap gap-x-6 gap-y-1 border-b border-[var(--border)] px-2">
+          {CATEGORIES.map((cat) => {
+            const isActive = cat.id === activeCategory;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => {
+                  setActiveCategory(cat.id);
+                  setExpandedId(null);
+                }}
+                className={`relative -mb-px cursor-pointer py-3 font-sans text-[15px] font-semibold transition ${
+                  isActive
+                    ? "text-[var(--ink)]"
+                    : "text-[var(--ink)]/50 hover:text-[var(--ink)]"
+                }`}
+              >
+                {cat[lang]}
+                {isActive && (
+                  <motion.span
+                    layoutId="tab-underline"
+                    className="absolute inset-x-0 -bottom-px h-[3px] bg-[var(--ink)]"
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeCategory}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="grid grid-cols-1 gap-x-8 gap-y-14 pb-10 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {scenarios.map((s) => {
+              const isOpen = expandedId === s.id;
+              if (isOpen) {
                 return (
-                  <div key={cat.id}>
-                    <div className="mb-6 flex items-center gap-2">
-                      <h3 className="font-sans text-xl font-bold text-[var(--ink)]">{cat[lang]}</h3>
-                      <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 font-sans text-[12px] font-medium text-[var(--ink-muted)]">
-                        {scenarios.length}
-                      </span>
+                  <div key={s.id} className="md:col-span-2 lg:col-span-3">
+                    <div className="mb-3 flex items-center justify-between">
+                      <p className="font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
+                        {deptLabel(s.deptId)}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedId(null)}
+                        className="cursor-pointer font-sans text-[13px] font-semibold text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 hover:underline"
+                      >
+                        {lang === "da" ? "Luk ×" : "Close ×"}
+                      </button>
                     </div>
-                    <div className="space-y-6">
-                      {scenarios.map((s, i) => (
-                        <AnimatedWalkthrough
-                          key={s.heading}
-                          id={`all-${cat.id}-${i}`}
-                          heading={s.heading}
-                          subtitle={s.subtitle}
-                          steps={makeSteps(s.data)}
-                        />
-                      ))}
-                    </div>
+                    <AnimatedWalkthrough
+                      id={s.id}
+                      heading={s.heading}
+                      subtitle={s.subtitle}
+                      steps={makeSteps(s.data)}
+                    />
                   </div>
                 );
-              })}
-            </div>
-          ) : (
-            <DepartmentView deptId={activeCategory} />
-          )}
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Spacer before MarketingCta */}
-      <div className="h-20" />
-    </MarketingPageShell>
+              }
+              return (
+                <Tile
+                  key={s.id}
+                  scenario={s}
+                  deptLabel={deptLabel(s.deptId)}
+                  onOpen={() => setExpandedId(s.id)}
+                />
+              );
+            })}
+          </motion.div>
+        </AnimatePresence>
+      </section>
+    </div>
   );
 }
