@@ -15,15 +15,15 @@ import type { Provider } from "@/lib/wiki-sample/google-auth";
    Decoupled from /callback so the OAuth response can redirect the
    user immediately — /process runs on its own function lifetime.
 
-   Vercel Pro's fluid-compute route limit is 900s (15 min). We set
-   maxDuration accordingly; real runs should land in 5–10 min.
+   Vercel Pro caps maxDuration at 800s (~13 min). Real runs should
+   land in 5–10 min, so this leaves headroom without hitting the cap.
 
    Authentication: HMAC-signed payload carrying { jobToken, provider,
    encryptedAccessToken, mode }. Signature keyed on APP_SECRET so only
    our own /callback can trigger this route. No public exposure.
    ────────────────────────────────────────────────────────────── */
 
-export const maxDuration = 900; // Vercel: run up to 15 minutes
+export const maxDuration = 800; // Vercel Pro's ceiling
 export const dynamic = "force-dynamic";
 
 interface ProcessPayload {
