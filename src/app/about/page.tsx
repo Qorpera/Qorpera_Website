@@ -3,9 +3,9 @@ import { MarketingFooter } from "@/components/marketing-footer";
 import { AboutClient } from "./client";
 
 export const metadata: Metadata = {
-  title: "Om — Derfor byggede vi Qorpera",
+  title: "About — Why we built Qorpera",
   description:
-    "AI kan allerede det meste. Den kender bare ikke din virksomhed. Qorpera forbinder dine værktøjer, opbygger kontekst og fanger de ting, du ellers overser.",
+    "AI can already do most of it. It just doesn't know your business. Qorpera connects your tools, builds context, and catches what you'd otherwise miss.",
 };
 
 export default function AboutPage() {

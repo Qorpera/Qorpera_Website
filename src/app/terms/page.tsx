@@ -3,8 +3,8 @@ import { MarketingFooter } from "@/components/marketing-footer";
 import { TermsClient } from "./client";
 
 export const metadata: Metadata = {
-  title: "Handelsbetingelser",
-  description: "Qorpera ApS handelsbetingelser — vilkår for brug af vores platform og tjenester.",
+  title: "Terms of service",
+  description: "Qorpera ApS terms of service — conditions for using our platform and services.",
 };
 
 export default function TermsPage() {

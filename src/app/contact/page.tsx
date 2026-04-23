@@ -3,8 +3,8 @@ import { MarketingFooter } from "@/components/marketing-footer";
 import { ContactClient } from "./client";
 
 export const metadata: Metadata = {
-  title: "Kontakt — Qorpera",
-  description: "Se hvad I overser i jeres egen drift. Vi forbinder jeres værktøjer og viser jer situationerne — live, på jeres data.",
+  title: "Contact — Qorpera",
+  description: "See what you're missing in your own operations. We connect your tools and show you the situations — live, on your data.",
 };
 
 export default function ContactPage() {

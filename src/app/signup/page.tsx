@@ -3,9 +3,9 @@ import { MarketingFooter } from "@/components/marketing-footer";
 import { SignupClient } from "./client";
 
 export const metadata: Metadata = {
-  title: "Opret virksomhed — Qorpera",
+  title: "Create company — Qorpera",
   description:
-    "Registrer jeres virksomhed med CVR-nummer og kom i gang med Qorpera.",
+    "Register your company and get started with Qorpera.",
 };
 
 export default function SignupPage() {

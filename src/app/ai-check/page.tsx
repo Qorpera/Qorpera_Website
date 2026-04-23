@@ -3,22 +3,22 @@ import Link from "next/link";
 import { Calculator } from "./calculator";
 
 export const metadata: Metadata = {
-  title: { absolute: "Hvordan transformerer AI rollerne i din virksomhed? — Qorpera" },
+  title: { absolute: "How is AI transforming the roles in your business? — Qorpera" },
   description:
-    "Gratis AI-transformationsanalyse baseret på 342 erhvervs data. Se hvilke roller der ændrer sig mest og hvordan dit team tilpasser sig. 2 minutter, ingen login.",
+    "Free AI transformation analysis based on data for 342 occupations. See which roles change most and how your team adapts. 2 minutes, no login.",
   openGraph: {
-    title: "Hvordan transformerer AI rollerne i din virksomhed?",
+    title: "How is AI transforming the roles in your business?",
     description:
-      "Gratis AI-transformationsanalyse baseret på 342 erhvervs data. Se hvilke roller der ændrer sig mest og hvordan dit team tilpasser sig. 2 minutter, ingen login.",
+      "Free AI transformation analysis based on data for 342 occupations. See which roles change most and how your team adapts. 2 minutes, no login.",
     siteName: "Qorpera",
     type: "website",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Qorpera AI Exposure Calculator" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hvordan transformerer AI rollerne i din virksomhed?",
+    title: "How is AI transforming the roles in your business?",
     description:
-      "Gratis AI-transformationsanalyse baseret på 342 erhvervs data. Se hvilke roller der ændrer sig mest og hvordan dit team tilpasser sig. 2 minutter, ingen login.",
+      "Free AI transformation analysis based on data for 342 occupations. See which roles change most and how your team adapts. 2 minutes, no login.",
     images: ["/og-image.png"],
   },
 };
@@ -44,43 +44,45 @@ function MethodologySection() {
     <section className="relative z-[60] bg-[var(--surface)] text-[var(--ink)]">
       <div className="mx-auto max-w-[760px] px-6 pb-24 pt-4">
         <div className="border-t border-[var(--border)] pt-16">
-          <p className={RED_KICKER}>Metode</p>
+          <p className={RED_KICKER}>Method</p>
           <h2 className="mt-3 font-sans text-[clamp(28px,4vw,40px)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--ink)]">
-            Metoden bag analysen
+            The method behind the analysis
           </h2>
 
           {/* What is AI exposure? */}
           <h3 className="mt-12 font-sans text-[20px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
-            Hvad er AI-transformation?
+            What is AI transformation?
           </h3>
           <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
-            AI-transformation måler, i hvilken grad AI omformer et givet erhverv. Begrebet stammer fra
-            et forskningsprojekt af Andrej Karpathy (marts 2026), som systematisk scorede 342 erhverv
-            mod Bureau of Labor Statistics&apos; detaljerede jobbeskrivelser. Scoren viser ikke om jobbet
-            forsvinder — men om måden arbejdet udføres på ændrer sig.
+            AI transformation measures the degree to which AI is reshaping a given occupation. The
+            concept comes from a research project by Andrej Karpathy (March 2026) that systematically
+            scored 342 occupations against the Bureau of Labor Statistics&apos; detailed job descriptions.
+            The score doesn&apos;t predict whether the job disappears — it indicates whether the way the
+            work is done is changing.
           </p>
           <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
-            Scoren er <em className="italic">ikke</em> en forudsigelse om jobtab, en andel af automatiserbare
-            timer eller et mål for aktuel AI-adoption. Den er en retningsindikator for, <em className="italic">hvor</em>{" "}
-            AI vil have størst indflydelse — ikke <em className="italic">hvor meget</em>. Sektorvalideringen er
-            suppleret med data fra Anthropics rapport &ldquo;Labor market impacts of AI&rdquo; (marts 2026) og
-            ILO&apos;s vurdering (marts 2026), der understreger at eksponeringsmål fanger &ldquo;teknologisk
-            modtagelighed, ikke arbejdsmarkedsresultater.&rdquo;
+            The score is <em className="italic">not</em> a prediction of job loss, a share of automatable
+            hours, or a measure of current AI adoption. It&apos;s a directional indicator of{" "}
+            <em className="italic">where</em> AI will have the most impact — not <em className="italic">how much</em>.
+            Sector-level validation is supplemented with data from Anthropic&apos;s report
+            &ldquo;Labor market impacts of AI&rdquo; (March 2026) and the ILO&apos;s assessment (March 2026),
+            which emphasise that exposure scores capture &ldquo;technological susceptibility, not labour-market
+            outcomes.&rdquo;
           </p>
 
-          {/* Danish context */}
+          {/* Adoption context */}
           <h3 className="mt-14 font-sans text-[20px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
-            Danmark og AI — nøgletal
+            Denmark and AI — key figures
           </h3>
           <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
-            Danmark er frontløber i Europa når det gælder AI-adoption:
+            Denmark is a European frontrunner on AI adoption:
           </p>
           <ul className="mt-5 space-y-3 border-t border-[var(--border)] pt-5">
             {[
-              { bold: "42% af danske virksomheder bruger AI", rest: "— mere end det dobbelte af EU-gennemsnittet på 20%.", src: "Danmarks Statistik, 2025" },
-              { bold: "37% af virksomheder med 10–49 ansatte", rest: "anvender nu AI — op fra 10% i 2023.", src: "Danmarks Statistik" },
-              { bold: "70% af dansk AI-brug er begrænset til ChatGPT", rest: "til simpel tekstgenerering.", src: "Dansk Erhverv" },
-              { bold: "74% af danske SMV-ledere nævner medarbejderes kompetencekløft", rest: "som den største barriere for AI-adoption.", src: "Dansk Erhverv" },
+              { bold: "42% of Danish companies use AI", rest: "— more than double the EU average of 20%.", src: "Statistics Denmark, 2025" },
+              { bold: "37% of companies with 10–49 employees", rest: "now use AI — up from 10% in 2023.", src: "Statistics Denmark" },
+              { bold: "70% of Danish AI use is limited to ChatGPT", rest: "for simple text generation.", src: "Dansk Erhverv" },
+              { bold: "74% of Danish SMB leaders cite employees' skills gap", rest: "as the biggest barrier to AI adoption.", src: "Dansk Erhverv" },
             ].map((item, i) => (
               <li key={i} className="font-serif text-[16.5px] leading-[1.6] text-[var(--ink-soft)]">
                 <strong className="font-semibold text-[var(--ink)]">{item.bold}</strong> {item.rest}{" "}
@@ -89,24 +91,24 @@ function MethodologySection() {
             ))}
           </ul>
           <p className="mt-6 font-serif text-[19px] italic leading-[1.55] text-[var(--ink)]">
-            Tallene tegner et klart billede — danske virksomheder er villige til at bruge AI, men de
-            fleste er fastlåst i den mest basale anvendelse. Kløften mellem AI&apos;s kapacitet og den
-            faktiske udnyttelse er enorm — og det er netop i den kløft værdien ligger.
+            The numbers tell a clear story — Danish companies are willing to use AI, but most are stuck
+            at the most basic application. The gap between AI&apos;s capability and actual utilisation
+            is enormous — and that gap is exactly where the value sits.
           </p>
 
           {/* How the calculator works */}
           <h3 className="mt-14 font-sans text-[20px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
-            Sådan fungerer analysen
+            How the analysis works
           </h3>
           <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
-            Analysen følger en struktureret metode i fire trin:
+            The analysis follows a structured four-step method:
           </p>
           <ol className="mt-6 border-t border-[var(--border)]">
             {[
-              { title: "Branche → rolleskabelon", desc: "Din branche definerer en typisk rollefordeling, som skaleres til dit medarbejderantal." },
-              { title: "Rollejustering", desc: "Du tilpasser fordelingen, så den matcher dit faktiske team." },
-              { title: "AI-eksponeringsscore pr. rolle", desc: "Hver rolle matches mod Karpathys 342-erhvervs datasæt og klassificeres i fire overlap-niveauer (fra Gradvis forandring til Grundlæggende ændring)." },
-              { title: "Branchebenchmark", desc: "Jeres teamsammensætning sammenlignes med den typiske rollefordeling for jeres branche for at vise, om I er mere eller mindre eksponeret end gennemsnittet." },
+              { title: "Industry → role template", desc: "Your industry defines a typical role distribution, scaled to your headcount." },
+              { title: "Role adjustment", desc: "You tune the distribution so it matches your actual team." },
+              { title: "AI exposure score per role", desc: "Each role is matched against Karpathy's 342-occupation dataset and classified into four overlap tiers (from Gradual change to Fundamental change)." },
+              { title: "Industry benchmark", desc: "Your team composition is compared with the typical role distribution for your industry to show whether you are more or less exposed than average." },
             ].map((step, i) => (
               <li
                 key={i}
@@ -127,40 +129,41 @@ function MethodologySection() {
             ))}
           </ol>
           <p className="mt-6 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
-            Vi viser bevidst <em className="italic">ikke</em> timer, kroner eller procenter. Karpathys score
-            måler, i hvilken grad AI omformer et erhverv — ikke en lineær andel af automatiserbare timer.
-            En 9/10 score betyder ikke at 90% af arbejdstiden kan automatiseres; det betyder at rollen står
-            overfor grundlæggende forandring i hvordan arbejdet udføres.
+            We deliberately <em className="italic">don&apos;t</em> show hours, money, or percentages. Karpathy&apos;s
+            score measures the degree to which AI is reshaping an occupation — not a linear share of
+            automatable hours. A 9/10 score doesn&apos;t mean 90% of work time can be automated; it means
+            the role is facing fundamental change in how the work is done.
           </p>
 
           {/* What this means */}
           <h3 className="mt-14 font-sans text-[20px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
-            Hvad betyder det for din virksomhed?
+            What does it mean for your business?
           </h3>
           <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
-            Resultatet er en transformationskurve for jeres team. Roller med <em className="italic">Stor omstilling</em>{" "}
-            eller <em className="italic">Grundlæggende ændring</em> er i samme zone som oversættere, bogholdere og
-            softwareudviklere — erhverv hvor måden arbejdet udføres på allerede er fundamentalt anderledes
-            end for to år siden. Ikke fordi jobbene forsvandt, men fordi de blev transformeret. De medarbejdere
-            der tilpassede sig trives. Det handler om at hjælpe jeres team gøre det samme.
+            The result is a transformation curve for your team. Roles with <em className="italic">Major shift</em>{" "}
+            or <em className="italic">Fundamental change</em> are in the same zone as translators, bookkeepers
+            and software developers — occupations where the way the work is done is already fundamentally
+            different from two years ago. Not because the jobs disappeared, but because they were
+            transformed. The employees who adapted are thriving. This is about helping your team do
+            the same.
           </p>
 
           {/* About Qorpera */}
           <h3 className="mt-14 font-sans text-[20px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
-            Om Qorpera
+            About Qorpera
           </h3>
           <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
-            Qorpera er hvordan dit team bliver eksperter i at arbejde med AI — på deres faktiske job.
-            Platformen forbinder jeres værktøjer, giver hver medarbejder en AI-companion der lærer deres
-            arbejde, og bygger kompetence op gennem rigtige daglige beslutninger. Ingen tekniske
-            forudsætninger. Ingen generiske kurser. AI der kender jeres virksomhed, der hjælper jeres team.
+            Qorpera is how your team becomes expert at working with AI — on their actual jobs. The
+            platform connects your tools, gives every employee an AI companion that learns their work,
+            and builds competence through real daily decisions. No technical prerequisites. No generic
+            courses. AI that knows your business, helping your team.
           </p>
           <p className="mt-6">
             <Link
               href="/"
               className="font-sans text-[14px] font-medium text-[var(--ink)] underline underline-offset-[4px] decoration-[var(--ink)]/30 transition hover:decoration-[var(--ink)]"
             >
-              Læs mere om Qorpera →
+              Learn more about Qorpera →
             </Link>
           </p>
         </div>

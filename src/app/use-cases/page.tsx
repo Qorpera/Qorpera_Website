@@ -4,9 +4,9 @@ import { MarketingFooter } from "@/components/marketing-footer";
 import { UseCasesClient } from "./client";
 
 export const metadata: Metadata = {
-  title: "Eksempler — Se hvordan Qorpera arbejder",
+  title: "Use cases — See how Qorpera works",
   description:
-    "Fra signal til løsning: se hvordan Qorpera håndterer reelle situationer på tværs af jeres systemer — trin for trin.",
+    "From signal to solution: see how Qorpera handles real situations across your systems — step by step.",
 };
 
 export default function UseCasesPage() {

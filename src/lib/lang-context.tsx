@@ -1,6 +1,18 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
+
+/* ──────────────────────────────────────────────────────────────
+   Language context — English-only for now.
+
+   The bilingual infrastructure (da/en translation maps, useLang
+   hook, per-string lookups) stays in place so the site can
+   re-enable Danish once the translations are properly validated.
+   Until then every consumer of useLang() gets "en" and setLang
+   is a no-op. Browser language detection and localStorage
+   persistence are disabled — we don't want a user arriving with
+   a DA locale to silently see half-translated pages.
+   ────────────────────────────────────────────────────────────── */
 
 export type Lang = "da" | "en";
 
@@ -10,28 +22,8 @@ const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({
 });
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("en");
-
-  useEffect(() => {
-    const stored = localStorage.getItem("qorpera-lang");
-    if (stored === "da" || stored === "en") {
-      setLangState(stored);
-    } else {
-      // Auto-detect from browser on first visit
-      const browserLang = navigator.language?.toLowerCase() ?? "";
-      const detected = browserLang.startsWith("da") ? "da" : "en";
-      setLangState(detected);
-      localStorage.setItem("qorpera-lang", detected);
-    }
-  }, []);
-
-  function setLang(l: Lang) {
-    setLangState(l);
-    localStorage.setItem("qorpera-lang", l);
-  }
-
   return (
-    <LangContext.Provider value={{ lang, setLang }}>
+    <LangContext.Provider value={{ lang: "en", setLang: () => {} }}>
       {children}
     </LangContext.Provider>
   );
