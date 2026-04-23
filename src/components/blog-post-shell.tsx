@@ -43,7 +43,7 @@ export function BlogPostShell({
           </p>
         </FadeIn>
         <FadeIn delay={0.08}>
-          <h1 className="mt-4 font-sans text-[clamp(36px,5vw,56px)] font-bold leading-[1.04] tracking-[-0.035em] text-[var(--ink)]">
+          <h1 className="mt-4 font-sans text-[clamp(36px,5vw,56px)] font-bold leading-[1.04] tracking-[-0.06em] text-[var(--ink)]">
             {title}
           </h1>
         </FadeIn>
@@ -97,7 +97,7 @@ export function Lead({ children }: { children: React.ReactNode }) {
 export function Para({ children }: { children: React.ReactNode }) {
   return (
     <div className={TEXT_COL}>
-      <p className="mb-6 font-serif text-[18px] leading-[1.62] tracking-[-0.006em] text-[var(--ink-soft)]">
+      <p className="mb-6 font-serif text-[19px] font-medium leading-[1.5] tracking-[-0.006em] text-[var(--ink-soft)]">
         {children}
       </p>
     </div>
@@ -115,7 +115,7 @@ export function H2({
     <div className={TEXT_COL}>
       <h2
         id={id}
-        className="mt-16 mb-5 scroll-mt-24 font-sans text-[30px] font-semibold leading-[1.2] tracking-[-0.015em] text-[var(--ink)]"
+        className="mt-16 mb-5 scroll-mt-24 font-sans text-[30px] font-semibold leading-[1.08] tracking-[-0.04em] text-[var(--ink)]"
       >
         {children}
       </h2>
@@ -134,7 +134,7 @@ export function H3({
     <div className={TEXT_COL}>
       <h3
         id={id}
-        className="mt-10 mb-3 scroll-mt-24 font-sans text-[22px] font-semibold leading-[1.3] tracking-[-0.01em] text-[var(--ink)]"
+        className="mt-10 mb-3 scroll-mt-24 font-sans text-[22px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--ink)]"
       >
         {children}
       </h3>
@@ -145,7 +145,7 @@ export function H3({
 export function List({ children }: { children: React.ReactNode }) {
   return (
     <div className={TEXT_COL}>
-      <ul className="mb-7 list-disc space-y-2.5 pl-5 font-serif text-[18px] leading-[1.62] tracking-[-0.006em] text-[var(--ink-soft)] marker:text-[var(--ink-muted)]">
+      <ul className="mb-7 list-disc space-y-2.5 pl-5 font-serif text-[19px] font-medium leading-[1.5] tracking-[-0.006em] text-[var(--ink-soft)] marker:text-[var(--ink-muted)]">
         {children}
       </ul>
     </div>

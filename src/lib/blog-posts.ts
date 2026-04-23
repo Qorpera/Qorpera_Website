@@ -14,9 +14,34 @@ export type BlogPost = {
   /** Meta description — 150–160 chars */
   description: string;
   keywords: string[];
+  /** True when the post is an unpublished placeholder. Listed below
+   *  published posts in the index, shows "Coming soon" as the date. */
+  comingSoon?: boolean;
 };
 
 export const POSTS: BlogPost[] = [
+  {
+    slug: "the-language-tax",
+    title: "The Language Tax",
+    titleSeo: "The Language Tax — Why English Prompts Produce Smarter AI Outputs",
+    kicker: "Research",
+    deck: "Every frontier model is measurably smarter in English. The teams who default to different languages pay a tax. This article explores why that is, and how you can minimize the intelligence loss on important tasks.",
+    publishedOn: "Apr 23, 2026",
+    publishedIso: "2026-04-23",
+    readingTime: "9 min read",
+    description:
+      "Frontier AI models reason more sharply in English than in any other language. Why the gap exists, what it costs non-English teams, and how to close it.",
+    keywords: [
+      "multilingual LLM",
+      "English bias in AI",
+      "AI for non-English teams",
+      "LLM language performance",
+      "prompting in English",
+      "language gap AI",
+      "AI translation quality",
+    ],
+    comingSoon: true,
+  },
   {
     slug: "Harnesses-for-Knowledge-Work",
     title: "Harnesses for Knowledge Work",
@@ -56,11 +81,12 @@ export const POSTS: BlogPost[] = [
       "AI operator",
       "future of work",
     ],
+    comingSoon: true,
   },
   {
-    slug: "cost-structure-of-ai-supervised-work",
-    title: "The Cost Structure of AI Supervised Work",
-    titleSeo: "The Cost Structure of AI Supervised Work — Unit Economics of an AI Harness",
+    slug: "economics-of-ai-supervised-enterprises",
+    title: "Economics of AI-supervised enterprises",
+    titleSeo: "Economics of AI-supervised enterprises — Unit Economics of an AI Harness",
     kicker: "Economic Research",
     deck: "Where the marginal cost of a decision goes when the model drafts and a human approves.",
     publishedOn: "Feb 11, 2026",
@@ -75,6 +101,7 @@ export const POSTS: BlogPost[] = [
       "AI supervision",
       "AI ROI",
     ],
+    comingSoon: true,
   },
 ];
 

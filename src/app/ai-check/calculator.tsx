@@ -434,10 +434,9 @@ export function Calculator() {
         setCompanyRoles([{ id: selfRoleId, count: 1 }]);
         setEmpCount("1");
       }
-      // Lead capture + narrative kickoff happens from a useEffect watching
-      // `reportReady` — by then derived fields (weightedScore, reportRows,
-      // etc.) are stable, even in self-mode where companyRoles was just set.
-      runAnalysis();
+      // Drop into the opt-in choice screen. runAnalysis fires only when the
+      // user skips the personalized deep-dive — rendered as phase="choice"
+      // when !analyzing && !reportReady.
       setStep(2);
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -1234,10 +1233,93 @@ export function Calculator() {
         )}
 
         {/* ═══════════════════════════════════
-            STEP 2 — Analyzing + Report
+            STEP 2 — Personalized opt-in → Analyzing → Report
             ═══════════════════════════════════ */}
         {step === 2 && (
           <>
+            {/* ── Opt-in choice: personalized deep-dive vs basic report ── */}
+            {!analyzing && !reportReady && (
+              <div className="animate-[fadeCalcIn_0.4s_ease]">
+                <button
+                  onClick={() => goStep(mode === "self" ? 0 : 1)}
+                  className="mb-5 font-sans text-[12px] font-medium text-[var(--ink-muted)] underline-offset-[3px] transition hover:text-[var(--ink)] hover:underline"
+                >
+                  ← {t("back")}
+                </button>
+                <p className="mb-4 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
+                  {mode === "self"
+                    ? (lang === "da" ? "02 · Før din rapport" : "02 · Before your report")
+                    : (lang === "da" ? "03 · Før din rapport" : "03 · Before your report")}
+                </p>
+                <h2 className="mb-5 font-sans text-[clamp(28px,4.5vw,44px)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[var(--ink)]">
+                  {ws("cta_title")}
+                </h2>
+                <p className="mb-8 max-w-[580px] font-serif text-[17px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
+                  {ws("cta_body")}
+                </p>
+
+                <div className="mb-4 flex flex-wrap gap-3">
+                  <button
+                    onClick={() => startWikiSample("google")}
+                    disabled={wsLoading}
+                    className="inline-flex items-center gap-2.5 rounded-[10px] bg-[var(--ink)] px-7 py-3.5 font-sans text-[15px] font-semibold text-white transition hover:bg-[var(--ink-soft)] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <GoogleMark />
+                    {wsLoading
+                      ? (lang === "da" ? "Starter…" : "Starting…")
+                      : (lang === "da" ? "Forbind Google →" : "Connect Google →")}
+                  </button>
+                  <button
+                    onClick={() => startWikiSample("microsoft")}
+                    disabled={wsLoading}
+                    className="inline-flex items-center gap-2.5 rounded-[10px] border border-[var(--ink)] bg-transparent px-7 py-3.5 font-sans text-[15px] font-semibold text-[var(--ink)] transition hover:bg-[var(--ink)] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <MicrosoftMark />
+                    {wsLoading
+                      ? (lang === "da" ? "Starter…" : "Starting…")
+                      : (lang === "da" ? "Forbind Microsoft →" : "Connect Microsoft →")}
+                  </button>
+                </div>
+
+                <p className="mb-4 font-sans text-[12px] text-[var(--ink-muted)]">
+                  {ws("cta_meta")}
+                </p>
+
+                {/* Fresh Turnstile token required by the wiki-sample start
+                    endpoint — the step-0 token was already consumed by the
+                    lead-capture POST and is single-use. */}
+                <div className="flex items-center">
+                  <Turnstile
+                    onToken={(token) => setWsTurnstileToken(token)}
+                    onExpire={() => setWsTurnstileToken(null)}
+                    resetKey={wsTurnstileReset}
+                  />
+                </div>
+
+                {wsError && (
+                  <p className="mb-3 font-sans text-[12px] text-[#ef4444]">
+                    {wsError === "turnstile_pending"
+                      ? (lang === "da" ? "Vent venligst et øjeblik på verifikationen." : "Please wait a moment for verification.")
+                      : wsError === "rate_limited_recent_sample"
+                      ? (lang === "da" ? "Vi har allerede genereret en analyse til denne e-mail i de sidste 7 dage." : "We already generated a sample for this email in the last 7 days.")
+                      : (lang === "da" ? "Noget gik galt. Prøv igen." : "Something went wrong. Try again.")}
+                  </p>
+                )}
+
+                <div className="mt-10 border-t border-[var(--border)] pt-6">
+                  <button
+                    onClick={() => runAnalysis()}
+                    disabled={wsLoading}
+                    className="font-sans text-[14px] font-medium text-[var(--ink-muted)] underline underline-offset-[4px] decoration-[var(--ink-muted)]/40 transition hover:text-[var(--ink)] hover:decoration-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {lang === "da"
+                      ? "Spring over — vis basisrapporten →"
+                      : "Skip — just show the basic report →"}
+                  </button>
+                </div>
+              </div>
+            )}
+
             {analyzing && (
               <div className="py-16 animate-[fadeCalcIn_0.4s_ease]">
                 <p className="mb-4 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
@@ -1457,62 +1539,6 @@ export function Calculator() {
                       </p>
                     </section>
 
-                    {/* Wiki sample CTA — the primary conversion hook */}
-                    <section className="mb-14 border-y-[3px] border-[var(--ink)] py-10">
-                      <p className="mb-3 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
-                        {ws("cta_kicker")}
-                      </p>
-                      <h3 className="mb-4 max-w-[600px] font-sans text-[clamp(26px,3.4vw,36px)] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
-                        {ws("cta_title")}
-                      </h3>
-                      <p className="mb-7 max-w-[580px] font-serif text-[17px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
-                        {ws("cta_body")}
-                      </p>
-                      <div className="flex flex-wrap gap-3">
-                        <button
-                          onClick={() => startWikiSample("google")}
-                          disabled={wsLoading}
-                          className="inline-flex items-center gap-2.5 rounded-[10px] bg-[var(--ink)] px-7 py-3.5 font-sans text-[15px] font-semibold text-white transition hover:bg-[var(--ink-soft)] disabled:cursor-not-allowed disabled:opacity-60"
-                        >
-                          <GoogleMark />
-                          {wsLoading
-                            ? (lang === "da" ? "Starter…" : "Starting…")
-                            : (lang === "da" ? "Forbind Google →" : "Connect Google →")}
-                        </button>
-                        <button
-                          onClick={() => startWikiSample("microsoft")}
-                          disabled={wsLoading}
-                          className="inline-flex items-center gap-2.5 rounded-[10px] border border-[var(--ink)] bg-transparent px-7 py-3.5 font-sans text-[15px] font-semibold text-[var(--ink)] transition hover:bg-[var(--ink)] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
-                        >
-                          <MicrosoftMark />
-                          {wsLoading
-                            ? (lang === "da" ? "Starter…" : "Starting…")
-                            : (lang === "da" ? "Forbind Microsoft →" : "Connect Microsoft →")}
-                        </button>
-                      </div>
-                      <p className="mt-4 font-sans text-[12px] text-[var(--ink-muted)]">
-                        {ws("cta_meta")}
-                      </p>
-                      {/* Fresh Turnstile challenge for the wiki-sample CTA — the email-gate
-                          token is single-use and long expired. */}
-                      <div className="mt-4 flex items-center">
-                        <Turnstile
-                          onToken={(token) => setWsTurnstileToken(token)}
-                          onExpire={() => setWsTurnstileToken(null)}
-                          resetKey={wsTurnstileReset}
-                        />
-                      </div>
-                      {wsError && (
-                        <p className="mt-3 font-sans text-[12px] text-[#ef4444]">
-                          {wsError === "turnstile_pending"
-                            ? (lang === "da" ? "Vent venligst et øjeblik på verifikationen." : "Please wait a moment for verification.")
-                            : wsError === "rate_limited_recent_sample"
-                            ? (lang === "da" ? "Vi har allerede genereret en analyse til denne e-mail i de sidste 7 dage." : "We already generated a sample for this email in the last 7 days.")
-                            : (lang === "da" ? "Noget gik galt. Prøv igen." : "Something went wrong. Try again.")}
-                        </p>
-                      )}
-                    </section>
-
                     {/* Secondary CTA — direct signup */}
                     <section className="mb-14 py-4">
                       <p className="mb-3 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
@@ -1566,6 +1592,10 @@ export function Calculator() {
                       setSelfRoleId("");
                       setCompanyRoles([]);
                       setLlmNarrative(null);
+                      setWsError(null);
+                      setWsLoading(false);
+                      setWsTurnstileToken(null);
+                      setWsTurnstileReset((n) => n + 1);
                       leadFiredRef.current = false;
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}

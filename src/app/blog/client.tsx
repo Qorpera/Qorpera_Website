@@ -18,18 +18,26 @@ import { POSTS } from "@/lib/blog-posts";
    ────────────────────────────────────────────────────────────── */
 
 export function BlogIndexClient() {
-  const [featured] = POSTS;
+  const featured = POSTS.find((p) => !p.comingSoon);
   const [query, setQuery] = useState("");
+
+  // Published posts first (in their declared order), then coming-soon
+  // placeholders — regardless of dates.
+  const ordered = useMemo(() => {
+    const published = POSTS.filter((p) => !p.comingSoon);
+    const upcoming = POSTS.filter((p) => p.comingSoon);
+    return [...published, ...upcoming];
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return POSTS;
-    return POSTS.filter((p) =>
+    if (!q) return ordered;
+    return ordered.filter((p) =>
       [p.title, p.kicker, p.deck].some((field) =>
         field.toLowerCase().includes(q),
       ),
     );
-  }, [query]);
+  }, [query, ordered]);
 
   return (
     <div className="mx-auto w-full max-w-7xl px-6 pb-28 pt-10 sm:pt-16 lg:px-10">
@@ -130,12 +138,18 @@ export function BlogIndexClient() {
                     href={`/blog/${post.slug}`}
                     className="group grid grid-cols-[110px_140px_1fr] items-baseline gap-x-6 py-5 no-underline sm:grid-cols-[140px_180px_1fr] sm:gap-x-10"
                   >
-                    <time
-                      dateTime={post.publishedIso}
-                      className="font-sans text-[14px] text-[var(--ink-muted)]"
-                    >
-                      {post.publishedOn}
-                    </time>
+                    {post.comingSoon ? (
+                      <span className="font-sans text-[14px] italic text-[var(--ink-muted)]">
+                        Coming soon
+                      </span>
+                    ) : (
+                      <time
+                        dateTime={post.publishedIso}
+                        className="font-sans text-[14px] text-[var(--ink-muted)]"
+                      >
+                        {post.publishedOn}
+                      </time>
+                    )}
                     <span className="font-sans text-[14px] text-[var(--ink-muted)]">
                       {post.kicker}
                     </span>

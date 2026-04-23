@@ -1,11 +1,11 @@
 "use client";
 
-import { BlogPostShell, Lead, Para, H2, Figure, B, Link } from "@/components/blog-post-shell";
-import { HarnessDiagram } from "@/components/harness-diagram";
+import { BlogPostShell, Lead, Para, H2, B } from "@/components/blog-post-shell";
 import { HarnessHero } from "@/components/harness-hero";
-import { getPost } from "@/lib/blog-posts";
+import { getPost, POSTS } from "@/lib/blog-posts";
 
 const post = getPost("Harnesses-for-Knowledge-Work")!;
+const relatedPosts = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
 export function LlmAgentArchitecturePost() {
   return (
@@ -21,15 +21,15 @@ export function LlmAgentArchitecturePost() {
       </Lead>
 
       <Para>
-        For a few years the conversation around AI has been dominated by two shapes: the general-purpose chat assistant, where the user is watching the token-spend live, and the coding harness, where the developer is in front of the code, waiting for the diff. Both are keystroke-bound. Both optimize for a user who&rsquo;s paying attention to the model in real time. Both treat the model&rsquo;s response latency as the primary cost curve.
+        The conversation around AI has been dominated by chat assistants. The AI works with a human in front of it, who&rsquo;s paying attention to the model in real time. As a result, the model&rsquo;s response latency has become a primary cost metric to optimize for.
       </Para>
 
       <Para>
-        The Knowledge work harness is neither of those. A late invoice doesn&rsquo;t need to be chased in six seconds. A due-diligence finding doesn&rsquo;t need to be drafted minutes after a possible deal becomes viable. A compliance check doesn&rsquo;t have to happen inside a single conversation turn. The work is asynchronous by nature &mdash; detected in the background, proposed when ready, reviewed when the user has the attention for it. Minutes of latency between a &ldquo;situation needs your attention&rdquo;, and &ldquo;proposed response ready&rdquo; would be invisible. Hours of dedicated thinking before a drafted proposal is often fine.
+        A harness built for knowledge work is different. Most knowledge work isn&rsquo;t a user sitting at a prompt waiting for an answer. It&rsquo;s a stream of situations that someone has to notice, think about, and act on. The bottleneck doesn&rsquo;t become how fast the model can reply. It becomes how well it detects and reasons about situations before anyone else even sees them. For the developer, this means the real challenge of building such systems lies in the memory frameworks. When detecting a new assignment, the system has to remember the situation you resolved successfully last week.
       </Para>
 
       <Para>
-        This post is about what changes when you stop optimizing for the user&rsquo;s attention and start optimizing for the quality of the decision. It&rsquo;s the shift that defines how we&rsquo;ve built Qorpera, and it leads to an architecture that looks nothing like the AI tools most are familiar with today.
+        The knowledge work harness cares about what changes when you stop optimizing for the user&rsquo;s attention and start optimizing for the quality of the output. It&rsquo;s the shift that defines how we&rsquo;ve built Qorpera, and it leads to an architecture that looks nothing like the AI tools most are familiar with today.
       </Para>
 
       <H2 id="how-work-arrives">How the work arrives</H2>
@@ -58,60 +58,30 @@ export function LlmAgentArchitecturePost() {
         That&rsquo;s the loop the rest of this post is about. Every architectural decision downstream follows from this shape &mdash; from the fact that the harness is upstream of the user&rsquo;s attention, not downstream of it.
       </Para>
 
-      <H2 id="why-latency">Why latency is the wrong thing to minimize</H2>
+      <H2 id="what-thinking-time-unlocks">What thinking time unlocks</H2>
 
       <Para>
-        The keystroke-bound harness has a dominant cost function: the user is waiting. Every additional model call is a direct tax on the user experience. Every extra second of reasoning is a second the user isn&rsquo;t working. The optimizer is clear &mdash; minimize latency, maximize per-pass quality.
+        Without a user waiting, decision quality replaces latency as the scarce resource. And decision quality, unlike latency, benefits from more work, not less. Running three passes of reasoning is three times more expensive per decision, but the marginal compute cost is trivial against the cost of a wrong decision in a business context. A bad invoice-chase email sent to a high-value customer costs more than a hundred multi-pass reasoning cycles. A due-diligence finding that missed a red flag costs more than ten thousand.
       </Para>
 
       <Para>
-        A knowledge-work harness has no such constraint. The user isn&rsquo;t waiting; the user will see the output when the output is ready. This changes the cost function entirely. Latency is no longer the scarce resource &mdash; decision quality is. And decision quality, unlike latency, benefits from more work, not less.
+        <em>Thinking is cheaper than being wrong.</em> That sentence is the organizing principle of a knowledge-work harness, and the architectural moves below all follow from it.
       </Para>
 
       <Para>
-        This inversion has a second-order consequence that most AI architectures never get to explore: thinking harder becomes economically rational. Running three passes of reasoning is three times more expensive per decision, but the marginal compute cost is trivial against the cost of a wrong decision in a business context. A bad invoice-chase email sent to a high-value customer costs more than a hundred multi-pass reasoning cycles. A due-diligence finding that missed a red flag costs more than ten thousand.
+        <B>The work shifts from write-heavy to read-heavy.</B> Before any proposal reaches the operator, the harness might read hundreds of pages of organisational context, run dozens of retrievals across tools, review resolved situations that look like the current one, and check policies that apply. The operator might receive three paragraphs; underneath those three paragraphs is an entire investigation, extending the read:write ratio toward 100:1. For perspective, the commoditized tools we&rsquo;ve looked at during our research typically run between 2:1 and 6:1. A harness that reads heavily before writing can afford to be careful; one that writes constantly cannot.
       </Para>
 
       <Para>
-        When the work is asynchronous and the stakes are per-decision rather than per-second, the right design pressure is the opposite of what keystroke-bound systems face. You want the harness to take its time. You want it to second-guess itself. You want it to explore paths that might not pan out. You want it to do the expensive thing because the expensive thing is what gets the decision right.
+        <B>Context becomes a resource to be curated, not a prompt to be stuffed.</B> Most AI systems built on retrieval work the same way: run a vector search, grab the top-K results, stack them into the context window, hope relevance sorting does the work. It&rsquo;s the only pattern that fits under a tight latency budget. With a wider budget, the harness can read more than it will use, evaluate what it read against the current situation, keep the parts that inform the reasoning, and discard the rest. Context is actively shaped across a single reasoning run, rather than pre-assembled and frozen at the start. The longer the reasoning continues, the more deliberate its attention becomes, rather than the more polluted.
       </Para>
 
       <Para>
-        <em>Thinking is cheaper than being wrong.</em> That sentence is the organizing principle of a knowledge-work harness, and everything else in this post follows from it.
-      </Para>
-
-      <H2 id="what-changes">What changes when the harness isn&rsquo;t waiting</H2>
-
-      <Para>
-        Once you accept that the user is reviewing output rather than driving input, a set of architectural moves becomes not just possible but obvious. Each of these is economically irrational in a keystroke-bound system and becomes natural when it isn&rsquo;t.
+        <B>Internal experimentation becomes a tool the harness reaches for.</B> The harness can run work against itself before anything reaches the operator. Generate several candidate proposals, simulate the likely outcome of each using the organisational context, pick the one that survives. Rehearse a plan step by step, predict what happens at each step, flag the steps where the prediction is uncertain. Attack the draft with a critic framing, rewrite incorporating the critique. Run the same proposal with a key assumption assumed-false and see whether the recommendation changes &mdash; divergence reveals which assumptions the answer depends on.
       </Para>
 
       <Para>
-        <B>The work shifts from write-heavy to read-heavy.</B> A chat assistant is under pressure to produce text quickly; the reader is waiting. A coding harness is under pressure to produce code quickly; the developer is watching. In both cases the ratio of &ldquo;model reads&rdquo; to &ldquo;model writes&rdquo; per user-facing output skews toward writing &mdash; the harness is constantly generating, because generation is what the user asked for.
-      </Para>
-
-      <Para>
-        A knowledge-work harness inverts this. Before any proposal reaches the operator, the harness might read hundreds of pages of organisational context, run dozens of retrievals across tools, review resolved situations that look like the current one, and check policies that apply. The operator might receive three paragraphs; underneath those three paragraphs is an entire investigation, extending the read:write ratios towards 50:1. To put this into perspective, the usual ratios of the commoditized tools we have come across during our research usually have a read:write ratio between 2:1 and 4:1.
-      </Para>
-
-      <Para>
-        This is the shape that makes every other decision in the architecture possible. A harness that reads heavily before writing can afford to be careful; a harness that writes constantly cannot.
-      </Para>
-
-      <Para>
-        <B>Context becomes a resource to be curated, not a prompt to be stuffed.</B> Most AI systems built on retrieval work the same way: run a vector search, grab the top-K results, stack them into the context window, hope relevance sorting does the work. It&rsquo;s the only pattern that fits under a tight latency budget.
-      </Para>
-
-      <Para>
-        With a wider budget, the harness can do something else: read more than it will use, evaluate what it read explicitly against the current situation, keep the parts that inform the reasoning, and discard the rest. Context is actively shaped across a single reasoning run, rather than pre-assembled and frozen at the start. The longer the reasoning continues, the more deliberate its attention becomes, rather than the more polluted.
-      </Para>
-
-      <Para>
-        <B>Internal experimentation becomes a tool the harness reaches for.</B> The most distinctive move the async shape unlocks is the harness running work against itself before anything reaches the operator. Generate several candidate proposals, simulate the likely outcome of each using the organisational context, pick the one that survives. Rehearse a plan step by step, predict what happens at each step, flag the steps where the prediction is uncertain. Attack the draft with a critic framing, rewrite incorporating the critique. Run the same proposal with a key assumption assumed-false and see whether the recommendation changes &mdash; divergence reveals which assumptions the answer depends on.
-      </Para>
-
-      <Para>
-        None of this is visible to the operator. What they see is a better first draft, with the weaker alternatives already discarded. This is the clearest expression of what the async shape actually unlocks: the harness thinks harder than it has to, because thinking is cheaper than being wrong. Every one of these patterns costs compute the operator doesn&rsquo;t see; none of them cost the operator&rsquo;s attention.
+        None of this is visible to the operator. What they see is a better first draft, with the weaker alternatives already discarded. Every one of these patterns costs compute the operator doesn&rsquo;t see; none of them cost the operator&rsquo;s attention.
       </Para>
 
       <H2 id="what-this-demands">What this demands</H2>
@@ -137,34 +107,78 @@ export function LlmAgentArchitecturePost() {
       </Para>
 
       <Para>
-        The architecture is below. Hover any node for what it does and why it&rsquo;s there.
-      </Para>
-
-      <Figure wide>
-        <HarnessDiagram />
-      </Figure>
-
-      <Para>
         Frontier models are going to keep getting cheaper, faster, and smarter. The cortex is a commodity. What isn&rsquo;t &mdash; and what compounds with every week of operation inside a specific business &mdash; is the body around it.
       </Para>
 
-      <div className="mx-auto mt-20 max-w-[720px] border-t border-[var(--border)] pt-8">
-        <p className="font-sans text-[13px] leading-[1.65] text-[var(--ink-muted)]">
-          Further reading:{" "}
-          <Link href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">
-            Effective context engineering for AI agents
-          </Link>
-          {" · "}
-          <Link href="https://www.anthropic.com/research/building-effective-agents">
-            Building effective agents
-          </Link>
-          {" · "}
-          <Link href="/platform">See Qorpera&rsquo;s platform</Link>.
-        </p>
-        <p className="mt-5 font-sans text-[13px] text-[var(--ink-muted)]">
-          Written by the Qorpera team.
-        </p>
-      </div>
+      {relatedPosts.length > 0 ? (
+        <section className="mx-auto mt-28 max-w-[1020px]">
+          <div className="mb-10 flex items-center gap-4">
+            <span aria-hidden="true" className="h-px flex-1 bg-[var(--border)]" />
+            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-[var(--red-soft)]">
+              Keep reading
+            </p>
+            <span aria-hidden="true" className="h-px flex-1 bg-[var(--border)]" />
+          </div>
+          <div
+            className={`grid gap-6 ${
+              relatedPosts.length === 2
+                ? "grid-cols-1 sm:grid-cols-2"
+                : "grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
+            }`}
+          >
+            {relatedPosts.map((related) => (
+              <a
+                key={related.slug}
+                href={`/blog/${related.slug}`}
+                className="group relative flex aspect-square flex-col overflow-hidden border border-[var(--border)] bg-[var(--surface-warm)] p-7 no-underline shadow-[0_2px_6px_rgba(15,17,23,0.05)] transition-all duration-300 ease-out hover:-translate-y-[3px] hover:border-[var(--ink)]/50 hover:shadow-[0_18px_40px_rgba(15,17,23,0.15),0_2px_6px_rgba(15,17,23,0.08)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-[0.4]"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 120% 80% at 15% 10%, rgba(255,252,244,0.92) 0%, rgba(255,252,244,0) 55%)",
+                  }}
+                />
+                <div className="relative flex h-full flex-col">
+                  <div className="flex items-center gap-3">
+                    <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[var(--ink-muted)]">
+                      {related.kicker}
+                    </span>
+                    <span aria-hidden="true" className="h-px w-6 bg-[var(--ink-muted)]/40" />
+                    <span className="font-sans text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[var(--ink-muted)]">
+                      {related.readingTime}
+                    </span>
+                  </div>
+                  <h3 className="mt-7 font-serif text-[28px] italic leading-[1.08] tracking-[-0.02em] text-[var(--ink)]">
+                    {related.title}
+                  </h3>
+                  <p className="mt-4 line-clamp-3 font-serif text-[15px] leading-[1.5] text-[var(--ink-soft)]">
+                    {related.deck}
+                  </p>
+                  <div className="mt-auto flex items-end justify-end pt-6">
+                    <svg
+                      aria-hidden="true"
+                      width="44"
+                      height="12"
+                      viewBox="0 0 44 12"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="text-[var(--ink)] transition-transform duration-300 ease-out group-hover:translate-x-[5px]"
+                    >
+                      <line x1="0" y1="6" x2="38" y2="6" />
+                      <polyline points="33 1 38 6 33 11" />
+                    </svg>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : null}
     </BlogPostShell>
   );
 }
