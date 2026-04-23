@@ -2,192 +2,290 @@
 
 import { useLang } from "@/lib/lang-context";
 import { QorperaLogo } from "@/components/qorpera-logo";
-import { P, H2, Note } from "./docs-primitives";
+import { FadeIn } from "@/components/motion-primitives";
+
+/* ──────────────────────────────────────────────────────────────
+   Platform overview — the flagship docs page.
+
+   Describes what Qorpera actually is as of v0.3.76: a business
+   harness around frontier LLMs. Wiki-first, closed-world reasoning,
+   supervised-with-delegation trust model, EU-native.
+   ────────────────────────────────────────────────────────────── */
+
+const RED_KICKER =
+  "font-sans text-[12px] font-semibold uppercase tracking-[2px] text-[#d25845]";
 
 export function OverviewClient() {
   const { lang } = useLang();
   return lang === "da" ? <OverviewDA /> : <OverviewEN />;
 }
 
+/* ── Shared building blocks ────────────────────────────────────── */
+
+function Hero({ group, title }: { group: string; title: string }) {
+  return (
+    <FadeIn>
+      <header className="mb-12 border-b-[3px] border-[var(--ink)] pb-7">
+        <p className={RED_KICKER}>{group}</p>
+        <h1 className="mt-3 font-sans text-[clamp(34px,4.4vw,52px)] font-bold leading-[1.05] tracking-[-0.025em] text-[var(--ink)]">
+          {title}
+        </h1>
+      </header>
+    </FadeIn>
+  );
+}
+
+function Lead({ children }: { children: React.ReactNode }) {
+  return (
+    <FadeIn delay={0.05}>
+      <p className="font-serif text-[22px] leading-[1.5] tracking-[-0.01em] text-[var(--ink)]">
+        {children}
+      </p>
+    </FadeIn>
+  );
+}
+
+function Aside({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="mt-6 font-serif text-[15px] italic leading-[1.6] text-[var(--ink-muted)]">
+      {children}
+    </p>
+  );
+}
+
+function Body({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="mt-5 font-serif text-[18px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+      {children}
+    </p>
+  );
+}
+
+function Section({
+  id,
+  kicker,
+  title,
+  children,
+}: {
+  id?: string;
+  kicker: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="scroll-mt-24 pt-16 md:pt-20">
+      <FadeIn>
+        <p className={RED_KICKER}>{kicker}</p>
+        <h2
+          id={id}
+          className="mt-3 font-sans text-[clamp(26px,3vw,34px)] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--ink)]"
+        >
+          {title}
+        </h2>
+      </FadeIn>
+      <FadeIn delay={0.05}>{children}</FadeIn>
+    </section>
+  );
+}
+
+function NumberedList({
+  items,
+}: {
+  items: { title: string; desc: string }[];
+}) {
+  return (
+    <ol className="mt-8 border-t border-[var(--border)]">
+      {items.map((item, i) => (
+        <li
+          key={item.title}
+          className="grid grid-cols-[52px_1fr] gap-x-4 border-b border-[var(--border)] py-6 sm:grid-cols-[64px_1fr] sm:gap-x-6"
+        >
+          <span className="pt-[3px] font-sans text-[12px] font-semibold uppercase tracking-[2px] text-[#d25845]">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <div>
+            <h3 className="font-sans text-[18px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+              {item.title}
+            </h3>
+            <p className="mt-2 font-serif text-[17px] leading-[1.55] text-[var(--ink-soft)]">
+              {item.desc}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function IntegrationRail({
+  items,
+}: {
+  items: { name: string; desc: string }[];
+}) {
+  return (
+    <dl className="mt-5 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+      {items.map((item) => (
+        <div
+          key={item.name}
+          className="grid grid-cols-[120px_1fr] gap-x-5 py-3 sm:grid-cols-[180px_1fr] sm:gap-x-6"
+        >
+          <dt className="font-sans text-[14px] font-semibold text-[var(--ink)]">
+            {item.name}
+          </dt>
+          <dd className="font-serif text-[16px] leading-[1.55] text-[var(--ink-soft)]">
+            {item.desc}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Closing({ children }: { children: React.ReactNode }) {
+  return (
+    <FadeIn>
+      <div className="mt-20 border-t border-[var(--ink)] pt-10 pb-6 text-center">
+        <QorperaLogo width={56} height={56} className="mx-auto text-[var(--ink)]" />
+        <p className="mt-6 font-serif text-[16px] italic leading-[1.55] text-[var(--ink-muted)]">
+          {children}
+        </p>
+      </div>
+    </FadeIn>
+  );
+}
+
 /* ── Danish ────────────────────────────────────────────────────── */
 
 function OverviewDA() {
+  const phases = [
+    { title: "Forbind", desc: "I forbinder jeres værktøjer gennem OAuth. Google Workspace, Microsoft 365, Slack, HubSpot og Stripe. Processen tager 3–5 minutter." },
+    { title: "Undersøg", desc: "En forskningspipeline analyserer jeres data: personer findes, indhold læses, påstande udtrækkes, og en samlet virksomhedsmodel syntetiseres." },
+    { title: "Bekræft", desc: "I gennemgår den AI-genererede organisationsmodel — afdelinger, roller, registrerede situationstyper — og besvarer eventuelle uløste spørgsmål." },
+    { title: "Drift", desc: "Med modellen bekræftet begynder Qorpera kontinuerlig drift. Situationer detekteres, ræsonneres over, og handlingsforslag produceres til jeres godkendelse." },
+  ];
+
+  const modes = [
+    { title: "Mit arbejde", desc: "Jeres personlige kø af detekterede situationer. Hver situation har en foreslået handlingsplan I kan godkende, redigere eller afvise." },
+    { title: "Idéer", desc: "Proaktive forslag fra Qorpera. Når mønstre på tværs af situationer eller ny viden peger på en forbedring, foreslås initiativer her." },
+    { title: "Projekter", desc: "Strukturerede arbejdsrum til komplekse engagementer — due diligence, audits, strategiske vurderinger. Med medlemmer, datarum, leverancer, chat og skabeloner." },
+    { title: "Systemjobs", desc: "Autonom baggrundsdrift. Når I eksplicit har delegeret en situationstype, udfører et systemjob den uden menneskelig godkendelse pr. instans." },
+    { title: "Copilot", desc: "Samtaleflade til alt hvad Qorpera ved. Afdelingsscope respekteres — medarbejdere ser kun data inden for deres rækkevidde." },
+  ];
+
+  const trust = [
+    { title: "Observér", desc: "Qorpera overvåger og viser jer hvad der sker. Situationer detekteres, men ingen handlingsforslag skubbes ud. I ser systemets arbejde, men intet kræver jeres reaktion." },
+    { title: "Foreslå", desc: "Qorpera foreslår konkrete handlinger for hver detekteret situation. I godkender, redigerer eller afviser. Hvert svar opdaterer sporet pr. situationstype." },
+    { title: "Delegér", desc: "Når sporet viser konsistent godkendelse for en situationstype, kan I delegere den til et systemjob. Delegering er altid jeres beslutning — aldrig automatisk forfremmelse." },
+  ];
+
+  const connectors = [
+    { name: "Google Workspace", desc: "Gmail, Drive, Calendar, Sheets — indhold + aktivitet, write-back for e-mail og dokumenter" },
+    { name: "Microsoft 365", desc: "Outlook, OneDrive, Teams, Calendar — indhold + aktivitet, write-back for e-mail og dokumenter" },
+    { name: "Slack", desc: "Kanaler og tråde — indhold + aktivitet, write-back for beskeder og reaktioner" },
+    { name: "HubSpot", desc: "Kontakter, virksomheder, deals — events til entitetsgrafen" },
+    { name: "Stripe", desc: "Kunder, fakturaer, betalinger — events til entitetsgrafen" },
+  ];
+
   return (
     <>
-      <div className="mb-10 flex items-start justify-between gap-8">
-        <div className="min-w-0">
-          <p className="mb-1 font-sans text-[12px] font-medium text-[var(--ink-muted)]">
-            Qorpera Platformen &rsaquo; Overblik
-          </p>
-          <h1 className="font-sans text-[32px] font-bold leading-[1.2] tracking-[-0.5px] text-[var(--ink)]">
-            Platformoverblik
-          </h1>
-        </div>
-        <div className="hidden shrink-0 sm:block">
-          <QorperaLogo width={100} height={100} className="text-[var(--ink)]" />
-        </div>
-      </div>
+      <Hero group="Platform › Overblik" title="Platformoverblik" />
 
-      <P>
-        Qorpera bygger en digital tvilling af din virksomhed ved at forbinde jeres eksisterende
-        v&aelig;rkt&oslash;jer, forst&aring; jeres organisationsstruktur og overv&aring;ge driften p&aring;
-        tv&aelig;rs af systemer.
-      </P>
+      <Lead>
+        Qorpera er en business harness — en varig ramme omkring frontline LLMs der omdanner digitalt
+        vidensarbejde til menneske-i-loopet automation. Vi forbinder jeres værktøjer, opbygger en
+        levende vidensbase om virksomheden, detekterer situationer der kræver beslutninger, og
+        foreslår handlinger I godkender.
+      </Lead>
+      <Aside>
+        Qorpera er under aktiv udvikling og kører i superviseret drift. Delegering til autonom
+        udførelse sker eksplicit pr. situationstype — aldrig automatisk.
+      </Aside>
 
-      <Note>
-        Denne dokumentation er rettet mod danske SMB-ledere der vil forst&aring; hvordan platformen
-        fungerer, inden de forbinder deres v&aelig;rkt&oslash;jer.
-      </Note>
+      <Section id="fire-faser" kicker="01 — Onboarding" title="Fra forbindelse til drift">
+        <Body>
+          Onboarding følger fire sekventielle faser. Slutresultatet er en bekræftet
+          organisationsmodel, en indekseret vidensbase og en driftsklar detekteringsmotor.
+        </Body>
+        <NumberedList items={phases} />
+      </Section>
 
-      <H2 id="hovedkomponenter">Hovedkomponenter</H2>
-      <div className="mt-4 space-y-3">
-        {[
-          { title: "Organisationskortet", desc: "Jeres afdelinger, medarbejdere og dokumenter. I bygger skelettet, Qorpera fylder det med operationel data." },
-          { title: "Integrationer", desc: "Forbindelser til jeres CRM, bogf\u00f8ring, e-mail, kalender og kommunikation. Data flyder l\u00f8bende ind." },
-          { title: "Situationsdetektering", desc: "Qorpera overv\u00e5ger signaler p\u00e5 tv\u00e6rs af systemer og opdager m\u00f8nstre der kr\u00e6ver handling." },
-          { title: "R\u00e5dgiveren", desc: "En samtaleflade til alt hvad Qorpera ved om jeres virksomhed. Stil sp\u00f8rgsm\u00e5l, f\u00e5 svar med kildeangivelse." },
-          { title: "Tillidsgradienten", desc: "Qorpera starter med at observere. Efterh\u00e5nden som den beviser sin pr\u00e6cision, kan I gradvist give den mere ansvar." },
-        ].map((c) => (
-          <div key={c.title} className="rounded-lg border border-[var(--border)] bg-white px-4 py-3">
-            <span className="font-sans text-sm font-semibold text-[var(--ink)]">{c.title}</span>
-            <span className="text-[var(--ink-muted)]"> &mdash; </span>
-            <span className="text-sm text-[var(--ink-soft)]">{c.desc}</span>
-          </div>
-        ))}
-      </div>
+      <Section id="driftsmodes" kicker="02 — Drift" title="Hvor arbejdet dukker op">
+        <Body>
+          Når Qorpera er i drift, overvåges jeres organisation kontinuerligt. Arbejdet organiseres
+          i fem overflader — fire operationelle modes plus samtaleflade:
+        </Body>
+        <NumberedList items={modes} />
+      </Section>
 
-      <H2 id="dataflow">S&aring;dan flyder jeres data</H2>
-      <div className="mt-4 space-y-6">
-        <div>
-          <h3 className="font-sans text-base font-semibold text-[var(--ink)]">Trin 1: Indsamling</h3>
-          <P>N&aring;r I forbinder et v&aelig;rkt&oslash;j (f.eks. HubSpot), synkroniserer Qorpera data p&aring; en fast tidsplan. Kontakter, deals, fakturaer, e-mails og beskeder omdannes til entiteter i jeres vidensgraf. Synkronisering k&oslash;rer automatisk &mdash; nye data opdateres l&oslash;bende.</P>
-        </div>
-        <div>
-          <h3 className="font-sans text-base font-semibold text-[var(--ink)]">Trin 2: Sammenfletning</h3>
-          <P>Den samme kunde kan eksistere i HubSpot, Stripe og Gmail. Qorpera fletter automatisk records p&aring; tv&aelig;rs af systemer til &eacute;n samlet entitet med al information fra alle kilder. I ser det fulde billede &mdash; ikke fragmenter fra hvert enkelt system.</P>
-        </div>
-        <div>
-          <h3 className="font-sans text-base font-semibold text-[var(--ink)]">Trin 3: Kontekstopbygning</h3>
-          <P>Hver entitet beriges med relationer, historik og signaler. N&aring;r AI&apos;en skal vurdere en situation, samler den al relevant kontekst fra videngrafen &mdash; ikke bare data fra &eacute;t v&aelig;rkt&oslash;j, men det samlede billede.</P>
-        </div>
-      </div>
-      <Note>Qorpera importerer kun metadata og n&oslash;dvendigt indhold (emnelinjer, statusser, bel&oslash;b, tidsstempler). R&aring;data forbliver i jeres eksisterende systemer.</Note>
+      <Section id="vidensbasen" kicker="03 — Substrat" title="Vidensbasen som sandhedskilde">
+        <Body>
+          Qorperas kerneinnovation er wiki-first-arkitekturen. Hver operationel objekttype —
+          situationer, handlingsplaner, personprofiler, afdelingshubbe, projekter, initiativer —
+          lever som indhold på vidensbasesider. Når ræsonneringsmotoren undersøger en situation,
+          læser den vidensbasesider. Når udførelsesmotoren færdiggør et trin, skrives resultatet
+          til vidensbasesiden.
+        </Body>
+        <Body>
+          Sider er sammenhængende artikler med strukturerede egenskaber, krydsreferencer og
+          aktivitetsspor. Versionering med tillidsniveauer (foreløbig, etableret, autoritativ,
+          udfordret, isoleret) forhindrer fejl i at sprede sig — hver side verificeres uafhængigt
+          før den kan påvirke beslutninger.
+        </Body>
+      </Section>
 
-      <H2 id="integrationer">Integrationer</H2>
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">Personlige integrationer (pr. medarbejder)</h3>
-      <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-        {[
-          { name: "Gmail", desc: "e-mails, tr\u00e5de, kontakter" },
-          { name: "Google Calendar", desc: "begivenheder, m\u00f8deinvitationer" },
-          { name: "Google Drive", desc: "dokumenter, regneark" },
-          { name: "Microsoft 365", desc: "Outlook, OneDrive, Teams, Excel" },
-        ].map((i) => (
-          <div key={i.name} className="rounded-md border border-[var(--border)] bg-white px-3 py-2 text-sm">
-            <span className="font-semibold text-[var(--ink)]">{i.name}</span>
-            <span className="text-[var(--ink-muted)]"> &mdash; {i.desc}</span>
-          </div>
-        ))}
-      </div>
+      <Section id="tillidsgradient" kicker="04 — Autonomi" title="Tillidsgradienten">
+        <Body>
+          AI bør vise kompetence gennem sporbare resultater før den får autonom udførelse. Qorpera
+          starter fuldt superviseret og leverer datagrundlaget for en informeret delegeringsbeslutning.
+        </Body>
+        <NumberedList items={trust} />
+        <Aside>
+          Nogle situationstyper bør aldrig være autonome — højrisiko-beslutninger,
+          relations-sensitive interaktioner, regulatoriske handlinger. I træffer den vurdering,
+          ikke systemet.
+        </Aside>
+      </Section>
 
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">Virksomhedsintegrationer (delt)</h3>
-      <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-        {[
-          { name: "HubSpot", desc: "kontakter, virksomheder, deals, aktiviteter" },
-          { name: "Pipedrive", desc: "kontakter, virksomheder, deals, noter" },
-          { name: "Salesforce", desc: "kontakter, deals, sager, opgaver" },
-          { name: "Stripe", desc: "kunder, betalinger, fakturaer, abonnementer" },
-          { name: "e-conomic (Visma)", desc: "fakturaer, kunder, betalinger" },
-          { name: "Slack", desc: "beskeder, kanaler, tr\u00e5de" },
-          { name: "Intercom", desc: "samtaler, kontakter, virksomheder" },
-          { name: "Zendesk", desc: "tickets, brugere, organisationer" },
-          { name: "Google Ads", desc: "kampagner, annoncegrupper, metrics" },
-          { name: "Meta Ads", desc: "kampagner, annonces\u00e6t, metrics" },
-          { name: "LinkedIn", desc: "virksomhedsside, opslag, interaktioner" },
-          { name: "Shopify", desc: "ordrer, kunder, produkter" },
-          { name: "Google Sheets", desc: "regnearkdata" },
-        ].map((i) => (
-          <div key={i.name} className="rounded-md border border-[var(--border)] bg-white px-3 py-2 text-sm">
-            <span className="font-semibold text-[var(--ink)]">{i.name}</span>
-            <span className="text-[var(--ink-muted)]"> &mdash; {i.desc}</span>
-          </div>
-        ))}
-      </div>
+      <Section id="konnektorer" kicker="05 — Forbindelser" title="Konnektorer">
+        <Body>
+          Qorpera forbinder fem produktionsklare konnektorfamilier via OAuth. Personlige
+          konnektorer (Google, Microsoft) autoriseres pr. medarbejder; virksomhedskonnektorer
+          (HubSpot, Stripe, Slack) installeres én gang af en admin.
+        </Body>
+        <IntegrationRail items={connectors} />
+        <Body>
+          Skriveadgang aktiveres eksplicit pr. konnektor. AI&apos;en kan ikke skrive til jeres systemer
+          medmindre I giver tilladelse. Flere europæiske økosystem-konnektorer er planlagt.
+        </Body>
+      </Section>
 
-      <P><strong>Skriveadgang:</strong> Nogle integrationer underst&oslash;tter handlinger &mdash; f.eks. at sende en e-mail, opdatere en deal-status eller oprette en opgave. Skriveadgang er en separat tilladelse I aktiverer pr. integration. AI&apos;en kan ikke skrive til jeres systemer medmindre I eksplicit aktiverer det.</P>
-      <P><strong>Kommende:</strong> Asana, monday.com og yderligere regnskabssystemer er planlagt.</P>
+      <Section id="sikkerhed" kicker="06 — Tillid" title="Sikkerhed og compliance">
+        <Body>
+          <strong className="font-semibold text-[var(--ink)]">EU-hosting.</strong> Al data lagres
+          i EU (PostgreSQL via Neon, Frankfurt-region) med pgvector til embeddings.
+        </Body>
+        <Body>
+          <strong className="font-semibold text-[var(--ink)]">Kryptering.</strong> OAuth-tokens
+          krypteres med AES-256-GCM og dekrypteres kun i det øjeblik de bruges. Ingen
+          legitimationsoplysninger i klartekst.
+        </Body>
+        <Body>
+          <strong className="font-semibold text-[var(--ink)]">Operatør-isolation.</strong> Hver
+          databaseforespørgsel filtreres pr. <code className="rounded bg-[var(--surface-warm)] px-1.5 py-0.5 font-mono text-[14px] text-[var(--ink)]">operatorId</code>.
+          Ingen operatør kan se en anden operatørs data.
+        </Body>
+        <Body>
+          <strong className="font-semibold text-[var(--ink)]">EU AI Act.</strong> Den
+          wiki-first-arkitektur betyder at hvert beslutningsspor — undersøgelse, ræsonnering,
+          handlingsplan, trinresultater, tidslinje — står samlet på én side. Det understøtter
+          deployer-gennemsigtighedsforpligtelserne i Artikel 26 for augustens ikrafttrædelse.
+        </Body>
+      </Section>
 
-      <H2 id="situationsdetektering">Situationsdetektering</H2>
-      <P>En situation er ikke en enkelt notifikation. Det er et m&oslash;nster sammensat af signaler fra flere systemer.</P>
-      <P><strong>Eksempel:</strong> En faktura der er 14 dage forfalden (Stripe) + to p&aring;mindelser uden svar (Gmail) + en fornyelse om 60 dage (HubSpot) = &eacute;n situation med tre signaler der tilsammen viser risikoen.</P>
-
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">To detekteringsmetoder</h3>
-      <P><strong>Regelbaseret overv&aring;gning:</strong> K&oslash;rer p&aring; en tidsplan. Scanner entitetsdata for foruddefinerede m&oslash;nstre &mdash; forfaldne fakturaer, stagnerende deals, manglende opf&oslash;lgninger. Systemet leverer standardregler; I kan tilpasse og tilf&oslash;je egne.</P>
-      <P><strong>Indholdsbaseret detektering:</strong> Evaluerer indkommende e-mails, beskeder og dokumenter i realtid. AI&apos;en vurderer om indholdet kr&aelig;ver handling &mdash; en utilfreds kunde, en hasteanmodning, en glemt deadline.</P>
-      <P>Hver situation tildeles automatisk den relevante afdeling og medarbejder baseret p&aring; organisationskortet. Medarbejdere ser kun situationer der vedr&oslash;rer dem.</P>
-
-      <H2 id="ai-raesonnering">AI-r&aelig;sonnering og forslag</H2>
-      <P>N&aring;r en situation detekteres, bygger AI&apos;en en handlingsplan.</P>
-      <P><strong>Lukket r&aelig;sonnering:</strong> AI&apos;en arbejder udelukkende ud fra data den kan hente fra jeres vidensgraf. Den g&aelig;tter ikke. Hvis den ikke kan begrunde en handling med konkret evidens fra jeres systemer, markerer den det som manglende kontekst &mdash; i stedet for at improvisere.</P>
-      <P><strong>Handlingsplaner:</strong> Hver handling beskrives som en plan med &eacute;t eller flere trin. Komplekse situationer kan have flere trin &mdash; f.eks.: (1) tjek betalingsstatus, (2) send personlig opf&oslash;lgning, (3) opdat&eacute;r CRM-status.</P>
-      <P><strong>Hvad I ser:</strong> For hvert forslag viser Qorpera: hvilke signaler der udl&oslash;ste situationen, fra hvilke systemer, hvad AI&apos;en anbefaler og hvorfor. I kan godkende, redigere eller afvise. Hver beslutning tr&aelig;ner AI&apos;en.</P>
-      <P><strong>Politikker (governance):</strong> I definerer regler der altid g&aelig;lder &mdash; uanset AI&apos;ens autonominiveau. Tre typer: TILLAD, AFVIS, KR&AElig;V GODKENDELSE. Regler scopet til afdelinger og handlingstyper. AI&apos;en evaluerer politikker <em>f&oslash;r</em> den foresl&aring;r &mdash; ikke efter.</P>
-
-      <H2 id="tillidsgradienten">Tillidsgradienten</H2>
-      <P>AI&apos;en starter med nul autonomi og optjener tillid over tid &mdash; &eacute;n opgavetype ad gangen.</P>
-      <div className="mt-4 space-y-4">
-        {[
-          { level: "Observ\u00e9r (uge 1+)", desc: "Qorpera overv\u00e5ger og viser jer hvad der sker. Alle situationer kr\u00e6ver jeres handling. I ser pr\u00e6cis hvad Qorpera ville have gjort, men den g\u00f8r intet." },
-          { level: "Foresl\u00e5 (uge 2\u20134+)", desc: "Qorpera anbefaler konkrete handlinger. I godkender, redigerer eller afviser. Hvert svar l\u00e6rer Qorpera hvad I vil have." },
-          { level: "Handl (m\u00e5ned 2+)", desc: "N\u00e5r Qorperas forslags-accuracy n\u00e5r jeres t\u00e6rskelv\u00e6rdi for en given opgavetype, kan I give den lov til at handle autonomt. I s\u00e6tter t\u00e6rsklerne. I kan tilbagetr\u00e6kke autonomi \u00f8jeblikkeligt." },
-        ].map((t) => (
-          <div key={t.level} className="rounded-lg border border-[var(--border)] bg-white px-4 py-3">
-            <div className="font-sans text-sm font-semibold text-[var(--accent)]">{t.level}</div>
-            <p className="mt-1 text-sm text-[var(--ink-soft)]">{t.desc}</p>
-          </div>
-        ))}
-      </div>
-      <Note>Autonomi tildeles pr. opgavetype, ikke globalt. Afvisninger nulstiller optjent tillid &oslash;jeblikkeligt. Forfremmelse sker aldrig automatisk &mdash; systemet foresl&aring;r, I bekr&aelig;fter.</Note>
-
-      <H2 id="sikkerhed">Sikkerhed og databeskyttelse</H2>
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">Datah&aring;ndtering</h3>
-      <ul className="mt-2 space-y-1.5 text-sm text-[var(--ink-soft)]">
-        <li>&bull; Alle data lagres i EU (PostgreSQL via Neon, EU-region)</li>
-        <li>&bull; OAuth-tokens krypteres med AES-256-GCM og dekrypteres kun i det &oslash;jeblik de bruges</li>
-        <li>&bull; Ingen legitimationsoplysninger lagres i klartekst</li>
-        <li>&bull; AI&apos;en bruger jeres personlige OAuth-tokens &mdash; den handler p&aring; jeres vegne, ikke via en delt konto</li>
-      </ul>
-
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">AI-behandling</h3>
-      <ul className="mt-2 space-y-1.5 text-sm text-[var(--ink-soft)]">
-        <li>&bull; AI-r&aelig;sonnering sker via OpenAI og Anthropics enterprise API&apos;er, som ikke tr&aelig;ner p&aring; kundedata</li>
-        <li>&bull; Jeres virksomhedsdata bruges aldrig til at tr&aelig;ne AI-modeller</li>
-        <li>&bull; Lukket r&aelig;sonnering betyder at AI&apos;en kun ser den kontekst den f&aring;r fra jeres vidensgraf</li>
-      </ul>
-
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">Adgangskontrol</h3>
-      <ul className="mt-2 space-y-1.5 text-sm text-[var(--ink-soft)]">
-        <li>&bull; Medarbejdere ser kun situationer og data der er scopet til deres afdeling</li>
-        <li>&bull; Admin-roller kontrollerer hvem der kan forbinde v&aelig;rkt&oslash;jer og &aelig;ndre politikker</li>
-        <li>&bull; Alle AI-handlinger logges med fuld revisionsspor</li>
-      </ul>
-
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">GDPR</h3>
-      <ul className="mt-2 space-y-1.5 text-sm text-[var(--ink-soft)]">
-        <li>&bull; I ejer jeres data. Sletning af forbindelser fjerner den tilh&oslash;rende synkroniserede data.</li>
-        <li>&bull; Dataminimering: vi synkroniserer kun operationelt relevante felter</li>
-        <li>&bull; Ret til indsigt og sletning underst&oslash;ttes</li>
-      </ul>
-
-      <H2 id="vidensopbygning">Operationel vidensopbygning</H2>
-      <P>Qorpera l&aelig;rer fra hver eneste beslutning i jeres organisation.</P>
-      <P><strong>Personlig AI:</strong> Hver medarbejder f&aring;r en personlig AI-assistent der starter med at observere. Den l&aelig;rer medarbejderens m&oslash;nstre, pr&aelig;ferencer og beslutningshistorik. Ny medarbejder? Deres AI starter ikke fra nul &mdash; afdelingens videnbase bliver automatisk gjort tilg&aelig;ngelig.</P>
-      <P><strong>Afdelings-AI:</strong> Hver afdeling har en AI der organiserer den samlede viden &mdash; fra individuelle indsigter til afdelingsd&aelig;kkende playbooks. Den foresl&aring;r opdateringer n&aring;r nye m&oslash;nstre opst&aring;r.</P>
-      <P><strong>Det der g&oslash;r dette til en voksende fordel:</strong> Jo l&aelig;ngere I bruger Qorpera, jo bedre forst&aring;r AI&apos;en jeres virksomhed. Denne akkumulerede viden &mdash; beslutningshistorik, m&oslash;nstergenkendelse, kontekstforst&aring;else &mdash; er det der g&oslash;r AI&apos;en operationelt kompetent. Det er ikke noget der kan kopieres ved at skifte til et andet v&aelig;rkt&oslash;j.</P>
-
-      <p className="mt-14 border-t border-[var(--border)] pt-6 text-[13px] leading-relaxed text-[var(--ink-muted)]">
-        Qorpera er under aktiv udvikling. Tilg&aelig;ngelighed af funktioner kan &aelig;ndre sig
-        efterh&aring;nden som platformen udvikler sig.
-      </p>
+      <Closing>
+        Qorpera bygger et kontinuitetslag af organisatorisk intelligens — viden der overlever
+        de individer der byggede den.
+      </Closing>
     </>
   );
 }
@@ -195,178 +293,136 @@ function OverviewDA() {
 /* ── English ───────────────────────────────────────────────────── */
 
 function OverviewEN() {
+  const phases = [
+    { title: "Connect", desc: "You connect your tools via OAuth. Google Workspace, Microsoft 365, Slack, HubSpot, and Stripe. The process takes 3–5 minutes." },
+    { title: "Research", desc: "A research pipeline analyses your data: people discovered, content read, claims extracted, a comprehensive company model synthesised." },
+    { title: "Confirm", desc: "You review the AI-generated organisational model — departments, roles, detected situation types — and answer any unresolved questions." },
+    { title: "Operate", desc: "With the model confirmed, Qorpera begins continuous operation. Situations are detected, reasoned about, and action proposals are produced for your approval." },
+  ];
+
+  const modes = [
+    { title: "My Work", desc: "Your personal queue of detected situations. Each situation has a proposed action plan you approve, edit, or reject." },
+    { title: "Ideas", desc: "Proactive proposals from Qorpera. When patterns across situations or new knowledge point to an improvement, initiatives surface here." },
+    { title: "Projects", desc: "Structured workspaces for complex engagements — due diligence, audits, strategic assessments. With members, data rooms, deliverables, chat, and templates." },
+    { title: "System Jobs", desc: "Autonomous background operation. When you have explicitly delegated a situation type, a system job executes it without per-instance human approval." },
+    { title: "Copilot", desc: "Conversational interface to everything Qorpera knows. Department scope is respected — employees only see data within their reach." },
+  ];
+
+  const trust = [
+    { title: "Observe", desc: "Qorpera monitors and shows you what is happening. Situations are detected, but no action proposals are pushed. You see the system's work but nothing demands a reaction." },
+    { title: "Propose", desc: "Qorpera proposes concrete actions for each detected situation. You approve, edit, or reject. Every response updates the track record per situation type." },
+    { title: "Delegate", desc: "When the track record shows consistent approval for a situation type, you can delegate it to a system job. Delegation is always your decision — never automatic promotion." },
+  ];
+
+  const connectors = [
+    { name: "Google Workspace", desc: "Gmail, Drive, Calendar, Sheets — content + activity, write-back for email and documents" },
+    { name: "Microsoft 365", desc: "Outlook, OneDrive, Teams, Calendar — content + activity, write-back for email and documents" },
+    { name: "Slack", desc: "Channels and threads — content + activity, write-back for messages and reactions" },
+    { name: "HubSpot", desc: "Contacts, companies, deals — events to the entity graph" },
+    { name: "Stripe", desc: "Customers, invoices, payments — events to the entity graph" },
+  ];
+
   return (
     <>
-      <div className="mb-10 flex items-start justify-between gap-8">
-        <div className="min-w-0">
-          <p className="mb-1 font-sans text-[12px] font-medium text-[var(--ink-muted)]">
-            Qorpera Platform &rsaquo; Overview
-          </p>
-          <h1 className="font-sans text-[32px] font-bold leading-[1.2] tracking-[-0.5px] text-[var(--ink)]">
-            Platform Overview
-          </h1>
-        </div>
-        <div className="hidden shrink-0 sm:block">
-          <QorperaLogo width={100} height={100} className="text-[var(--ink)]" />
-        </div>
-      </div>
+      <Hero group="Platform › Overview" title="Platform overview" />
 
-      <P>
-        Qorpera builds a digital twin of your business by connecting your existing tools, understanding your organisational structure, and monitoring operations across systems.
-      </P>
+      <Lead>
+        Qorpera is a business harness — a durable body around frontier LLMs that transforms digital
+        knowledge work into human-in-the-loop automation. We connect your tools, synthesise a
+        living wiki about the organisation, detect situations requiring decisions, and propose
+        actions you approve.
+      </Lead>
+      <Aside>
+        Qorpera is under active development and operates supervised. Delegation to autonomous
+        execution happens explicitly per situation type — never automatically.
+      </Aside>
 
-      <Note>
-        This documentation is aimed at Danish SMB leaders who want to understand how the platform works before connecting their tools.
-      </Note>
+      <Section id="fire-faser" kicker="01 — Onboarding" title="From connection to operation">
+        <Body>
+          Onboarding follows four sequential phases. The end result is a confirmed organisational
+          model, an indexed wiki, and a detection engine ready for live operation.
+        </Body>
+        <NumberedList items={phases} />
+      </Section>
 
-      <H2 id="hovedkomponenter">Core components</H2>
-      <div className="mt-4 space-y-3">
-        {[
-          { title: "Org chart", desc: "Your departments, employees, and documents. You build the skeleton, Qorpera fills it with operational data." },
-          { title: "Integrations", desc: "Connections to your CRM, accounting, email, calendar, and communication tools. Data flows in continuously." },
-          { title: "Situation detection", desc: "Qorpera monitors signals across systems and detects patterns that require action." },
-          { title: "The Advisor", desc: "A conversational interface to everything Qorpera knows about your business. Ask questions, get answers with sources." },
-          { title: "Trust gradient", desc: "Qorpera starts by observing. As it proves its accuracy, you can gradually give it more responsibility." },
-        ].map((c) => (
-          <div key={c.title} className="rounded-lg border border-[var(--border)] bg-white px-4 py-3">
-            <span className="font-sans text-sm font-semibold text-[var(--ink)]">{c.title}</span>
-            <span className="text-[var(--ink-muted)]"> &mdash; </span>
-            <span className="text-sm text-[var(--ink-soft)]">{c.desc}</span>
-          </div>
-        ))}
-      </div>
+      <Section id="driftsmodes" kicker="02 — Operation" title="Where the work surfaces">
+        <Body>
+          Once Qorpera is in operation, your organisation is monitored continuously. Work is
+          organised across five surfaces — four operational modes plus a conversational interface:
+        </Body>
+        <NumberedList items={modes} />
+      </Section>
 
-      <H2 id="dataflow">How your data flows</H2>
-      <div className="mt-4 space-y-6">
-        <div>
-          <h3 className="font-sans text-base font-semibold text-[var(--ink)]">Step 1: Collection</h3>
-          <P>When you connect a tool (e.g. HubSpot), Qorpera syncs data on a scheduled interval. Contacts, deals, invoices, emails, and messages are transformed into entities in your knowledge graph. Sync runs automatically &mdash; new data is updated continuously.</P>
-        </div>
-        <div>
-          <h3 className="font-sans text-base font-semibold text-[var(--ink)]">Step 2: Merging</h3>
-          <P>The same customer can exist in HubSpot, Stripe, and Gmail. Qorpera automatically merges records across systems into one unified entity with all information from all sources. You see the full picture &mdash; not fragments from each system.</P>
-        </div>
-        <div>
-          <h3 className="font-sans text-base font-semibold text-[var(--ink)]">Step 3: Context building</h3>
-          <P>Each entity is enriched with relationships, history, and signals. When the AI needs to evaluate a situation, it assembles all relevant context from the knowledge graph &mdash; not just data from one tool, but the complete picture.</P>
-        </div>
-      </div>
-      <Note>Qorpera only imports metadata and necessary content (subject lines, statuses, amounts, timestamps). Raw data remains in your existing systems.</Note>
+      <Section id="vidensbasen" kicker="03 — Substrate" title="The wiki as source of truth">
+        <Body>
+          Qorpera&rsquo;s core innovation is its wiki-first architecture. Every operational object type —
+          situations, action plans, person profiles, domain hubs, projects, initiatives — lives as
+          wiki page content. When the reasoning engine investigates a situation, it reads wiki
+          pages. When the execution engine completes a step, the result is written to the wiki
+          page.
+        </Body>
+        <Body>
+          Pages are coherent articles with structured properties, cross-references, and activity
+          trails. Versioning with trust levels (provisional, established, authoritative,
+          challenged, quarantined) prevents errors from compounding — every page is verified
+          independently before it can influence decisions.
+        </Body>
+      </Section>
 
-      <H2 id="integrationer">Integrations</H2>
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">Personal integrations (per employee)</h3>
-      <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-        {[
-          { name: "Gmail", desc: "emails, threads, contacts" },
-          { name: "Google Calendar", desc: "events, meeting invitations" },
-          { name: "Google Drive", desc: "documents, spreadsheets" },
-          { name: "Microsoft 365", desc: "Outlook, OneDrive, Teams, Excel" },
-        ].map((i) => (
-          <div key={i.name} className="rounded-md border border-[var(--border)] bg-white px-3 py-2 text-sm">
-            <span className="font-semibold text-[var(--ink)]">{i.name}</span>
-            <span className="text-[var(--ink-muted)]"> &mdash; {i.desc}</span>
-          </div>
-        ))}
-      </div>
+      <Section id="tillidsgradient" kicker="04 — Autonomy" title="Trust gradient">
+        <Body>
+          AI should demonstrate competence through tracked outcomes before being granted
+          autonomous execution. Qorpera starts fully supervised and provides the data needed to
+          make an informed delegation decision.
+        </Body>
+        <NumberedList items={trust} />
+        <Aside>
+          Some situation types should never be autonomous — high-stakes decisions,
+          relationship-sensitive interactions, regulatory actions. You make that judgment, not
+          the system.
+        </Aside>
+      </Section>
 
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">Company integrations (shared)</h3>
-      <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-        {[
-          { name: "HubSpot", desc: "contacts, companies, deals, activities" },
-          { name: "Pipedrive", desc: "contacts, companies, deals, notes" },
-          { name: "Salesforce", desc: "contacts, deals, cases, tasks" },
-          { name: "Stripe", desc: "customers, payments, invoices, subscriptions" },
-          { name: "e-conomic (Visma)", desc: "invoices, customers, payments" },
-          { name: "Slack", desc: "messages, channels, threads" },
-          { name: "Intercom", desc: "conversations, contacts, companies" },
-          { name: "Zendesk", desc: "tickets, users, organisations" },
-          { name: "Google Ads", desc: "campaigns, ad groups, metrics" },
-          { name: "Meta Ads", desc: "campaigns, ad sets, metrics" },
-          { name: "LinkedIn", desc: "company page, posts, interactions" },
-          { name: "Shopify", desc: "orders, customers, products" },
-          { name: "Google Sheets", desc: "spreadsheet data" },
-        ].map((i) => (
-          <div key={i.name} className="rounded-md border border-[var(--border)] bg-white px-3 py-2 text-sm">
-            <span className="font-semibold text-[var(--ink)]">{i.name}</span>
-            <span className="text-[var(--ink-muted)]"> &mdash; {i.desc}</span>
-          </div>
-        ))}
-      </div>
+      <Section id="konnektorer" kicker="05 — Connections" title="Connectors">
+        <Body>
+          Qorpera ships five production-ready connector families via OAuth. Personal connectors
+          (Google, Microsoft) are authorised per employee; company connectors (HubSpot, Stripe,
+          Slack) are installed once by an admin.
+        </Body>
+        <IntegrationRail items={connectors} />
+        <Body>
+          Write access is enabled explicitly per connector. The AI cannot write to your systems
+          unless you grant permission. Additional European-ecosystem connectors are planned.
+        </Body>
+      </Section>
 
-      <P><strong>Write access:</strong> Some integrations support actions &mdash; e.g. sending an email, updating a deal status, or creating a task. Write access is a separate permission you enable per integration. The AI cannot write to your systems unless you explicitly enable it.</P>
-      <P><strong>Coming soon:</strong> Asana, monday.com, and additional accounting systems are planned.</P>
+      <Section id="sikkerhed" kicker="06 — Trust" title="Security and compliance">
+        <Body>
+          <strong className="font-semibold text-[var(--ink)]">EU hosting.</strong> All data is
+          stored in the EU (PostgreSQL via Neon, Frankfurt region) with pgvector for embeddings.
+        </Body>
+        <Body>
+          <strong className="font-semibold text-[var(--ink)]">Encryption.</strong> OAuth tokens
+          are encrypted with AES-256-GCM and decrypted only at the moment of use. No credentials
+          in plain text.
+        </Body>
+        <Body>
+          <strong className="font-semibold text-[var(--ink)]">Operator isolation.</strong> Every
+          database query is scoped by <code className="rounded bg-[var(--surface-warm)] px-1.5 py-0.5 font-mono text-[14px] text-[var(--ink)]">operatorId</code>.
+          No operator can access another operator&rsquo;s data.
+        </Body>
+        <Body>
+          <strong className="font-semibold text-[var(--ink)]">EU AI Act.</strong> The wiki-first
+          architecture means every decision trail — investigation, reasoning, action plan, step
+          results, timeline — is assembled on a single page. This supports the deployer
+          transparency obligations under Article 26 for the August enforcement.
+        </Body>
+      </Section>
 
-      <H2 id="situationsdetektering">Situation detection</H2>
-      <P>A situation is not a single notification. It is a pattern composed of signals from multiple systems.</P>
-      <P><strong>Example:</strong> An invoice 14 days overdue (Stripe) + two reminders without reply (Gmail) + a renewal in 60 days (HubSpot) = one situation with three signals that together reveal the risk.</P>
-
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">Two detection methods</h3>
-      <P><strong>Rule-based monitoring:</strong> Runs on a schedule. Scans entity data for predefined patterns &mdash; overdue invoices, stalling deals, missing follow-ups. The system provides default rules; you can customise and add your own.</P>
-      <P><strong>Content-based detection:</strong> Evaluates incoming emails, messages, and documents in real time. The AI assesses whether the content requires action &mdash; an unhappy customer, an urgent request, a missed deadline.</P>
-      <P>Each situation is automatically assigned to the relevant department and employee based on the org chart. Employees only see situations that concern them.</P>
-
-      <H2 id="ai-raesonnering">AI reasoning and proposals</H2>
-      <P>When a situation is detected, the AI builds an action plan.</P>
-      <P><strong>Closed-world reasoning:</strong> The AI works exclusively from data it can retrieve from your knowledge graph. It does not guess. If it cannot justify an action with concrete evidence from your systems, it flags it as missing context &mdash; instead of improvising.</P>
-      <P><strong>Action plans:</strong> Each action is described as a plan with one or more steps. Complex situations may have multiple steps &mdash; e.g.: (1) check payment status, (2) send personalised follow-up, (3) update CRM status.</P>
-      <P><strong>What you see:</strong> For each proposal, Qorpera shows: which signals triggered the situation, from which systems, what the AI recommends and why. You can approve, edit, or reject. Every decision trains the AI.</P>
-      <P><strong>Policies (governance):</strong> You define rules that always apply &mdash; regardless of the AI&apos;s autonomy level. Three types: ALLOW, DENY, REQUIRE APPROVAL. Rules scoped to departments and action types. The AI evaluates policies <em>before</em> it proposes &mdash; not after.</P>
-
-      <H2 id="tillidsgradienten">Trust gradient</H2>
-      <P>The AI starts with zero autonomy and earns trust over time &mdash; one task type at a time.</P>
-      <div className="mt-4 space-y-4">
-        {[
-          { level: "Observe (week 1+)", desc: "Qorpera monitors and shows you what is happening. All situations require your action. You see exactly what Qorpera would have done, but it does nothing." },
-          { level: "Propose (week 2\u20134+)", desc: "Qorpera recommends specific actions. You approve, edit, or reject. Every response teaches Qorpera what you want." },
-          { level: "Act (month 2+)", desc: "When Qorpera\u2019s proposal accuracy reaches your threshold for a given task type, you can let it act autonomously. You set the thresholds. You can revoke autonomy instantly." },
-        ].map((t) => (
-          <div key={t.level} className="rounded-lg border border-[var(--border)] bg-white px-4 py-3">
-            <div className="font-sans text-sm font-semibold text-[var(--accent)]">{t.level}</div>
-            <p className="mt-1 text-sm text-[var(--ink-soft)]">{t.desc}</p>
-          </div>
-        ))}
-      </div>
-      <Note>Autonomy is granted per task type, not globally. Rejections reset earned trust instantly. Promotion never happens automatically &mdash; the system proposes, you confirm.</Note>
-
-      <H2 id="sikkerhed">Security and data protection</H2>
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">Data handling</h3>
-      <ul className="mt-2 space-y-1.5 text-sm text-[var(--ink-soft)]">
-        <li>&bull; All data stored in EU (PostgreSQL via Neon, EU region)</li>
-        <li>&bull; OAuth tokens encrypted with AES-256-GCM and decrypted only at the moment of use</li>
-        <li>&bull; No credentials stored in plain text</li>
-        <li>&bull; The AI uses your personal OAuth tokens &mdash; it acts on your behalf, not via a shared account</li>
-      </ul>
-
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">AI processing</h3>
-      <ul className="mt-2 space-y-1.5 text-sm text-[var(--ink-soft)]">
-        <li>&bull; AI reasoning runs via OpenAI and Anthropic&apos;s enterprise APIs, which do not train on customer data</li>
-        <li>&bull; Your business data is never used to train AI models</li>
-        <li>&bull; Closed-world reasoning means the AI only sees the context it gets from your knowledge graph</li>
-      </ul>
-
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">Access control</h3>
-      <ul className="mt-2 space-y-1.5 text-sm text-[var(--ink-soft)]">
-        <li>&bull; Employees only see situations and data scoped to their department</li>
-        <li>&bull; Admin roles control who can connect tools and change policies</li>
-        <li>&bull; All AI actions are logged with full audit trail</li>
-      </ul>
-
-      <h3 className="mt-6 font-sans text-base font-semibold text-[var(--ink)]">GDPR</h3>
-      <ul className="mt-2 space-y-1.5 text-sm text-[var(--ink-soft)]">
-        <li>&bull; You own your data. Deleting connections removes the associated synced data.</li>
-        <li>&bull; Data minimisation: we only sync operationally relevant fields</li>
-        <li>&bull; Right to access and deletion is supported</li>
-      </ul>
-
-      <H2 id="vidensopbygning">Operational knowledge building</H2>
-      <P>Qorpera learns from every single decision in your organisation.</P>
-      <P><strong>Personal AI:</strong> Every employee gets a personal AI assistant that starts by observing. It learns the employee&apos;s patterns, preferences, and decision history. New employee? Their AI doesn&apos;t start from zero &mdash; the department&apos;s knowledge base is automatically made available.</P>
-      <P><strong>Department AI:</strong> Each department has an AI that organises the collective knowledge &mdash; from individual insights to department-wide playbooks. It suggests updates when new patterns emerge.</P>
-      <P><strong>What makes this a growing advantage:</strong> The longer you use Qorpera, the better the AI understands your business. This accumulated knowledge &mdash; decision history, pattern recognition, context understanding &mdash; is what makes the AI operationally competent. It cannot be copied by switching to another tool.</P>
-
-      <p className="mt-14 border-t border-[var(--border)] pt-6 text-[13px] leading-relaxed text-[var(--ink-muted)]">
-        Qorpera is under active development. Feature availability may change as the platform evolves.
-      </p>
+      <Closing>
+        Qorpera builds an organisational continuity layer — knowledge that survives the
+        individuals who built it.
+      </Closing>
     </>
   );
 }

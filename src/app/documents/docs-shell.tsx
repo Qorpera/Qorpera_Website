@@ -6,7 +6,17 @@ import Link from "next/link";
 import { useLang } from "@/lib/lang-context";
 import { DC } from "@/lib/docs-i18n";
 
-/* ── Navigation data ─────────────────────────────────────────── */
+/* ──────────────────────────────────────────────────────────────
+   Docs shell — editorial register.
+
+     • No tabs. The sidebar already lists every page; tabs duplicate.
+     • Sidebar groups use the red kicker pattern ("#d25845", 2px
+       tracking, 11px uppercase) so the chrome matches the rest of
+       the marketing site rather than feeling like a generic doc site.
+     • The active link takes a heavy ink rule on the left; inactive
+       links use ink-soft with a quiet hover to ink.
+     • Right-rail TOC echoes the same kicker treatment.
+   ────────────────────────────────────────────────────────────── */
 
 interface NavItem {
   slug: string;
@@ -22,31 +32,31 @@ interface NavGroup {
 
 const DOCS_NAV: NavGroup[] = [
   {
-    da: "Qorpera Platformen", en: "Qorpera Platform",
+    da: "Platform", en: "Platform",
     items: [
-      { slug: "", da: "Platformoverblik", en: "Platform Overview" },
-      { slug: "platform-architecture", da: "Platformarkitektur", en: "Platform Architecture" },
-      { slug: "getting-started", da: "Kom i gang", en: "Getting Started" },
-      { slug: "business-graph", da: "Vidensgraf", en: "Knowledge Graph" },
-      { slug: "situation-detection", da: "Situationsdetektering", en: "Situation Detection" },
-      { slug: "trust-gradient", da: "Tillidsgradienten", en: "Trust Gradient" },
+      { slug: "", da: "Overblik", en: "Overview" },
+      { slug: "how-it-works", da: "Sådan virker det", en: "How it works" },
+      { slug: "getting-started", da: "Kom i gang", en: "Getting started" },
+      { slug: "the-wiki", da: "Vidensbasen", en: "The wiki" },
     ],
   },
   {
-    da: "Din AI", en: "Your AI",
+    da: "Drift", en: "Operations",
     items: [
-      { slug: "how-ai-learns", da: "Sådan lærer Qorpera", en: "How Qorpera Learns" },
-      { slug: "advisor", da: "Rådgiveren", en: "The Advisor" },
-      { slug: "approval-workflow", da: "Godkendelsesflow", en: "Approval Workflow" },
+      { slug: "situations", da: "Situationer", en: "Situations" },
+      { slug: "reasoning-engine", da: "Ræsonneringsmotor", en: "Reasoning engine" },
+      { slug: "trust-gradient", da: "Tillidsgradienten", en: "Trust gradient" },
+      { slug: "projects", da: "Projekter", en: "Projects" },
+      { slug: "system-jobs", da: "Systemjobs", en: "System jobs" },
     ],
   },
   {
     da: "Integrationer", en: "Integrations",
     items: [
-      { slug: "connecting-tools", da: "Forbind værktøjer", en: "Connect Tools" },
-      { slug: "google-workspace", da: "Gmail & Google Workspace", en: "Gmail & Google Workspace" },
-      { slug: "slack", da: "Slack", en: "Slack" },
+      { slug: "connecting-tools", da: "Forbind værktøjer", en: "Connecting tools" },
+      { slug: "google-workspace", da: "Google Workspace", en: "Google Workspace" },
       { slug: "microsoft-365", da: "Microsoft 365", en: "Microsoft 365" },
+      { slug: "slack", da: "Slack", en: "Slack" },
       { slug: "hubspot", da: "HubSpot", en: "HubSpot" },
       { slug: "stripe", da: "Stripe", en: "Stripe" },
     ],
@@ -54,9 +64,9 @@ const DOCS_NAV: NavGroup[] = [
   {
     da: "Governance", en: "Governance",
     items: [
-      { slug: "policy-engine", da: "Politikmotor", en: "Policy Engine" },
-      { slug: "audit-trail", da: "Revisionsspor", en: "Audit Trail" },
-      { slug: "security-privacy", da: "Sikkerhed & databeskyttelse", en: "Security & Data Protection" },
+      { slug: "policy-engine", da: "Politikmotor", en: "Policy engine" },
+      { slug: "audit-trail", da: "Revisionsspor", en: "Audit trail" },
+      { slug: "security-compliance", da: "Sikkerhed & compliance", en: "Security & compliance" },
     ],
   },
 ];
@@ -66,15 +76,6 @@ const ALL_NAV_ITEMS = DOCS_NAV.flatMap((g) => g.items);
 function slugToHref(slug: string) {
   return slug === "" ? "/documents" : `/documents/${slug}`;
 }
-
-/* ── Tabs ─────────────────────────────────────────────────────── */
-
-const TABS = [
-  { da: "Funktioner", en: "Features", href: "/documents" },
-  { da: "Kom i gang", en: "Getting started", href: "/documents/getting-started" },
-  { da: "Arkitektur", en: "Architecture", href: "/documents/platform-architecture" },
-  { da: "Nyheder", en: "News", href: "#" },
-];
 
 /* ── Auto TOC ─────────────────────────────────────────────────── */
 
@@ -129,8 +130,8 @@ function AutoTOC() {
 
   return (
     <aside className="hidden w-[200px] shrink-0 xl:block">
-      <nav className="sticky top-[136px] py-10 pr-4">
-        <p className="mb-3 font-sans text-[11px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]">
+      <nav className="sticky top-[88px] py-12 pr-4">
+        <p className="mb-3 font-sans text-[11px] font-semibold uppercase tracking-[2px] text-[#d25845]">
           {DC["toc_heading"]?.[lang] ?? "On this page"}
         </p>
         <div className="space-y-0.5 border-l border-[var(--border)]">
@@ -138,14 +139,12 @@ function AutoTOC() {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className={`
-                -ml-px block border-l-[2px] py-[3px] pl-3 font-sans text-[12px] leading-snug no-underline transition
+              className={`-ml-px block border-l-[2px] py-[4px] pl-3 font-sans text-[12.5px] leading-snug no-underline transition
                 ${
                   activeId === item.id
-                    ? "border-[var(--accent)] font-medium text-[var(--ink)]"
-                    : "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink-soft)]"
-                }
-              `}
+                    ? "border-[var(--ink)] font-semibold text-[var(--ink)]"
+                    : "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
             >
               {item.text}
             </a>
@@ -174,55 +173,36 @@ function DocNavFooter() {
   if (!prev && !next) return null;
 
   return (
-    <div className="mt-14 flex items-center justify-between border-t border-[var(--border)] pt-6 pb-16">
+    <div className="mt-20 flex items-end justify-between gap-6 border-t border-[var(--ink)] pt-8 pb-20">
       {prev ? (
         <Link
           href={slugToHref(prev.slug)}
-          className="group inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[var(--ink-soft)] no-underline transition hover:text-[var(--accent)]"
+          className="group block max-w-[48%] no-underline"
         >
-          <svg
-            className="h-4 w-4 transition group-hover:-translate-x-0.5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path
-              d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          {prev[lang]}
+          <span className="block font-sans text-[11px] font-semibold uppercase tracking-[2px] text-[#d25845]">
+            {lang === "da" ? "Forrige" : "Previous"}
+          </span>
+          <span className="mt-2 block font-serif text-[19px] italic leading-[1.3] text-[var(--ink)] decoration-[var(--ink)]/30 underline-offset-[4px] group-hover:underline">
+            ← {prev[lang]}
+          </span>
         </Link>
       ) : (
-        <div />
+        <span />
       )}
       {next ? (
         <Link
           href={slugToHref(next.slug)}
-          className="group inline-flex items-center gap-2 font-sans text-[14px] font-medium text-[var(--ink)] no-underline transition hover:text-[var(--accent)]"
+          className="group block max-w-[48%] text-right no-underline"
         >
-          <span className="text-[11px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]">
+          <span className="block font-sans text-[11px] font-semibold uppercase tracking-[2px] text-[#d25845]">
             {DC["nav_next"]?.[lang] ?? "Next"}
           </span>
-          {next[lang]}
-          <svg
-            className="h-4 w-4 transition group-hover:translate-x-0.5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path
-              d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <span className="mt-2 block font-serif text-[19px] italic leading-[1.3] text-[var(--ink)] decoration-[var(--ink)]/30 underline-offset-[4px] group-hover:underline">
+            {next[lang]} →
+          </span>
         </Link>
       ) : (
-        <div />
+        <span />
       )}
     </div>
   );
@@ -240,119 +220,82 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   const isActive = (slug: string) => pathname === slugToHref(slug);
-  const isTabActive = (href: string) => pathname === href;
 
   return (
-    <>
-      {/* Tab bar */}
-      <div className="sticky top-16 z-30 border-b border-[var(--border)] bg-white">
-        <div className="mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-6 lg:px-10">
-          {TABS.map((tab) => (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              className={`
-                relative shrink-0 px-4 py-3 font-sans text-[13px] font-medium no-underline transition
-                ${
-                  isTabActive(tab.href)
-                    ? "text-[var(--ink)] after:absolute after:bottom-0 after:left-4 after:right-4 after:h-[2px] after:bg-[var(--ink)]"
-                    : "text-[var(--ink-muted)] hover:text-[var(--ink-soft)]"
-                }
-              `}
-            >
-              {tab[lang]}
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      <div className="flex min-h-[calc(100vh-112px)]">
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="fixed bottom-6 left-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--ink)] text-white shadow-lg lg:hidden"
-          aria-label="Toggle navigation"
+    <div className="flex min-h-[calc(100vh-64px)]">
+      {/* Mobile toggle */}
+      <button
+        onClick={() => setSidebarOpen(!sidebarOpen)}
+        className="fixed bottom-6 left-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--ink)] text-white shadow-lg lg:hidden"
+        aria-label="Toggle navigation"
+      >
+        <svg
+          width="20"
+          height="20"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth="2"
         >
-          <svg
-            width="20"
-            height="20"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            {sidebarOpen ? (
-              <path
-                d="M6 18L18 6M6 6l12 12"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            ) : (
-              <path
-                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            )}
-          </svg>
-        </button>
+          {sidebarOpen ? (
+            <path d="M6 18L18 6M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+          ) : (
+            <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" strokeLinecap="round" strokeLinejoin="round" />
+          )}
+        </svg>
+      </button>
 
-        {sidebarOpen && (
-          <div
-            className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm lg:hidden"
-            onClick={() => setSidebarOpen(false)}
-          />
-        )}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
-        {/* Sidebar */}
-        <aside
-          className={`
-            fixed top-[112px] left-0 z-40 h-[calc(100vh-112px)] w-[260px] shrink-0
-            overflow-y-auto border-r border-[var(--border)] bg-white
-            px-5 py-6 transition-transform duration-200
-            ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
-            lg:sticky lg:top-[112px] lg:block lg:translate-x-0
-          `}
-        >
-          <nav className="space-y-5">
-            {DOCS_NAV.map((group) => (
-              <div key={group.da}>
-                <p className="mb-1 font-sans text-[11px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]">
-                  {group[lang]}
-                </p>
-                <div className="space-y-px">
-                  {group.items.map((item) => (
-                    <Link
-                      key={item.slug}
-                      href={slugToHref(item.slug)}
-                      className={`
-                        block py-[5px] pl-2.5 font-sans text-[13px] no-underline transition
-                        ${
-                          isActive(item.slug)
-                            ? "border-l-[2px] border-[var(--accent)] font-semibold text-[var(--ink)]"
-                            : "border-l-[2px] border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]"
-                        }
-                      `}
-                    >
-                      {item[lang]}
-                    </Link>
-                  ))}
-                </div>
+      {/* Sidebar */}
+      <aside
+        className={`fixed top-16 left-0 z-40 h-[calc(100vh-64px)] w-[260px] shrink-0
+          overflow-y-auto border-r border-[var(--border)] bg-[var(--surface)]
+          px-6 py-10 transition-transform duration-200
+          ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
+          lg:sticky lg:top-16 lg:block lg:translate-x-0`}
+      >
+        <nav className="space-y-7">
+          {DOCS_NAV.map((group) => (
+            <div key={group.da}>
+              <p className="mb-2.5 font-sans text-[11px] font-semibold uppercase tracking-[2px] text-[#d25845]">
+                {group[lang]}
+              </p>
+              <div className="space-y-px">
+                {group.items.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={slugToHref(item.slug)}
+                    className={`block border-l-[2px] py-[5px] pl-3 font-sans text-[13.5px] no-underline transition
+                      ${
+                        isActive(item.slug)
+                          ? "border-[var(--ink)] font-semibold text-[var(--ink)]"
+                          : "border-transparent text-[var(--ink-soft)] hover:border-[var(--ink)]/20 hover:text-[var(--ink)]"
+                      }`}
+                  >
+                    {item[lang]}
+                  </Link>
+                ))}
               </div>
-            ))}
-          </nav>
-        </aside>
+            </div>
+          ))}
+        </nav>
+      </aside>
 
-        {/* Main content */}
-        <main className="min-w-0 flex-1 px-6 py-10 sm:px-10 lg:px-16">
-          <article className="mx-auto max-w-[680px]">
-            {children}
-            <DocNavFooter />
-          </article>
-        </main>
+      {/* Main content */}
+      <main className="min-w-0 flex-1 px-6 py-12 sm:px-10 lg:px-16">
+        <article className="mx-auto max-w-[720px]">
+          {children}
+          <DocNavFooter />
+        </article>
+      </main>
 
-        <AutoTOC />
-      </div>
-    </>
+      <AutoTOC />
+    </div>
   );
 }

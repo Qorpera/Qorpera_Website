@@ -69,6 +69,60 @@ export const ROLES: Role[] = [
   { id: "photographer",   name: { da: "Fotograf / Videograf",                 en: "Photographer / Videographer" },           score: 7, wage: 34,  cat: "arts" },
   { id: "architect",      name: { da: "Arkitekt / Ingeniør",                  en: "Architect / Engineer" },                  score: 7, wage: 80,  cat: "engineering" },
   { id: "dispatcher",     name: { da: "Koordinator / Disponent",              en: "Dispatcher / Coordinator" },              score: 6, wage: 40,  cat: "office" },
+
+  /* ── Modern business roles — scores inferred from the closest
+     Karpathy-scored occupation. Reconcile against the raw 342-row
+     dataset when available. ─────────────────────────────────── */
+
+  // Product & engineering
+  { id: "product_mgr",         name: { da: "Produktchef / Product manager",           en: "Product Manager" },                       score: 7, wage: 90,  cat: "management" },
+  { id: "ux_designer",         name: { da: "UX- / UI-designer",                       en: "UX / UI Designer" },                      score: 8, wage: 62,  cat: "arts" },
+  { id: "devops_eng",          name: { da: "DevOps- / SRE-ingeniør",                  en: "DevOps / SRE Engineer" },                 score: 8, wage: 92,  cat: "tech" },
+  { id: "qa_engineer",         name: { da: "QA-ingeniør / testspecialist",            en: "QA Engineer" },                            score: 8, wage: 68,  cat: "tech" },
+  { id: "ml_engineer",         name: { da: "ML- / AI-ingeniør",                       en: "ML / AI Engineer" },                      score: 9, wage: 115, cat: "tech" },
+  { id: "scrum_master",        name: { da: "Scrum master / agile coach",              en: "Scrum Master / Agile Coach" },            score: 7, wage: 75,  cat: "business" },
+
+  // Sales
+  { id: "account_exec",        name: { da: "Account executive / salgsrådgiver",       en: "Account Executive" },                     score: 7, wage: 72,  cat: "sales" },
+  { id: "account_mgr",         name: { da: "Account manager / kundeansvarlig",        en: "Account Manager" },                       score: 7, wage: 68,  cat: "sales" },
+  { id: "sdr_bdr",             name: { da: "Salgsudvikler (SDR / BDR)",               en: "Sales Development Rep (SDR / BDR)" },     score: 8, wage: 52,  cat: "sales" },
+  { id: "sales_engineer",      name: { da: "Salgsingeniør",                           en: "Sales Engineer" },                         score: 7, wage: 85,  cat: "sales" },
+  { id: "customer_success",    name: { da: "Customer success manager",                en: "Customer Success Manager" },              score: 7, wage: 68,  cat: "business" },
+
+  // Marketing & content
+  { id: "content_mgr",         name: { da: "Indholdschef / content manager",          en: "Content Manager" },                        score: 9, wage: 62,  cat: "arts" },
+  { id: "social_media_mgr",    name: { da: "Social media manager",                    en: "Social Media Manager" },                  score: 8, wage: 55,  cat: "arts" },
+  { id: "seo_specialist",      name: { da: "SEO-specialist",                          en: "SEO Specialist" },                        score: 9, wage: 58,  cat: "arts" },
+  { id: "growth_marketer",     name: { da: "Growth marketer",                         en: "Growth Marketer" },                        score: 8, wage: 70,  cat: "business" },
+  { id: "brand_mgr",           name: { da: "Brand manager / brandchef",               en: "Brand Manager" },                         score: 7, wage: 85,  cat: "management" },
+  { id: "pmm",                 name: { da: "Product marketing manager",               en: "Product Marketing Manager" },             score: 8, wage: 90,  cat: "management" },
+  { id: "copywriter",          name: { da: "Copywriter / reklametekstforfatter",      en: "Copywriter" },                            score: 9, wage: 55,  cat: "arts" },
+  { id: "translator",          name: { da: "Oversætter",                              en: "Translator" },                            score: 10, wage: 50, cat: "arts" },
+  { id: "technical_writer",    name: { da: "Teknisk skribent",                        en: "Technical Writer" },                      score: 9, wage: 65,  cat: "arts" },
+
+  // Analysis
+  { id: "business_analyst",    name: { da: "Forretningsanalytiker",                    en: "Business Analyst" },                      score: 8, wage: 78,  cat: "business" },
+
+  // People & ops
+  { id: "recruiter",           name: { da: "Rekrutteringskonsulent",                  en: "Recruiter / Talent Acquisition" },        score: 7, wage: 58,  cat: "business" },
+  { id: "hr_generalist",       name: { da: "HR-generalist / People Ops",              en: "HR Generalist / People Ops" },            score: 7, wage: 60,  cat: "business" },
+  { id: "exec_assistant",      name: { da: "Direktionsassistent",                     en: "Executive Assistant" },                   score: 8, wage: 55,  cat: "office" },
+  { id: "chief_of_staff",      name: { da: "Chief of staff / stabschef",              en: "Chief of Staff" },                        score: 7, wage: 110, cat: "management" },
+
+  // Finance
+  { id: "financial_controller",name: { da: "Financial controller / økonomicontroller", en: "Financial Controller" },                 score: 7, wage: 95,  cat: "management" },
+  { id: "tax_accountant",      name: { da: "Skatterevisor",                           en: "Tax Accountant" },                        score: 8, wage: 70,  cat: "business" },
+  { id: "internal_auditor",    name: { da: "Intern revisor",                          en: "Internal Auditor" },                      score: 8, wage: 72,  cat: "business" },
+  { id: "treasury_analyst",    name: { da: "Treasury- / risikoanalytiker",            en: "Treasury / Risk Analyst" },               score: 8, wage: 75,  cat: "business" },
+
+  // Supply chain
+  { id: "supply_chain_mgr",    name: { da: "Supply chain manager / forsyningskædechef",en: "Supply Chain Manager" },                 score: 6, wage: 78,  cat: "management" },
+  { id: "inventory_mgr",       name: { da: "Lagerchef",                               en: "Inventory Manager" },                     score: 6, wage: 55,  cat: "business" },
+
+  // C-suite
+  { id: "coo",                 name: { da: "COO / operationschef",                    en: "COO / Chief Operating Officer" },         score: 6, wage: 140, cat: "management" },
+  { id: "cto",                 name: { da: "CTO / teknologichef",                     en: "CTO / Chief Technology Officer" },        score: 7, wage: 145, cat: "management" },
+  { id: "general_counsel",     name: { da: "Chefjurist / general counsel",            en: "General Counsel" },                       score: 8, wage: 135, cat: "legal" },
 ];
 
 export const ROLE_MAP: Record<string, Role> = Object.fromEntries(ROLES.map((r) => [r.id, r]));
@@ -201,11 +255,42 @@ export const COUNTRIES: Country[] = [
 /* ── UI translations ───────────────────────────────────────── */
 
 export const UI: Record<string, L> = {
-  // Step 0 — Company info
-  hero_1:          { da: "Se hvor eksponeret dit team er",                                    en: "See how exposed your team is" },
+  // Mode selector (pre-step)
+  mode_kicker:     { da: "AI-Tjek · Gratis · 2 minutter",                                     en: "AI Check · Free · 2 minutes" },
+  mode_title_1:    { da: "Hvad vil du",                                                       en: "What would you like to" },
+  mode_title_2:    { da: "analysere",                                                         en: "analyse" },
+  mode_sub:        { da: "Vælg et udgangspunkt — du kan køre en ny analyse bagefter.",        en: "Pick a starting point — you can run another analysis afterwards." },
+  mode_company_t:  { da: "En virksomhed",                                                     en: "A company" },
+  mode_company_d:  { da: "Helhedsanalyse af 10+ roller med brancheestimat og rollefordeling.", en: "Whole-company view of 10+ roles with industry benchmark and role breakdown." },
+  mode_team_t:     { da: "Et team eller afdeling",                                            en: "A team or department" },
+  mode_team_d:     { da: "Fokuseret analyse af en enkelt gruppe — typisk 3–15 personer.",     en: "Focused analysis of a single group — typically 3–15 people." },
+  mode_self_t:     { da: "Dig selv",                                                          en: "Yourself" },
+  mode_self_d:     { da: "Vurdering af din egen rolle i forhold til branchen.",               en: "Assess your own role against the industry." },
+
+  // Step 0 — Company/Team info
+  hero_1:          { da: "Se hvor eksponeret din organisation er",                             en: "See how exposed your organisation is" },
   hero_2:          { da: "for AI-transformation",                                             en: "to AI transformation" },
   hero_sub:        { da: "Vi mapper dine roller mod AI-eksponeringsdata for 342 erhverv baseret på forskning fra Karpathy/BLS og Anthropic. Gratis. 2 minutter. Ingen login.", en: "We map your roles against AI exposure data for 342 occupations based on research from Karpathy/BLS and Anthropic. Free. 2 minutes. No login." },
   hero_badge:      { da: "Baseret på 342 erhvervs AI-eksponeringsdata", en: "Based on AI exposure data for 342 occupations" },
+
+  // Step 0 — Self mode (individual)
+  self_hero_1:     { da: "Se hvor eksponeret din rolle er",                                   en: "See how exposed your role is" },
+  self_hero_2:     { da: "for AI-transformation",                                             en: "to AI transformation" },
+  self_name:       { da: "Dit navn",                                                          en: "Your name" },
+  self_name_ph:    { da: "Dit navn (valgfrit)",                                               en: "Your name (optional)" },
+  self_role:       { da: "Din rolle",                                                         en: "Your role" },
+  self_role_ph:    { da: "Vælg din rolle...",                                                 en: "Select your role..." },
+  self_generate:   { da: "Se min analyse →",                                                  en: "See my analysis →" },
+
+  // Team mode labels
+  team_name:       { da: "Teamnavn",                                                          en: "Team name" },
+  team_name_ph:    { da: "Teamets eller afdelingens navn",                                    en: "Your team or department name" },
+  team_size:       { da: "Antal i teamet",                                                    en: "Number on the team" },
+  team_hero_1:     { da: "Se hvor eksponeret dit team er",                                    en: "See how exposed your team is" },
+
+  // Shared labels
+  change_mode:     { da: "← Skift analysetype",                                               en: "← Change analysis type" },
+
   company_name:    { da: "Virksomhedsnavn",                                               en: "Company name" },
   company_ph:      { da: "Dit virksomhedsnavn",                                           en: "Your company name" },
   industry:        { da: "Branche",                                                       en: "Industry" },
