@@ -9,9 +9,14 @@ export const metadata: Metadata = {
 };
 
 export default function SignupPage() {
+  // Flex column with min-height of viewport-minus-header keeps the footer
+  // pinned to the bottom when the form is shorter than the viewport —
+  // otherwise the body background peeked through below the footer.
   return (
-    <div className="min-h-screen">
-      <SignupClient />
+    <div className="flex min-h-[calc(100vh-4rem)] flex-col">
+      <div className="flex-1">
+        <SignupClient />
+      </div>
       <MarketingFooter />
     </div>
   );

@@ -6,8 +6,22 @@ import { SH } from "@/lib/shared-i18n";
 import { Turnstile } from "@/components/turnstile";
 
 type FormState = "idle" | "submitting" | "success" | "error";
+type L = { da: string; en: string };
 
-export function ContactForm() {
+interface ContactFormProps {
+  /** Override the submit button label (default: shared form_submit). */
+  submitLabel?: L;
+  /** Render the submit button right-aligned and sized to content instead of full-width. */
+  submitCompact?: boolean;
+}
+
+/* Form accent is Qorpera's warm red (#d25845), matching the site's kicker
+   colour. Inline hex rather than a CSS variable so the focus ring / shadow
+   rgba values can share the same hue. */
+const ACCENT = "#d25845";
+const ACCENT_DIM = "#b84631";
+
+export function ContactForm({ submitLabel, submitCompact }: ContactFormProps = {}) {
   const { lang } = useLang();
   const t = useCallback((key: string) => SH[key]?.[lang] ?? key, [lang]);
   const [state, setState] = useState<FormState>("idle");
@@ -48,9 +62,15 @@ export function ContactForm() {
 
   if (state === "success") {
     return (
-      <div className="mt-8 rounded-xl border border-[var(--accent)]/15 bg-[var(--accent-glow)] p-8 text-center">
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-glow)]">
-          <svg className="h-6 w-6 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <div
+        className="mt-8 rounded-xl border p-8 text-center"
+        style={{ borderColor: `${ACCENT}33`, background: `${ACCENT}0f` }}
+      >
+        <div
+          className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full"
+          style={{ background: `${ACCENT}1f` }}
+        >
+          <svg className="h-6 w-6" style={{ color: ACCENT }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
@@ -62,32 +82,54 @@ export function ContactForm() {
     );
   }
 
+  const resolvedSubmit = submitLabel ? submitLabel[lang] : t("form_submit");
+
+  const fieldFocusClass =
+    "focus:border-[color:var(--form-accent)] focus:ring-1 focus:ring-[color:var(--form-accent)]/20";
+
   return (
-    <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+    <form
+      onSubmit={handleSubmit}
+      className="mt-6 space-y-4"
+      style={{ ["--form-accent" as string]: ACCENT }}
+    >
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t("form_name")} name="name" required placeholder={t("form_name_placeholder")} />
-        <Field label={t("form_email")} name="email" type="email" required placeholder={t("form_email_placeholder")} />
+        <Field label={t("form_name")} name="name" required placeholder={t("form_name_placeholder")} focusClass={fieldFocusClass} />
+        <Field label={t("form_email")} name="email" type="email" required placeholder={t("form_email_placeholder")} focusClass={fieldFocusClass} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t("form_company")} name="company" required placeholder={t("form_company_placeholder")} />
-        <Field label={t("form_role")} name="role" placeholder={t("form_role_placeholder")} />
+        <Field label={t("form_company")} name="company" required placeholder={t("form_company_placeholder")} focusClass={fieldFocusClass} />
+        <Field label={t("form_role")} name="role" placeholder={t("form_role_placeholder")} focusClass={fieldFocusClass} />
       </div>
 
       <div>
         <label className="mb-1.5 block font-sans text-xs font-medium text-[var(--ink-muted)]">
           {t("form_interest_label")}
         </label>
-        <select
-          name="interest"
-          className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2.5 font-sans text-[13px] text-[var(--ink)] outline-none transition focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20"
-          defaultValue=""
-        >
-          <option value="" disabled>{t("form_interest_default")}</option>
-          <option value="demo">{t("form_interest_demo")}</option>
-          <option value="pilot">{t("form_interest_pilot")}</option>
-          <option value="pricing">{t("form_interest_pricing")}</option>
-          <option value="other">{t("form_interest_other")}</option>
-        </select>
+        <div className="relative">
+          <select
+            name="interest"
+            className={`w-full appearance-none rounded-[10px] border border-[var(--border)] bg-white px-3 py-2.5 pr-10 font-sans text-[13px] text-[var(--ink)] outline-none transition ${fieldFocusClass}`}
+            defaultValue=""
+          >
+            <option value="" disabled>{t("form_interest_default")}</option>
+            <option value="demo">{t("form_interest_demo")}</option>
+            <option value="pilot">{t("form_interest_pilot")}</option>
+            <option value="other">{t("form_interest_other")}</option>
+          </select>
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M2 4.5l4 4 4-4" />
+          </svg>
+        </div>
       </div>
 
       <div>
@@ -99,7 +141,7 @@ export function ContactForm() {
           rows={4}
           required
           placeholder={t("form_message_placeholder")}
-          className="w-full resize-none rounded-lg border border-[var(--border)] bg-white px-3 py-2.5 font-sans text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] outline-none transition focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20"
+          className={`w-full resize-none rounded-[10px] border border-[var(--border)] bg-white px-3 py-2.5 font-sans text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] outline-none transition ${fieldFocusClass}`}
         />
       </div>
 
@@ -112,13 +154,22 @@ export function ContactForm() {
         onExpire={() => setTurnstileToken(null)}
       />
 
-      <button
-        type="submit"
-        disabled={state === "submitting"}
-        className="w-full rounded-[10px] bg-[var(--accent)] py-3 font-sans text-sm font-semibold text-white shadow-[0_2px_8px_rgba(37,99,235,0.25)] transition hover:bg-[var(--accent-dim)] disabled:opacity-50"
-      >
-        {state === "submitting" ? t("form_submitting") : t("form_submit")}
-      </button>
+      <div className={submitCompact ? "flex justify-end" : ""}>
+        <button
+          type="submit"
+          disabled={state === "submitting"}
+          style={{ background: ACCENT }}
+          onMouseEnter={(e) => ((e.currentTarget as HTMLButtonElement).style.background = ACCENT_DIM)}
+          onMouseLeave={(e) => ((e.currentTarget as HTMLButtonElement).style.background = ACCENT)}
+          className={
+            submitCompact
+              ? "rounded-[10px] px-6 py-2.5 font-sans text-[13px] font-semibold text-white transition disabled:opacity-50"
+              : "w-full rounded-[10px] py-3 font-sans text-sm font-semibold text-white transition disabled:opacity-50"
+          }
+        >
+          {state === "submitting" ? t("form_submitting") : resolvedSubmit}
+        </button>
+      </div>
     </form>
   );
 }
@@ -129,24 +180,26 @@ function Field({
   type = "text",
   required = false,
   placeholder,
+  focusClass,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
   placeholder?: string;
+  focusClass: string;
 }) {
   return (
     <div>
       <label className="mb-1.5 block font-sans text-xs font-medium text-[var(--ink-muted)]">
-        {label} {required && <span className="text-[var(--accent)]/50">*</span>}
+        {label} {required && <span style={{ color: `${ACCENT}80` }}>*</span>}
       </label>
       <input
         name={name}
         type={type}
         required={required}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-[var(--border)] bg-white px-3 py-2.5 font-sans text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] outline-none transition focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20"
+        className={`w-full rounded-[10px] border border-[var(--border)] bg-white px-3 py-2.5 font-sans text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-muted)] outline-none transition ${focusClass}`}
       />
     </div>
   );

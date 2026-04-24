@@ -15,7 +15,7 @@ export function SignupClient() {
       <div className="grid gap-16 lg:grid-cols-[1fr_1.1fr]">
         {/* Left — message */}
         <div className="pt-4">
-          <p className="font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--accent)]">
+          <p className="font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[#d25845]">
             {lang === "da" ? "Privat beta" : "Private beta"}
           </p>
           <h1 className="mt-3 font-sans text-4xl font-bold tracking-[-0.5px] text-[var(--ink)] sm:text-5xl">
@@ -45,7 +45,10 @@ export function SignupClient() {
           <p className="mt-1 text-[13px] text-[var(--ink-muted)]">
             {t("form_subheading")}
           </p>
-          <ContactForm />
+          <ContactForm
+            submitLabel={{ da: "Ansøg", en: "Apply" }}
+            submitCompact
+          />
         </div>
       </div>
     </div>
