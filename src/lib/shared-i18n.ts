@@ -33,5 +33,5 @@ export const SH: Record<string, L> = {
   form_message_placeholder:{ da: "Fort\u00e6l kort om jeres team og hvilke roller I gerne vil starte med...",              en: "Tell us briefly about your team and what roles you\u2019d like to start with..." },
   form_error:              { da: "Noget gik galt. Pr\u00f8v igen, eller skriv direkte til os.",                              en: "Something went wrong. Please try again, or contact us directly." },
   form_submitting:         { da: "Sender...",                                                                                en: "Sending..." },
-  form_submit:             { da: "Book en gennemgang",                                                                       en: "Book a walkthrough" },
+  form_submit:             { da: "Send besked",                                                                              en: "Send message" },
 };
