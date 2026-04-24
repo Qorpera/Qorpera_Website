@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { getJob, updateJob, setStatus } from "@/lib/wiki-sample/storage";
 import {
   exchangeCodeForTokens,
@@ -99,19 +99,32 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
   // Fetch the origin for the internal hand-off (use the incoming request's origin).
   const origin = request.nextUrl.origin;
-  // Fire-and-forget POST. We don't await — the response comes back fast and
-  // /process takes over. A network failure here would leave the job stuck in
-  // "ingesting"; the waiting page times out gracefully.
-  fetch(`${origin}/api/wiki-sample/process`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-wiki-sample-message": message,
-    },
-  }).catch((err) => {
-    console.error(`[wiki-sample/callback] failed to trigger /process:`, err);
-    updateJob(verified.jobToken, { error: "process_trigger_failed" }).catch(() => {});
-    setStatus(verified.jobToken, "failed").catch(() => {});
+
+  // Hand off to /process in an `after()` block. Without `after()`, Vercel's
+  // serverless function terminates the instant this handler returns its
+  // response — and an unawaited fetch() often never actually makes it out
+  // the door. `after()` keeps the function alive for the brief time it
+  // takes to POST (/process itself returns early once it schedules its own
+  // `after()` for the 800s pipeline, so this only blocks for ~1s).
+  after(async () => {
+    try {
+      const res = await fetch(`${origin}/api/wiki-sample/process`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-wiki-sample-message": message,
+        },
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw new Error(`/process returned ${res.status}: ${body.slice(0, 200)}`);
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error(`[wiki-sample/callback] failed to trigger /process: ${msg}`);
+      await updateJob(verified.jobToken, { error: `process_trigger_failed: ${msg}` }).catch(() => {});
+      await setStatus(verified.jobToken, "failed").catch(() => {});
+    }
   });
 
   return NextResponse.redirect(

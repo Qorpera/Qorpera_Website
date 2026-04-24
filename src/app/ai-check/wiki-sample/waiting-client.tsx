@@ -12,6 +12,29 @@ import type { SampleRunOutput, Page, Citation } from "@/lib/wiki-sample/pipeline
 const KICKER_RED = "#d25845";
 const POLL_INTERVAL_MS = 2000;
 
+/** Shape stashed by the calculator under `qorpera:br:${token}` in localStorage. */
+interface BasicReportStash {
+  companyName: string;
+  industryLabel: string;
+  employeeCount: number;
+  mode: "company" | "team" | "self";
+  lang: "da" | "en";
+  weightedScore: number;
+  highCriticalCount: number;
+  totalRoles: number;
+  industryAvg: number;
+  reportRows: {
+    name: string;
+    count: number;
+    tier: string;
+    tierLabel: string;
+    tierColor: string;
+  }[];
+  narrative: string;
+}
+
+type ActiveTab = "live" | "basic";
+
 /* ──────────────────────────────────────────────────────────────
    Waiting page — live status + in-page reveal.
 
@@ -28,8 +51,26 @@ export function WaitingClient() {
 
   const [job, setJob] = useState<StatusResponse["job"] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [basic, setBasic] = useState<BasicReportStash | null>(null);
+  const [activeTab, setActiveTab] = useState<ActiveTab>("live");
 
   const missingToken = !token;
+
+  // Pull the stashed calculator output once on mount. Absent for direct URL
+  // visits — the tab bar hides itself in that case. Reading localStorage has
+  // to happen client-side, hence the effect + the targeted lint-disable.
+  useEffect(() => {
+    if (!token) return;
+    try {
+      const raw = localStorage.getItem(`qorpera:br:${token}`);
+      if (raw) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setBasic(JSON.parse(raw) as BasicReportStash);
+      }
+    } catch {
+      // parsing / storage access errors are non-fatal
+    }
+  }, [token]);
 
   useEffect(() => {
     if (!token) return;
@@ -90,7 +131,17 @@ export function WaitingClient() {
           </span>
         </div>
 
-        {isFailed ? (
+        {basic && !isFailed && !isComplete && (
+          <TabBar
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            lang={lang}
+          />
+        )}
+
+        {activeTab === "basic" && basic && !isFailed ? (
+          <BasicReportTab data={basic} />
+        ) : isFailed ? (
           <FailureState lang={lang} />
         ) : isComplete && job?.runOutput ? (
           <ResultState
@@ -111,6 +162,162 @@ export function WaitingClient() {
         )}
       </div>
     </div>
+  );
+}
+
+/* ── Tab bar ───────────────────────────────────────────────── */
+
+function TabBar({
+  activeTab,
+  setActiveTab,
+  lang,
+}: {
+  activeTab: ActiveTab;
+  setActiveTab: (t: ActiveTab) => void;
+  lang: "da" | "en";
+}) {
+  const tabs: { id: ActiveTab; da: string; en: string }[] = [
+    { id: "live", da: "Live analyse", en: "Live analysis" },
+    { id: "basic", da: "Basisrapport", en: "Basic report" },
+  ];
+  return (
+    <div className="mb-10 flex gap-x-6 border-b border-[var(--border)]">
+      {tabs.map((tab) => {
+        const isActive = tab.id === activeTab;
+        return (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setActiveTab(tab.id)}
+            className={`relative -mb-px cursor-pointer py-3 font-sans text-[15px] font-semibold transition ${
+              isActive ? "text-[var(--ink)]" : "text-[var(--ink)]/50 hover:text-[var(--ink)]"
+            }`}
+          >
+            {tab[lang]}
+            {isActive && (
+              <span className="absolute inset-x-0 -bottom-px h-[3px] bg-[var(--ink)]" />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ── Basic report tab ─────────────────────────────────────── */
+
+function BasicReportTab({ data }: { data: BasicReportStash }) {
+  const lang = data.lang;
+  return (
+    <div className="animate-[fadeCalcIn_0.3s_ease]">
+      <section className="mb-12 border-b-[3px] border-[var(--ink)] pb-10">
+        <p
+          className="mb-4 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]"
+          style={{ color: KICKER_RED }}
+        >
+          {lang === "da" ? "Basisrapport" : "Basic report"}
+          {data.companyName ? ` · ${data.companyName}` : ""}
+        </p>
+        <h1 className="font-sans text-[clamp(32px,5vw,52px)] font-extrabold leading-[1.05] tracking-[-0.035em] text-[var(--ink)]">
+          {data.highCriticalCount}{" "}
+          <span className="font-serif font-normal italic tracking-[-0.02em]">
+            {lang === "da" ? "ud af" : "out of"}
+          </span>{" "}
+          {data.totalRoles}{" "}
+          <span className="font-serif font-normal italic tracking-[-0.02em]">
+            {lang === "da" ? "rollekategorier står over for stor forandring" : "role categories face major change"}
+          </span>
+          .
+        </h1>
+        <p className="mt-6 max-w-[720px] font-serif text-[18px] leading-[1.6] tracking-[-0.006em] text-[var(--ink-soft)]">
+          {data.narrative}
+        </p>
+      </section>
+
+      <section className="mb-16">
+        <p
+          className="mb-4 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]"
+          style={{ color: KICKER_RED }}
+        >
+          {lang === "da" ? "Roller — sorteret efter eksponering" : "Roles — sorted by exposure"}
+        </p>
+        <ol className="border-t border-[var(--border)]">
+          {data.reportRows.map((r, i) => (
+            <li
+              key={i}
+              className="grid grid-cols-[28px_1fr_auto_auto] items-baseline gap-x-4 border-b border-[var(--border)] py-4 sm:grid-cols-[36px_1fr_80px_auto] sm:gap-x-6"
+            >
+              <span className="font-sans text-[12px] font-semibold tracking-[2px] text-[var(--ink-muted)]">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="font-sans text-[15px] text-[var(--ink)]">{r.name}</span>
+              <span className="text-right font-mono text-[13px] text-[var(--ink-muted)]">
+                {r.count}
+              </span>
+              <span
+                className="whitespace-nowrap rounded-full px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[1px] text-white"
+                style={{ background: r.tierColor }}
+              >
+                {r.tierLabel}
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <p className="mt-6 max-w-[640px] font-serif text-[14px] leading-[1.55] italic text-[var(--ink-muted)]">
+          {lang === "da"
+            ? `Jeres vægtede eksponeringsscore: ${data.weightedScore}. Branchegennemsnit for ${data.industryLabel}: ${data.industryAvg}.`
+            : `Your weighted exposure score: ${data.weightedScore}. Industry average for ${data.industryLabel}: ${data.industryAvg}.`}
+        </p>
+      </section>
+
+      <VideoDemoSection lang={lang} />
+    </div>
+  );
+}
+
+/* ── Demo video placeholder ───────────────────────────────── */
+
+function VideoDemoSection({ lang }: { lang: "da" | "en" }) {
+  return (
+    <section className="mt-16 border-t-[3px] border-[var(--ink)] pt-10">
+      <p
+        className="mb-4 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]"
+        style={{ color: KICKER_RED }}
+      >
+        {lang === "da" ? "Kom i gang" : "Get started"}
+      </p>
+      <h2 className="mb-5 font-serif text-[clamp(26px,3.4vw,36px)] font-normal italic leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
+        {lang === "da" ? "Sådan kommer I i gang med AI" : "How we get you started with AI"}
+      </h2>
+      <p className="mb-8 max-w-[640px] font-serif text-[17px] leading-[1.6] tracking-[-0.006em] text-[var(--ink-soft)]">
+        {lang === "da"
+          ? "En kort rundvisning af hvordan Qorpera forbinder til jeres værktøjer, lærer jeres virksomhed at kende og gradvist tager over."
+          : "A short tour of how Qorpera connects to your tools, learns your business, and gradually takes over."}
+      </p>
+
+      {/* Video slot — replace the placeholder with an <iframe src="..."> or
+          <video> tag once the walkthrough is recorded. */}
+      <div className="aspect-video w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-warm)]">
+        <div className="flex h-full w-full flex-col items-center justify-center">
+          <svg
+            className="mb-3 h-12 w-12 text-[var(--ink-muted)]"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+          </svg>
+          <p className="font-sans text-[13px] font-medium text-[var(--ink-muted)]">
+            {lang === "da" ? "5-minutters rundvisning — kommer snart" : "5-minute walkthrough — coming soon"}
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -210,16 +417,23 @@ function RunningState({
             );
           })}
         </ol>
+
+        {/* "Feel free to leave" — users shouldn't have to sit and watch. */}
+        <p className="mt-6 max-w-[620px] font-serif text-[15.5px] italic leading-[1.6] text-[var(--ink-muted)]">
+          {lang === "da"
+            ? "Vi sender den færdige rapport på mail. Du må gerne lukke fanen og komme tilbage senere — eller blive og følge med her."
+            : "We'll email the full report when it's done. Feel free to close this tab and come back later — or stay and watch it unfold here."}
+        </p>
       </section>
 
       <section className="mb-12">
         <p
-          className="mb-4 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]"
+          className="mb-3 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]"
           style={{ color: KICKER_RED }}
         >
           {t("platform_kicker")}
         </p>
-        <h2 className="mb-6 font-sans text-[clamp(24px,3vw,32px)] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
+        <h2 className="mb-7 font-serif text-[clamp(26px,3.4vw,36px)] font-normal italic leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
           {t("platform_title")}
         </h2>
         <div className="space-y-5 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">

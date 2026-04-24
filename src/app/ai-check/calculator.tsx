@@ -721,6 +721,37 @@ export function Calculator() {
         setWsTurnstileToken(null);
         return;
       }
+
+      // Stash the basic calculator report so the waiting page can offer it
+      // as a second tab while the wiki-sample runs. Keyed by the sample token
+      // so it survives the OAuth round-trip but can't collide with another
+      // run. Tier labels are pre-resolved here so the waiting page doesn't
+      // have to import calculator-data.
+      try {
+        const stash = {
+          companyName: companyName.trim() || (TEMPLATES[industry]?.label[lang] ?? ""),
+          industryLabel: TEMPLATES[industry]?.label[lang] ?? "",
+          employeeCount: parseInt(empCount) || totalEmp,
+          mode: resolvedMode,
+          lang,
+          weightedScore: Math.round(weightedScore * 100) / 100,
+          highCriticalCount,
+          totalRoles: reportRows.length,
+          industryAvg: Math.round(industryAvg * 100) / 100,
+          reportRows: reportRows.map((r) => ({
+            name: r.name,
+            count: r.count,
+            tier: r.tier,
+            tierLabel: TIERS[r.tier].label[lang],
+            tierColor: TIERS[r.tier].pillBg,
+          })),
+          narrative: narrative(),
+        };
+        localStorage.setItem(`qorpera:br:${data.token}`, JSON.stringify(stash));
+      } catch {
+        // localStorage can throw in private browsing / quota — non-fatal.
+      }
+
       if (data.redirectUrl) {
         window.location.href = data.redirectUrl;
         return;
