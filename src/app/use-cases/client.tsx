@@ -699,9 +699,18 @@ function Tile({
   );
 }
 
+type KindFilter = "all" | ScenarioData["kind"];
+
+const KIND_FILTERS: { id: KindFilter; da: string; en: string }[] = [
+  { id: "all", da: "Alle", en: "All" },
+  { id: "situation", da: "Situationer", en: "Situations" },
+  { id: "project", da: "Projekter", en: "Projects" },
+  { id: "idea", da: "Idéer", en: "Ideas" },
+];
+
 export function UseCasesClient() {
   const { lang } = useLang();
-  const [activeCategory, setActiveCategory] = useState("alle");
+  const [activeKind, setActiveKind] = useState<KindFilter>("all");
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const deptLabel = (id: string): string => {
@@ -709,15 +718,14 @@ export function UseCasesClient() {
     return cat ? cat[lang] : id;
   };
 
-  const scenarios: FlatScenario[] =
-    activeCategory === "alle"
-      ? CATEGORIES.filter((c) => c.id !== "alle").flatMap((c) =>
-          (DEPT_SCENARIOS[c.id] ?? []).map((s) => ({ ...s, deptId: c.id })),
-        )
-      : (DEPT_SCENARIOS[activeCategory] ?? []).map((s) => ({
-          ...s,
-          deptId: activeCategory,
-        }));
+  // Flatten across all departments; kind filter decides which cards show.
+  const allScenarios: FlatScenario[] = CATEGORIES.filter((c) => c.id !== "alle").flatMap(
+    (c) => (DEPT_SCENARIOS[c.id] ?? []).map((s) => ({ ...s, deptId: c.id })),
+  );
+  const scenarios =
+    activeKind === "all"
+      ? allScenarios
+      : allScenarios.filter((s) => s.data.kind === activeKind);
 
   return (
     <div className="mx-auto w-full max-w-7xl px-6 pb-24 pt-10 sm:pt-16 lg:px-10">
@@ -733,44 +741,16 @@ export function UseCasesClient() {
         </FadeIn>
       </header>
 
-      {/* ── Intro ──────────────────────────────────────────── */}
-      <section className="py-14 md:py-16">
-        <FadeIn>
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="font-serif text-[clamp(18px,2.2vw,24px)] leading-[1.5] text-[var(--ink)]/80">
-              {lang === "da"
-                ? "Qorpera gør tre ting for din forretning. Den reagerer, når noget kræver handling. Den udfører længere opgaver selvstændigt. Og den kommer med idéer, ingen bad den om."
-                : "Qorpera does three things for your business. It reacts when something needs handling. It runs longer work on its own. And it proposes ideas no one asked for."}
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              {(["situation", "project", "idea"] as const).map((k) => (
-                <span
-                  key={k}
-                  className="rounded-full border border-[var(--ink)]/25 px-4 py-1.5 font-sans text-[13px] font-semibold uppercase tracking-[1.5px] text-[var(--ink)]"
-                >
-                  {pick(KIND_LABEL[k], lang)}
-                </span>
-              ))}
-            </div>
-          </div>
-        </FadeIn>
-      </section>
-
-      {/* ── Tabs + grid ────────────────────────────────────── */}
-      <section className="border-t border-[var(--border)] pt-16 md:pt-20">
-        <FadeIn>
-          <p className="mb-8 font-sans text-[18px] font-semibold uppercase tracking-[1.5px] text-[var(--ink)]">
-            {lang === "da" ? "Efter afdeling" : "By department"}
-          </p>
-        </FadeIn>
+      {/* ── Kind filter + grid ─────────────────────────────── */}
+      <section className="pt-10 md:pt-14">
         <div className="-mx-2 mb-12 flex flex-wrap gap-x-6 gap-y-1 border-b border-[var(--border)] px-2">
-          {CATEGORIES.map((cat) => {
-            const isActive = cat.id === activeCategory;
+          {KIND_FILTERS.map((k) => {
+            const isActive = k.id === activeKind;
             return (
               <button
-                key={cat.id}
+                key={k.id}
                 onClick={() => {
-                  setActiveCategory(cat.id);
+                  setActiveKind(k.id);
                   setExpandedId(null);
                 }}
                 className={`relative -mb-px cursor-pointer py-3 font-sans text-[15px] font-semibold transition ${
@@ -779,7 +759,7 @@ export function UseCasesClient() {
                     : "text-[var(--ink)]/50 hover:text-[var(--ink)]"
                 }`}
               >
-                {cat[lang]}
+                {k[lang]}
                 {isActive && (
                   <motion.span
                     layoutId="tab-underline"
@@ -794,7 +774,7 @@ export function UseCasesClient() {
 
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeCategory}
+            key={activeKind}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
