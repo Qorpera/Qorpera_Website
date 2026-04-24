@@ -359,7 +359,7 @@ function ResultState({
           {t("next_body")}
         </p>
         <a
-          href="https://app.qorpera.com/register"
+          href="/signup"
           className="inline-flex items-center rounded-[10px] bg-[var(--ink)] px-8 py-3.5 font-sans text-[16px] font-semibold text-white no-underline transition hover:bg-[var(--ink-soft)]"
         >
           {t("next_btn")}

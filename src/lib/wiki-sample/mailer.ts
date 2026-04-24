@@ -430,7 +430,7 @@ function renderHTML(opts: {
                   <p style="margin:0 0 22px 0;font-family:${FONT_SERIF};font-size:16px;line-height:1.55;color:${C.inkSoft};">
                     ${esc(ctaBody)}
                   </p>
-                  <a href="https://app.qorpera.com/register"
+                  <a href="https://qorpera.com/signup"
                      style="display:inline-block;padding:12px 28px;background:${C.ink};color:${C.white};font-family:${FONT_SANS};font-size:15px;font-weight:600;text-decoration:none;border-radius:8px;">
                     ${esc(ctaBtn)}
                   </a>
@@ -532,7 +532,7 @@ function renderText(opts: {
       : `This came from ${runOutput.corpusSummary.totalItemsRead} items. Qorpera connects to your entire stack.`
   );
   lines.push(
-    isDA ? "Kom i gang: https://app.qorpera.com/register" : "Get started: https://app.qorpera.com/register"
+    isDA ? "Kom i gang: https://qorpera.com/signup" : "Get started: https://qorpera.com/signup"
   );
   lines.push("");
   lines.push("Qorpera · qorpera.com");

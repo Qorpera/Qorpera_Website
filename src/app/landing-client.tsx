@@ -86,13 +86,14 @@ export function LandingClient() {
               <div className="mt-8 space-y-6 font-serif text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
                 <p>{t("sec2_p1")}</p>
                 <p>{t("sec2_p2")}</p>
+                <p>{t("sec2_p3")}</p>
               </div>
               <p className="mt-10 font-serif text-[19px] italic leading-[1.45] text-[var(--ink)]">
                 {t("sec2_close")}
               </p>
               <p className="mt-10 font-sans text-[14px] font-medium">
                 <a
-                  href="/platform"
+                  href="/blog/Harnesses-for-Knowledge-Work"
                   className="text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 hover:underline"
                 >
                   {t("sec2_link")} →
@@ -112,15 +113,13 @@ export function LandingClient() {
               </h2>
               <div className="mt-8 space-y-6 font-serif text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
                 <p>{t("sec3_p1")}</p>
-                <p>{t("sec3_p2")}</p>
-                <p>{t("sec3_p3")}</p>
               </div>
               <p className="mt-10 font-serif text-[19px] italic leading-[1.45] text-[var(--ink)]">
                 {t("sec3_close")}
               </p>
               <p className="mt-10 font-sans text-[14px] font-medium">
                 <a
-                  href="/blog/Harnesses-for-Knowledge-Work"
+                  href="/platform"
                   className="text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 hover:underline"
                 >
                   {t("sec3_link")} →
@@ -140,7 +139,7 @@ export function LandingClient() {
             </p>
             <p className="mt-8 font-sans text-[15px] font-medium">
               <a
-                href="https://app.qorpera.com/register"
+                href="/signup"
                 className="text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 hover:underline"
               >
                 {t("close_link")} →

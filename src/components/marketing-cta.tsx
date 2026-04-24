@@ -18,7 +18,7 @@ export function MarketingCta() {
           </p>
           <p className="mt-8 font-sans text-[15px] font-medium">
             <a
-              href="https://app.qorpera.com/register"
+              href="/signup"
               className="text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 hover:underline"
             >
               {t("cta_button")}

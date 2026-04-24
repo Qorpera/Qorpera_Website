@@ -3,17 +3,15 @@ import { MarketingFooter } from "@/components/marketing-footer";
 import { SignupClient } from "./client";
 
 export const metadata: Metadata = {
-  title: "Create company — Qorpera",
+  title: "Private beta — Qorpera",
   description:
-    "Register your company and get started with Qorpera.",
+    "Qorpera is in private beta. If you'd like to work with us, reach out — we read every message.",
 };
 
 export default function SignupPage() {
   return (
     <div className="min-h-screen">
-      <div className="mx-auto max-w-lg px-6 pb-16 pt-24">
-        <SignupClient />
-      </div>
+      <SignupClient />
       <MarketingFooter />
     </div>
   );

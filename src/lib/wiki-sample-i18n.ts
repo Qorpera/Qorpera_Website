@@ -52,6 +52,6 @@ export const WS: Record<string, L> = {
 
   // Failure
   fail_title:      { da: "Noget gik galt",                                 en: "Something went wrong" },
-  fail_body:       { da: "Vi kunne ikke færdiggøre analysen. Prøv igen om lidt — eller skriv til jonas@qorpera.com hvis problemet fortsætter.", en: "We couldn't finish the analysis. Try again in a moment — or reach out to jonas@qorpera.com if the issue persists." },
+  fail_body:       { da: "Vi kunne ikke færdiggøre analysen. Prøv igen om lidt — eller skriv til contact@qorpera.com hvis problemet fortsætter.", en: "We couldn't finish the analysis. Try again in a moment — or reach out to contact@qorpera.com if the issue persists." },
   fail_retry:      { da: "Prøv igen",                                      en: "Try again" },
 };

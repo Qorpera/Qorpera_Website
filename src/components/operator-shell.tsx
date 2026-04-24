@@ -61,25 +61,25 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
                 </Link>
               ),
             )}
-            <a
-              href="https://app.qorpera.com/register"
+            <Link
+              href="/signup"
               className="font-sans text-sm font-medium text-[var(--ink)] no-underline transition hover:opacity-70"
             >
               {lang === "da" ? "Opret" : "Sign up"}
-            </a>
-            <a
-              href="https://app.qorpera.com/login"
+            </Link>
+            <Link
+              href="/signup"
               className="rounded-lg bg-[var(--ink)] px-5 py-2 font-sans text-sm font-semibold text-white no-underline transition hover:bg-[var(--ink-soft)]"
             >
-              {lang === "da" ? "Gå til platformen" : "Go to platform"}
-            </a>
+              {lang === "da" ? "Log ind" : "Log in"}
+            </Link>
           </nav>
-          <a
-            href="https://app.qorpera.com/login"
+          <Link
+            href="/signup"
             className="rounded-lg bg-[var(--ink)] px-4 py-2 font-sans text-sm font-semibold text-white no-underline sm:hidden"
           >
-            {lang === "da" ? "Platform" : "Platform"}
-          </a>
+            {lang === "da" ? "Log ind" : "Log in"}
+          </Link>
         </div>
       </header>
       <main className="pt-16">{children}</main>

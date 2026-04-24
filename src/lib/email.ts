@@ -53,7 +53,7 @@ export async function sendContactNotification(data: {
   interest?: string;
   message: string;
 }) {
-  const teamEmail = process.env.TEAM_EMAIL ?? "jonas@qorpera.com";
+  const teamEmail = process.env.TEAM_EMAIL ?? "contact@qorpera.com";
   return sendEmail({
     to: teamEmail,
     subject: `Ny kontakt: ${data.name} fra ${data.company ?? "ukendt"}`,
@@ -139,7 +139,7 @@ export async function sendReportEmail(data: {
 
         <!-- CTA -->
         <div style="text-align:center;margin:32px 0 16px">
-          <a href="https://app.qorpera.com/register"
+          <a href="https://qorpera.com/signup"
              style="display:inline-block;background:#2563eb;color:#fff;padding:14px 32px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none">
             ${da ? "Kom i gang med Qorpera \u2192" : "Get started with Qorpera \u2192"}
           </a>
@@ -160,8 +160,8 @@ export async function sendReportEmail(data: {
   `;
 
   const text = da
-    ? `Din transformationsanalyse for ${data.companyName}\n\n${data.highCriticalCount} ud af ${data.totalRoleCategories} rollekategorier har H\u00f8jt eller Kritisk AI-overlap\n${data.employeeCount} medarbejdere analyseret\n\nKom i gang: https://app.qorpera.com/register`
-    : `Your transformation analysis for ${data.companyName}\n\n${data.highCriticalCount} out of ${data.totalRoleCategories} role categories have High or Critical AI overlap\n${data.employeeCount} employees analyzed\n\nGet started: https://app.qorpera.com/register`;
+    ? `Din transformationsanalyse for ${data.companyName}\n\n${data.highCriticalCount} ud af ${data.totalRoleCategories} rollekategorier har H\u00f8jt eller Kritisk AI-overlap\n${data.employeeCount} medarbejdere analyseret\n\nKom i gang: https://qorpera.com/signup`
+    : `Your transformation analysis for ${data.companyName}\n\n${data.highCriticalCount} out of ${data.totalRoleCategories} role categories have High or Critical AI overlap\n${data.employeeCount} employees analyzed\n\nGet started: https://qorpera.com/signup`;
 
   return sendEmail({ to: data.to, subject, html, text });
 }

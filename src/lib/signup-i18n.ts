@@ -1,16 +1,12 @@
 type L = { da: string; en: string };
 
 export const SU: Record<string, L> = {
-  title:             { da: "Kom i gang med AI for dit team",                                                                   en: "Get your team started with AI" },
-  subtitle:          { da: "Indtast jeres CVR-nummer og e-mail. Jeres teams AI-companion begynder at l\u00e6re jeres virksomhed inden for minutter.", en: "Enter your CVR number and email. Your team\u2019s AI companion starts learning your business within minutes." },
-  cvr_label:         { da: "CVR-nummer",                                                                                      en: "CVR number" },
-  cvr_help:          { da: "8-cifret dansk CVR-nummer",                                                                       en: "8-digit Danish CVR number" },
-  email_label:       { da: "Arbejdsmail",                                                                                     en: "Work email" },
-  email_placeholder: { da: "dig@virksomhed.dk",                                                                               en: "you@company.dk" },
-  submit:            { da: "Opret konto",                                                                                     en: "Create account" },
-  disclaimer_pre:    { da: "Ved at oprette accepterer du vores",                                                               en: "By creating an account you accept our" },
-  disclaimer_link:   { da: "privatlivspolitik",                                                                                en: "privacy policy" },
-  success_title:     { da: "Vi klarg\u00f8r jeres konto",                                                                     en: "We\u2019re setting up your account" },
-  success_body_pre:  { da: "I modtager en mail p\u00e5",                                                                      en: "You\u2019ll receive an email at" },
-  success_body_post: { da: "med adgang til platformen, s\u00e5 snart den er klar.",                                            en: "with access to the platform as soon as it\u2019s ready." },
+  title:        { da: "Qorpera er i privat beta",                                                              en: "Qorpera is in private beta" },
+  subtitle:     { da: "... men vi er måske åbne for at arbejde med jer.",                                       en: "... but we might be open to work with you." },
+  intro:        { da: "Vi er ved at bygge noget, der kræver tæt samarbejde med hver enkelt virksomhed, vi arbejder med. Hvis det lyder som jer, så skriv til os — så vender vi tilbage inden for én hverdag.", en: "We're building something that requires close collaboration with every company we work with. If that sounds like you, reach out — we'll get back to you within one business day." },
+
+  form_heading:    { da: "Fortæl os kort om jer",                                                                en: "Tell us a bit about you" },
+  form_subheading: { da: "Jo mere præcist, jo bedre. Vi læser hver besked personligt.",                          en: "The more specific, the better. We read every message ourselves." },
+
+  back_link:    { da: "← Tilbage til forsiden",                                                                  en: "← Back to home" },
 };

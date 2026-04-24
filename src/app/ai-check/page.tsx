@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Calculator } from "./calculator";
+import { MarketingFooter } from "@/components/marketing-footer";
 
 export const metadata: Metadata = {
   title: { absolute: "How is AI transforming the roles in your business? — Qorpera" },
@@ -28,6 +29,7 @@ export default function AiCheckPage() {
     <>
       <Calculator />
       <MethodologySection />
+      <MarketingFooter />
     </>
   );
 }

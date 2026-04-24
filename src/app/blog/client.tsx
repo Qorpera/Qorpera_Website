@@ -51,6 +51,11 @@ export function BlogIndexClient() {
             BLOG
           </h1>
         </FadeIn>
+        <FadeIn delay={0.08}>
+          <p className="mt-4 font-serif text-[15px] italic leading-[1.5] text-[var(--ink-soft)]">
+            A new article every Wednesday.
+          </p>
+        </FadeIn>
       </header>
 
       {/* ── Featured: latest post ──────────────────────────── */}

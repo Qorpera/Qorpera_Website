@@ -291,6 +291,104 @@ function FancySelect({
   );
 }
 
+/* ── Work-email guard ────────────────────────────────────── */
+
+/* Google and Microsoft require OAuth apps to be verified for sensitive
+   scopes to work with personal consumer accounts. Ours isn't verified yet,
+   so personal-domain emails either block at the provider consent screen
+   (Microsoft) or show a scary "unverified app" warning and often fail
+   (Google). We catch it upfront with a friendly nudge. */
+
+const PERSONAL_EMAIL_DOMAINS = new Set([
+  "gmail.com", "googlemail.com",
+  "yahoo.com", "yahoo.co.uk", "yahoo.dk", "ymail.com",
+  "hotmail.com", "hotmail.dk", "hotmail.co.uk",
+  "outlook.com", "outlook.dk",
+  "live.com", "live.dk", "msn.com",
+  "icloud.com", "me.com", "mac.com",
+  "protonmail.com", "proton.me",
+  "aol.com", "mail.com",
+  "gmx.com", "gmx.de", "gmx.net",
+  "yandex.com", "yandex.ru",
+  "zoho.com", "fastmail.com",
+  "tutanota.com", "tuta.com",
+  "web.de", "t-online.de", "freenet.de",
+  "free.fr", "orange.fr", "laposte.net",
+  "pm.me",
+]);
+
+function isPersonalEmailDomain(email: string): boolean {
+  const at = email.lastIndexOf("@");
+  if (at < 0) return false;
+  const domain = email.slice(at + 1).trim().toLowerCase();
+  return PERSONAL_EMAIL_DOMAINS.has(domain);
+}
+
+/* ── OAuth error banner ──────────────────────────────────── */
+
+const OAUTH_ERROR_MESSAGES: Record<
+  string,
+  { da: string; en: string }
+> = {
+  access_denied: {
+    da: "Google-forbindelsen blev afbrudt. Ingen data blev hentet.",
+    en: "The Google connection was cancelled. No data was pulled.",
+  },
+  no_job: {
+    da: "Din session udløb, før vi kunne starte analysen. Prøv igen — det tager 30 sekunder.",
+    en: "Your session expired before we could start the analysis. Give it another go — takes 30 seconds.",
+  },
+  bad_state: {
+    da: "Vi kunne ikke bekræfte forbindelsen sikkert. Prøv igen. Kontakt os, hvis det gentager sig.",
+    en: "We couldn't verify the connection securely. Try again. Reach out if it keeps happening.",
+  },
+  missing_params: {
+    da: "Google vendte tilbage med ufuldstændige data. Prøv igen, eller skift browser.",
+    en: "Google returned incomplete data. Try again, or switch browsers.",
+  },
+};
+
+function OauthErrorBanner({
+  code,
+  lang,
+  onDismiss,
+}: {
+  code: string;
+  lang: "da" | "en";
+  onDismiss: () => void;
+}) {
+  const known = OAUTH_ERROR_MESSAGES[code];
+  const message = known
+    ? known[lang]
+    : lang === "da"
+      ? `Der opstod en fejl ved Google-forbindelsen (${code}). Prøv igen, eller skriv til contact@qorpera.com.`
+      : `Something went wrong with the Google connection (${code}). Try again, or reach out at contact@qorpera.com.`;
+
+  return (
+    <div className="mb-8 flex items-start gap-4 rounded-xl border border-[#d25845]/40 bg-[#d25845]/[0.06] px-5 py-4">
+      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#d25845] font-sans text-[11px] font-bold text-white">
+        !
+      </span>
+      <div className="flex-1">
+        <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
+          {lang === "da" ? "Forbindelsen mislykkedes" : "Connection failed"}
+        </p>
+        <p className="mt-1 font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+          {message}
+        </p>
+      </div>
+      <button
+        type="button"
+        onClick={onDismiss}
+        className="shrink-0 cursor-pointer font-sans text-[13px] font-semibold text-[var(--ink-soft)] transition hover:text-[var(--ink)]"
+        aria-label={lang === "da" ? "Luk" : "Dismiss"}
+      >
+        ×
+      </button>
+    </div>
+  );
+}
+
 /* ── Component ────────────────────────────────────────────── */
 
 export function Calculator() {
@@ -325,7 +423,24 @@ export function Calculator() {
   const [wsError, setWsError] = useState<string | null>(null);
   const [wsTurnstileToken, setWsTurnstileToken] = useState<string | null>(null);
   const [wsTurnstileReset, setWsTurnstileReset] = useState(0);
+  const [oauthError, setOauthError] = useState<string | null>(null);
   const router = useRouter();
+
+  // OAuth callbacks from /api/wiki-sample/callback redirect here with an
+  // ?oauth_error=... query string when anything goes wrong (state mismatch,
+  // missing job, access denied by the user, etc.). Surface it as a banner
+  // and clean the URL so a refresh doesn't re-trigger it.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const err = params.get("oauth_error");
+    if (!err) return;
+    setOauthError(err);
+    params.delete("oauth_error");
+    const qs = params.toString();
+    const clean = window.location.pathname + (qs ? `?${qs}` : "");
+    window.history.replaceState(null, "", clean);
+  }, []);
 
   const ws = useCallback((key: string) => WS[key]?.[lang] ?? key, [lang]);
 
@@ -354,10 +469,20 @@ export function Calculator() {
    */
   function validateContact(errs: Record<string, boolean>): boolean {
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRe.test(contactEmail.trim())) errs.email = true;
+    const trimmed = contactEmail.trim();
+    if (!emailRe.test(trimmed)) errs.email = true;
+    else if (isPersonalEmailDomain(trimmed)) errs.emailPersonal = true;
     if (!turnstileToken) errs.turnstile = true;
     return Object.keys(errs).length === 0;
   }
+
+  // Live flag so we can show a gentle warning under the input the moment
+  // a personal domain is entered (before the user clicks Next / Connect).
+  const emailIsPersonal = (() => {
+    const trimmed = contactEmail.trim();
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRe.test(trimmed) && isPersonalEmailDomain(trimmed);
+  })();
 
   /** Fire the lead capture + narrative generation the moment analysis starts. */
   function submitLead() {
@@ -556,6 +681,10 @@ export function Calculator() {
 
   async function startWikiSample(provider: "google" | "microsoft") {
     if (wsLoading) return;
+    if (isPersonalEmailDomain(contactEmail.trim())) {
+      setWsError("personal_email");
+      return;
+    }
     if (!wsTurnstileToken) {
       setWsError("turnstile_pending");
       return;
@@ -763,8 +892,8 @@ export function Calculator() {
     doc.setFontSize(9);
     doc.setTextColor(ink);
     doc.text(lang === "da"
-      ? "Vil du handle på dette? Besøg qorpera.com eller kontakt jonas@qorpera.com"
-      : "Want to act on this? Visit qorpera.com or contact jonas@qorpera.com",
+      ? "Vil du handle på dette? Besøg qorpera.com eller skriv til contact@qorpera.com"
+      : "Want to act on this? Visit qorpera.com or email contact@qorpera.com",
       margin + 4, y + 7.5);
 
     const totalPages = doc.getNumberOfPages();
@@ -827,6 +956,14 @@ export function Calculator() {
             AI-{lang === "da" ? "Tjek" : "Check"}
           </span>
         </div>
+
+        {oauthError && (
+          <OauthErrorBanner
+            code={oauthError}
+            lang={lang}
+            onDismiss={() => setOauthError(null)}
+          />
+        )}
 
         {/* ── Step progress ── */}
         {mode !== "" && step < 2 && (
@@ -997,11 +1134,17 @@ export function Calculator() {
                 placeholder={lang === "da" ? "din@virksomhed.dk" : "you@company.com"}
                 className={`${inputClass} ${errors.email ? errBorder : ""}`}
               />
-              {errors.email && (
+              {errors.email ? (
                 <p className="mt-1.5 font-sans text-[12px] text-[#ef4444]">
                   {lang === "da" ? "Indtast venligst en gyldig e-mailadresse." : "Please enter a valid email address."}
                 </p>
-              )}
+              ) : errors.emailPersonal || emailIsPersonal ? (
+                <p className="mt-1.5 font-sans text-[12px] text-[#c2870d]">
+                  {lang === "da"
+                    ? "Brug venligst en arbejdsmail. Google og Microsoft tillader kun, at verificerede konti forbinder private adresser — vi er endnu ikke verificeret."
+                    : "Please use a work email. Google and Microsoft only allow verified apps to connect personal addresses — we aren't verified yet."}
+                </p>
+              ) : null}
             </div>
 
             <Turnstile
@@ -1095,11 +1238,17 @@ export function Calculator() {
                 placeholder={lang === "da" ? "din@email.dk" : "you@company.com"}
                 className={`${inputClass} ${errors.email ? errBorder : ""}`}
               />
-              {errors.email && (
+              {errors.email ? (
                 <p className="mt-1.5 font-sans text-[12px] text-[#ef4444]">
                   {lang === "da" ? "Indtast venligst en gyldig e-mailadresse." : "Please enter a valid email address."}
                 </p>
-              )}
+              ) : errors.emailPersonal || emailIsPersonal ? (
+                <p className="mt-1.5 font-sans text-[12px] text-[#c2870d]">
+                  {lang === "da"
+                    ? "Brug venligst en arbejdsmail. Google og Microsoft tillader kun, at verificerede konti forbinder private adresser — vi er endnu ikke verificeret."
+                    : "Please use a work email. Google and Microsoft only allow verified apps to connect personal addresses — we aren't verified yet."}
+                </p>
+              ) : null}
             </div>
 
             <Turnstile
@@ -1261,7 +1410,7 @@ export function Calculator() {
                 <div className="mb-4 flex flex-wrap gap-3">
                   <button
                     onClick={() => startWikiSample("google")}
-                    disabled={wsLoading}
+                    disabled={wsLoading || emailIsPersonal}
                     className="inline-flex items-center gap-2.5 rounded-[10px] bg-[var(--ink)] px-7 py-3.5 font-sans text-[15px] font-semibold text-white transition hover:bg-[var(--ink-soft)] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <GoogleMark />
@@ -1271,7 +1420,7 @@ export function Calculator() {
                   </button>
                   <button
                     onClick={() => startWikiSample("microsoft")}
-                    disabled={wsLoading}
+                    disabled={wsLoading || emailIsPersonal}
                     className="inline-flex items-center gap-2.5 rounded-[10px] border border-[var(--ink)] bg-transparent px-7 py-3.5 font-sans text-[15px] font-semibold text-[var(--ink)] transition hover:bg-[var(--ink)] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <MicrosoftMark />
@@ -1280,6 +1429,13 @@ export function Calculator() {
                       : (lang === "da" ? "Forbind Microsoft →" : "Connect Microsoft →")}
                   </button>
                 </div>
+                {emailIsPersonal && (
+                  <p className="mb-4 font-sans text-[12px] text-[#c2870d]">
+                    {lang === "da"
+                      ? "Forbind-knapperne aktiveres, når du bruger din arbejdsmail."
+                      : "Connect buttons unlock once you use your work email."}
+                  </p>
+                )}
 
                 <p className="mb-4 font-sans text-[12px] text-[var(--ink-muted)]">
                   {ws("cta_meta")}
@@ -1302,6 +1458,8 @@ export function Calculator() {
                       ? (lang === "da" ? "Vent venligst et øjeblik på verifikationen." : "Please wait a moment for verification.")
                       : wsError === "rate_limited_recent_sample"
                       ? (lang === "da" ? "Vi har allerede genereret en analyse til denne e-mail i de sidste 7 dage." : "We already generated a sample for this email in the last 7 days.")
+                      : wsError === "personal_email"
+                      ? (lang === "da" ? "Brug din arbejdsmail — private adresser kan ikke forbinde endnu." : "Use your work email — personal addresses can't connect yet.")
                       : (lang === "da" ? "Noget gik galt. Prøv igen." : "Something went wrong. Try again.")}
                   </p>
                 )}
@@ -1551,7 +1709,7 @@ export function Calculator() {
                         {t("r_cta_text")}
                       </p>
                       <a
-                        href="https://app.qorpera.com/register"
+                        href="/signup"
                         className="font-sans text-[15px] font-medium text-[var(--ink)] underline underline-offset-[4px] decoration-[var(--ink)]/30 transition hover:decoration-[var(--ink)]"
                       >
                         {t("r_cta_btn")}

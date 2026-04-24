@@ -26,8 +26,8 @@ export function PrivacyClient() {
         <h2 className="font-sans text-lg font-semibold text-[var(--ink)]">{t("priv_h_rights")}</h2>
         <p>
           {t("priv_rights")}{" "}
-          <a href="mailto:jonas@qorpera.com" className="text-[var(--accent)] no-underline hover:underline">
-            jonas@qorpera.com
+          <a href="mailto:contact@qorpera.com" className="text-[var(--accent)] no-underline hover:underline">
+            contact@qorpera.com
           </a>{" "}
           {t("priv_rights_end")}
         </p>
@@ -36,8 +36,8 @@ export function PrivacyClient() {
         <p>
           Qorpera ApS<br />
           {t("location")}<br />
-          <a href="mailto:jonas@qorpera.com" className="text-[var(--accent)] no-underline hover:underline">
-            jonas@qorpera.com
+          <a href="mailto:contact@qorpera.com" className="text-[var(--accent)] no-underline hover:underline">
+            contact@qorpera.com
           </a>
         </p>
       </div>
