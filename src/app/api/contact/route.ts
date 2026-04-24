@@ -20,7 +20,8 @@ export async function POST(req: Request) {
       message?: string;
     };
 
-    if (!name || !email || !company || !message) {
+    // company is optional — the minimal contact form doesn't collect it.
+    if (!name || !email || !message) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
