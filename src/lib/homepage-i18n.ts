@@ -19,6 +19,23 @@ export const HP: Record<string, L> = {
     da: "Se hvordan det fungerer",
   },
 
+  // Plain-language purpose statement under the hero — explicitly written so
+  // Google's OAuth reviewer can read what Qorpera is, who it's for, and what
+  // it does. Also carries an inline privacy-policy link so the home page has
+  // one above the fold.
+  hero_purpose_pre: {
+    en: "Qorpera is an AI workforce platform for growing businesses. We connect to your Gmail, Drive, Calendar and other operational tools, and let AI handle day-to-day work — drafts, follow-ups, longer projects — under your supervision. See our ",
+    da: "Qorpera er en AI-arbejdsstyrkeplatform for voksende virksomheder. Vi forbinder til jeres Gmail, Drive, Kalender og andre driftsværktøjer og lader AI håndtere det daglige arbejde — udkast, opfølgninger, længere projekter — under jeres supervision. Læs vores ",
+  },
+  hero_purpose_privacy: {
+    en: "Privacy Policy",
+    da: "Privatlivspolitik",
+  },
+  hero_purpose_after: {
+    en: " for how we handle your data.",
+    da: " for at se hvordan vi håndterer jeres data.",
+  },
+
   // ── Section 1 — what it feels like ────────────────────────────────────
   sec2_kicker: {
     en: "01 — What it feels like",

@@ -97,8 +97,16 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     encryptedAccessToken,
   });
 
-  // Fetch the origin for the internal hand-off (use the incoming request's origin).
-  const origin = request.nextUrl.origin;
+  // Internal hand-off origin. We can't call our own public hostname
+  // (qorpera.com) because it's behind Cloudflare proxy — Cloudflare
+  // challenges the bot-looking serverless-function fetch with a "Just a
+  // moment..." 403 and /process never runs. VERCEL_URL points at the
+  // direct *.vercel.app host of the current deployment, which bypasses
+  // Cloudflare. Fall back to the public origin only when VERCEL_URL
+  // isn't set (local dev).
+  const origin = process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : request.nextUrl.origin;
 
   // Hand off to /process in an `after()` block. Without `after()`, Vercel's
   // serverless function terminates the instant this handler returns its

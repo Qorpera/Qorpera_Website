@@ -43,7 +43,17 @@ export function LandingClient() {
               </span>
               {t("hero_after")}
             </h1>
-            <p className="mt-10 font-sans text-[14px] font-medium">
+            <p className="mt-6 max-w-[560px] font-sans text-[15.5px] leading-[1.55] text-[var(--ink-soft)]">
+              {t("hero_purpose_pre")}
+              <a
+                href="/privacy"
+                className="text-[var(--ink)] underline underline-offset-[3px] decoration-[var(--ink)]/30 hover:decoration-[var(--ink)]"
+              >
+                {t("hero_purpose_privacy")}
+              </a>
+              {t("hero_purpose_after")}
+            </p>
+            <p className="mt-8 font-sans text-[14px] font-medium">
               <a
                 href="#argument"
                 className="text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 hover:underline"
