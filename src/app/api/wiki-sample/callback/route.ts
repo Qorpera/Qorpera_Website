@@ -97,16 +97,13 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     encryptedAccessToken,
   });
 
-  // Internal hand-off origin. We can't call our own public hostname
-  // (qorpera.com) because it's behind Cloudflare proxy — Cloudflare
-  // challenges the bot-looking serverless-function fetch with a "Just a
-  // moment..." 403 and /process never runs. VERCEL_URL points at the
-  // direct *.vercel.app host of the current deployment, which bypasses
-  // Cloudflare. Fall back to the public origin only when VERCEL_URL
-  // isn't set (local dev).
-  const origin = process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : request.nextUrl.origin;
+  // Internal hand-off goes through the public origin (qorpera.com on
+  // production). The *.vercel.app deployment URL is auth-walled by Vercel
+  // Deployment Protection; using qorpera.com routes via Cloudflare, which
+  // is configured to let our own traffic through. If Cloudflare ever
+  // starts challenging again (Bot Fight Mode flipped on), the fix is to
+  // switch back to VERCEL_URL with an x-vercel-protection-bypass header.
+  const origin = request.nextUrl.origin;
 
   // Hand off to /process in an `after()` block. Without `after()`, Vercel's
   // serverless function terminates the instant this handler returns its
@@ -116,20 +113,12 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   // `after()` for the 800s pipeline, so this only blocks for ~1s).
   after(async () => {
     try {
-      // Vercel Deployment Protection auth-walls *.vercel.app URLs by default.
-      // "Protection Bypass for Automation" exposes a secret as
-      // VERCEL_AUTOMATION_BYPASS_SECRET; we send it on this server-to-server
-      // call so /process is reachable without disabling auth on the project.
-      const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
-      const headers: Record<string, string> = {
-        "Content-Type": "application/json",
-        "x-wiki-sample-message": message,
-      };
-      if (bypass) headers["x-vercel-protection-bypass"] = bypass;
-
       const res = await fetch(`${origin}/api/wiki-sample/process`, {
         method: "POST",
-        headers,
+        headers: {
+          "Content-Type": "application/json",
+          "x-wiki-sample-message": message,
+        },
       });
       if (!res.ok) {
         const body = await res.text().catch(() => "");
