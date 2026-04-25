@@ -614,12 +614,12 @@ export const UI: Record<string, L> = {
   mode_title_1:    { da: "Hvad vil du",                                                       en: "What would you like to" },
   mode_title_2:    { da: "analysere",                                                         en: "analyse" },
   mode_sub:        { da: "Vælg et udgangspunkt — du kan køre en ny analyse bagefter.",        en: "Pick a starting point — you can run another analysis afterwards." },
-  mode_company_t:  { da: "En virksomhed",                                                     en: "A company" },
+  mode_company_t:  { da: "En virksomhed",                                                     en: "An enterprise" },
   mode_company_d:  { da: "Helhedsanalyse af 10+ roller med brancheestimat og rollefordeling.", en: "Whole-company view of 10+ roles with industry benchmark and role breakdown." },
-  mode_team_t:     { da: "Et team eller afdeling",                                            en: "A team or department" },
+  mode_team_t:     { da: "Et team",                                                            en: "A team" },
   mode_team_d:     { da: "Fokuseret analyse af en enkelt gruppe — typisk 3–15 personer.",     en: "Focused analysis of a single group — typically 3–15 people." },
-  mode_self_t:     { da: "Dig selv",                                                          en: "Yourself" },
-  mode_self_d:     { da: "Vurdering af din egen rolle i forhold til branchen.",               en: "Assess your own role against the industry." },
+  mode_self_t:     { da: "Dig selv",                                                           en: "Yourself" },
+  mode_self_d:     { da: "Vurdering af din egen rolle — også ideel for freelancere og solo-virksomheder.", en: "Assess your own role — also the right pick for freelancers and one-person businesses." },
 
   // Step 0 — Company/Team info
   hero_1:          { da: "Se hvor eksponeret din organisation er",                             en: "See how exposed your organisation is" },
