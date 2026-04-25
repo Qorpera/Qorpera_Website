@@ -116,12 +116,20 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   // `after()` for the 800s pipeline, so this only blocks for ~1s).
   after(async () => {
     try {
+      // Vercel Deployment Protection auth-walls *.vercel.app URLs by default.
+      // "Protection Bypass for Automation" exposes a secret as
+      // VERCEL_AUTOMATION_BYPASS_SECRET; we send it on this server-to-server
+      // call so /process is reachable without disabling auth on the project.
+      const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+      const headers: Record<string, string> = {
+        "Content-Type": "application/json",
+        "x-wiki-sample-message": message,
+      };
+      if (bypass) headers["x-vercel-protection-bypass"] = bypass;
+
       const res = await fetch(`${origin}/api/wiki-sample/process`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-wiki-sample-message": message,
-        },
+        headers,
       });
       if (!res.ok) {
         const body = await res.text().catch(() => "");
