@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createJob, hasRecentSampleForEmail } from "@/lib/wiki-sample/storage";
+import { createJob, countRecentSamplesForEmail } from "@/lib/wiki-sample/storage";
 import { runMockPipeline } from "@/lib/wiki-sample/mock-runner";
 import { buildAuthorizeUrl, signState, type Provider } from "@/lib/wiki-sample/google-auth";
 import { buildMicrosoftAuthorizeUrl } from "@/lib/wiki-sample/microsoft-auth";
@@ -60,9 +60,11 @@ export async function POST(request: NextRequest): Promise<NextResponse<StartResp
       return NextResponse.json({ ok: false, error: "bot_detected" }, { status: 403 });
     }
 
-    // 7-day per-address cooldown — bounds abuse and accidental double-runs.
-    const recentlySampled = await hasRecentSampleForEmail(body.email.trim(), 7);
-    if (recentlySampled) {
+    // 3 samples per email per rolling 7-day window — generous enough for
+    // legitimate iteration on a few accounts, tight enough to bound abuse.
+    const SAMPLES_PER_WEEK = 3;
+    const recentCount = await countRecentSamplesForEmail(body.email.trim(), 7);
+    if (recentCount >= SAMPLES_PER_WEEK) {
       return NextResponse.json(
         { ok: false, error: "rate_limited_recent_sample" },
         { status: 429 }

@@ -291,39 +291,6 @@ function FancySelect({
   );
 }
 
-/* ── Work-email guard ────────────────────────────────────── */
-
-/* Google and Microsoft require OAuth apps to be verified for sensitive
-   scopes to work with personal consumer accounts. Ours isn't verified yet,
-   so personal-domain emails either block at the provider consent screen
-   (Microsoft) or show a scary "unverified app" warning and often fail
-   (Google). We catch it upfront with a friendly nudge. */
-
-const PERSONAL_EMAIL_DOMAINS = new Set([
-  "gmail.com", "googlemail.com",
-  "yahoo.com", "yahoo.co.uk", "yahoo.dk", "ymail.com",
-  "hotmail.com", "hotmail.dk", "hotmail.co.uk",
-  "outlook.com", "outlook.dk",
-  "live.com", "live.dk", "msn.com",
-  "icloud.com", "me.com", "mac.com",
-  "protonmail.com", "proton.me",
-  "aol.com", "mail.com",
-  "gmx.com", "gmx.de", "gmx.net",
-  "yandex.com", "yandex.ru",
-  "zoho.com", "fastmail.com",
-  "tutanota.com", "tuta.com",
-  "web.de", "t-online.de", "freenet.de",
-  "free.fr", "orange.fr", "laposte.net",
-  "pm.me",
-]);
-
-function isPersonalEmailDomain(email: string): boolean {
-  const at = email.lastIndexOf("@");
-  if (at < 0) return false;
-  const domain = email.slice(at + 1).trim().toLowerCase();
-  return PERSONAL_EMAIL_DOMAINS.has(domain);
-}
-
 /* ── OAuth error banner ──────────────────────────────────── */
 
 const OAUTH_ERROR_MESSAGES: Record<
@@ -469,20 +436,10 @@ export function Calculator() {
    */
   function validateContact(errs: Record<string, boolean>): boolean {
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const trimmed = contactEmail.trim();
-    if (!emailRe.test(trimmed)) errs.email = true;
-    else if (isPersonalEmailDomain(trimmed)) errs.emailPersonal = true;
+    if (!emailRe.test(contactEmail.trim())) errs.email = true;
     if (!turnstileToken) errs.turnstile = true;
     return Object.keys(errs).length === 0;
   }
-
-  // Live flag so we can show a gentle warning under the input the moment
-  // a personal domain is entered (before the user clicks Next / Connect).
-  const emailIsPersonal = (() => {
-    const trimmed = contactEmail.trim();
-    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRe.test(trimmed) && isPersonalEmailDomain(trimmed);
-  })();
 
   /** Fire the lead capture + narrative generation the moment analysis starts. */
   function submitLead() {
@@ -681,10 +638,6 @@ export function Calculator() {
 
   async function startWikiSample(provider: "google" | "microsoft") {
     if (wsLoading) return;
-    if (isPersonalEmailDomain(contactEmail.trim())) {
-      setWsError("personal_email");
-      return;
-    }
     if (!wsTurnstileToken) {
       setWsError("turnstile_pending");
       return;
@@ -1165,17 +1118,11 @@ export function Calculator() {
                 placeholder={lang === "da" ? "din@virksomhed.dk" : "you@company.com"}
                 className={`${inputClass} ${errors.email ? errBorder : ""}`}
               />
-              {errors.email ? (
+              {errors.email && (
                 <p className="mt-1.5 font-sans text-[12px] text-[#ef4444]">
                   {lang === "da" ? "Indtast venligst en gyldig e-mailadresse." : "Please enter a valid email address."}
                 </p>
-              ) : errors.emailPersonal || emailIsPersonal ? (
-                <p className="mt-1.5 font-sans text-[12px] text-[#c2870d]">
-                  {lang === "da"
-                    ? "Brug venligst en arbejdsmail. Google og Microsoft tillader kun, at verificerede konti forbinder private adresser — vi er endnu ikke verificeret."
-                    : "Please use a work email. Google and Microsoft only allow verified apps to connect personal addresses — we aren't verified yet."}
-                </p>
-              ) : null}
+              )}
             </div>
 
             <Turnstile
@@ -1269,17 +1216,11 @@ export function Calculator() {
                 placeholder={lang === "da" ? "din@email.dk" : "you@company.com"}
                 className={`${inputClass} ${errors.email ? errBorder : ""}`}
               />
-              {errors.email ? (
+              {errors.email && (
                 <p className="mt-1.5 font-sans text-[12px] text-[#ef4444]">
                   {lang === "da" ? "Indtast venligst en gyldig e-mailadresse." : "Please enter a valid email address."}
                 </p>
-              ) : errors.emailPersonal || emailIsPersonal ? (
-                <p className="mt-1.5 font-sans text-[12px] text-[#c2870d]">
-                  {lang === "da"
-                    ? "Brug venligst en arbejdsmail. Google og Microsoft tillader kun, at verificerede konti forbinder private adresser — vi er endnu ikke verificeret."
-                    : "Please use a work email. Google and Microsoft only allow verified apps to connect personal addresses — we aren't verified yet."}
-                </p>
-              ) : null}
+              )}
             </div>
 
             <Turnstile
@@ -1441,7 +1382,7 @@ export function Calculator() {
                 <div className="mb-4 flex flex-wrap gap-3">
                   <button
                     onClick={() => startWikiSample("google")}
-                    disabled={wsLoading || emailIsPersonal}
+                    disabled={wsLoading}
                     className="inline-flex items-center gap-2.5 rounded-[10px] bg-[var(--ink)] px-7 py-3.5 font-sans text-[15px] font-semibold text-white transition hover:bg-[var(--ink-soft)] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <GoogleMark />
@@ -1451,7 +1392,7 @@ export function Calculator() {
                   </button>
                   <button
                     onClick={() => startWikiSample("microsoft")}
-                    disabled={wsLoading || emailIsPersonal}
+                    disabled={wsLoading}
                     className="inline-flex items-center gap-2.5 rounded-[10px] border border-[var(--ink)] bg-transparent px-7 py-3.5 font-sans text-[15px] font-semibold text-[var(--ink)] transition hover:bg-[var(--ink)] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <MicrosoftMark />
@@ -1460,13 +1401,6 @@ export function Calculator() {
                       : (lang === "da" ? "Forbind Microsoft →" : "Connect Microsoft →")}
                   </button>
                 </div>
-                {emailIsPersonal && (
-                  <p className="mb-4 font-sans text-[12px] text-[#c2870d]">
-                    {lang === "da"
-                      ? "Forbind-knapperne aktiveres, når du bruger din arbejdsmail."
-                      : "Connect buttons unlock once you use your work email."}
-                  </p>
-                )}
 
                 <p className="mb-4 font-sans text-[12px] text-[var(--ink-muted)]">
                   {ws("cta_meta")}
@@ -1488,9 +1422,7 @@ export function Calculator() {
                     {wsError === "turnstile_pending"
                       ? (lang === "da" ? "Vent venligst et øjeblik på verifikationen." : "Please wait a moment for verification.")
                       : wsError === "rate_limited_recent_sample"
-                      ? (lang === "da" ? "Vi har allerede genereret en analyse til denne e-mail i de sidste 7 dage." : "We already generated a sample for this email in the last 7 days.")
-                      : wsError === "personal_email"
-                      ? (lang === "da" ? "Brug din arbejdsmail — private adresser kan ikke forbinde endnu." : "Use your work email — personal addresses can't connect yet.")
+                      ? (lang === "da" ? "Denne e-mail har brugt sine 3 analyser denne uge. Prøv igen om et par dage." : "This email has used its 3 analyses this week. Try again in a few days.")
                       : (lang === "da" ? "Noget gik galt. Prøv igen." : "Something went wrong. Try again.")}
                   </p>
                 )}

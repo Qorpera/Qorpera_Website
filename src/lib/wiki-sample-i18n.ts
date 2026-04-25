@@ -10,7 +10,7 @@ export const WS: Record<string, L> = {
 
   // Waiting page — status + reveal
   page_kicker:     { da: "Qorpera analyserer",                                                        en: "Qorpera is analysing" },
-  page_title_a:    { da: "Vi læser jeres Google Workspace.",                                          en: "We're reading your Google Workspace." },
+  page_title_a:    { da: "Vi læser din Gmail, Drive og Kalender.",                                    en: "We're reading your Gmail, Drive, and Calendar." },
   page_title_b:    { da: "Og bygger de første vidensider.",                                           en: "Building your first wiki pages." },
 
   status_pending:      { da: "Starter op…",                                en: "Starting up…" },

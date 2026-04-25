@@ -6,7 +6,7 @@ function getResend(): Resend {
   return _resend;
 }
 
-const from = process.env.EMAIL_FROM ?? "Qorpera <noreply@qorpera.com>";
+const from = process.env.EMAIL_FROM ?? "Qorpera <noreply@mail.qorpera.com>";
 
 function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

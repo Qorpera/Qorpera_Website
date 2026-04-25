@@ -180,20 +180,20 @@ export async function setRunOutput(
 
 /**
  * Rate-limit helper — used before firing off an expensive sample.
- * Returns true if the email has run a sample within the last N days.
- * In-memory store doesn't track history beyond the current session.
+ * Returns the number of samples this email has created within the last
+ * N days. Caller decides the threshold. In-memory store doesn't track
+ * history beyond the current session, so dev returns 0.
  */
-export async function hasRecentSampleForEmail(
+export async function countRecentSamplesForEmail(
   email: string,
   withinDays = 7
-): Promise<boolean> {
-  if (!usingNeon) return false; // in-memory has no history
+): Promise<number> {
+  if (!usingNeon) return 0; // in-memory has no history
   const sql = await getNeon();
   const sinceIso = new Date(Date.now() - withinDays * 86_400_000).toISOString();
   const rows = await sql`
-    SELECT 1 FROM wiki_samples
+    SELECT COUNT(*)::int AS n FROM wiki_samples
     WHERE email = ${email} AND created_at >= ${sinceIso}
-    LIMIT 1
   `;
-  return rows.length > 0;
+  return Number(rows[0]?.n ?? 0);
 }

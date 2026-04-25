@@ -39,7 +39,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen">
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[rgba(236,232,222,0.85)] backdrop-blur-[20px]">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[rgba(239,233,217,0.85)] backdrop-blur-[20px]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
           <Link
             href="/"
@@ -164,7 +164,7 @@ function NavDropdown({ item, lang }: { item: NavGroup; lang: "da" | "en" }) {
           onMouseEnter={clear}
           onMouseLeave={scheduleClose}
         >
-          <div className="min-w-[200px] rounded-lg border border-[var(--border)] bg-[rgba(236,232,222,0.98)] p-2 shadow-[0_12px_28px_-16px_rgba(0,0,0,0.25)] backdrop-blur-[20px]">
+          <div className="min-w-[200px] rounded-lg border border-[var(--border)] bg-[rgba(239,233,217,0.98)] p-2 shadow-[0_12px_28px_-16px_rgba(0,0,0,0.25)] backdrop-blur-[20px]">
             {item.children.map((child) => (
               <Link
                 key={child.href}
