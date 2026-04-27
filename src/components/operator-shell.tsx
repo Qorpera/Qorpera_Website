@@ -34,12 +34,33 @@ const NAV: NavItem[] = [
   },
 ];
 
+const TRY_OPTIONS: NavLeaf[] = [
+  { href: "/signup?product=qorpera-atlas", da: "Qorpera Atlas", en: "Qorpera Atlas" },
+  { href: "/signup?product=qorpera-work", da: "Qorpera Work", en: "Qorpera Work" },
+];
+
+const menuPanelStyle = {
+  animation: "qorperaMenuIn 170ms cubic-bezier(0.16, 1, 0.3, 1) both",
+};
+
 export function MarketingShell({ children }: { children: React.ReactNode }) {
   const { lang } = useLang();
 
   return (
     <div className="min-h-screen">
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[rgba(239,233,217,0.85)] backdrop-blur-[20px]">
+      <style>{`
+        @keyframes qorperaMenuIn {
+          from {
+            opacity: 0;
+            transform: translateY(-6px) scale(0.97);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+      `}</style>
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[rgba(238,236,232,0.85)] backdrop-blur-[20px]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
           <Link
             href="/"
@@ -61,28 +82,134 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
                 </Link>
               ),
             )}
-            <Link
-              href="/signup"
-              className="font-sans text-sm font-medium text-[var(--ink)] no-underline transition hover:opacity-70"
-            >
-              {lang === "da" ? "Opret" : "Sign up"}
-            </Link>
-            <Link
-              href="/signup"
-              className="rounded-lg bg-[var(--ink)] px-5 py-2 font-sans text-sm font-semibold text-white no-underline transition hover:bg-[var(--ink-soft)]"
-            >
-              {lang === "da" ? "Log ind" : "Log in"}
-            </Link>
+            <TryQorperaMenu lang={lang} />
           </nav>
-          <Link
-            href="/signup"
-            className="rounded-lg bg-[var(--ink)] px-4 py-2 font-sans text-sm font-semibold text-white no-underline sm:hidden"
-          >
-            {lang === "da" ? "Log ind" : "Log in"}
-          </Link>
+          <div className="sm:hidden">
+            <TryQorperaMenu lang={lang} />
+          </div>
         </div>
       </header>
       <main className="pt-16">{children}</main>
+    </div>
+  );
+}
+
+function TryQorperaMenu({ lang }: { lang: "da" | "en" }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clear = () => {
+    if (timer.current) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+  };
+  const scheduleOpen = () => {
+    clear();
+    timer.current = setTimeout(() => setOpen(true), 120);
+  };
+  const scheduleClose = () => {
+    clear();
+    timer.current = setTimeout(() => setOpen(false), 180);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const onClick = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onClick);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onClick);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={wrapRef}
+      className="relative"
+      onMouseEnter={scheduleOpen}
+      onMouseLeave={scheduleClose}
+    >
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex h-[38px] w-[154px] items-center justify-between overflow-hidden rounded-lg bg-[var(--ink)] pl-4 font-sans text-sm font-semibold leading-5 text-white shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] transition hover:bg-[var(--ink-soft)]"
+      >
+        <span>Try Qorpera</span>
+        <span className="flex h-full w-10 items-center justify-center border-l border-white/15">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+            className={`transition-transform ${open ? "rotate-180" : ""}`}
+          >
+            <path
+              d="M3 4.5 6 7.5 9 4.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      </button>
+      {open && (
+        <div
+          role="menu"
+          className="absolute right-0 top-full pt-3"
+          onMouseEnter={clear}
+          onMouseLeave={scheduleClose}
+        >
+          <div
+            className="w-[248px] origin-top-right rounded-2xl bg-[rgba(248,246,239,0.98)] px-6 py-5 shadow-[0_24px_60px_-28px_rgba(15,17,23,0.45)] ring-1 ring-[var(--ink)]/5 backdrop-blur-[20px] will-change-transform"
+            style={menuPanelStyle}
+          >
+            <p className="mb-2 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">
+              Products
+            </p>
+            {TRY_OPTIONS.map((option) => (
+              <Link
+                key={option.href}
+                href={option.href}
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className="flex items-center justify-between py-1.5 text-[18px] leading-6 text-[var(--ink)] no-underline transition hover:underline"
+              >
+                <span>{option[lang]}</span>
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 13 13"
+                  aria-hidden="true"
+                  className="ml-5 text-[var(--ink-muted)]"
+                >
+                  <path
+                    d="M4.2 2.2h6.6v6.6M10.8 2.2 2.2 10.8"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -160,20 +287,42 @@ function NavDropdown({ item, lang }: { item: NavGroup; lang: "da" | "en" }) {
       {open && (
         <div
           role="menu"
-          className="absolute left-0 top-full pt-3"
+          className="absolute left-1/2 top-full -translate-x-1/2 pt-3"
           onMouseEnter={clear}
           onMouseLeave={scheduleClose}
         >
-          <div className="min-w-[200px] rounded-lg border border-[var(--border)] bg-[rgba(239,233,217,0.98)] p-2 shadow-[0_12px_28px_-16px_rgba(0,0,0,0.25)] backdrop-blur-[20px]">
+          <div
+            className="w-[248px] origin-top rounded-2xl bg-[rgba(248,246,239,0.98)] px-6 py-5 shadow-[0_24px_60px_-28px_rgba(15,17,23,0.45)] ring-1 ring-[var(--ink)]/5 backdrop-blur-[20px] will-change-transform"
+            style={menuPanelStyle}
+          >
+            <p className="mb-2 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">
+              {item[lang]}
+            </p>
             {item.children.map((child) => (
               <Link
                 key={child.href}
                 href={child.href}
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                className="block rounded-md px-3 py-2 font-sans text-sm font-medium text-[var(--ink)] no-underline transition hover:bg-[var(--ink)]/5"
+                className="flex items-center justify-between py-1.5 text-[18px] leading-6 text-[var(--ink)] no-underline transition hover:underline"
               >
-                {child[lang]}
+                <span>{child[lang]}</span>
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 13 13"
+                  aria-hidden="true"
+                  className="ml-5 text-[var(--ink-muted)]"
+                >
+                  <path
+                    d="M4.2 2.2h6.6v6.6M10.8 2.2 2.2 10.8"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </Link>
             ))}
           </div>
