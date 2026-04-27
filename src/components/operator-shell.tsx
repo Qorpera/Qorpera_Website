@@ -6,7 +6,8 @@ import { useLang } from "@/lib/lang-context";
 
 type L = { da: string; en: string };
 type NavLeaf = { href: string } & L;
-type NavGroup = { key: string; children: NavLeaf[] } & L;
+type NavSection = { key: string; children: NavLeaf[] } & L;
+type NavGroup = { key: string; children: NavLeaf[]; sections?: NavSection[] } & L;
 type NavItem = NavLeaf | NavGroup;
 
 const isGroup = (item: NavItem): item is NavGroup => "children" in item;
@@ -18,8 +19,37 @@ const NAV: NavItem[] = [
     da: "Produkt",
     en: "Product",
     children: [
-      { href: "/platform", da: "Platformen", en: "Platform" },
+      { href: "/platform", da: "Platformen", en: "Platform overview" },
       { href: "/use-cases", da: "Eksempler", en: "Use cases" },
+    ],
+    sections: [
+      {
+        key: "work",
+        da: "Tilbud",
+        en: "Offerings",
+        children: [
+          { href: "/atlas", da: "Atlas", en: "Atlas" },
+          { href: "/work", da: "Work", en: "Work" },
+        ],
+      },
+      {
+        key: "infrastructure",
+        da: "Infrastruktur",
+        en: "Infrastructure",
+        children: [
+          { href: "/data-hosting#passport", da: "Qorpera Passport", en: "Qorpera Passport" },
+          { href: "/data-hosting", da: "Data & hosting", en: "Data & hosting" },
+        ],
+      },
+      {
+        key: "explore",
+        da: "Overblik",
+        en: "Explore",
+        children: [
+          { href: "/platform", da: "Platformen", en: "Platform overview" },
+          { href: "/use-cases", da: "Eksempler", en: "Use cases" },
+        ],
+      },
     ],
   },
   {
@@ -64,7 +94,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
           <Link
             href="/"
-            className="font-sans text-[20px] font-bold tracking-[-0.5px] text-[var(--ink)] no-underline"
+            className="font-sans text-[19px] font-black leading-none tracking-[-0.03em] text-[var(--ink)] no-underline"
           >
             Qorpera
           </Link>
@@ -287,47 +317,89 @@ function NavDropdown({ item, lang }: { item: NavGroup; lang: "da" | "en" }) {
       {open && (
         <div
           role="menu"
-          className="absolute left-1/2 top-full -translate-x-1/2 pt-3"
+          className={`absolute left-1/2 top-full -translate-x-1/2 pt-3 ${
+            item.sections ? "w-[320px] max-w-[calc(100vw-3rem)]" : ""
+          }`}
           onMouseEnter={clear}
           onMouseLeave={scheduleClose}
         >
           <div
-            className="w-[248px] origin-top rounded-2xl bg-[rgba(248,246,239,0.98)] px-6 py-5 shadow-[0_24px_60px_-28px_rgba(15,17,23,0.45)] ring-1 ring-[var(--ink)]/5 backdrop-blur-[20px] will-change-transform"
+            className={`origin-top rounded-2xl bg-[rgba(248,246,239,0.98)] px-6 py-5 shadow-[0_24px_60px_-28px_rgba(15,17,23,0.45)] ring-1 ring-[var(--ink)]/5 backdrop-blur-[20px] will-change-transform ${
+              item.sections ? "w-full" : "w-[248px]"
+            }`}
             style={menuPanelStyle}
           >
-            <p className="mb-2 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">
-              {item[lang]}
-            </p>
-            {item.children.map((child) => (
-              <Link
-                key={child.href}
-                href={child.href}
-                role="menuitem"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-1.5 text-[18px] leading-6 text-[var(--ink)] no-underline transition hover:underline"
-              >
-                <span>{child[lang]}</span>
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 13 13"
-                  aria-hidden="true"
-                  className="ml-5 text-[var(--ink-muted)]"
-                >
-                  <path
-                    d="M4.2 2.2h6.6v6.6M10.8 2.2 2.2 10.8"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
-            ))}
+            {item.sections ? (
+              <div className="space-y-4">
+                {item.sections.map((section) => (
+                  <div
+                    key={section.key}
+                    className="border-t border-[var(--ink)]/10 pt-4 first:border-t-0 first:pt-0"
+                  >
+                    <p className="mb-2 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">
+                      {section[lang]}
+                    </p>
+                    {section.children.map((child) => (
+                      <MenuLink
+                        key={child.href}
+                        item={child}
+                        lang={lang}
+                        onClick={() => setOpen(false)}
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <>
+                <p className="mb-2 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">
+                  {item[lang]}
+                </p>
+                {item.children.map((child) => (
+                  <MenuLink key={child.href} item={child} lang={lang} onClick={() => setOpen(false)} />
+                ))}
+              </>
+            )}
           </div>
         </div>
       )}
     </div>
+  );
+}
+
+function MenuLink({
+  item,
+  lang,
+  onClick,
+}: {
+  item: NavLeaf;
+  lang: "da" | "en";
+  onClick: () => void;
+}) {
+  return (
+    <Link
+      href={item.href}
+      role="menuitem"
+      onClick={onClick}
+      className="flex items-center justify-between py-1.5 text-[18px] leading-6 text-[var(--ink)] no-underline transition hover:underline"
+    >
+      <span>{item[lang]}</span>
+      <svg
+        width="13"
+        height="13"
+        viewBox="0 0 13 13"
+        aria-hidden="true"
+        className="ml-5 shrink-0 text-[var(--ink-muted)]"
+      >
+        <path
+          d="M4.2 2.2h6.6v6.6M10.8 2.2 2.2 10.8"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </Link>
   );
 }

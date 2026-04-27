@@ -31,28 +31,18 @@ export function LandingClient() {
   const t = (key: string) => HP[key]?.[lang] ?? key;
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-6 pb-24 pt-10 sm:pt-16 lg:px-10">
+    <div className="mx-auto w-full max-w-7xl px-6 pb-24 pt-32 sm:pt-44 lg:px-10">
       {/* ── Hero ───────────────────────────────────────────── */}
       <section className="border-b-[3px] border-[var(--ink)] pb-10 md:pb-14">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.4fr_1fr] md:items-end md:gap-16">
           <FadeIn>
-            <h1 className="max-w-[860px] font-sans text-[clamp(30px,4vw,54px)] font-extrabold leading-[1.08] tracking-[-0.04em] text-[var(--ink)]">
+            <h1 className="max-w-[900px] font-sans text-[clamp(34px,4.5vw,64px)] font-black leading-[1.04] tracking-[-0.045em] text-[var(--ink)]">
               {t("hero_before")}
-              <span className="whitespace-nowrap underline decoration-[var(--ink)]/50 underline-offset-[10px] decoration-[3px]">
+              <span className="whitespace-nowrap underline decoration-[var(--ink)] underline-offset-[5px] decoration-[6px]">
                 {t("hero_emphasis")}
               </span>
               {t("hero_after")}
             </h1>
-            <p className="mt-6 max-w-[560px] font-sans text-[15.5px] leading-[1.55] text-[var(--ink-soft)]">
-              {t("hero_purpose_pre")}
-              <a
-                href="/privacy"
-                className="text-[var(--ink)] underline underline-offset-[3px] decoration-[var(--ink)]/30 hover:decoration-[var(--ink)]"
-              >
-                {t("hero_purpose_privacy")}
-              </a>
-              {t("hero_purpose_after")}
-            </p>
             <p className="mt-8 font-sans text-[14px] font-medium">
               <a
                 href="#argument"

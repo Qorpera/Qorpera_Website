@@ -6,7 +6,7 @@ import { LangProvider } from "@/lib/lang-context";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "900"],
   variable: "--font-dm-sans",
   display: "swap",
 });

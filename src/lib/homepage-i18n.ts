@@ -3,16 +3,16 @@ type L = { da: string; en: string };
 export const HP: Record<string, L> = {
   // ── Hero ──────────────────────────────────────────────────────────────
   hero_before: {
-    en: "Turning your work into ",
-    da: "Vi forvandler jeres arbejde til ",
+    en: "Transforming your work with ",
+    da: "Transformerer jeres arbejde med ",
   },
   hero_emphasis: {
-    en: "AI-supervised",
-    da: "AI-superviseret",
+    en: "AI",
+    da: "AI",
   },
   hero_after: {
-    en: " execution",
-    da: " eksekvering",
+    en: "",
+    da: "",
   },
   hero_down: {
     en: "See how it works",
