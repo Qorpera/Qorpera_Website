@@ -6,48 +6,32 @@ import { useLang } from "@/lib/lang-context";
 
 type L = { da: string; en: string };
 type NavLeaf = { href: string } & L;
-type NavSection = { key: string; children: NavLeaf[] } & L;
+type NavSection = { key: string; children?: NavLeaf[]; href?: string } & L;
 type NavGroup = { key: string; children: NavLeaf[]; sections?: NavSection[] } & L;
 type NavItem = NavLeaf | NavGroup;
 
 const isGroup = (item: NavItem): item is NavGroup => "children" in item;
 
 const NAV: NavItem[] = [
-  { href: "/ai-check", da: "AI-Tjek", en: "AI Check" },
+  { href: "/ai-check", da: "Kør AI-analyse", en: "Run AI Analysis" },
+  { href: "/data-hosting", da: "Data & Hosting", en: "Data & Hosting" },
   {
     key: "product",
     da: "Produkt",
     en: "Product",
     children: [
-      { href: "/platform", da: "Platformen", en: "Platform overview" },
-      { href: "/use-cases", da: "Eksempler", en: "Use cases" },
+      { href: "/atlas", da: "Atlas Platform", en: "Atlas Platform" },
+      { href: "/work", da: "Work Platform", en: "Work Platform" },
     ],
     sections: [
       {
-        key: "work",
-        da: "Tilbud",
-        en: "Offerings",
-        children: [
-          { href: "/atlas", da: "Atlas", en: "Atlas" },
-          { href: "/work", da: "Work", en: "Work" },
-        ],
-      },
-      {
-        key: "infrastructure",
-        da: "Infrastruktur",
-        en: "Infrastructure",
-        children: [
-          { href: "/data-hosting#passport", da: "Qorpera Passport", en: "Qorpera Passport" },
-          { href: "/data-hosting", da: "Data & hosting", en: "Data & hosting" },
-        ],
-      },
-      {
         key: "explore",
-        da: "Overblik",
+        da: "Udforsk",
         en: "Explore",
         children: [
-          { href: "/platform", da: "Platformen", en: "Platform overview" },
-          { href: "/use-cases", da: "Eksempler", en: "Use cases" },
+          { href: "/atlas", da: "Atlas Platform", en: "Atlas Platform" },
+          { href: "/work", da: "Work Platform", en: "Work Platform" },
+          { href: "/data-hosting#passport", da: "Passport", en: "Passport" },
         ],
       },
     ],
@@ -57,9 +41,32 @@ const NAV: NavItem[] = [
     da: "Viden",
     en: "Learn",
     children: [
-      { href: "/about", da: "Om", en: "About" },
-      { href: "/blog", da: "Blog", en: "Blog" },
+      { href: "/research", da: "Research", en: "Research" },
+      { href: "/use-cases", da: "Eksempler", en: "Use cases" },
       { href: "/documents", da: "Dokumentation", en: "Documentation" },
+      { href: "/about", da: "Om", en: "About" },
+      { href: "/news", da: "Nyheder", en: "News" },
+    ],
+    sections: [
+      {
+        key: "resources",
+        da: "Ressourcer",
+        en: "Resources",
+        children: [
+          { href: "/research", da: "Research", en: "Research" },
+          { href: "/use-cases", da: "Eksempler", en: "Use cases" },
+          { href: "/documents", da: "Dokumentation", en: "Documentation" },
+        ],
+      },
+      {
+        key: "company",
+        da: "Virksomhed",
+        en: "Company",
+        children: [
+          { href: "/about", da: "Om", en: "About" },
+          { href: "/news", da: "Nyheder", en: "News" },
+        ],
+      },
     ],
   },
 ];
@@ -89,8 +96,9 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
             transform: translateY(0) scale(1);
           }
         }
+
       `}</style>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[rgba(238,236,232,0.85)] backdrop-blur-[20px]">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[rgba(251,250,247,0.85)] backdrop-blur-[20px]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
           <Link
             href="/"
@@ -106,7 +114,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="font-sans text-sm font-medium text-[var(--ink)] no-underline transition hover:opacity-70"
+                  className="font-sans text-sm font-medium text-[var(--ink)] no-underline underline-offset-[4px] transition hover:underline hover:opacity-70"
                 >
                   {item[lang]}
                 </Link>
@@ -174,7 +182,7 @@ function TryQorperaMenu({ lang }: { lang: "da" | "en" }) {
         aria-haspopup="true"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-[38px] w-[154px] items-center justify-between overflow-hidden rounded-lg bg-[var(--ink)] pl-4 font-sans text-sm font-semibold leading-5 text-white shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] transition hover:bg-[var(--ink-soft)]"
+        className="flex h-[34px] w-[154px] items-center justify-between overflow-hidden rounded-lg bg-[var(--ink)] pl-4 font-sans text-sm font-semibold leading-5 text-white shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] transition hover:bg-[var(--ink-soft)]"
       >
         <span>Try Qorpera</span>
         <span className="flex h-full w-10 items-center justify-center border-l border-white/15">
@@ -204,7 +212,7 @@ function TryQorperaMenu({ lang }: { lang: "da" | "en" }) {
           onMouseLeave={scheduleClose}
         >
           <div
-            className="w-[248px] origin-top-right rounded-2xl bg-[rgba(248,246,239,0.98)] px-6 py-5 shadow-[0_24px_60px_-28px_rgba(15,17,23,0.45)] ring-1 ring-[var(--ink)]/5 backdrop-blur-[20px] will-change-transform"
+            className="w-[248px] origin-top-right rounded-2xl bg-[rgba(251,250,247,0.98)] px-6 py-5 shadow-[0_24px_60px_-28px_rgba(15,17,23,0.45)] ring-1 ring-[var(--ink)]/5 backdrop-blur-[20px] will-change-transform"
             style={menuPanelStyle}
           >
             <p className="mb-2 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">
@@ -294,7 +302,7 @@ function NavDropdown({ item, lang }: { item: NavGroup; lang: "da" | "en" }) {
         aria-haspopup="true"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1 font-sans text-sm font-medium text-[var(--ink)] transition hover:opacity-70"
+        className="flex items-center gap-1 font-sans text-sm font-medium text-[var(--ink)] underline-offset-[4px] transition hover:underline hover:opacity-70"
       >
         {item[lang]}
         <svg
@@ -324,7 +332,7 @@ function NavDropdown({ item, lang }: { item: NavGroup; lang: "da" | "en" }) {
           onMouseLeave={scheduleClose}
         >
           <div
-            className={`origin-top rounded-2xl bg-[rgba(248,246,239,0.98)] px-6 py-5 shadow-[0_24px_60px_-28px_rgba(15,17,23,0.45)] ring-1 ring-[var(--ink)]/5 backdrop-blur-[20px] will-change-transform ${
+            className={`origin-top rounded-2xl bg-[rgba(251,250,247,0.98)] px-6 py-5 shadow-[0_24px_60px_-28px_rgba(15,17,23,0.45)] ring-1 ring-[var(--ink)]/5 backdrop-blur-[20px] will-change-transform ${
               item.sections ? "w-full" : "w-[248px]"
             }`}
             style={menuPanelStyle}
@@ -336,10 +344,39 @@ function NavDropdown({ item, lang }: { item: NavGroup; lang: "da" | "en" }) {
                     key={section.key}
                     className="border-t border-[var(--ink)]/10 pt-4 first:border-t-0 first:pt-0"
                   >
-                    <p className="mb-2 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">
-                      {section[lang]}
-                    </p>
-                    {section.children.map((child) => (
+                    {section.href ? (
+                      <Link
+                        href={section.href}
+                        role="menuitem"
+                        onClick={() => setOpen(false)}
+                        className={`flex items-center justify-between font-sans text-[13px] font-semibold text-[var(--ink-muted)] no-underline transition hover:text-[var(--ink)] ${
+                          section.children?.length ? "mb-2" : ""
+                        }`}
+                      >
+                        <span>{section[lang]}</span>
+                        <svg
+                          width="11"
+                          height="11"
+                          viewBox="0 0 13 13"
+                          aria-hidden="true"
+                          className="ml-4 shrink-0"
+                        >
+                          <path
+                            d="M4.2 2.2h6.6v6.6M10.8 2.2 2.2 10.8"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </Link>
+                    ) : (
+                      <p className="mb-2 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">
+                        {section[lang]}
+                      </p>
+                    )}
+                    {section.children?.map((child) => (
                       <MenuLink
                         key={child.href}
                         item={child}

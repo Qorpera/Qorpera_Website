@@ -9,10 +9,14 @@ export default function robots(): MetadataRoute.Robots {
         allow: [
           "/",
           "/about",
-          "/platform",
+          "/atlas",
+          "/work",
+          "/data-hosting",
           "/use-cases",
           "/signup",
           "/documents",
+          "/research",
+          "/news",
           "/blog",
         ],
         disallow: [

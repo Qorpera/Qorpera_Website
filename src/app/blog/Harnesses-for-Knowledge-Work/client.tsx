@@ -5,7 +5,7 @@ import { HarnessHero } from "@/components/harness-hero";
 import { getPost, POSTS } from "@/lib/blog-posts";
 
 const post = getPost("Harnesses-for-Knowledge-Work")!;
-const relatedPosts = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+const relatedPosts = POSTS.filter((p) => p.slug !== post.slug && !p.draft).slice(0, 3);
 
 export function LlmAgentArchitecturePost() {
   return (

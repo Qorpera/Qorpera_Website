@@ -17,20 +17,23 @@ export type BlogPost = {
   /** True when the post is an unpublished placeholder. Listed below
    *  published posts in the index, shows "Coming soon" as the date. */
   comingSoon?: boolean;
+  /** True when a draft should stay available to editors but hidden from
+   *  public lists, related-post blocks, and the sitemap. */
+  draft?: boolean;
 };
 
 export const POSTS: BlogPost[] = [
   {
     slug: "the-language-tax",
     title: "The Language Tax",
-    titleSeo: "The Language Tax — Why English Prompts Produce Smarter AI Outputs",
+    titleSeo: "The Language Tax - Designing AI Workflows for Non-English Companies",
     kicker: "Research",
-    deck: "Every frontier model is measurably smarter in English. The teams who default to different languages pay a tax. This article explores why that is, and how you can minimize the intelligence loss on important tasks.",
-    publishedOn: "Apr 23, 2026",
-    publishedIso: "2026-04-23",
-    readingTime: "9 min read",
+    deck: "Non-English companies do not just translate prompts. They ask English-centered systems to read their memory, reason over it, and act in their local language.",
+    publishedOn: "Apr 27, 2026",
+    publishedIso: "2026-04-27",
+    readingTime: "15 min read",
     description:
-      "Frontier AI models reason more sharply in English than in any other language. Why the gap exists, what it costs non-English teams, and how to close it.",
+      "A Qorpera research essay on multilingual AI, tokenization, retrieval, and how non-English companies can design around the language tax.",
     keywords: [
       "multilingual LLM",
       "English bias in AI",
@@ -40,7 +43,7 @@ export const POSTS: BlogPost[] = [
       "language gap AI",
       "AI translation quality",
     ],
-    comingSoon: true,
+    draft: true,
   },
   {
     slug: "Harnesses-for-Knowledge-Work",

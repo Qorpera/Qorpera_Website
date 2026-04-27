@@ -1,20 +1,10 @@
 /* ──────────────────────────────────────────────────────────────
    HarnessHero — editorial hero for the post on harnesses for
-   business application.
+   knowledge work.
 
-   A "world of harnesses" — various shapes and tones scattered
-   across a warm paper card, with Qorpera sitting in the middle
-   as the single element that carries both scale and colour. The
-   whole figure is a rounded-rectangle card, clipped with CSS,
-   echoing the Anthropic Australia hero pattern (warm paper card
-   + the subject as a single dark silhouette).
-
-   Palette
-     #0f1117  (ink)           — primary mass + disc
-     #2563eb  (accent blue)   — halo, arc (centre only)
-     #d4a886  (warm peach)    — upper-right sphere + detail
-     #9b8f7a  (muted stone)   — lower-left blob
-     paper: #ebe2ca / #f6efdc / #e6d9b3
+   The visible hero is a simple operational diagram: incoming work
+   signals flow into a central harness, then out to a proposed action.
+   The older dense illustration is kept below as a legacy export.
    ────────────────────────────────────────────────────────────── */
 
 type Dot = {
@@ -98,6 +88,143 @@ const SCATTER: Dot[] = [
 export function HarnessHero({
   asBackground = false,
 }: {
+  /** When true: fills parent and uses object-cover-style handling. */
+  asBackground?: boolean;
+} = {}) {
+  return (
+    <div
+      className={
+        asBackground
+          ? "h-full w-full"
+          : "mx-auto aspect-[720/380] w-full max-w-[720px] overflow-hidden rounded-[24px]"
+      }
+      style={
+        asBackground
+          ? undefined
+          : {
+              boxShadow:
+                "0 1px 2px rgba(15,17,23,0.05), 0 14px 32px -8px rgba(15,17,23,0.12)",
+            }
+      }
+    >
+      <svg
+        viewBox="0 0 720 380"
+        preserveAspectRatio={asBackground ? "xMidYMid slice" : "xMidYMid meet"}
+        className="block h-full w-full"
+        role="img"
+        aria-label="A simple editorial illustration of a document stack with a cog seal and sparse signal dots."
+      >
+        <defs>
+          <radialGradient id="kh-paper-a" cx="18%" cy="12%" r="60%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.68" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="kh-paper-b" cx="88%" cy="92%" r="65%">
+            <stop offset="0%" stopColor="#eef3f0" stopOpacity="0.46" />
+            <stop offset="100%" stopColor="#eef3f0" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <rect width="720" height="380" fill="#d9e2dc" />
+        <rect width="720" height="380" fill="url(#kh-paper-a)" />
+        <rect width="720" height="380" fill="url(#kh-paper-b)" />
+
+        <g opacity="0.32" stroke="#0f1117" strokeWidth="1.5" strokeLinecap="round" fill="none">
+          <path d="M 150 184 C 225 130, 292 123, 348 145" />
+          <path d="M 164 246 C 245 272, 319 253, 370 210" />
+          <path d="M 452 126 C 509 116, 558 134, 598 178" />
+        </g>
+
+        <g fill="#d87367" opacity="0.9">
+          <circle cx="209" cy="151" r="5" />
+          <circle cx="282" cy="259" r="5" />
+          <circle cx="534" cy="135" r="5" />
+          <circle cx="468" cy="235" r="4" />
+        </g>
+
+        <g transform="rotate(-4 360 190)">
+          <rect
+            x="246"
+            y="120"
+            width="205"
+            height="150"
+            rx="22"
+            fill="#f5f4f1"
+            stroke="#0f1117"
+            strokeWidth="2.2"
+            opacity="0.55"
+          />
+        </g>
+        <g transform="rotate(3 360 190)">
+          <rect
+            x="270"
+            y="101"
+            width="205"
+            height="150"
+            rx="22"
+            fill="#f5f4f1"
+            stroke="#0f1117"
+            strokeWidth="2.2"
+            opacity="0.72"
+          />
+        </g>
+        <g>
+          <rect
+            x="260"
+            y="108"
+            width="205"
+            height="150"
+            rx="22"
+            fill="#ffffff"
+            stroke="#0f1117"
+            strokeWidth="2.6"
+          />
+          <path
+            d="M 416 108 V 151 H 465"
+            fill="none"
+            stroke="#0f1117"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity="0.5"
+          />
+          <path
+            d="M 416 108 L 465 151"
+            fill="none"
+            stroke="#0f1117"
+            strokeWidth="2"
+            strokeLinecap="round"
+            opacity="0.35"
+          />
+          <g stroke="#0f1117" strokeWidth="1.8" strokeLinecap="round" opacity="0.22">
+            <path d="M 294 145 H 378" />
+            <path d="M 294 168 H 398" />
+            <path d="M 294 218 H 386" />
+          </g>
+          <g>
+            <circle cx="362" cy="190" r="34" fill="#f1c9c3" opacity="0.66" />
+            <circle cx="362" cy="190" r="15" fill="none" stroke="#0f1117" strokeWidth="2.3" />
+            <circle cx="362" cy="190" r="3.5" fill="#0f1117" />
+            <g fill="none" stroke="#0f1117" strokeWidth="2.2" strokeLinecap="round">
+              <path d="M 362 150 V 160" />
+              <path d="M 362 220 V 230" />
+              <path d="M 322 190 H 332" />
+              <path d="M 392 190 H 402" />
+              <path d="M 334 162 L 342 170" />
+              <path d="M 382 210 L 390 218" />
+              <path d="M 334 218 L 342 210" />
+              <path d="M 382 170 L 390 162" />
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+export function LegacyHarnessHero({
+  asBackground = false,
+}: {
   /** When true: fills parent (no max-w, no shadow, no rounding), and the
       SVG uses object-cover-style aspect handling so it always covers. */
   asBackground?: boolean;
@@ -107,7 +234,7 @@ export function HarnessHero({
       className={
         asBackground
           ? "h-full w-full"
-          : "mx-auto w-full max-w-[720px] overflow-hidden rounded-[24px]"
+          : "mx-auto aspect-[720/380] w-full max-w-[720px] overflow-hidden rounded-[24px]"
       }
       style={
         asBackground
@@ -120,22 +247,22 @@ export function HarnessHero({
     >
       <svg
         viewBox="0 0 1200 720"
-        preserveAspectRatio={asBackground ? "xMidYMid slice" : "xMidYMid meet"}
-        className={asBackground ? "block h-full w-full" : "block h-auto w-full"}
+        preserveAspectRatio="xMidYMid slice"
+        className="block h-full w-full"
         role="img"
         aria-label="A warm paper card showing a world of harness shapes — a lightbulb built from a dashed amber bulb outline, a cluster of muted-yellow glow dots inside, and a stone-coloured threaded screw base directly below; a tilted pencil with a pink eraser nearby pointing down-right; a slate-blue panel holding a small network of nodes; a peach sphere; a red cartoon brain at the centre; and yellow glow dots scattered across the warm paper."
       >
         <defs>
-          {/* Warm paper — upper-left light source */}
+          {/* Plain white paper — upper-left light source */}
           <radialGradient id="qh-hero-paper-a" cx="18%" cy="12%" r="60%">
-            <stop offset="0%" stopColor="#f6efdc" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#f6efdc" stopOpacity="0" />
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.98" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </radialGradient>
 
-          {/* Warm paper — lower-right deeper tone */}
+          {/* Subtle white depth — lower-right tone */}
           <radialGradient id="qh-hero-paper-b" cx="85%" cy="92%" r="65%">
-            <stop offset="0%" stopColor="#e6d9b3" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#e6d9b3" stopOpacity="0" />
+            <stop offset="0%" stopColor="#f5f5f2" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#f5f5f2" stopOpacity="0" />
           </radialGradient>
 
           {/* Subtle vignette — darker edges, lighter centre */}
@@ -143,24 +270,6 @@ export function HarnessHero({
             <stop offset="55%" stopColor="#0f1117" stopOpacity="0" />
             <stop offset="100%" stopColor="#0f1117" stopOpacity="0.13" />
           </radialGradient>
-
-          {/* Dense dot pattern — editorial paper feel */}
-          <pattern
-            id="qh-hero-dots"
-            x="0"
-            y="0"
-            width="13"
-            height="13"
-            patternUnits="userSpaceOnUse"
-          >
-            <circle cx="1" cy="1" r="0.9" fill="#2a2620" opacity="0.13" />
-          </pattern>
-
-          {/* Grain noise filter — organic paper texture */}
-          <filter id="qh-hero-grain" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" />
-            <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.09 0" />
-          </filter>
 
           {/* Soft drop shadow for the central disc */}
           <filter id="qh-hero-disc-shadow" x="-30%" y="-30%" width="160%" height="160%">
@@ -178,16 +287,9 @@ export function HarnessHero({
 
         {/* ── BACKGROUND STACK ────────────────────────────────── */}
 
-        <rect width="1200" height="720" fill="#ebe2ca" />
+        <rect width="1200" height="720" fill="#ffffff" />
         <rect width="1200" height="720" fill="url(#qh-hero-paper-a)" />
         <rect width="1200" height="720" fill="url(#qh-hero-paper-b)" />
-        <rect width="1200" height="720" fill="url(#qh-hero-dots)" />
-        <rect
-          width="1200"
-          height="720"
-          filter="url(#qh-hero-grain)"
-          style={{ mixBlendMode: "multiply" }}
-        />
 
         {/* ── WORLD OF HARNESSES ─────────────────────────────── */}
 
@@ -276,7 +378,7 @@ export function HarnessHero({
             height="176"
             rx="12"
             fill="none"
-            stroke="#ebe2ca"
+            stroke="#fff8f7"
             strokeWidth="1.4"
             opacity="0.42"
           />
@@ -466,7 +568,7 @@ export function HarnessHero({
           {/* Sharpened wood tip */}
           <polygon
             points="647,108 647,122 678,115"
-            fill="#ebe2ca"
+            fill="#fff8f7"
             stroke="#0f1117"
             strokeWidth="1.2"
             strokeLinejoin="round"

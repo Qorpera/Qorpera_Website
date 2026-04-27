@@ -23,6 +23,12 @@ export const metadata: Metadata = {
     title: post.titleSeo,
     description: post.description,
   },
+  robots: post.draft
+    ? {
+        index: false,
+        follow: false,
+      }
+    : undefined,
 };
 
 export default function Page() {

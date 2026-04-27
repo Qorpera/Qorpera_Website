@@ -7,7 +7,7 @@ import { HarnessHero } from "@/components/harness-hero";
 import { POSTS } from "@/lib/blog-posts";
 
 /* ──────────────────────────────────────────────────────────────
-   Blog index — editorial layout.
+   Research index — editorial layout.
 
      • Header: Anthropic-style two-column — kicker + title left,
        description right. Sets the newsroom register.
@@ -18,16 +18,17 @@ import { POSTS } from "@/lib/blog-posts";
    ────────────────────────────────────────────────────────────── */
 
 export function BlogIndexClient() {
-  const featured = POSTS.find((p) => !p.comingSoon);
+  const visiblePosts = useMemo(() => POSTS.filter((p) => !p.draft), []);
+  const featured = visiblePosts.find((p) => !p.comingSoon);
   const [query, setQuery] = useState("");
 
   // Published posts first (in their declared order), then coming-soon
   // placeholders — regardless of dates.
   const ordered = useMemo(() => {
-    const published = POSTS.filter((p) => !p.comingSoon);
-    const upcoming = POSTS.filter((p) => p.comingSoon);
+    const published = visiblePosts.filter((p) => !p.comingSoon);
+    const upcoming = visiblePosts.filter((p) => p.comingSoon);
     return [...published, ...upcoming];
-  }, []);
+  }, [visiblePosts]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -48,12 +49,12 @@ export function BlogIndexClient() {
             className="font-sans text-[clamp(32px,4.5vw,56px)] font-black leading-[1] tracking-[-0.04em] text-[var(--ink)]"
             style={{ WebkitTextStroke: "1.5px currentColor" }}
           >
-            BLOG
+            RESEARCH
           </h1>
         </FadeIn>
         <FadeIn delay={0.08}>
           <p className="mt-4 font-serif text-[15px] italic leading-[1.5] text-[var(--ink-soft)]">
-            A new article every Wednesday.
+            Notes on architecture, memory, and supervised AI execution.
           </p>
         </FadeIn>
       </header>
@@ -101,12 +102,12 @@ export function BlogIndexClient() {
       ) : null}
 
       {/* ── Archive table ──────────────────────────────────── */}
-      {POSTS.length > 0 ? (
+      {visiblePosts.length > 0 ? (
         <FadeIn delay={0.2}>
           <section className="pt-14 md:pt-20">
             <div className="mb-8 flex items-center gap-6">
               <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[2.2px] text-[var(--ink-muted)]">
-                All posts
+                All research
               </p>
               <label className="relative flex w-full max-w-[260px] items-center">
                 <svg

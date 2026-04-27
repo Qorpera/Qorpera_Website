@@ -27,7 +27,7 @@ export function ComingSoonArticle({ slug }: { slug: string }) {
   if (!post) return null;
 
   const Illustration = ILLUSTRATIONS[slug];
-  const latest = POSTS.find((p) => !p.comingSoon && p.slug !== slug);
+  const latest = POSTS.find((p) => !p.draft && !p.comingSoon && p.slug !== slug);
 
   return (
     <BlogPostShell
@@ -171,7 +171,7 @@ function NotifyForm({ slug }: { slug: string }) {
 
 /* ──────────────────────────────────────────────────────────────
    Cartoon illustrations — each a simple line-art vignette on
-   warm paper, rounded card frame matching the site's hero feel.
+   plain colour paper, rounded card frame matching the site's hero feel.
    ────────────────────────────────────────────────────────────── */
 
 function CartoonFrame({
@@ -197,38 +197,17 @@ function CartoonFrame({
       >
         <defs>
           <radialGradient id="cs-paper-a" cx="18%" cy="14%" r="62%">
-            <stop offset="0%" stopColor="#f6efdc" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#f6efdc" stopOpacity="0" />
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="cs-paper-b" cx="85%" cy="90%" r="65%">
-            <stop offset="0%" stopColor="#e6d9b3" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#e6d9b3" stopOpacity="0" />
+            <stop offset="0%" stopColor="#f1c9c3" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#f1c9c3" stopOpacity="0" />
           </radialGradient>
-          <pattern
-            id="cs-dots"
-            x="0"
-            y="0"
-            width="13"
-            height="13"
-            patternUnits="userSpaceOnUse"
-          >
-            <circle cx="1" cy="1" r="0.9" fill="#2a2620" opacity="0.13" />
-          </pattern>
-          <filter id="cs-grain" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" />
-            <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.08 0" />
-          </filter>
         </defs>
-        <rect width="720" height="380" fill="#ebe2ca" />
+        <rect width="720" height="380" fill="#fffafa" />
         <rect width="720" height="380" fill="url(#cs-paper-a)" />
         <rect width="720" height="380" fill="url(#cs-paper-b)" />
-        <rect width="720" height="380" fill="url(#cs-dots)" />
-        <rect
-          width="720"
-          height="380"
-          filter="url(#cs-grain)"
-          style={{ mixBlendMode: "multiply" }}
-        />
         {children}
       </svg>
     </div>

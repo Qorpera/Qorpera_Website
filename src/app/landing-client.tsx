@@ -119,7 +119,7 @@ export function LandingClient() {
               </p>
               <p className="mt-10 font-sans text-[14px] font-medium">
                 <a
-                  href="/platform"
+                  href="/work"
                   className="text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 hover:underline"
                 >
                   {t("sec3_link")} →
