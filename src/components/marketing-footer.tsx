@@ -32,6 +32,7 @@ const COLUMNS: FooterColumn[] = [
   {
     title: { da: "Viden", en: "Learn" },
     links: [
+      { href: "/learn/tutorials", da: "Tutorials", en: "Tutorials" },
       { href: "/research", da: "Research", en: "Research" },
       { href: "/news", da: "Nyheder", en: "News" },
       { href: "/use-cases", da: "Eksempler", en: "Use cases" },

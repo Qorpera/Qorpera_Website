@@ -977,11 +977,11 @@
 .atlas-search-dropdown {
   display: grid;
   grid-template-areas: "result";
-  left: 12px;
+  left: 0;
   opacity: 0;
   position: absolute;
-  right: 12px;
-  top: calc(100% + 8px);
+  right: 0;
+  top: calc(100% + 6px);
   transform: translateY(-6px);
   visibility: hidden;
 }
@@ -989,15 +989,18 @@
 .atlas-search-result {
   display: grid;
   grid-area: result;
-  gap: 3px;
+  grid-template-columns: minmax(0, 1fr) minmax(92px, 172px);
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
   border: 1px solid rgba(15, 17, 23, 0.18);
   border-radius: 7px;
   background: white;
-  padding: 12px;
+  padding: 8px 12px;
   color: var(--ink);
   opacity: 1;
   position: relative;
-  box-shadow: 0 12px 28px -24px rgba(15, 17, 23, 0.8);
+  box-shadow: 0 10px 24px -22px rgba(15, 17, 23, 0.78);
 }
 
 .atlas-search-result::after {
@@ -1028,6 +1031,7 @@
 }
 
 .atlas-search-result span {
+  display: none;
   color: var(--ink);
   font-size: 10px;
   font-weight: 800;
@@ -1037,16 +1041,46 @@
 }
 
 .atlas-search-result strong {
-  font-size: 16px;
-  line-height: 1.15;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1;
   letter-spacing: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .atlas-search-result p {
+  justify-self: end;
+  max-width: 172px;
   margin: 0;
+  overflow: hidden;
   color: var(--ink-soft);
-  font-size: 11px;
-  line-height: 1.35;
+  font-size: 10px;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atlas-profile-note {
+  position: absolute;
+  right: clamp(18px, 2.8vw, 42px);
+  bottom: clamp(18px, 3.4vw, 48px);
+  z-index: 8;
+  width: min(720px, calc(100% - 48px));
+  color: rgba(15, 17, 23, 0.72);
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 12.5px;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: right;
+  transform: none;
+  white-space: nowrap;
+}
+
+.atlas-profile-note span {
+  display: block;
+  max-width: none;
 }
 
 .atlas-window-orbit {
@@ -1157,8 +1191,8 @@
   --atlas-swirl-in-rev: -104deg;
   --atlas-swirl-out: 244deg;
   --atlas-swirl-out-rev: -286deg;
-  --atlas-y-in: -126px;
-  --atlas-y-out: 36px;
+  --atlas-y-in: -166px;
+  --atlas-y-out: -4px;
 }
 
 .atlas-orbit-window[data-atlas-window="2"] {
@@ -1207,6 +1241,7 @@
 }
 
 .atlas-orbit-window[data-atlas-window="5"] {
+  z-index: 3;
   --atlas-depth-in: -162px;
   --atlas-depth-out: 104px;
   --atlas-rx-in: -24deg;
@@ -1371,6 +1406,29 @@
   font-size: 13px;
   font-weight: 950;
   line-height: 1;
+}
+
+.atlas-chat-attachment[data-attachment-type="xlsx"] {
+  border-color: rgba(22, 128, 71, 0.3);
+  background: linear-gradient(90deg, rgba(22, 128, 71, 0.14) 0 34px, #f7faf7 34px);
+}
+
+.atlas-chat-attachment[data-attachment-type="pdf"] {
+  background: #fff6f4;
+}
+
+.atlas-chat-attachment[data-attachment-type="pdf"] i {
+  background: #c92f24;
+}
+
+.atlas-chat-attachment[data-attachment-type="pdf"] i::before {
+  border-top-color: #ffd9d4;
+}
+
+.atlas-chat-attachment[data-attachment-type="pdf"] i::after {
+  content: "PDF";
+  font-size: 7px;
+  letter-spacing: 0;
 }
 
 .atlas-chat-attachment b {
@@ -1579,9 +1637,9 @@
   13.4% { left: 50%; top: 80px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(0.84); }
   15% { left: 50%; top: 80px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
   22% { left: 54%; top: 80px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
-  28.6% { left: 50%; top: 158px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
-  29.6% { left: 50%; top: 158px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(0.84); }
-  32% { left: 50%; top: 158px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+  28.6% { left: 50%; top: 82px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+  29.6% { left: 50%; top: 82px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(0.84); }
+  32% { left: 50%; top: 82px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
   36% { left: 70%; top: 45%; opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(0.9); }
   58.5% { left: 69%; top: 62%; opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(0.9); }
   60% { left: 69%; top: 62%; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
@@ -1589,9 +1647,9 @@
   64.7% { left: 50%; top: 80px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(0.84); }
   66% { left: 50%; top: 80px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
   72% { left: 54%; top: 80px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
-  79.2% { left: 50%; top: 158px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
-  80.2% { left: 50%; top: 158px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(0.84); }
-  82.8% { left: 50%; top: 158px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+  79.2% { left: 50%; top: 82px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
+  80.2% { left: 50%; top: 82px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(0.84); }
+  82.8% { left: 50%; top: 82px; opacity: 1; transform: translate(-50%, -50%) rotate(-8deg) scale(1); }
   87%,
   100% { left: 71%; top: 46%; opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(0.9); }
 }
@@ -1660,6 +1718,14 @@
     left: 50%;
     top: 18px;
     width: min(390px, calc(100% - 28px));
+  }
+
+  .atlas-profile-note {
+    right: 16px;
+    bottom: 16px;
+    width: min(280px, calc(100% - 32px));
+    font-size: 11px;
+    white-space: normal;
   }
 
   .atlas-orbit-window[data-atlas-window="2"],

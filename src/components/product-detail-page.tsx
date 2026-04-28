@@ -16,22 +16,22 @@ const PRODUCTS = {
       intro: "",
       sections: [
         {
-          label: "What it is",
-          title: "A living operational map.",
+          label: "Optimized reasoning",
+          title: "AI shaped for real work.",
           body:
-            "Atlas connects to the systems your team already uses and turns scattered activity into structured business context. It is where Qorpera learns what exists, how work moves, and which signals matter.",
+            "Atlas is built for execution: drafting, comparing, preparing, following up, and moving operational work forward. It is not a personal assistant; it is AI designed to work inside a company.",
         },
         {
-          label: "What it enables",
-          title: "Better judgment from the rest of the platform.",
+          label: "Company profile",
+          title: "Build your private company profile.",
           body:
-            "Work depends on Atlas for context. When Qorpera drafts, follows up, or proposes action, Atlas supplies the evidence, relationships, precedents, and business memory behind the recommendation.",
+            "Create a company profile, provide the sources that matter, and give your team a private AI workspace that works with the knowledge tools you choose to connect.",
         },
       ],
       points: [
-        "Organisation, customer, document, and situation maps.",
-        "Evidence-backed pages that stay tied to source systems.",
-        "Context for supervised AI execution across the company.",
+        "Company profiles built from your own documents, customers, people, and operating context.",
+        "Private work environments connected to the knowledge tools your team provides.",
+        "AI reasoning optimized for evidence, context, and action rather than generic chat answers.",
       ],
       cta: "Try Atlas",
     },
@@ -42,22 +42,22 @@ const PRODUCTS = {
       intro: "",
       sections: [
         {
-          label: "Hvad det er",
-          title: "Et levende operationelt kort.",
+          label: "Optimeret tænkning",
+          title: "AI formet til rigtigt arbejde.",
           body:
-            "Atlas forbinder til de systemer teamet allerede bruger og omsætter spredt aktivitet til struktureret virksomhedskontekst. Det er her Qorpera lærer hvad der findes, hvordan arbejdet flytter sig, og hvilke signaler der betyder noget.",
+            "Atlas er bygget til eksekvering: udkast, sammenligninger, forberedelse, opfølgning og operationelt arbejde der skal flyttes frem. Det er ikke en personlig assistent; det er AI designet til at arbejde inde i en virksomhed.",
         },
         {
-          label: "Hvad det muliggør",
-          title: "Bedre dømmekraft i resten af platformen.",
+          label: "Virksomhedsprofil",
+          title: "Byg jeres private virksomhedsprofil.",
           body:
-            "Work afhænger af Atlas for kontekst. Når Qorpera skriver udkast, følger op eller foreslår handling, leverer Atlas evidensen, relationerne, fortilfældene og virksomhedshukommelsen bag anbefalingen.",
+            "Opret en virksomhedsprofil, tilføj de kilder der betyder noget, og giv teamet et privat AI-arbejdsrum der arbejder med de vidensværktøjer I vælger at forbinde.",
         },
       ],
       points: [
-        "Kort over organisation, kunder, dokumenter og situationer.",
-        "Evidensbaserede sider bundet til kildesystemer.",
-        "Kontekst til superviseret AI-eksekvering på tværs af virksomheden.",
+        "Virksomhedsprofiler bygget på jeres egne dokumenter, kunder, mennesker og driftskontekst.",
+        "Private arbejdsmiljøer forbundet til de vidensværktøjer teamet stiller til rådighed.",
+        "AI-ræsonnement optimeret til evidens, kontekst og handling i stedet for generiske chatsvar.",
       ],
       cta: "Prøv Atlas",
     },
@@ -128,35 +128,39 @@ const ATLAS_MACHINE_COPY = {
       "Atlas manages the business layer behind regular AI use: customers, people, documents, meetings, decisions, and the operating history that normally sits between tools. The chat still feels familiar, but it answers from inside the company's knowledge.",
     ariaLabel:
       "A visual showing regular AI chat surrounded by Atlas context windows and company knowledge sources.",
-    chatTitleSuffix: "chat",
     searchLabel: "Search across businesses",
     searchPlaceholder: "Search company",
     searchResultLabel: "Matching company",
+    profileNote: "Qorpera Atlas has prepared over 500,000 Danish company profiles.",
     expandedTitle: "AI that knows your operations",
     expandedCta: "Try Qorpera Atlas",
-    attachmentLabel: "Danish prospects.xlsx",
     companies: [
       {
         key: "meridian",
-        name: "Meridian Tech",
+        name: "Novo Techdisk",
+        chatTitle: "Novo Techdisk Q4 analysis",
         resultMeta: "Customer workspace - 12 sources connected",
-        prompt: "Help me reach out to potential clients for our new product.",
-        reply:
-          "Here is a list of 70 Danish companies who might be interested, and how I would reach out.",
+        prompt: "Compare our Q4 results to that of local competitors.",
+        reply: "I compared your Q4 results with local competitors and pulled the main differences into a short report.",
+        attachmentLabel: "Q4 competitor report.pdf",
+        attachmentType: "pdf",
       },
       {
         key: "arcme",
-        name: "Arcme Co",
+        name: "Logo Land",
+        chatTitle: "Logo Land outreach",
         resultMeta: "Account workspace - 9 sources connected",
         prompt: "Help me reach out to potential clients for our new product.",
         reply:
           "Here is a list of 70 Danish companies who might be interested, and how I would reach out.",
+        attachmentLabel: "Danish prospects.xlsx",
+        attachmentType: "xlsx",
       },
     ],
     windows: [
       { title: "Customers", body: "History, promises, stakeholders." },
       { title: "Documents", body: "Contracts, briefs, proposals." },
-      { title: "Meetings", body: "Decisions, notes, next steps." },
+      { title: "Events", body: "Public participations and appearances." },
       { title: "People", body: "Roles, owners, handovers." },
       { title: "Operations", body: "Policies, risks, workflows." },
       { title: "Memory", body: "Precedents and company habits." },
@@ -169,35 +173,40 @@ const ATLAS_MACHINE_COPY = {
       "Atlas styrer forretningslaget bag almindelig AI-brug: kunder, mennesker, dokumenter, møder, beslutninger og den driftshistorik, der normalt ligger mellem værktøjerne. Chatten føles stadig velkendt, men svarer inde fra virksomhedens viden.",
     ariaLabel:
       "En visualisering af almindelig AI-chat omgivet af Atlas-kontekstvinduer og virksomhedens videnskilder.",
-    chatTitleSuffix: "chat",
     searchLabel: "Søg på tværs af virksomheder",
     searchPlaceholder: "Søg virksomhed",
     searchResultLabel: "Matchende virksomhed",
+    profileNote: "Qorpera Atlas har forberedt over 500.000 danske virksomhedsprofiler.",
     expandedTitle: "AI, der kender jeres drift",
     expandedCta: "Prøv Qorpera Atlas",
-    attachmentLabel: "Danske prospects.xlsx",
     companies: [
       {
         key: "meridian",
-        name: "Meridian Tech",
+        name: "Novo Techdisk",
+        chatTitle: "Novo Techdisk Q4-analyse",
         resultMeta: "Kundeworkspace - 12 kilder forbundet",
-        prompt: "Hjælp mig med at kontakte potentielle kunder for vores nye produkt.",
+        prompt: "Sammenlign vores Q4-resultater med lokale konkurrenter.",
         reply:
-          "Her er en liste med 70 danske virksomheder, der kunne være interesserede, og hvordan jeg ville kontakte dem.",
+          "Jeg har sammenlignet jeres Q4-resultater med lokale konkurrenter og samlet de vigtigste forskelle i en kort rapport.",
+        attachmentLabel: "Q4 konkurrentrapport.pdf",
+        attachmentType: "pdf",
       },
       {
         key: "arcme",
-        name: "Arcme Co",
+        name: "Logo Land",
+        chatTitle: "Logo Land prospektering",
         resultMeta: "Kontoworkspace - 9 kilder forbundet",
         prompt: "Hjælp mig med at kontakte potentielle kunder for vores nye produkt.",
         reply:
           "Her er en liste med 70 danske virksomheder, der kunne være interesserede, og hvordan jeg ville kontakte dem.",
+        attachmentLabel: "Danske prospects.xlsx",
+        attachmentType: "xlsx",
       },
     ],
     windows: [
       { title: "Kunder", body: "Historik, løfter, interessenter." },
       { title: "Dokumenter", body: "Kontrakter, briefs, forslag." },
-      { title: "Møder", body: "Beslutninger, noter, næste skridt." },
+      { title: "Events", body: "Offentlige deltagelser og optrædener." },
       { title: "Mennesker", body: "Roller, ejere, overdragelser." },
       { title: "Drift", body: "Policy, risici, workflows." },
       { title: "Hukommelse", body: "Fortilfælde og vaner." },
@@ -244,7 +253,7 @@ const ATLAS_WINDOW_LAYOUTS = [
     reverseRz: "-58deg",
     orbitAngle: "-4deg",
     orbitRadius: "270px",
-    orbitY: "-186px",
+    orbitY: "-226px",
     orbitFace: "4deg",
     orbitRx: "-2deg",
   },
@@ -520,7 +529,7 @@ function getAtlasSearchState(timeline: AtlasTimeline, targetName: string) {
   const searchXPx = Math.min(348, Math.max(300, viewportWidth * 0.054 + 260));
   const searchX = (searchXPx / viewportWidth) * 100;
   const cursorLeft = mix(mix(70, searchX, cursorToInput), searchX, cursorToResult);
-  const cursorTop = mix(mix(56, 8, cursorToInput), 17, cursorToResult);
+  const cursorTop = mix(mix(56, 8, cursorToInput), 12.5, cursorToResult);
 
   return {
     query: targetName.slice(0, queryLength),
@@ -543,6 +552,7 @@ function atlasOrbitTransform({
   rz,
   lift,
   scale,
+  depthBoost = 0,
 }: {
   angle: number;
   radius: number;
@@ -552,12 +562,14 @@ function atlasOrbitTransform({
   rz: number;
   lift: number;
   scale: number;
+  depthBoost?: number;
 }) {
   return [
     `translate(-50%, calc(-50% + ${lift}px))`,
     `rotateY(${angle}deg)`,
     `translateZ(${radius}px)`,
     `translateY(${y}px)`,
+    depthBoost ? `translateZ(${depthBoost}px)` : "",
     `rotateY(${face}deg)`,
     `rotateX(${rx}deg)`,
     `rotateZ(${rz}deg)`,
@@ -654,6 +666,7 @@ function atlasWindowStyle(
   timeline: AtlasTimeline,
 ): CSSProperties {
   const motion = atlasCardMotion(layout, index, timeline, "window");
+  const depthBoost = index === 5 ? 120 : 0;
   const contentOpacity = timeline.whirl
     ? Math.max(1 - smoothstep(0, 0.08, timeline.whirl.progress), smoothstep(0.82, 0.92, timeline.whirl.progress))
     : 1;
@@ -662,7 +675,7 @@ function atlasWindowStyle(
     "--atlas-window-content-opacity": contentOpacity,
     opacity: motion.opacity,
     filter: `blur(${motion.blur}px)`,
-    transform: atlasOrbitTransform(motion),
+    transform: atlasOrbitTransform({ ...motion, depthBoost }),
   } as CSSProperties;
 }
 
@@ -817,6 +830,10 @@ function AtlasContextMachineSection({
 
                 </div>
 
+                <div className="atlas-profile-note">
+                  <span>{copy.profileNote}</span>
+                </div>
+
                 {copy.companies.map((company) => (
                   <div
                     className="atlas-chat-card"
@@ -826,16 +843,16 @@ function AtlasContextMachineSection({
                   >
                     <div className="atlas-chat-top">
                       <span>
-                        {company.name} {copy.chatTitleSuffix}
+                        {company.chatTitle}
                       </span>
                     </div>
                     <div className="atlas-chat-thread">
                       <p className="atlas-chat-bubble atlas-chat-bubble-user">{company.prompt}</p>
                       <div className="atlas-chat-bubble atlas-chat-bubble-ai">
                         <p>{company.reply}</p>
-                        <span className="atlas-chat-attachment">
+                        <span className="atlas-chat-attachment" data-attachment-type={company.attachmentType}>
                           <i aria-hidden="true" />
-                          <b>{copy.attachmentLabel}</b>
+                          <b>{company.attachmentLabel}</b>
                         </span>
                       </div>
                     </div>
@@ -898,55 +915,110 @@ export function ProductDetailPage({ product }: { product: ProductKey }) {
         </header>
       )}
 
-      <div className={isAtlas ? "mx-auto w-full max-w-[1290px] px-6 lg:px-10" : ""}>
-        <section className="grid gap-10 border-b border-[var(--border)] py-16 lg:grid-cols-2">
+      <div className={isAtlas ? "mx-auto w-full max-w-[1548px] px-6 lg:px-10" : ""}>
+        <section
+          className={
+            isAtlas
+              ? "grid gap-5 border-b border-[var(--border)] py-16 lg:grid-cols-2"
+              : "grid gap-10 border-b border-[var(--border)] py-16 lg:grid-cols-2"
+          }
+        >
           {copy.sections.map((section, index) => (
             <FadeIn key={section.label} delay={index * 0.06}>
-              <p className="font-sans text-[12px] font-semibold uppercase tracking-[2px] text-[#d25845]">
-                {section.label}
-              </p>
-              <h3 className="mt-3 font-sans text-3xl font-bold tracking-[-0.03em] text-[var(--ink)]">
-                {section.title}
-              </h3>
-              <p className="mt-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-                {section.body}
-              </p>
+              <div
+                className={
+                  isAtlas
+                    ? "flex min-h-[390px] h-full flex-col border border-[rgba(15,17,23,0.18)] bg-[var(--surface-warm)] p-8 sm:p-10"
+                    : ""
+                }
+              >
+                {!isAtlas ? (
+                  <p className="font-sans text-[12px] font-semibold uppercase tracking-[2px] text-[#d25845]">
+                    {section.label}
+                  </p>
+                ) : null}
+                <h3
+                  className={
+                    isAtlas
+                      ? "max-w-[552px] font-sans text-[clamp(26px,4.2vw,56px)] font-bold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]"
+                      : "mt-3 font-sans text-3xl font-bold tracking-[-0.03em] text-[var(--ink)]"
+                  }
+                >
+                  {section.title}
+                </h3>
+                <p
+                  className={
+                    isAtlas
+                      ? "mt-7 max-w-[624px] text-[17px] leading-relaxed text-[var(--ink-soft)]"
+                      : "mt-4 text-[15px] leading-relaxed text-[var(--ink-soft)]"
+                  }
+                >
+                  {section.body}
+                </p>
+              </div>
             </FadeIn>
           ))}
         </section>
 
-        <section className="grid gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr]">
-          <FadeIn>
-            <div className="rounded-2xl bg-[var(--ink)] p-6 text-white">
-              <ul className="space-y-4">
-                {copy.points.map((point) => (
-                  <li key={point} className="grid grid-cols-[1rem_1fr] gap-3 text-[15px] leading-relaxed">
-                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#d25845]" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.08}>
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-warm)] p-6">
-              <h3 className="font-sans text-lg font-semibold text-[var(--ink)]">
-                {lang === "da" ? "Næste skridt" : "Next step"}
-              </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-                {lang === "da"
-                  ? "Qorpera er stadig i privat beta. Start med en kort introduktion, så finder vi ud af hvilken flade der passer bedst."
-                  : "Qorpera is still in private beta. Start with a short introduction, and we will work out which surface fits best."}
-              </p>
+        {isAtlas ? (
+          <section className="py-10">
+            <FadeIn delay={0.08}>
               <Link
-                href={`/signup?product=qorpera-${product}`}
-                className="mt-5 inline-block rounded-lg bg-[var(--ink)] px-5 py-2.5 font-sans text-sm font-semibold text-white no-underline transition hover:bg-[var(--ink-soft)]"
+                href="/learn/tutorials?platform=atlas"
+                className="group grid min-h-[320px] items-end border border-[rgba(15,17,23,0.2)] bg-[var(--ink)] p-8 text-white no-underline transition hover:bg-[var(--ink-soft)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center"
               >
-                {copy.cta}
+                <div>
+                  <h3 className="max-w-[720px] font-sans text-[clamp(34px,5vw,72px)] font-bold leading-[0.96] tracking-[-0.04em]">
+                    {lang === "da" ? "Se hvordan det virker." : "See how it works."}
+                  </h3>
+                  <p className="mt-6 max-w-[620px] text-[17px] leading-relaxed text-white/72">
+                    {lang === "da"
+                      ? "Gå gennem Atlas-tutorials: start fra en forberedt dansk virksomhedsprofil, tilføj jeres viden, og se hvordan Qorpera omsætter den til arbejde."
+                      : "Walk through Atlas tutorials: start from a prepared Danish company profile, add your knowledge, and see how Qorpera turns it into work."}
+                  </p>
+                </div>
+                <span className="mt-8 inline-flex h-12 items-center justify-center border border-white/36 px-5 font-sans text-sm font-bold text-white transition group-hover:bg-white group-hover:text-[var(--ink)] lg:mt-0">
+                  {lang === "da" ? "Åbn tutorials" : "Open tutorials"} →
+                </span>
               </Link>
-            </div>
-          </FadeIn>
-        </section>
+            </FadeIn>
+          </section>
+        ) : null}
+
+        {!isAtlas ? (
+          <section className="grid gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr]">
+            <FadeIn>
+              <div className="rounded-2xl bg-[var(--ink)] p-6 text-white">
+                <ul className="space-y-4">
+                  {copy.points.map((point) => (
+                    <li key={point} className="grid grid-cols-[1rem_1fr] gap-3 text-[15px] leading-relaxed">
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#d25845]" aria-hidden="true" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </FadeIn>
+            <FadeIn delay={0.08}>
+              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-warm)] p-6">
+                <h3 className="font-sans text-lg font-semibold text-[var(--ink)]">
+                  {lang === "da" ? "Næste skridt" : "Next step"}
+                </h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink-soft)]">
+                  {lang === "da"
+                    ? "Qorpera er stadig i privat beta. Start med en kort introduktion, så finder vi ud af hvilken flade der passer bedst."
+                    : "Qorpera is still in private beta. Start with a short introduction, and we will work out which surface fits best."}
+                </p>
+                <Link
+                  href={`/signup?product=qorpera-${product}`}
+                  className="mt-5 inline-block rounded-lg bg-[var(--ink)] px-5 py-2.5 font-sans text-sm font-semibold text-white no-underline transition hover:bg-[var(--ink-soft)]"
+                >
+                  {copy.cta}
+                </Link>
+              </div>
+            </FadeIn>
+          </section>
+        ) : null}
       </div>
     </div>
   );

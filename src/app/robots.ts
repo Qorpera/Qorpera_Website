@@ -14,6 +14,7 @@ export default function robots(): MetadataRoute.Robots {
           "/data-hosting",
           "/use-cases",
           "/signup",
+          "/learn/tutorials",
           "/documents",
           "/research",
           "/news",

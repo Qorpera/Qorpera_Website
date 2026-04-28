@@ -41,6 +41,7 @@ const NAV: NavItem[] = [
     da: "Viden",
     en: "Learn",
     children: [
+      { href: "/learn/tutorials", da: "Tutorials", en: "Tutorials" },
       { href: "/research", da: "Research", en: "Research" },
       { href: "/use-cases", da: "Eksempler", en: "Use cases" },
       { href: "/documents", da: "Dokumentation", en: "Documentation" },
@@ -53,6 +54,7 @@ const NAV: NavItem[] = [
         da: "Ressourcer",
         en: "Resources",
         children: [
+          { href: "/learn/tutorials", da: "Tutorials", en: "Tutorials" },
           { href: "/research", da: "Research", en: "Research" },
           { href: "/use-cases", da: "Eksempler", en: "Use cases" },
           { href: "/documents", da: "Dokumentation", en: "Documentation" },
