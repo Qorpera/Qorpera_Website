@@ -41,9 +41,10 @@ export async function POST(request: NextRequest) {
     leads.push(lead);
     await fs.writeFile(DATA_FILE, JSON.stringify(leads, null, 2), "utf-8");
 
-    // Send report email to user (fire-and-forget, don't block response)
+    // Send report email before returning. Serverless runtimes can stop
+    // background work after the response is sent.
     if (lead.email) {
-      sendReportEmail({
+      const result = await sendReportEmail({
         to: lead.email,
         companyName: lead.companyName,
         industry: lead.industry,
@@ -51,7 +52,11 @@ export async function POST(request: NextRequest) {
         highCriticalCount: lead.highCriticalCount,
         totalRoleCategories: lead.totalRoleCategories,
         lang: lead.lang,
-      }).catch((err) => console.error("[calculator-lead] Email send failed:", err));
+      });
+
+      if (!result.ok) {
+        console.error("[calculator-lead] Email send failed:", result.error);
+      }
     }
 
     return NextResponse.json({ ok: true });

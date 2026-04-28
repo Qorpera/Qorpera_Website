@@ -27,15 +27,21 @@ export async function POST(req: Request) {
 
     console.log("[Contact Inquiry]", { name, email, company, role: body.role, interest: body.interest, message });
 
-    // Send notification email to team
-    sendContactNotification({
+    // Send notification email to team before returning. Serverless runtimes can
+    // stop background work after the response is sent.
+    const result = await sendContactNotification({
       name,
       email,
       company,
       role: body.role,
       interest: body.interest,
       message,
-    }).catch((err) => console.error("[contact] Email send failed:", err));
+    });
+
+    if (!result.ok) {
+      console.error("[contact] Email send failed:", result.error);
+      return NextResponse.json({ error: "email_send_failed" }, { status: 502 });
+    }
 
     return NextResponse.json({ ok: true });
   } catch {
