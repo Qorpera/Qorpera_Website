@@ -70,15 +70,9 @@ export function ContactForm({ submitLabel, submitCompact, minimal }: ContactForm
 
   if (state === "success") {
     return (
-      <div
-        className="mt-8 rounded-xl border p-8 text-center"
-        style={{ borderColor: `${ACCENT}33`, background: `${ACCENT}0f` }}
-      >
-        <div
-          className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full"
-          style={{ background: `${ACCENT}1f` }}
-        >
-          <svg className="h-6 w-6" style={{ color: ACCENT }} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <div className="mt-8 rounded-xl border border-[var(--border)] bg-white p-8 text-center">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--ink)] text-white">
+          <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <polyline points="20 6 9 17 4 12" />
           </svg>
         </div>
