@@ -5,12 +5,18 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "motion:studio": "remotion studio src/motion/index.tsx",
+    "motion:preview": "next dev --webpack --port 3001",
+    "motion:audio": "python3 scripts/mix-atlas-audio.py",
+    "motion:render": "remotion render src/motion/index.tsx AtlasShowcase public/demos/atlas-showcase-remotion.mp4",
+    "motion:still": "remotion still src/motion/index.tsx AtlasShowcase public/demos/atlas-showcase-frame.png --frame=1260",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
+    "@remotion/player": "4.0.454",
     "framer-motion": "^12.34.3",
     "jspdf": "^4.2.1",
     "mammoth": "^1.12.0",
@@ -18,10 +24,12 @@
     "pdf-parse": "^2.4.5",
     "react": "19.2.3",
     "react-dom": "19.2.3",
+    "remotion": "4.0.454",
     "resend": "^6.9.4",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@remotion/cli": "4.0.454",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
