@@ -687,13 +687,12 @@ export function HarnessDiagram() {
                 <>
                   <circle cx={n.x} cy={n.y} r={85} className="qh-node-disc qh-center-disc" />
                   <image
-                    href="/logo-mark-black.png"
-                    x={n.x - 56}
-                    y={n.y - 42}
-                    width={112}
-                    height={84}
+                    href="/qorpera-mark-dark.svg"
+                    x={n.x - 45}
+                    y={n.y - 45}
+                    width={90}
+                    height={90}
                     preserveAspectRatio="xMidYMid meet"
-                    style={{ filter: "brightness(0)" }}
                   />
                 </>
               ) : (

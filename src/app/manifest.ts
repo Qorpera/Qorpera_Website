@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "AI workforce platform",
     start_url: "/",
     display: "standalone",
-    background_color: "#09090b",
-    theme_color: "#a855f7",
-    icons: [{ src: "/logo-mark-black.png", sizes: "any", type: "image/png" }],
+    background_color: "#171512",
+    theme_color: "#171512",
+    icons: [{ src: "/qorpera-mark-dark.svg", sizes: "any", type: "image/svg+xml" }],
   };
 }

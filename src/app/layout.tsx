@@ -29,9 +29,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://qorpera.com"),
   icons: {
     icon: [
-      { url: "/icon-dark.png", media: "(prefers-color-scheme: light)" },
-      { url: "/icon-light.png", media: "(prefers-color-scheme: dark)" },
+      { url: "/qorpera-mark-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
+      { url: "/qorpera-mark-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
     ],
+    shortcut: "/qorpera-mark-dark.svg",
+    apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
   },
   title: {
     default: "Qorpera — AI that actually works inside your business",
