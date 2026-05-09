@@ -20,8 +20,8 @@ const NAV: NavItem[] = [
     da: "Produkt",
     en: "Product",
     children: [
-      { href: "/atlas", da: "Atlas Platform", en: "Atlas Platform" },
-      { href: "/work", da: "Work Platform", en: "Work Platform" },
+      { href: "/atlas", da: "Atlas", en: "Atlas" },
+      { href: "/work", da: "Work", en: "Work" },
     ],
     sections: [
       {
@@ -29,8 +29,8 @@ const NAV: NavItem[] = [
         da: "Udforsk",
         en: "Explore",
         children: [
-          { href: "/atlas", da: "Atlas Platform", en: "Atlas Platform" },
-          { href: "/work", da: "Work Platform", en: "Work Platform" },
+          { href: "/atlas", da: "Atlas", en: "Atlas" },
+          { href: "/work", da: "Work", en: "Work" },
           { href: "/data-hosting#passport", da: "Passport", en: "Passport" },
         ],
       },

@@ -8,9 +8,12 @@ interface VerifyResult {
 export async function verifyTurnstile(token: string | null | undefined): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
 
-  // In development without keys, skip verification
   if (!secret) {
-    console.warn("[turnstile] No TURNSTILE_SECRET_KEY — skipping verification");
+    if (process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production") {
+      console.error("[turnstile] TURNSTILE_SECRET_KEY is missing in production");
+      return false;
+    }
+    console.warn("[turnstile] No TURNSTILE_SECRET_KEY - skipping verification outside production");
     return true;
   }
 

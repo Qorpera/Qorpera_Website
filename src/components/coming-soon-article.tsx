@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { BlogPostShell } from "@/components/blog-post-shell";
+import { Turnstile } from "@/components/turnstile";
 import { getPost, POSTS, type BlogPost } from "@/lib/blog-posts";
 
 /* ──────────────────────────────────────────────────────────────
@@ -109,21 +110,25 @@ function LatestArticleCard({ post }: { post: BlogPost }) {
 
 function NotifyForm({ slug }: { slug: string }) {
   const [email, setEmail] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileReset, setTurnstileReset] = useState(0);
   const [state, setState] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (state === "submitting") return;
+    if (state === "submitting" || !turnstileToken) return;
     setState("submitting");
     try {
       const res = await fetch("/api/notify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, slug }),
+        body: JSON.stringify({ email, slug, turnstileToken }),
       });
       if (!res.ok) throw new Error("submit failed");
       setState("success");
     } catch {
+      setTurnstileToken(null);
+      setTurnstileReset((key) => key + 1);
       setState("error");
     }
   }
@@ -154,12 +159,17 @@ function NotifyForm({ slug }: { slug: string }) {
         />
         <button
           type="submit"
-          disabled={state === "submitting"}
+          disabled={state === "submitting" || !turnstileToken}
           className="rounded-lg bg-[var(--ink)] px-5 py-2.5 font-sans text-sm font-semibold text-white transition hover:bg-[var(--ink-soft)] disabled:opacity-60"
         >
           {state === "submitting" ? "Sending…" : "Notify me"}
         </button>
       </form>
+      <Turnstile
+        onToken={(token) => setTurnstileToken(token)}
+        onExpire={() => setTurnstileToken(null)}
+        resetKey={turnstileReset}
+      />
       {state === "error" ? (
         <p className="mt-3 font-sans text-[13px] text-[var(--red-soft)]">
           Something went wrong. Try again?

@@ -105,15 +105,15 @@ export interface StatusResponse {
   ok: boolean;
   job?: Pick<
     WikiSampleJob,
-    | "token"
     | "status"
     | "companyName"
-    | "email"
     | "lang"
     | "itemsSeen"
     | "itemsTotal"
     | "runOutput"
     | "error"
-  >;
+  > & {
+    maskedEmail?: string;
+  };
   error?: string;
 }

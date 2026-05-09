@@ -441,25 +441,36 @@ export function Calculator() {
     return Object.keys(errs).length === 0;
   }
 
-  /** Fire the lead capture + narrative generation the moment analysis starts. */
-  function submitLead() {
+  /** Fire the lead capture, then use its short-lived server token for narrative generation. */
+  async function submitLead() {
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRe.test(contactEmail.trim()) || !turnstileToken) return;
-    fetch("/api/calculator-lead", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: contactEmail.trim(),
-        companyName: companyName.trim(),
-        industry,
-        employeeCount: parseInt(empCount) || 0,
-        weightedScore: Math.round(weightedScore * 10) / 10,
-        highCriticalCount,
-        totalRoleCategories: reportRows.length,
-        lang,
-        turnstileToken,
-      }),
-    }).catch(() => {});
+    let narrativeToken: string | null = null;
+    try {
+      const leadRes = await fetch("/api/calculator-lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: contactEmail.trim(),
+          companyName: companyName.trim(),
+          industry,
+          employeeCount: parseInt(empCount) || 0,
+          weightedScore: Math.round(weightedScore * 10) / 10,
+          highCriticalCount,
+          totalRoleCategories: reportRows.length,
+          lang,
+          turnstileToken,
+        }),
+      });
+      const leadData = (await leadRes.json().catch(() => null)) as {
+        narrativeToken?: string;
+      } | null;
+      narrativeToken = leadData?.narrativeToken ?? null;
+    } catch {
+      narrativeToken = null;
+    }
+
+    if (!narrativeToken) return;
 
     setNarrativeLoading(true);
     fetch("/api/generate-narrative", {
@@ -478,6 +489,7 @@ export function Calculator() {
         totalRoleCategories: reportRows.length,
         weightedScore,
         industryAvg,
+        narrativeToken,
       }),
     })
       .then((res) => res.json())

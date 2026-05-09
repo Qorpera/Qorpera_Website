@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse, after } from "next/server";
+import { noStoreRedirect } from "@/lib/api-security";
 import { getJob, updateJob, setStatus } from "@/lib/wiki-sample/storage";
 import {
   exchangeCodeForTokens,
@@ -35,22 +36,22 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const state = sp.get("state");
 
   if (error) {
-    return NextResponse.redirect(
+    return noStoreRedirect(
       new URL(`/ai-check?oauth_error=${encodeURIComponent(error)}`, request.url)
     );
   }
   if (!code || !state) {
-    return NextResponse.redirect(new URL(`/ai-check?oauth_error=missing_params`, request.url));
+    return noStoreRedirect(new URL(`/ai-check?oauth_error=missing_params`, request.url));
   }
 
   const verified = verifyState(state);
   if (!verified) {
-    return NextResponse.redirect(new URL(`/ai-check?oauth_error=bad_state`, request.url));
+    return noStoreRedirect(new URL(`/ai-check?oauth_error=bad_state`, request.url));
   }
 
   const job = await getJob(verified.jobToken);
   if (!job) {
-    return NextResponse.redirect(new URL(`/ai-check?oauth_error=no_job`, request.url));
+    return noStoreRedirect(new URL(`/ai-check?oauth_error=no_job`, request.url));
   }
 
   let accessToken: string;
@@ -76,7 +77,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     console.error(`[wiki-sample/callback] ${verified.provider} auth failed: ${msg}`);
     await updateJob(verified.jobToken, { error: `oauth_failed: ${msg}` });
     await setStatus(verified.jobToken, "failed");
-    return NextResponse.redirect(
+    return noStoreRedirect(
       new URL(`/ai-check/wiki-sample?token=${verified.jobToken}`, request.url)
     );
   }
@@ -132,7 +133,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     }
   });
 
-  return NextResponse.redirect(
+  return noStoreRedirect(
     new URL(`/ai-check/wiki-sample?token=${verified.jobToken}`, request.url)
   );
 }

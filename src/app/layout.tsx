@@ -3,6 +3,7 @@ import { DM_Sans, Newsreader } from "next/font/google";
 import "./globals.css";
 import { MarketingShell } from "@/components/operator-shell";
 import { LangProvider } from "@/lib/lang-context";
+import { getMetadataBase } from "@/lib/site-url";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -26,7 +27,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://qorpera.com"),
+  metadataBase: getMetadataBase(),
   icons: {
     icon: [
       { url: "/qorpera-mark-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },

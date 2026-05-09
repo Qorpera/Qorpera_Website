@@ -1,50 +1,60 @@
-import { NextResponse } from "next/server";
 import { sendContactNotification } from "@/lib/email";
 import { verifyTurnstile } from "@/lib/turnstile";
+import {
+  ApiRequestError,
+  apiJson,
+  fieldString,
+  isEmail,
+  readJsonBody,
+} from "@/lib/api-security";
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
+    const body = await readJsonBody<Record<string, unknown>>(req, 16 * 1024);
 
-    const valid = await verifyTurnstile(body.turnstileToken);
+    const valid = await verifyTurnstile(body.turnstileToken as string | undefined);
     if (!valid) {
-      return NextResponse.json({ error: "bot_detected" }, { status: 403 });
+      return apiJson({ error: "bot_detected" }, { status: 403 });
     }
 
-    const { name, email, company, message } = body as {
-      name?: string;
-      email?: string;
-      company?: string;
-      role?: string;
-      interest?: string;
-      message?: string;
-    };
+    const name = fieldString(body.name, 120);
+    const email = fieldString(body.email, 320).toLowerCase();
+    const company = fieldString(body.company, 120);
+    const role = fieldString(body.role, 120);
+    const interest = fieldString(body.interest, 80);
+    const message = fieldString(body.message, 4_000);
 
-    // company is optional — the minimal contact form doesn't collect it.
-    if (!name || !email || !message) {
-      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+    if (!name || !isEmail(email) || !message) {
+      return apiJson({ error: "invalid_fields" }, { status: 400 });
     }
 
-    console.log("[Contact Inquiry]", { name, email, company, role: body.role, interest: body.interest, message });
+    console.log("[Contact Inquiry]", {
+      emailDomain: email.split("@")[1],
+      hasCompany: Boolean(company),
+      hasRole: Boolean(role),
+      interest,
+      messageLength: message.length,
+    });
 
-    // Send notification email to team before returning. Serverless runtimes can
-    // stop background work after the response is sent.
     const result = await sendContactNotification({
       name,
       email,
       company,
-      role: body.role,
-      interest: body.interest,
+      role,
+      interest,
       message,
     });
 
     if (!result.ok) {
       console.error("[contact] Email send failed:", result.error);
-      return NextResponse.json({ error: "email_send_failed" }, { status: 502 });
+      return apiJson({ error: "email_send_failed" }, { status: 502 });
     }
 
-    return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+    return apiJson({ ok: true });
+  } catch (err) {
+    if (err instanceof ApiRequestError) {
+      return apiJson({ error: err.code }, { status: err.status });
+    }
+    return apiJson({ error: "Invalid request" }, { status: 400 });
   }
 }

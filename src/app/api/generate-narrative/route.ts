@@ -1,34 +1,68 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
+import {
+  ApiRequestError,
+  actionSubject,
+  apiJson,
+  boundedNumber,
+  fieldString,
+  readJsonBody,
+  verifyActionToken,
+} from "@/lib/api-security";
+
+type NarrativeRequestBody = {
+  narrativeToken?: unknown;
+  companyName?: unknown;
+  industry?: unknown;
+  lang?: unknown;
+  reportRows?: unknown;
+  highCriticalCount?: unknown;
+  totalRoleCategories?: unknown;
+};
 
 export async function POST(request: NextRequest) {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json({ error: "no_api_key" }, { status: 503 });
-  }
-
   try {
-    const origin = request.headers.get("origin") || request.headers.get("referer") || "";
-    const allowed = origin.includes("qorpera.com") || origin.includes("localhost");
-    if (!allowed) {
-      return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    const body = await readJsonBody<NarrativeRequestBody>(request, 16 * 1024);
+    const companyName = fieldString(body.companyName, 120);
+    const industry = fieldString(body.industry, 120);
+    const lang = body.lang === "en" ? "en" : "da";
+
+    if (!companyName || !industry) {
+      return apiJson({ error: "missing_fields" }, { status: 400 });
     }
 
-    const body = await request.json();
-    const {
-      companyName,
-      industry,
-      lang = "da",
-      reportRows,
-      highCriticalCount,
-      totalRoleCategories,
-    } = body;
+    let authorized = false;
+    try {
+      authorized = !!verifyActionToken(body.narrativeToken, {
+        action: "generate_narrative",
+        maxAgeMs: 5 * 60 * 1000,
+        subject: actionSubject(companyName),
+      });
+    } catch {
+      return apiJson({ error: "auth_unavailable" }, { status: 503 });
+    }
+
+    if (!authorized) {
+      return apiJson({ error: "auth_required" }, { status: 403 });
+    }
+
+    const apiKey = process.env.ANTHROPIC_API_KEY;
+    if (!apiKey) {
+      return apiJson({ error: "no_api_key" }, { status: 503 });
+    }
+
+    const reportRows = Array.isArray(body.reportRows) ? body.reportRows : [];
+    const highCriticalCount = boundedNumber(body.highCriticalCount, 0, 500);
+    const totalRoleCategories = boundedNumber(body.totalRoleCategories, 0, 500);
 
     const rolesSummary = (reportRows ?? [])
       .slice(0, 8)
       .map(
-        (r: { name: string; count: number; tier: string }) =>
-          `${r.name} (\u00d7${r.count}, ${r.tier} AI overlap)`
+        (r: unknown) => {
+          const row = r as Record<string, unknown>;
+          return `${fieldString(row.name, 80)} (\u00d7${boundedNumber(row.count, 0, 1000)}, ${fieldString(row.tier, 30)} AI overlap)`;
+        }
       )
+      .filter((row) => !row.startsWith(" ("))
       .join("\n");
 
     const systemPrompt = `You are a business analyst writing a short, personalized AI transformation narrative for a company.
@@ -63,15 +97,18 @@ Describe what AI transformation looks like in practice for their highest-exposur
     });
 
     if (!res.ok) {
-      return NextResponse.json({ error: "api_error" }, { status: 502 });
+      return apiJson({ error: "api_error" }, { status: 502 });
     }
 
     const data = await res.json();
     const text =
       data.content?.[0]?.type === "text" ? data.content[0].text : "";
 
-    return NextResponse.json({ narrative: text });
-  } catch {
-    return NextResponse.json({ error: "internal" }, { status: 500 });
+    return apiJson({ narrative: text });
+  } catch (err) {
+    if (err instanceof ApiRequestError) {
+      return apiJson({ error: err.code }, { status: err.status });
+    }
+    return apiJson({ error: "internal" }, { status: 500 });
   }
 }

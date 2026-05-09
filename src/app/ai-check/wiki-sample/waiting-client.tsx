@@ -147,7 +147,7 @@ export function WaitingClient() {
           <ResultState
             runOutput={job.runOutput}
             companyName={job.companyName ?? ""}
-            email={job.email ?? ""}
+            email={job.maskedEmail ?? ""}
             lang={lang}
           />
         ) : (

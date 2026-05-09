@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { POSTS } from "@/lib/blog-posts";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://qorpera.com";
+  const baseUrl = getSiteUrl();
   return [
     { url: baseUrl, lastModified: new Date(), changeFrequency: "weekly", priority: 1.0 },
     { url: `${baseUrl}/atlas`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },

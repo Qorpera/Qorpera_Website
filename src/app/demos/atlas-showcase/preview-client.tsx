@@ -1,14 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Player, type PlayerRef } from "@remotion/player";
-import { AtlasShowcase } from "@/motion/atlas/AtlasShowcase";
+import { memo, useEffect, useRef, useState } from "react";
+import { AtlasShowcaseFrame } from "@/motion/atlas/AtlasShowcase";
 import {
   ATLAS_BEATS,
+  ATLAS_DURATION_SECONDS,
   ATLAS_DURATION_FRAMES,
   ATLAS_FPS,
   ATLAS_HEIGHT,
   ATLAS_WIDTH,
+  atlasMotionFrame,
 } from "@/motion/atlas/config";
 import {
   inspirationSections,
@@ -18,41 +19,84 @@ import {
 } from "./reference-data";
 
 export function AtlasShowcasePreview() {
-  const playerRef = useRef<PlayerRef>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const frameRef = useRef(0);
+  const playbackAnchorRef = useRef<{ frameStart: number; wallStart: number } | null>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [viewportWidth, setViewportWidth] = useState(1280);
   const currentBeat = ATLAS_BEATS.find((beat) => frame >= beat.start && frame < beat.end) ?? ATLAS_BEATS[0];
+  const previewScale = viewportWidth / ATLAS_WIDTH;
+  const motionFrame = atlasMotionFrame(frame);
 
   useEffect(() => {
-    const animationFrame = window.requestAnimationFrame(() => setMounted(true));
-    return () => window.cancelAnimationFrame(animationFrame);
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    const observer = new ResizeObserver(([entry]) => {
+      setViewportWidth(entry.contentRect.width);
+    });
+
+    observer.observe(viewport);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    if (!mounted || !playerRef.current) return;
+    if (!playing) return;
 
-    const player = playerRef.current;
-    const onFrameUpdate = ({ detail }: { detail: { frame: number } }) => setFrame(detail.frame);
-    const onPlay = () => setPlaying(true);
-    const onPause = () => setPlaying(false);
-    const onEnded = () => setPlaying(false);
+    let animationFrame = 0;
+    const tick = () => {
+      const anchor = playbackAnchorRef.current;
+      if (!anchor) return;
 
-    player.addEventListener("frameupdate", onFrameUpdate);
-    player.addEventListener("play", onPlay);
-    player.addEventListener("pause", onPause);
-    player.addEventListener("ended", onEnded);
+      const elapsedFrames = ((performance.now() - anchor.wallStart) / 1000) * ATLAS_FPS;
+      const rawFrame = anchor.frameStart + elapsedFrames;
+      const nextFrame = Math.floor(((rawFrame % ATLAS_DURATION_FRAMES) + ATLAS_DURATION_FRAMES) % ATLAS_DURATION_FRAMES);
+      frameRef.current = nextFrame;
+      setFrame(nextFrame);
 
-    return () => {
-      player.removeEventListener("frameupdate", onFrameUpdate);
-      player.removeEventListener("play", onPlay);
-      player.removeEventListener("pause", onPause);
-      player.removeEventListener("ended", onEnded);
+      const audio = audioRef.current;
+      if (audio) {
+        const expectedTime = nextFrame / ATLAS_FPS;
+        if (Math.abs(audio.currentTime - expectedTime) > 0.12) {
+          audio.currentTime = expectedTime;
+        }
+      }
+
+      animationFrame = window.requestAnimationFrame(tick);
     };
-  }, [mounted]);
+
+    animationFrame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(animationFrame);
+  }, [playing]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (!playing) {
+      audio.pause();
+      return;
+    }
+
+    audio.currentTime = frameRef.current / ATLAS_FPS;
+    void audio.play().catch(() => undefined);
+  }, [playing]);
 
   const togglePlayback = () => {
-    playerRef.current?.toggle();
+    if (playing) {
+      playbackAnchorRef.current = null;
+      audioRef.current?.pause();
+      setPlaying(false);
+      return;
+    }
+
+    if (audioRef.current) {
+      audioRef.current.currentTime = frameRef.current / ATLAS_FPS;
+    }
+    playbackAnchorRef.current = { frameStart: frame, wallStart: performance.now() };
+    setPlaying(true);
   };
 
   return (
@@ -65,6 +109,7 @@ export function AtlasShowcasePreview() {
         fontFamily: 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
       }}
     >
+      <audio ref={audioRef} src="/demos/atlas-showcase-audio.wav" preload="auto" />
       <header style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 24 }}>
         <div>
           <div style={{ color: "rgba(247,244,238,.58)", fontSize: 12, fontWeight: 850, letterSpacing: ".16em", textTransform: "uppercase" }}>
@@ -88,27 +133,20 @@ export function AtlasShowcasePreview() {
           boxShadow: "0 36px 96px rgba(0,0,0,.36)",
         }}
       >
-        <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", overflow: "hidden" }}>
-          {mounted ? (
-            <Player
-              ref={playerRef}
-              component={AtlasShowcase}
-              durationInFrames={ATLAS_DURATION_FRAMES}
-              compositionWidth={ATLAS_WIDTH}
-              compositionHeight={ATLAS_HEIGHT}
-              fps={ATLAS_FPS}
-              controls
-              loop
-              clickToPlay
-              acknowledgeRemotionLicense
-              initiallyMuted={false}
-              showPosterWhenUnplayed={false}
-              showPosterWhenPaused={false}
-              showPosterWhenEnded={false}
-              inputProps={{ debug: true }}
-              style={{ width: "100%", height: "100%" }}
-            />
-          ) : null}
+        <div ref={viewportRef} style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", overflow: "hidden" }}>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: ATLAS_WIDTH,
+              height: ATLAS_HEIGHT,
+              transform: `scale(${previewScale})`,
+              transformOrigin: "top left",
+            }}
+          >
+            <AtlasShowcaseFrame frame={motionFrame} playbackFrame={frame} debug />
+          </div>
         </div>
       </section>
 
@@ -146,13 +184,17 @@ export function AtlasShowcasePreview() {
           value={frame}
           onChange={(event) => {
             const nextFrame = Number(event.target.value);
+            frameRef.current = nextFrame;
             setFrame(nextFrame);
-            playerRef.current?.seekTo(nextFrame);
+            if (audioRef.current) {
+              audioRef.current.currentTime = nextFrame / ATLAS_FPS;
+            }
+            playbackAnchorRef.current = playing ? { frameStart: nextFrame, wallStart: performance.now() } : null;
           }}
           style={{ width: "100%" }}
         />
         <div style={{ color: "rgba(247,244,238,.62)", fontSize: 13, fontWeight: 800, minWidth: 58, textAlign: "right" }}>
-          {(frame / ATLAS_FPS).toFixed(1)}s
+          {formatTimestamp(frame / ATLAS_FPS)} / {formatTimestamp(ATLAS_DURATION_SECONDS)}
         </div>
       </section>
 
@@ -176,8 +218,12 @@ export function AtlasShowcasePreview() {
               cursor: "pointer",
             }}
             onClick={() => {
+              frameRef.current = beat.start;
               setFrame(beat.start);
-              playerRef.current?.seekTo(beat.start);
+              if (audioRef.current) {
+                audioRef.current.currentTime = beat.start / ATLAS_FPS;
+              }
+              playbackAnchorRef.current = playing ? { frameStart: beat.start, wallStart: performance.now() } : null;
             }}
           >
             <div style={{ fontSize: 11, fontWeight: 900, color: "rgba(247,244,238,.52)" }}>
@@ -197,7 +243,7 @@ function framesToTime(frame: number) {
   return `${(frame / ATLAS_FPS).toFixed(1)}s`;
 }
 
-function InspirationLibrary() {
+const InspirationLibrary = memo(function InspirationLibrary() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [activeVideo, setActiveVideo] = useState(playableItems[0]);
   const [activeShot, setActiveShot] = useState<InspirationShot | null>(playableItems[0].shots?.[0] ?? null);
@@ -391,7 +437,7 @@ function InspirationLibrary() {
       ))}
     </section>
   );
-}
+});
 
 function ShotBreakdown({
   item,

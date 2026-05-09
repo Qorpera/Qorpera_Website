@@ -5,6 +5,7 @@ import { ingestGoogle } from "@/lib/wiki-sample/google-ingest";
 import { ingestMicrosoft } from "@/lib/wiki-sample/microsoft-ingest";
 import { decryptToken } from "@/lib/wiki-sample/google-auth";
 import { getJob, updateJob, setStatus } from "@/lib/wiki-sample/storage";
+import { apiJson } from "@/lib/api-security";
 import type { ReaderContext } from "@/lib/wiki-sample/types";
 import type { Provider } from "@/lib/wiki-sample/google-auth";
 
@@ -81,20 +82,20 @@ function verifyMessage(message: string, maxAgeMs = 2 * 60 * 1000): ProcessPayloa
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const signed = request.headers.get("x-wiki-sample-message");
   if (!signed) {
-    return NextResponse.json({ ok: false, error: "missing_message" }, { status: 400 });
+    return apiJson({ ok: false, error: "missing_message" }, { status: 400 });
   }
   const payload = verifyMessage(signed);
   if (!payload) {
-    return NextResponse.json({ ok: false, error: "bad_message" }, { status: 403 });
+    return apiJson({ ok: false, error: "bad_message" }, { status: 403 });
   }
 
   const job = await getJob(payload.jobToken);
   if (!job) {
-    return NextResponse.json({ ok: false, error: "no_job" }, { status: 404 });
+    return apiJson({ ok: false, error: "no_job" }, { status: 404 });
   }
   if (!job.readerContext) {
     await setStatus(payload.jobToken, "failed");
-    return NextResponse.json({ ok: false, error: "no_reader_context" }, { status: 400 });
+    return apiJson({ ok: false, error: "no_reader_context" }, { status: 400 });
   }
 
   // Respond early — the actual pipeline runs in the remainder of this function's
@@ -156,5 +157,5 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     void task;
   }
 
-  return NextResponse.json({ ok: true, token: payload.jobToken });
+  return apiJson({ ok: true });
 }

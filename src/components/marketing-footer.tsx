@@ -23,8 +23,8 @@ const COLUMNS: FooterColumn[] = [
   {
     title: { da: "Produkt", en: "Product" },
     links: [
-      { href: "/atlas", da: "Atlas Platform", en: "Atlas Platform" },
-      { href: "/work", da: "Work Platform", en: "Work Platform" },
+      { href: "/atlas", da: "Atlas", en: "Atlas" },
+      { href: "/work", da: "Work", en: "Work" },
       { href: "/data-hosting", da: "Data & hosting", en: "Data & hosting" },
       { href: "/ai-check", da: "AI-Tjek", en: "AI Check" },
     ],
