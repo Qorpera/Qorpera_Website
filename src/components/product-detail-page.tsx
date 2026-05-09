@@ -133,7 +133,7 @@ const ATLAS_MACHINE_COPY = {
     searchResultLabel: "Matching company",
     profileNote: "Qorpera Atlas has prepared over 500,000 Danish company profiles.",
     expandedTitle: "AI that knows your operations",
-    expandedCta: "Try Qorpera Atlas",
+    expandedCta: "Try Atlas",
     companies: [
       {
         key: "meridian",
@@ -178,7 +178,7 @@ const ATLAS_MACHINE_COPY = {
     searchResultLabel: "Matchende virksomhed",
     profileNote: "Qorpera Atlas har forberedt over 500.000 danske virksomhedsprofiler.",
     expandedTitle: "AI, der kender jeres drift",
-    expandedCta: "Prøv Qorpera Atlas",
+    expandedCta: "Prøv Atlas",
     companies: [
       {
         key: "meridian",

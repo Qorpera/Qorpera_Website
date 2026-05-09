@@ -17,30 +17,40 @@ import {
   type InspirationItem,
   type InspirationShot,
 } from "./reference-data";
+import { AtlasComponentLab } from "./component-lab";
 
 export function AtlasShowcasePreview() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const frameRef = useRef(0);
   const playbackAnchorRef = useRef<{ frameStart: number; wallStart: number } | null>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [viewportWidth, setViewportWidth] = useState(1280);
+  const [viewportElement, setViewportElement] = useState<HTMLDivElement | null>(null);
+  const [workspaceMode, setWorkspaceMode] = useState<"timeline" | "components">("timeline");
   const currentBeat = ATLAS_BEATS.find((beat) => frame >= beat.start && frame < beat.end) ?? ATLAS_BEATS[0];
   const previewScale = viewportWidth / ATLAS_WIDTH;
   const motionFrame = atlasMotionFrame(frame);
 
   useEffect(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
+    if (!viewportElement) return;
 
-    const observer = new ResizeObserver(([entry]) => {
-      setViewportWidth(entry.contentRect.width);
+    const updateViewportWidth = (width: number) => {
+      if (width > 0) {
+        setViewportWidth(width);
+      }
+    };
+
+    updateViewportWidth(viewportElement.getBoundingClientRect().width);
+
+    const observer = new ResizeObserver((entries) => {
+      const width = entries[0]?.contentRect.width ?? viewportElement.getBoundingClientRect().width;
+      updateViewportWidth(width);
     });
 
-    observer.observe(viewport);
+    observer.observe(viewportElement);
     return () => observer.disconnect();
-  }, []);
+  }, [viewportElement]);
 
   useEffect(() => {
     if (!playing) return;
@@ -122,6 +132,31 @@ export function AtlasShowcasePreview() {
         </div>
       </header>
 
+      <nav style={{ display: "flex", gap: 8, marginTop: 18 }}>
+        {(["timeline", "components"] as const).map((mode) => (
+          <button
+            key={mode}
+            type="button"
+            onClick={() => setWorkspaceMode(mode)}
+            style={{
+              height: 36,
+              padding: "0 13px",
+              border: "1px solid rgba(255,255,255,.16)",
+              borderRadius: 8,
+              background: workspaceMode === mode ? "#f7f4ee" : "rgba(255,255,255,.06)",
+              color: workspaceMode === mode ? "#101113" : "#f7f4ee",
+              cursor: "pointer",
+              fontSize: 12,
+              fontWeight: 850,
+            }}
+          >
+            {mode === "timeline" ? "Timeline" : "Components"}
+          </button>
+        ))}
+      </nav>
+
+      {workspaceMode === "timeline" ? (
+        <>
       <section
         style={{
           marginTop: 24,
@@ -133,7 +168,7 @@ export function AtlasShowcasePreview() {
           boxShadow: "0 36px 96px rgba(0,0,0,.36)",
         }}
       >
-        <div ref={viewportRef} style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", overflow: "hidden" }}>
+        <div ref={setViewportElement} style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", overflow: "hidden" }}>
           <div
             style={{
               position: "absolute",
@@ -235,6 +270,10 @@ export function AtlasShowcasePreview() {
       </section>
 
       <InspirationLibrary />
+        </>
+      ) : (
+        <AtlasComponentLab />
+      )}
     </main>
   );
 }

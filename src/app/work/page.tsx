@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { MarketingFooter } from "@/components/marketing-footer";
-import { ProductDetailPage } from "@/components/product-detail-page";
+import { WorkDetailPage } from "@/components/work-detail-page";
 import { getSiteUrl } from "@/lib/site-url";
 
 const title = "Work by Qorpera | Supervised AI execution for operations";
@@ -49,7 +49,7 @@ export default function WorkPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <ProductDetailPage product="work" />
+      <WorkDetailPage />
       <MarketingFooter />
     </>
   );

@@ -30,10 +30,10 @@ export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
   icons: {
     icon: [
-      { url: "/qorpera-mark-dark.svg", type: "image/svg+xml", media: "(prefers-color-scheme: light)" },
-      { url: "/qorpera-mark-light.svg", type: "image/svg+xml", media: "(prefers-color-scheme: dark)" },
+      { url: "/icon", sizes: "96x96", type: "image/png" },
+      { url: "/qorpera-mark-dark.svg", type: "image/svg+xml" },
     ],
-    shortcut: "/qorpera-mark-dark.svg",
+    shortcut: "/icon",
     apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
   },
   title: {

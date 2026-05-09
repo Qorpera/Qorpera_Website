@@ -45,4 +45,5 @@ dev.db
 *.db
 .data/
 .runtime/
+.secrets/
 .env*.local

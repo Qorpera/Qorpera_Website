@@ -12,6 +12,8 @@
     "motion:still": "remotion still src/motion/index.tsx AtlasShowcase public/demos/atlas-showcase-frame.png --frame=1260",
     "start": "next start",
     "lint": "eslint",
+    "seo:gsc": "node scripts/gsc-agent.mjs",
+    "seo:live": "node scripts/seo-live-check.mjs",
     "test": "vitest run"
   },
   "dependencies": {

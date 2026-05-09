@@ -3,9 +3,10 @@ import { MarketingFooter } from "@/components/marketing-footer";
 import { DataHostingClient } from "./client";
 
 export const metadata: Metadata = {
-  title: "Data & hosting - Qorpera",
+  title: "Data & hosting | Qorpera",
   description:
-    "How Qorpera hosts infrastructure, stores customer data, and separates operational products from infrastructure services.",
+    "How Qorpera handles data hosting, app indexing boundaries, retention, access control, AI processing, and human supervision.",
+  alternates: { canonical: "/data-hosting" },
 };
 
 export default function DataHostingPage() {

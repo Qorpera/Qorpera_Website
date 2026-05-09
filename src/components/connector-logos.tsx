@@ -2,8 +2,6 @@
    We fetch the real favicon from each provider via Google's public favicon
    service — crisp, recognisable, no brand-reconstruction needed. */
 
-type MarkProps = { size?: number };
-
 const TILE =
   "rounded-[6px] shrink-0 flex items-center justify-center overflow-hidden bg-white";
 

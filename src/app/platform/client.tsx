@@ -30,7 +30,6 @@ function PlayBadge({ size = 14 }: { size?: number }) {
 function ThumbnailTile({
   children,
   label,
-  comingSoon,
   big = false,
   kickerNumber,
   kickerLabel,

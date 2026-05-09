@@ -3,21 +3,22 @@ import { LandingClient } from "./landing-client";
 import { MarketingFooter } from "@/components/marketing-footer";
 
 export const metadata: Metadata = {
-  title: { absolute: "Qorpera — AI workforce integration for growing businesses" },
+  title: { absolute: "Qorpera — AI workforce integration for company operations" },
   description:
-    "AI can do 85% of business operations tasks. It's doing 20%. The gap isn't intelligence — it's that AI doesn't know your business. Qorpera closes that gap.",
+    "Qorpera gives AI the company context and approval surfaces it needs to support real business operations: drafts, follow-ups, projects, and supervised action.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Qorpera — AI workforce integration for growing businesses",
+    title: "Qorpera — AI workforce integration for company operations",
     description:
-      "Qorpera teaches AI how your company works, then gradually lets it take over the operational tasks your team shouldn't be doing manually.",
+      "Qorpera teaches AI how your company works, connects it to your tools, and turns operational tasks into supervised drafts, proposals, and approved action.",
     siteName: "Qorpera",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Qorpera — AI that actually works inside your business",
+    title: "Qorpera — AI workforce integration for company operations",
     description:
-      "Qorpera teaches AI how your company works, connects it to your tools, and gradually lets it take over the tasks your team shouldn't be doing manually.",
+      "Qorpera teaches AI how your company works, connects it to your tools, and turns operational tasks into supervised action.",
   },
 };
 

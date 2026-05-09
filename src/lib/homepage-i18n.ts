@@ -24,8 +24,8 @@ export const HP: Record<string, L> = {
   // it does. Also carries an inline privacy-policy link so the home page has
   // one above the fold.
   hero_purpose_pre: {
-    en: "Qorpera is an AI workforce platform for growing businesses. We connect to your Gmail, Drive, Calendar and other operational tools, and let AI handle day-to-day work — drafts, follow-ups, longer projects — under your supervision. See our ",
-    da: "Qorpera er en AI-arbejdsstyrkeplatform for voksende virksomheder. Vi forbinder til jeres Gmail, Drive, Kalender og andre driftsværktøjer og lader AI håndtere det daglige arbejde — udkast, opfølgninger, længere projekter — under jeres supervision. Læs vores ",
+    en: "Qorpera is an AI workforce platform for company operations. We connect to your Gmail, Drive, Calendar and other operational tools, and let AI handle day-to-day work — drafts, follow-ups, longer projects — under your supervision. See our ",
+    da: "Qorpera er en AI-arbejdsstyrkeplatform til virksomheders drift. Vi forbinder til jeres Gmail, Drive, Kalender og andre driftsværktøjer og lader AI håndtere det daglige arbejde — udkast, opfølgninger, længere projekter — under jeres supervision. Læs vores ",
   },
   hero_purpose_privacy: {
     en: "Privacy Policy",

@@ -31,7 +31,6 @@ const NAV: NavItem[] = [
         children: [
           { href: "/atlas", da: "Atlas", en: "Atlas" },
           { href: "/work", da: "Work", en: "Work" },
-          { href: "/data-hosting#passport", da: "Passport", en: "Passport" },
         ],
       },
     ],
@@ -42,10 +41,11 @@ const NAV: NavItem[] = [
     en: "Learn",
     children: [
       { href: "/learn/tutorials", da: "Tutorials", en: "Tutorials" },
-      { href: "/research", da: "Research", en: "Research" },
+      { href: "/learn/faq", da: "FAQ", en: "FAQ" },
       { href: "/use-cases", da: "Eksempler", en: "Use cases" },
       { href: "/documents", da: "Dokumentation", en: "Documentation" },
       { href: "/about", da: "Om", en: "About" },
+      { href: "/research", da: "Research", en: "Research" },
       { href: "/news", da: "Nyheder", en: "News" },
     ],
     sections: [
@@ -55,7 +55,7 @@ const NAV: NavItem[] = [
         en: "Resources",
         children: [
           { href: "/learn/tutorials", da: "Tutorials", en: "Tutorials" },
-          { href: "/research", da: "Research", en: "Research" },
+          { href: "/learn/faq", da: "FAQ", en: "FAQ" },
           { href: "/use-cases", da: "Eksempler", en: "Use cases" },
           { href: "/documents", da: "Dokumentation", en: "Documentation" },
         ],
@@ -66,6 +66,7 @@ const NAV: NavItem[] = [
         en: "Company",
         children: [
           { href: "/about", da: "Om", en: "About" },
+          { href: "/research", da: "Research", en: "Research" },
           { href: "/news", da: "Nyheder", en: "News" },
         ],
       },

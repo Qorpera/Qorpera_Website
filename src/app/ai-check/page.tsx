@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: { absolute: "How is AI transforming the roles in your business? — Qorpera" },
   description:
     "Free AI transformation analysis based on data for 342 occupations. See which roles change most and how your team adapts. 2 minutes, no login.",
+  alternates: { canonical: "/ai-check" },
   openGraph: {
     title: "How is AI transforming the roles in your business?",
     description:

@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { atlasCaptionConfig, atlasLogoMarkConfig, atlasStatusCheckConfig, type AtlasLogoMotion, type AtlasScreenCaptionConfig } from "./component-config";
 import { ATLAS_BEATS, ATLAS_MOTION_SPEED, atlasMotionFrame, type AtlasBeatId } from "./config";
 import { currentBeat, frameProgress } from "./timing";
 
@@ -34,7 +35,6 @@ const qorperaMarkTiles = [
   [31, 94],
   [84, 94],
 ] as const;
-type AtlasLogoMotion = "static" | "wave" | "thinking" | "moving" | "planning" | "celebrate";
 const atlasFontCss = `
 @font-face {
   font-family: 'Archivo';
@@ -104,8 +104,8 @@ const sendHoverFrame = sendCursorHandStart;
 const sendClickFrame = sendHoverFrame + sendHoverFrames;
 const sendTransitionEnd = sendClickFrame + 10;
 const sendFlashEnd = sendTransitionEnd + 22;
-const statusSequenceStart = sendTransitionEnd;
-const statusSequenceEnd = statusSequenceStart + 94;
+const statusSequenceStart = atlasStatusCheckConfig.states[0].start;
+const statusSequenceEnd = atlasStatusCheckConfig.states[atlasStatusCheckConfig.states.length - 1].end;
 const statusCompletionStart = statusSequenceEnd;
 const statusCompletionEnd = statusCompletionStart + 14;
 const statusJumpStart = statusCompletionEnd + 30;
@@ -372,9 +372,9 @@ function PromptCard({ frame }: { frame: number }) {
         <AtlasLogoLockup
           frame={openingLogoFrame}
           gap={18}
-          markSize={118}
-          markSideSpread={2}
-          markTileSize={27}
+          markSize={atlasLogoMarkConfig.opening.markSize}
+          markSideSpread={atlasLogoMarkConfig.opening.sideSpread}
+          markTileSize={atlasLogoMarkConfig.opening.tileSize}
           markStyle={styles.atlasOpeningLogoMark}
           motion={openingLogoMotion}
           textStyle={styles.atlasOpeningLogoText}
@@ -488,39 +488,15 @@ function getPromptCaretOpacity(frame: number) {
   return 1;
 }
 
-type WorkingStatusMode = "reading" | "mapping" | "writing";
 type WorkingStatus = {
   end: number;
   label: string;
   logoMotion: AtlasLogoMotion;
-  mode: WorkingStatusMode;
   start: number;
 };
 
 function WorkingStatusContent({ frame, compact, square }: { frame: number; compact: number; square: number }) {
-  const statuses: WorkingStatus[] = [
-    {
-      end: 279,
-      label: "Reading",
-      logoMotion: "planning",
-      mode: "reading",
-      start: statusSequenceStart,
-    },
-    {
-      end: 310,
-      label: "Mapping",
-      logoMotion: "planning",
-      mode: "mapping",
-      start: 279,
-    },
-    {
-      end: statusSequenceEnd,
-      label: "Writing",
-      logoMotion: "planning",
-      mode: "writing",
-      start: 310,
-    },
-  ];
+  const statuses: readonly WorkingStatus[] = atlasStatusCheckConfig.states;
   const current = statuses.find((status) => frame >= status.start && frame < status.end) ?? (frame < statusSequenceStart ? statuses[0] : statuses[statuses.length - 1]);
   const statusIn = frameProgress(frame, current.start, current.start + 4, Easing.out(Easing.cubic));
   const statusVisible = frame >= statusSequenceStart;
@@ -545,17 +521,24 @@ function WorkingStatusContent({ frame, compact, square }: { frame: number; compa
           style={{
             ...styles.compactStatusLogo,
             opacity: logoOpacity,
-            transform: "translate(70px, -10px)",
+            transform: `translate(${atlasLogoMarkConfig.status.offsetX}px, ${atlasLogoMarkConfig.status.offsetY}px)`,
           }}
         >
-          <AtlasMark color="#fff" frame={logoFrame} motion={current.logoMotion} planningEyeScaleBoost={0} size={118} sideSpreadOverride={2} tileSize={27} />
+          <AtlasMark
+            color="#fff"
+            frame={logoFrame}
+            motion={current.logoMotion}
+            planningEyeScaleBoost={atlasLogoMarkConfig.status.planningEyeScaleBoost}
+            size={atlasLogoMarkConfig.status.markSize}
+            tileSize={atlasLogoMarkConfig.status.tileSize}
+          />
         </span>
         <span
           style={{
             ...styles.workingStatusText,
             opacity: textOpacity,
-            width: 552 * (1 - square),
-            transform: `translate(-16px, ${16 + (1 - statusIn) * 6}px) scale(${0.98 + statusIn * 0.02})`,
+            width: atlasStatusCheckConfig.layout.textWidth * (1 - square),
+            transform: `translate(${atlasStatusCheckConfig.layout.textOffsetX}px, ${atlasStatusCheckConfig.layout.textOffsetY + (1 - statusIn) * 6}px) scale(${0.98 + statusIn * 0.02})`,
           }}
         >
           <AnimatedStatusText label={current.label} frame={frame} start={current.start} end={current.end} />
@@ -569,7 +552,7 @@ function WorkingStatusContent({ frame, compact, square }: { frame: number; compa
         >
           <CelebrationEffects frame={frame} progress={checkIn} />
           <span style={styles.celebrationFigure}>
-            <AtlasMark color="#fff" frame={frame} motion="celebrate" size={160} />
+            <AtlasMark color="#fff" frame={frame} motion="celebrate" size={atlasLogoMarkConfig.celebration.markSize} />
           </span>
         </span>
       </div>
@@ -775,15 +758,15 @@ function AtlasWorkspace({ frame, progress }: { frame: number; progress: number }
           <SceneLayer frame={frame} start={414} end={520}>
             <OverviewWorkspaceScene frame={frame} />
           </SceneLayer>
-          <CaptionScreen frame={frame} start={504} end={548} eyebrow="Generated tab" title="Customer spreadsheet" detail="The prompt becomes a ranked customer sheet with triggers, contacts, scores, and outreach angles." />
+          {atlasCaptionConfig.screenCaptions.map((caption) => (
+            <CaptionScreen key={caption.id} frame={frame} caption={caption} />
+          ))}
           <SceneLayer frame={frame} start={536} end={704}>
             <CustomerSpreadsheetScene frame={frame} />
           </SceneLayer>
-          <CaptionScreen frame={frame} start={686} end={730} eyebrow="Generated tab" title="Sales-strategy brief" detail="Atlas turns the same customer data into a structured document the team can edit." />
           <SceneLayer frame={frame} start={716} end={904}>
             <SalesBriefScene frame={frame} />
           </SceneLayer>
-          <CaptionScreen frame={frame} start={886} end={930} eyebrow="Sidepanel edit" title="Propose, review, apply" detail="A chat message creates an auditable changelog before touching the brief." />
           <SceneLayer frame={frame} start={918} end={1500}>
             <ChangeLogScene frame={frame} />
           </SceneLayer>
@@ -809,7 +792,14 @@ function AtlasWorkspaceTopBar({ frame }: { frame: number }) {
   return (
     <div style={atlasStyles.topBar}>
       <div style={atlasStyles.workspaceIdentity}>
-        <AtlasLogoLockup frame={frame} gap={7} markColor="#fff" markSize={34} markTileSize={18} textStyle={atlasStyles.identityText} />
+        <AtlasLogoLockup
+          frame={frame}
+          gap={7}
+          markColor="#fff"
+          markSize={atlasLogoMarkConfig.workspaceChrome.markSize}
+          markTileSize={atlasLogoMarkConfig.workspaceChrome.tileSize}
+          textStyle={atlasStyles.identityText}
+        />
         <span style={atlasStyles.workspaceCrumb}>Atlas workspace</span>
       </div>
       <div style={atlasStyles.workspaceTitleBlock}>
@@ -1192,9 +1182,9 @@ function PanelTop({ label, status }: { label: string; status: string }) {
   );
 }
 
-function CaptionScreen({ detail, eyebrow, end, frame, start, title }: { detail: string; end: number; eyebrow: string; frame: number; start: number; title: string }) {
-  const inProgress = frameProgress(frame, start, start + 10, Easing.out(Easing.cubic));
-  const outProgress = frameProgress(frame, end - 10, end, Easing.in(Easing.cubic));
+function CaptionScreen({ caption, frame }: { caption: AtlasScreenCaptionConfig; frame: number }) {
+  const inProgress = frameProgress(frame, caption.start, caption.start + atlasCaptionConfig.screenTransition.enterFrames, Easing.out(Easing.cubic));
+  const outProgress = frameProgress(frame, caption.end - atlasCaptionConfig.screenTransition.exitFrames, caption.end, Easing.in(Easing.cubic));
   const value = inProgress * (1 - outProgress);
 
   if (value <= 0) return null;
@@ -1203,13 +1193,14 @@ function CaptionScreen({ detail, eyebrow, end, frame, start, title }: { detail: 
     <div
       style={{
         ...atlasStyles.captionScreen,
+        fontFamily: atlasCaptionConfig.text.fontFamily,
         opacity: value,
-        transform: `scale(${0.985 + value * 0.015})`,
+        transform: `scale(${1 - atlasCaptionConfig.screenTransition.scaleAmount + value * atlasCaptionConfig.screenTransition.scaleAmount})`,
       }}
     >
-      <span style={atlasStyles.captionEyebrow}>{eyebrow}</span>
-      <h2 style={atlasStyles.captionTitle}>{title}</h2>
-      <p style={atlasStyles.captionDetail}>{detail}</p>
+      <span style={atlasStyles.captionEyebrow}>{caption.eyebrow}</span>
+      <h2 style={atlasStyles.captionTitle}>{caption.title}</h2>
+      <p style={atlasStyles.captionDetail}>{caption.detail}</p>
     </div>
   );
 }
@@ -1428,26 +1419,20 @@ function interpolateWorkspaceCursor(frame: number, points: CursorPoint[]) {
 }
 
 function WorkspaceCaption({ frame }: { frame: number }) {
-  const captions = [
-    { start: 426, end: 500, text: "The prompt becomes a focused workspace, not a loose chat transcript." },
-    { start: 552, end: 674, text: "Customer data is a real spreadsheet tab with triggers, contacts, fit scores, and angles." },
-    { start: 734, end: 858, text: "The strategy brief is a document deliverable the sidepanel can edit." },
-    { start: 932, end: 1038, text: "Atlas proposes changes in a changelog before applying them to the brief." },
-    { start: 1048, end: 1144, text: "Accepted changes land back in the document with an audit trail." },
-    { start: 1184, end: 1302, text: "The customer sheet stays linked to the approved strategy brief." },
-    { start: 1322, end: 1422, text: "The workspace ends on the approved package, aligned to the soundtrack." },
-  ];
-  const active = captions.find((caption) => frame >= caption.start && frame < caption.end);
+  const active = atlasCaptionConfig.workspaceCaptions.find((caption) => frame >= caption.start && frame < caption.end);
   if (!active) return null;
 
-  const value = frameProgress(frame, active.start, active.start + 10, Easing.out(Easing.cubic)) * (1 - frameProgress(frame, active.end - 12, active.end, Easing.in(Easing.cubic)));
+  const value =
+    frameProgress(frame, active.start, active.start + atlasCaptionConfig.workspaceTransition.enterFrames, Easing.out(Easing.cubic)) *
+    (1 - frameProgress(frame, active.end - atlasCaptionConfig.workspaceTransition.exitFrames, active.end, Easing.in(Easing.cubic)));
 
   return (
     <div
       style={{
         ...atlasStyles.workspaceCaption,
+        fontFamily: atlasCaptionConfig.text.fontFamily,
         opacity: value,
-        transform: `translateX(-50%) translateY(${12 * (1 - value)}px)`,
+        transform: `translateX(-50%) translateY(${atlasCaptionConfig.workspaceTransition.yOffset * (1 - value)}px)`,
       }}
     >
       {active.text}
@@ -1623,7 +1608,7 @@ function AtlasLogoLockup({
   );
 }
 
-function AtlasMark({
+export function AtlasMark({
   frame,
   motion = "static",
   size = 48,
@@ -4084,19 +4069,19 @@ const styles = {
   workingStatusText: {
     display: "inline-block",
     color: "rgba(255,255,255,.88)",
-    fontFamily: '"Z003", "URW Chancery L", "Brush Script MT", "Segoe Script", cursive',
-    fontSize: 82,
+    fontFamily: atlasStatusCheckConfig.text.fontFamily,
+    fontSize: atlasStatusCheckConfig.text.fontSize,
     fontStyle: "normal",
-    fontWeight: 600,
-    letterSpacing: 0,
-    overflow: "hidden",
+    fontWeight: atlasStatusCheckConfig.text.fontWeight,
+    letterSpacing: atlasStatusCheckConfig.text.letterSpacing,
+    overflow: "visible",
     textAlign: "center",
   },
   animatedStatusText: {
     position: "relative",
     display: "inline-block",
     letterSpacing: 0,
-    lineHeight: 1,
+    lineHeight: atlasStatusCheckConfig.text.lineHeight,
     whiteSpace: "nowrap",
   },
   statusTextSizer: {

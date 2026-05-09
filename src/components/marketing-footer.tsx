@@ -33,9 +33,13 @@ const COLUMNS: FooterColumn[] = [
     title: { da: "Viden", en: "Learn" },
     links: [
       { href: "/learn/tutorials", da: "Tutorials", en: "Tutorials" },
+      { href: "/learn/faq", da: "FAQ", en: "FAQ" },
       { href: "/research", da: "Research", en: "Research" },
       { href: "/news", da: "Nyheder", en: "News" },
       { href: "/use-cases", da: "Eksempler", en: "Use cases" },
+      { href: "/ai-workforce-integration", da: "AI workforce integration", en: "AI workforce integration" },
+      { href: "/company-context-for-ai", da: "Company context for AI", en: "Company context for AI" },
+      { href: "/supervised-ai-execution", da: "Supervised AI execution", en: "Supervised AI execution" },
       { href: "/documents", da: "Dokumentation", en: "Documentation" },
       { href: "/about", da: "Om", en: "About" },
     ],

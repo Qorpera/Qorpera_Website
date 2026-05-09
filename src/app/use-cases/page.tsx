@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Use cases — See how Qorpera works",
   description:
     "From signal to solution: see how Qorpera handles real situations across your systems — step by step.",
+  alternates: { canonical: "/use-cases" },
 };
 
 export default function UseCasesPage() {

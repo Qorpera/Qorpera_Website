@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useLang } from "@/lib/lang-context";
@@ -211,13 +211,24 @@ function DocNavFooter() {
 /* ── Shell ────────────────────────────────────────────────────── */
 
 export function DocsShell({ children }: { children: React.ReactNode }) {
-  const { lang } = useLang();
   const pathname = usePathname();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  useEffect(() => {
-    setSidebarOpen(false);
-  }, [pathname]);
+  return (
+    <DocsShellContent key={pathname} pathname={pathname}>
+      {children}
+    </DocsShellContent>
+  );
+}
+
+function DocsShellContent({
+  children,
+  pathname,
+}: {
+  children: React.ReactNode;
+  pathname: string;
+}) {
+  const { lang } = useLang();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const isActive = (slug: string) => pathname === slugToHref(slug);
 

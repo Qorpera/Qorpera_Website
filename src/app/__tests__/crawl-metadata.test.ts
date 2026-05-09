@@ -1,8 +1,21 @@
 import { describe, expect, test } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
+import manifest from "@/app/manifest";
+import { metadata as homeMetadata } from "@/app/page";
 import { metadata as atlasMetadata } from "@/app/atlas/page";
 import { metadata as workMetadata } from "@/app/work/page";
+import { metadata as aiCheckMetadata } from "@/app/ai-check/page";
+import { metadata as useCasesMetadata } from "@/app/use-cases/page";
+import { metadata as dataHostingMetadata } from "@/app/data-hosting/page";
+import { metadata as faqMetadata } from "@/app/learn/faq/page";
+import { metadata as aiWorkforceIntegrationMetadata } from "@/app/ai-workforce-integration/page";
+import { metadata as companyContextMetadata } from "@/app/company-context-for-ai/page";
+import { metadata as supervisedExecutionMetadata } from "@/app/supervised-ai-execution/page";
+import { metadata as workingWithAiMetadata } from "@/app/blog/working-with-ai/page";
+import { metadata as economicsMetadata } from "@/app/blog/economics-of-ai-supervised-enterprises/page";
 import nextConfig from "../../../next.config";
 
 describe("crawl metadata", () => {
@@ -32,6 +45,31 @@ describe("crawl metadata", () => {
     });
   });
 
+  test("uses broad homepage search metadata", () => {
+    const serialized = JSON.stringify(homeMetadata);
+
+    expect(homeMetadata.title).toEqual({
+      absolute: "Qorpera — AI workforce integration for company operations",
+    });
+    expect(homeMetadata.openGraph?.title).toBe(
+      "Qorpera — AI workforce integration for company operations"
+    );
+    expect(serialized).not.toContain("growing businesses");
+  });
+
+  test("publishes a crawlable PNG favicon for search engines", () => {
+    const manifestConfig = manifest();
+    const layoutSource = readFileSync(join(process.cwd(), "src/app/layout.tsx"), "utf8");
+
+    expect(layoutSource).toContain('url: "/icon", sizes: "96x96", type: "image/png"');
+    expect(layoutSource).toContain('shortcut: "/icon"');
+    expect(layoutSource).not.toContain("qorpera-mark-light.svg");
+    expect(manifestConfig.icons).toEqual(
+      expect.arrayContaining([{ src: "/icon", sizes: "96x96", type: "image/png" }])
+    );
+    expect(existsSync(join(process.cwd(), "src/app/icon.tsx"))).toBe(true);
+  });
+
   test("uses branded product metadata for Atlas and Work", () => {
     expect(atlasMetadata.title).toEqual({
       absolute: "Atlas by Qorpera | AI company context platform",
@@ -42,5 +80,62 @@ describe("crawl metadata", () => {
       absolute: "Work by Qorpera | Supervised AI execution for operations",
     });
     expect(workMetadata.alternates).toEqual({ canonical: "/work" });
+  });
+
+  test("uses self-canonicals for core indexable landing pages", () => {
+    expect(homeMetadata.alternates).toEqual({ canonical: "/" });
+    expect(aiCheckMetadata.alternates).toEqual({ canonical: "/ai-check" });
+    expect(useCasesMetadata.alternates).toEqual({ canonical: "/use-cases" });
+    expect(dataHostingMetadata.alternates).toEqual({ canonical: "/data-hosting" });
+  });
+
+  test("publishes commercial SEO landing pages with crawl metadata", () => {
+    const urls = sitemap().map((entry) => entry.url);
+
+    expect(urls).toContain("https://qorpera.com/ai-workforce-integration");
+    expect(urls).toContain("https://qorpera.com/company-context-for-ai");
+    expect(urls).toContain("https://qorpera.com/supervised-ai-execution");
+
+    expect(aiWorkforceIntegrationMetadata.title).toEqual({
+      absolute: "AI workforce integration | Qorpera",
+    });
+    expect(aiWorkforceIntegrationMetadata.alternates).toEqual({
+      canonical: "/ai-workforce-integration",
+    });
+
+    expect(companyContextMetadata.title).toEqual({
+      absolute: "Company context for AI | Atlas by Qorpera",
+    });
+    expect(companyContextMetadata.alternates).toEqual({
+      canonical: "/company-context-for-ai",
+    });
+
+    expect(supervisedExecutionMetadata.title).toEqual({
+      absolute: "Supervised AI execution | Work by Qorpera",
+    });
+    expect(supervisedExecutionMetadata.alternates).toEqual({
+      canonical: "/supervised-ai-execution",
+    });
+  });
+
+  test("publishes the Learn FAQ search page with crawl metadata", () => {
+    const urls = sitemap().map((entry) => entry.url);
+
+    expect(urls).toContain("https://qorpera.com/learn/faq");
+    expect(faqMetadata.title).toEqual({
+      absolute: "Qorpera FAQ | Find the right page",
+    });
+    expect(faqMetadata.alternates).toEqual({ canonical: "/learn/faq" });
+  });
+
+  test("keeps coming-soon articles out of the index and sitemap", () => {
+    const urls = sitemap().map((entry) => entry.url);
+
+    expect(urls).not.toContain("https://qorpera.com/blog/working-with-ai");
+    expect(urls).not.toContain(
+      "https://qorpera.com/blog/economics-of-ai-supervised-enterprises"
+    );
+    expect(workingWithAiMetadata.robots).toEqual({ index: false, follow: false });
+    expect(economicsMetadata.robots).toEqual({ index: false, follow: false });
   });
 });
