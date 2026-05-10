@@ -91,6 +91,7 @@ const menuPanelStyle = {
 export function MarketingShell({ children }: { children: React.ReactNode }) {
   const { lang } = useLang();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!mobileOpen) {
@@ -153,8 +154,10 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
             <TryQorperaMenu lang={lang} />
           </nav>
           <button
+            ref={mobileButtonRef}
             type="button"
             aria-label="Open navigation"
+            aria-controls="mobile-navigation"
             aria-expanded={mobileOpen}
             className="grid h-10 w-10 place-items-center border border-[var(--ink)]/15 bg-white/70 sm:hidden"
             onClick={() => setMobileOpen(true)}
@@ -167,17 +170,84 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
       </header>
-      {mobileOpen ? <MobileNav lang={lang} onClose={() => setMobileOpen(false)} /> : null}
+      {mobileOpen ? (
+        <MobileNav
+          lang={lang}
+          onClose={() => setMobileOpen(false)}
+          returnFocusRef={mobileButtonRef}
+        />
+      ) : null}
       <main className="pt-16">{children}</main>
     </div>
   );
 }
 
-function MobileNav({ lang, onClose }: { lang: "da" | "en"; onClose: () => void }) {
+function MobileNav({
+  lang,
+  onClose,
+  returnFocusRef,
+}: {
+  lang: "da" | "en";
+  onClose: () => void;
+  returnFocusRef: React.RefObject<HTMLButtonElement | null>;
+}) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const returnFocusElement = returnFocusRef.current;
+    closeButtonRef.current?.focus();
+
+    return () => {
+      returnFocusElement?.focus();
+    };
+  }, [returnFocusRef]);
+
+  const handleDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab") {
+      return;
+    }
+
+    const panel = panelRef.current;
+    if (!panel) {
+      return;
+    }
+
+    const focusableElements = Array.from(
+      panel.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex='-1'])",
+      ),
+    );
+    if (focusableElements.length === 0) {
+      event.preventDefault();
+      return;
+    }
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+      return;
+    }
+
+    if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-[60] bg-[rgba(15,17,23,0.28)] backdrop-blur-[2px] sm:hidden" onClick={onClose}>
       <div
+        ref={panelRef}
+        id="mobile-navigation"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
         className="absolute inset-x-3 top-3 max-h-[calc(100vh-1.5rem)] overflow-y-auto border border-[var(--ink)]/12 bg-[rgba(251,250,247,0.98)] p-5 shadow-[0_30px_70px_-34px_rgba(15,17,23,0.65)]"
+        onKeyDown={handleDialogKeyDown}
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
@@ -189,6 +259,7 @@ function MobileNav({ lang, onClose }: { lang: "da" | "en"; onClose: () => void }
             Qorpera
           </Link>
           <button
+            ref={closeButtonRef}
             type="button"
             aria-label="Close navigation"
             className="grid h-10 w-10 place-items-center border border-[var(--ink)]/15 bg-white"

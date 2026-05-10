@@ -16,6 +16,14 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("function MobileNav");
     expect(shell).toContain("aria-label=\"Open navigation\"");
     expect(shell).toContain("aria-label=\"Close navigation\"");
+    expect(shell).toContain("aria-controls=\"mobile-navigation\"");
+    expect(shell).toContain("id=\"mobile-navigation\"");
+    expect(shell).toContain("role=\"dialog\"");
+    expect(shell).toContain("aria-modal=\"true\"");
+    expect(shell).toContain("returnFocusRef");
+    expect(shell).toContain("closeButtonRef.current?.focus()");
+    expect(shell).toContain("focusableElements");
+    expect(shell).toContain("event.key !== \"Tab\"");
     expect(shell).toContain("document.body.style.overflow = \"hidden\"");
     expect(shell).toContain("setMobileOpen(false)");
 
