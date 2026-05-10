@@ -3506,8 +3506,6 @@
     padding: 28px 30px 18px;
   }
 
-  .atlas-orbit-window[data-atlas-window="2"],
-  .atlas-orbit-window[data-atlas-window="3"],
   .atlas-orbit-window[data-atlas-window="4"],
   .atlas-orbit-window[data-atlas-window="5"] {
     display: none;
@@ -3524,6 +3522,9 @@
   .atlas-chat-card {
     top: 35%;
     width: var(--atlas-chat-artboard-width);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
     font-size: calc(1.06rem * var(--atlas-readable-text-scale));
   }
 
@@ -3532,10 +3533,12 @@
   }
 
   .atlas-chat-thread {
-    padding: 14px;
+    gap: 10px;
+    padding: 0;
   }
 
   .atlas-chat-bubble {
+    box-shadow: 0 22px 44px -28px rgba(15, 17, 23, 0.7);
     font-size: calc(15px * var(--atlas-readable-text-scale));
   }
 

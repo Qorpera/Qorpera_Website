@@ -152,13 +152,25 @@ describe("mobile responsive contracts", () => {
     expect(css).toContain("pointer-events: none !important;");
     expect(css).toContain(".atlas-expanded-cta a {\n    display: none;");
     expect(css).toContain(".atlas-chat-top {\n    display: none;");
+    const atlasPhoneAnchor = "--atlas-readable-text-scale: 2.05";
+    const floatingChatRule = readRuleBlock(css, ".atlas-chat-card", atlasPhoneAnchor);
+    expect(floatingChatRule).toContain("border: 0;");
+    expect(floatingChatRule).toContain("background: transparent;");
+    expect(floatingChatRule).toContain("box-shadow: none;");
+    const floatingThreadRule = readRuleBlock(css, ".atlas-chat-thread", atlasPhoneAnchor);
+    expect(floatingThreadRule).toContain("gap: 10px;");
+    expect(floatingThreadRule).toContain("padding: 0;");
+    const floatingBubbleRule = readRuleBlock(css, ".atlas-chat-bubble", atlasPhoneAnchor);
+    expect(floatingBubbleRule).toContain("box-shadow:");
     expect(css).toContain("width: 310px;");
     expect(css).toContain("min-height: 132px;");
     expect(css).toContain("border-radius: 18px;");
     expect(css).toContain("font-size: calc(15px * var(--atlas-readable-text-scale))");
     expect(css).toContain(".atlas-orbit-window[data-atlas-window=\"2\"]");
     expect(css).toContain(".atlas-orbit-window[data-atlas-window=\"3\"]");
-    expect(css).toContain(".atlas-orbit-window[data-atlas-window=\"4\"]");
+    const atlasPhoneRules = css.slice(css.indexOf(atlasPhoneAnchor));
+    expect(atlasPhoneRules).toContain(".atlas-orbit-window[data-atlas-window=\"4\"],\n  .atlas-orbit-window[data-atlas-window=\"5\"] {\n    display: none;");
+    expect(atlasPhoneRules).not.toContain(".atlas-orbit-window[data-atlas-window=\"2\"],\n  .atlas-orbit-window[data-atlas-window=\"3\"],\n  .atlas-orbit-window[data-atlas-window=\"4\"]");
     expect(css).toContain("display: none;");
 
     expect(css).not.toContain("--atlas-window-readable-scale");
