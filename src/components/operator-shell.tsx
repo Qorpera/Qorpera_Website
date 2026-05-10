@@ -79,10 +79,9 @@ const TRY_OPTIONS: NavLeaf[] = [
   { href: "/signup?product=qorpera-work", da: "Qorpera Work", en: "Qorpera Work" },
 ];
 
-const ALL_MOBILE_LINKS: NavLeaf[] = [
-  ...NAV.flatMap((item) => (isGroup(item) ? item.children : [item])),
-  ...TRY_OPTIONS,
-];
+const PRIMARY_MOBILE_LINKS = NAV.filter((item): item is NavLeaf => !isGroup(item));
+const PRIMARY_MOBILE_SECTION_LABEL: L = { da: "Primært", en: "Primary" };
+const TRY_MOBILE_SECTION_LABEL: L = { da: "Prøv Qorpera", en: "Try Qorpera" };
 
 const menuPanelStyle = {
   animation: "qorperaMenuIn 170ms cubic-bezier(0.16, 1, 0.3, 1) both",
@@ -92,6 +91,21 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
   const { lang } = useLang();
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const isPhonePreview = new URLSearchParams(window.location.search).has("phonePreview");
+    if (!isPhonePreview) {
+      return;
+    }
+
+    document.documentElement.classList.add("phone-preview-scrollbars");
+    document.body.classList.add("phone-preview-scrollbars");
+
+    return () => {
+      document.documentElement.classList.remove("phone-preview-scrollbars");
+      document.body.classList.remove("phone-preview-scrollbars");
+    };
+  }, []);
 
   useEffect(() => {
     if (!mobileOpen) {
@@ -263,7 +277,7 @@ function MobileNav({
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
-        className="absolute inset-x-3 top-3 max-h-[calc(100vh-1.5rem)] overflow-y-auto border border-[var(--ink)]/12 bg-[rgba(251,250,247,0.98)] p-5 shadow-[0_30px_70px_-34px_rgba(15,17,23,0.65)]"
+        className="absolute inset-x-3 top-3 flex max-h-[calc(100vh-1.5rem)] flex-col overflow-hidden border border-[var(--ink)]/12 bg-[rgba(251,250,247,0.94)] p-5 shadow-[0_30px_70px_-34px_rgba(15,17,23,0.65)]"
         onKeyDown={handleDialogKeyDown}
         onClick={(event) => event.stopPropagation()}
       >
@@ -286,21 +300,100 @@ function MobileNav({
           </button>
         </div>
 
-        <nav className="grid gap-1 py-4" aria-label="Mobile navigation">
-          {ALL_MOBILE_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="flex min-h-11 items-center justify-between border-b border-[var(--border)]/70 py-2 font-sans text-[18px] font-semibold leading-tight text-[var(--ink)] no-underline"
-              onClick={onClose}
-            >
-              <span>{item[lang]}</span>
-              <span className="text-[var(--ink-muted)]" aria-hidden="true">-&gt;</span>
-            </Link>
+        <nav className="mobile-nav-scroll grid min-h-0 gap-5 overflow-y-auto py-4 pr-1" aria-label="Mobile navigation">
+          <MobileNavSection title={PRIMARY_MOBILE_SECTION_LABEL[lang]}>
+            {PRIMARY_MOBILE_LINKS.map((item) => (
+              <MobileNavLink key={item.href} item={item} lang={lang} onClose={onClose} />
+            ))}
+          </MobileNavSection>
+
+          {NAV.filter(isGroup).map((item) => (
+            <MobileNavSection key={item.key} title={item[lang]}>
+              {item.sections ? (
+                <div className="grid gap-4">
+                  {item.sections.map((section) => (
+                    <div
+                      key={section.key}
+                      className="grid gap-1 border-t border-[var(--border)]/70 pt-3 first:border-t-0 first:pt-0"
+                    >
+                      {section.href ? (
+                        <MobileNavLink
+                          item={{ href: section.href, da: section.da, en: section.en }}
+                          lang={lang}
+                          onClose={onClose}
+                          variant="section"
+                        />
+                      ) : (
+                        <p className="px-1 font-sans text-[12px] font-bold uppercase tracking-[1.3px] text-[var(--ink-muted)]">
+                          {section[lang]}
+                        </p>
+                      )}
+                      {section.children?.map((child) => (
+                        <MobileNavLink key={child.href} item={child} lang={lang} onClose={onClose} />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                item.children.map((child) => (
+                  <MobileNavLink key={child.href} item={child} lang={lang} onClose={onClose} />
+                ))
+              )}
+            </MobileNavSection>
           ))}
+
+          <MobileNavSection title={TRY_MOBILE_SECTION_LABEL[lang]}>
+            {TRY_OPTIONS.map((item) => (
+              <MobileNavLink key={item.href} item={item} lang={lang} onClose={onClose} />
+            ))}
+          </MobileNavSection>
         </nav>
       </div>
     </div>
+  );
+}
+
+function MobileNavSection({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="grid gap-2">
+      <h2 className="border-b border-[var(--ink)]/15 pb-2 font-sans text-[13px] font-black uppercase tracking-[1.6px] text-[var(--ink)]">
+        {title}
+      </h2>
+      <div className="grid gap-1">{children}</div>
+    </section>
+  );
+}
+
+function MobileNavLink({
+  item,
+  lang,
+  onClose,
+  variant = "default",
+}: {
+  item: NavLeaf;
+  lang: "da" | "en";
+  onClose: () => void;
+  variant?: "default" | "section";
+}) {
+  return (
+    <Link
+      href={item.href}
+      className={`flex min-h-11 items-center justify-between gap-4 border-b border-[var(--border)]/70 py-2 font-sans leading-tight text-[var(--ink)] no-underline ${
+        variant === "section"
+          ? "text-[15px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]"
+          : "text-[18px] font-semibold"
+      }`}
+      onClick={onClose}
+    >
+      <span>{item[lang]}</span>
+      <span className="shrink-0 text-[var(--ink-muted)]" aria-hidden="true">-&gt;</span>
+    </Link>
   );
 }
 

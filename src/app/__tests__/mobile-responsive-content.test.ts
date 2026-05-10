@@ -37,6 +37,23 @@ describe("mobile responsive contracts", () => {
     expect(landing).not.toContain("className=\"whitespace-nowrap underline");
   });
 
+  test("uses transparent compact scrollbar treatment in phone preview surfaces", () => {
+    const css = readRepoFile("src/app/globals.css");
+    const shell = readRepoFile("src/components/operator-shell.tsx");
+    const workspace = readRepoFile("src/app/phone-preview/phone-preview-workspace.tsx");
+
+    expect(workspace).toContain("phone-preview-scrollbars");
+    expect(shell).toContain("new URLSearchParams(window.location.search).has(\"phonePreview\")");
+    expect(shell).toContain("document.documentElement.classList.add(\"phone-preview-scrollbars\")");
+    expect(shell).toContain("document.body.classList.add(\"phone-preview-scrollbars\")");
+    expect(css).toContain(".phone-preview-scrollbars");
+    expect(css).toContain(".mobile-nav-scroll");
+    expect(css).toContain("scrollbar-gutter: auto");
+    expect(css).toContain("scrollbar-width: thin");
+    expect(css).toContain("width: 8px");
+    expect(css).toContain("background-color: transparent");
+  });
+
   test("adds phone-specific visual simplification rules", () => {
     const css = readRepoFile("src/app/globals.css");
 

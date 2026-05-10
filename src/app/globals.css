@@ -101,6 +101,49 @@
   background: transparent;
 }
 
+.phone-preview-scrollbars,
+.phone-preview-scrollbars *,
+.mobile-nav-scroll {
+  scrollbar-gutter: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(61, 65, 82, 0.5) transparent;
+}
+
+.phone-preview-scrollbars::-webkit-scrollbar,
+.phone-preview-scrollbars *::-webkit-scrollbar,
+.mobile-nav-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background-color: transparent;
+}
+
+.phone-preview-scrollbars::-webkit-scrollbar-track,
+.phone-preview-scrollbars *::-webkit-scrollbar-track,
+.mobile-nav-scroll::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.phone-preview-scrollbars::-webkit-scrollbar-thumb,
+.phone-preview-scrollbars *::-webkit-scrollbar-thumb,
+.mobile-nav-scroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-color: rgba(61, 65, 82, 0.5);
+  background-clip: padding-box;
+}
+
+.phone-preview-scrollbars::-webkit-scrollbar-thumb:hover,
+.phone-preview-scrollbars *::-webkit-scrollbar-thumb:hover,
+.mobile-nav-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(15, 17, 23, 0.72);
+}
+
+.phone-preview-scrollbars::-webkit-scrollbar-corner,
+.phone-preview-scrollbars *::-webkit-scrollbar-corner,
+.mobile-nav-scroll::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
 /* ── COMPARISON TABLE ── */
 @layer components {
 .compare-table {

@@ -12,7 +12,9 @@ describe("mobile marketing shell", () => {
   test("exposes complete navigation in a phone drawer", () => {
     const shell = readRepoFile("src/components/operator-shell.tsx");
 
-    expect(shell).toContain("const ALL_MOBILE_LINKS");
+    expect(shell).toContain("const PRIMARY_MOBILE_LINKS");
+    expect(shell).toContain("function MobileNavSection");
+    expect(shell).toContain("function MobileNavLink");
     expect(shell).toContain("function MobileNav");
     expect(shell).toContain("const [mobileOpen, setMobileOpen] = useState(false)");
     expect(shell).toContain("aria-label=\"Open navigation\"");
@@ -38,6 +40,13 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("setMobileOpen(false)");
     expect(shell).toContain("onClick={onClose}");
     expect(shell).toContain("event.stopPropagation()");
+    expect(shell).toContain("mobile-nav-scroll");
+    expect(shell).toContain("NAV.filter(isGroup).map");
+    expect(shell).toContain("item.sections ? (");
+    expect(shell).toContain("section.children?.map");
+    expect(shell).toContain("TRY_OPTIONS.map");
+    expect(shell).toContain("en: \"Primary\"");
+    expect(shell).toContain("en: \"Try Qorpera\"");
 
     for (const href of [
       "/ai-check",
@@ -58,5 +67,6 @@ describe("mobile marketing shell", () => {
     }
 
     expect(shell).not.toContain("<div className=\"sm:hidden\">\n            <TryQorperaMenu");
+    expect(shell).not.toContain("const ALL_MOBILE_LINKS");
   });
 });

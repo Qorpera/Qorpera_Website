@@ -42,7 +42,7 @@ export function PhonePreviewWorkspace() {
   }, [selectedRoute.path, refreshKey]);
 
   return (
-    <main className="min-h-screen bg-[var(--surface)] px-4 py-6 font-sans text-[var(--ink)] sm:px-6 lg:px-8">
+    <main className="phone-preview-scrollbars min-h-screen bg-[var(--surface)] px-4 py-6 font-sans text-[var(--ink)] sm:px-6 lg:px-8">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-5">
         <header className="flex flex-col gap-3 border-b border-[var(--border)] pb-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
