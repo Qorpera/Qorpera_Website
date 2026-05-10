@@ -137,18 +137,23 @@ export function PhonePreviewWorkspace() {
 
           <div className="min-w-0 overflow-auto bg-[var(--surface-warm)] p-4">
             <div
-              className="mx-auto overflow-hidden border-[10px] border-[var(--ink)] bg-white shadow-[0_28px_70px_-48px_rgba(15,17,23,0.85)]"
+              className="relative mx-auto overflow-hidden rounded-[58px] border-[12px] border-[#111318] bg-[#111318] shadow-[0_28px_70px_-48px_rgba(15,17,23,0.85)]"
               style={{
-                width: frameSize.width,
-                height: frameSize.height,
-                maxWidth: "100%",
+                width: frameSize.width + 24,
+                height: frameSize.height + 24,
               }}
             >
+              <div
+                aria-label="Phone speaker"
+                className="pointer-events-none absolute left-1/2 top-0 z-10 h-[28px] w-[122px] -translate-x-1/2 rounded-b-[20px] bg-[#111318]"
+              >
+                <span className="absolute left-1/2 top-[9px] h-[6px] w-[54px] -translate-x-1/2 rounded-full bg-white/18" />
+              </div>
               {/* The sandbox is light containment for an internal same-origin preview, not a strong isolation boundary. */}
               <iframe
                 key={frameSrc}
                 title={`Phone preview for ${selectedRoute.label}`}
-                className="block h-full w-full border-0 bg-white"
+                className="block h-full w-full rounded-[44px] border-0 bg-white"
                 sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                 src={frameSrc}
               />

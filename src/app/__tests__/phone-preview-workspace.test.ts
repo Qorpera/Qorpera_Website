@@ -127,6 +127,11 @@ describe("phone preview workspace", () => {
     expect(workspace).toContain("orientation");
     expect(workspace).toContain("setRefreshKey");
     expect(workspace).toContain("<iframe");
+    expect(workspace).toContain("frameSize.width + 24");
+    expect(workspace).toContain("frameSize.height + 24");
+    expect(workspace).toContain("rounded-[58px]");
+    expect(workspace).toContain("rounded-[44px]");
+    expect(workspace).toContain("Phone speaker");
     expect(workspace).toContain("not a strong isolation boundary");
     expect(workspace).toContain("sandbox=\"allow-scripts allow-same-origin allow-forms allow-popups\"");
     expect(workspace).toContain("src={frameSrc}");
