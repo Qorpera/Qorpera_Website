@@ -12,9 +12,11 @@ type NavItem = NavLeaf | NavGroup;
 
 const isGroup = (item: NavItem): item is NavGroup => "children" in item;
 
+const AI_ANALYSIS_LINK: NavLeaf = { href: "/ai-check", da: "Kør AI-analyse", en: "Run AI Analysis" };
+const DATA_HOSTING_LINK: NavLeaf = { href: "/data-hosting", da: "Data & Hosting", en: "Data & Hosting" };
+
 const NAV: NavItem[] = [
-  { href: "/ai-check", da: "Kør AI-analyse", en: "Run AI Analysis" },
-  { href: "/data-hosting", da: "Data & Hosting", en: "Data & Hosting" },
+  AI_ANALYSIS_LINK,
   {
     key: "product",
     da: "Produkt",
@@ -44,6 +46,7 @@ const NAV: NavItem[] = [
       { href: "/learn/faq", da: "FAQ", en: "FAQ" },
       { href: "/use-cases", da: "Eksempler", en: "Use cases" },
       { href: "/documents", da: "Dokumentation", en: "Documentation" },
+      DATA_HOSTING_LINK,
       { href: "/about", da: "Om", en: "About" },
       { href: "/research", da: "Research", en: "Research" },
       { href: "/news", da: "Nyheder", en: "News" },
@@ -65,6 +68,7 @@ const NAV: NavItem[] = [
         da: "Virksomhed",
         en: "Company",
         children: [
+          DATA_HOSTING_LINK,
           { href: "/about", da: "Om", en: "About" },
           { href: "/research", da: "Research", en: "Research" },
           { href: "/news", da: "Nyheder", en: "News" },
@@ -79,8 +83,7 @@ const TRY_OPTIONS: NavLeaf[] = [
   { href: "/signup?product=qorpera-work", da: "Qorpera Work", en: "Qorpera Work" },
 ];
 
-const PRIMARY_MOBILE_LINKS = NAV.filter((item): item is NavLeaf => !isGroup(item));
-const PRIMARY_MOBILE_SECTION_LABEL: L = { da: "Primært", en: "Primary" };
+const STANDALONE_MOBILE_LINKS = [AI_ANALYSIS_LINK];
 const TRY_MOBILE_SECTION_LABEL: L = { da: "Prøv Qorpera", en: "Try Qorpera" };
 
 const menuPanelStyle = {
@@ -224,6 +227,7 @@ function MobileNav({
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const [openCategory, setOpenCategory] = useState<string | null>(null);
 
   useEffect(() => {
     const returnFocusElement = returnFocusRef.current;
@@ -301,14 +305,18 @@ function MobileNav({
         </div>
 
         <nav className="mobile-nav-scroll grid min-h-0 gap-5 overflow-y-auto py-4 pr-1" aria-label="Mobile navigation">
-          <MobileNavSection title={PRIMARY_MOBILE_SECTION_LABEL[lang]}>
-            {PRIMARY_MOBILE_LINKS.map((item) => (
-              <MobileNavLink key={item.href} item={item} lang={lang} onClose={onClose} />
-            ))}
-          </MobileNavSection>
+          {STANDALONE_MOBILE_LINKS.map((item) => (
+            <MobileNavLink key={item.href} item={item} lang={lang} onClose={onClose} standalone />
+          ))}
 
           {NAV.filter(isGroup).map((item) => (
-            <MobileNavSection key={item.key} title={item[lang]}>
+            <MobileNavCategory
+              key={item.key}
+              categoryKey={item.key}
+              title={item[lang]}
+              isOpen={openCategory === item.key}
+              onToggle={() => setOpenCategory((current) => (current === item.key ? null : item.key))}
+            >
               {item.sections ? (
                 <div className="grid gap-4">
                   {item.sections.map((section) => (
@@ -339,33 +347,57 @@ function MobileNav({
                   <MobileNavLink key={child.href} item={child} lang={lang} onClose={onClose} />
                 ))
               )}
-            </MobileNavSection>
+            </MobileNavCategory>
           ))}
 
-          <MobileNavSection title={TRY_MOBILE_SECTION_LABEL[lang]}>
+          <MobileNavCategory
+            categoryKey="try"
+            title={TRY_MOBILE_SECTION_LABEL[lang]}
+            isOpen={openCategory === "try"}
+            onToggle={() => setOpenCategory((current) => (current === "try" ? null : "try"))}
+          >
             {TRY_OPTIONS.map((item) => (
               <MobileNavLink key={item.href} item={item} lang={lang} onClose={onClose} />
             ))}
-          </MobileNavSection>
+          </MobileNavCategory>
         </nav>
       </div>
     </div>
   );
 }
 
-function MobileNavSection({
+function MobileNavCategory({
+  categoryKey,
   title,
+  isOpen,
+  onToggle,
   children,
 }: {
+  categoryKey: string;
   title: string;
+  isOpen: boolean;
+  onToggle: () => void;
   children: React.ReactNode;
 }) {
   return (
     <section className="grid gap-2">
-      <h2 className="border-b border-[var(--ink)]/15 pb-2 font-sans text-[13px] font-black uppercase tracking-[1.6px] text-[var(--ink)]">
-        {title}
-      </h2>
-      <div className="grid gap-1">{children}</div>
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={`mobile-nav-category-${categoryKey}`}
+        className="flex min-h-12 items-center justify-between border-b border-[var(--ink)]/15 bg-transparent py-2 font-sans text-[13px] font-black uppercase tracking-[1.6px] text-[var(--ink)]"
+        onClick={onToggle}
+      >
+        <span>{title}</span>
+        <span className={`text-[18px] leading-none text-[var(--ink-muted)] transition-transform ${isOpen ? "rotate-45" : ""}`} aria-hidden="true">
+          +
+        </span>
+      </button>
+      {isOpen ? (
+        <div id={`mobile-nav-category-${categoryKey}`} className="grid gap-1">
+          {children}
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -375,17 +407,21 @@ function MobileNavLink({
   lang,
   onClose,
   variant = "default",
+  standalone = false,
 }: {
   item: NavLeaf;
   lang: "da" | "en";
   onClose: () => void;
   variant?: "default" | "section";
+  standalone?: boolean;
 }) {
   return (
     <Link
       href={item.href}
       className={`flex min-h-11 items-center justify-between gap-4 border-b border-[var(--border)]/70 py-2 font-sans leading-tight text-[var(--ink)] no-underline ${
-        variant === "section"
+        standalone
+          ? "text-[18px] font-semibold"
+          : variant === "section"
           ? "text-[15px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]"
           : "text-[18px] font-semibold"
       }`}

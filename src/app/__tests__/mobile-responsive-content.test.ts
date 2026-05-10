@@ -54,6 +54,15 @@ describe("mobile responsive contracts", () => {
     expect(css).toContain("background-color: transparent");
   });
 
+  test("extends the site background underneath transparent scrollbar tracks", () => {
+    const css = readRepoFile("src/app/globals.css");
+
+    expect(css).toContain("html {\n    scroll-behavior: smooth;\n    background: var(--surface);");
+    expect(css).toContain(".phone-preview-scrollbars {\n  background-color: var(--surface);");
+    expect(css).toContain(".phone-preview-scrollbars::-webkit-scrollbar-track");
+    expect(css).toContain("background-color: transparent");
+  });
+
   test("adds phone-specific visual simplification rules", () => {
     const css = readRepoFile("src/app/globals.css");
 
