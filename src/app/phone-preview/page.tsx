@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { PhonePreviewWorkspace } from "./phone-preview-workspace";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Phone Preview Workspace | Qorpera",
   robots: {

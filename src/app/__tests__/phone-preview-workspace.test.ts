@@ -12,10 +12,21 @@ describe("phone preview workspace", () => {
   test("gates the workspace from accidental production exposure", () => {
     const page = readRepoFile("src/app/phone-preview/page.tsx");
 
+    expect(page).toContain("export const dynamic = \"force-dynamic\";");
     expect(page).toContain("process.env.NODE_ENV === \"production\"");
     expect(page).toContain("process.env.ENABLE_PHONE_PREVIEW !== \"true\"");
     expect(page).toContain("notFound()");
     expect(page).toContain("<PhonePreviewWorkspace />");
+  });
+
+  test("allows same-origin framing only for the internal phone preview mode", () => {
+    const config = readRepoFile("next.config.ts");
+
+    expect(config).toContain("phonePreviewFramesEnabled");
+    expect(config).toContain("process.env.ENABLE_PHONE_PREVIEW === \"true\"");
+    expect(config).toContain("phonePreviewFramesEnabled ? \"SAMEORIGIN\" : \"DENY\"");
+    expect(config).toContain("phonePreviewFramesEnabled ? \"frame-ancestors 'self'\" : \"frame-ancestors 'none'\"");
+    expect(config).toContain("phonePreviewFramesEnabled ? \"frame-src 'self'");
   });
 
   test("renders a whitelisted iframe workspace with phone controls", () => {
@@ -44,6 +55,7 @@ describe("phone preview workspace", () => {
     expect(workspace).toContain("orientation");
     expect(workspace).toContain("setRefreshKey");
     expect(workspace).toContain("<iframe");
+    expect(workspace).toContain("not a strong isolation boundary");
     expect(workspace).toContain("sandbox=\"allow-scripts allow-same-origin allow-forms allow-popups\"");
     expect(workspace).toContain("src={frameSrc}");
     expect(workspace).toContain("Open page");

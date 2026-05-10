@@ -144,6 +144,7 @@ export function PhonePreviewWorkspace() {
                 maxWidth: "100%",
               }}
             >
+              {/* The sandbox is light containment for an internal same-origin preview, not a strong isolation boundary. */}
               <iframe
                 key={frameSrc}
                 title={`Phone preview for ${selectedRoute.label}`}
