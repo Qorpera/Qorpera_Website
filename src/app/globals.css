@@ -2905,6 +2905,10 @@
   margin: 0;
 }
 
+.atlas-chat-response-phone {
+  display: none;
+}
+
 .atlas-chat-attachment {
   display: inline-grid;
   grid-template-columns: 24px minmax(0, 1fr);
@@ -3396,7 +3400,7 @@
     --atlas-readable-text-scale: 2.05;
     --atlas-search-artboard-left: 430px;
     --atlas-search-artboard-width: 660px;
-    --atlas-chat-artboard-width: 720px;
+    --atlas-chat-artboard-width: 620px;
     height: calc(var(--atlas-artboard-height) * var(--atlas-artboard-scale));
     width: 100vw;
     max-width: 100vw;
@@ -3426,6 +3430,12 @@
     min-width: 230px;
     height: 64px;
     font-size: 24px;
+  }
+
+  .atlas-search-panel,
+  .atlas-profile-note,
+  .atlas-cursor {
+    display: none;
   }
 
   .atlas-search-panel {
@@ -3511,7 +3521,7 @@
   }
 
   .atlas-chat-card {
-    top: 40%;
+    top: 35%;
     width: var(--atlas-chat-artboard-width);
     font-size: calc(1.06rem * var(--atlas-readable-text-scale));
   }
@@ -3527,6 +3537,14 @@
 
   .atlas-chat-bubble {
     font-size: calc(15px * var(--atlas-readable-text-scale));
+  }
+
+  .atlas-chat-response-full {
+    display: none;
+  }
+
+  .atlas-chat-response-phone {
+    display: block;
   }
 
   .atlas-chat-attachment {
@@ -3547,5 +3565,25 @@
   .atlas-cursor {
     width: 42px;
     height: 50px;
+  }
+
+  .atlas-expanded-cta {
+    display: grid;
+    left: 24px;
+    bottom: 22px;
+    max-width: 250px;
+    opacity: 1 !important;
+    pointer-events: none !important;
+    transform: none !important;
+  }
+
+  .atlas-expanded-cta h3 {
+    max-width: 250px;
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .atlas-expanded-cta a {
+    display: none;
   }
 }

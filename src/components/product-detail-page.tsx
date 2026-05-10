@@ -849,7 +849,10 @@ function AtlasContextMachineSection({
                     <div className="atlas-chat-thread">
                       <p className="atlas-chat-bubble atlas-chat-bubble-user">{company.prompt}</p>
                       <div className="atlas-chat-bubble atlas-chat-bubble-ai">
-                        <p>{company.reply}</p>
+                        <p className="atlas-chat-response-full">{company.reply}</p>
+                        <p className="atlas-chat-response-phone">
+                          {lang === "da" ? "Færdig: fil." : "Done: file."}
+                        </p>
                         <span className="atlas-chat-attachment" data-attachment-type={company.attachmentType}>
                           <i aria-hidden="true" />
                           <b>{company.attachmentLabel}</b>

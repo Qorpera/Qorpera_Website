@@ -134,17 +134,21 @@ describe("mobile responsive contracts", () => {
     expect(css).toContain("transform: scale(var(--atlas-artboard-scale))");
   });
 
-  test("keeps important product illustration labels readable without post-artboard blowups", () => {
+  test("simplifies the Atlas phone illustration while keeping the prompt and title readable", () => {
     const css = readRepoFile("src/app/globals.css");
     const productPage = readRepoFile("src/components/product-detail-page.tsx");
 
     expect(css).toContain("--atlas-readable-text-scale: 2.05");
-    expect(css).toContain("--atlas-search-artboard-left: 430px");
-    expect(css).toContain("--atlas-search-artboard-width: 660px");
-    expect(css).toContain("--atlas-chat-artboard-width: 720px");
-    expect(css).toContain("left: var(--atlas-search-artboard-left)");
-    expect(css).toContain("width: var(--atlas-search-artboard-width)");
+    expect(css).toContain("--atlas-chat-artboard-width: 620px");
     expect(css).toContain("width: var(--atlas-chat-artboard-width)");
+    expect(css).toContain(".atlas-search-panel,\n  .atlas-profile-note,\n  .atlas-cursor {\n    display: none;");
+    expect(css).toContain(".atlas-chat-response-phone");
+    expect(css).toContain(".atlas-chat-response-full {\n    display: none;");
+    expect(css).toContain(".atlas-chat-response-phone {\n    display: block;");
+    expect(css).toContain(".atlas-expanded-cta {\n    display: grid;");
+    expect(css).toContain("opacity: 1 !important;");
+    expect(css).toContain("pointer-events: none !important;");
+    expect(css).toContain(".atlas-expanded-cta a {\n    display: none;");
     expect(css).toContain("font-size: calc(15px * var(--atlas-readable-text-scale))");
     expect(css).toContain(".atlas-orbit-window[data-atlas-window=\"2\"]");
     expect(css).toContain(".atlas-orbit-window[data-atlas-window=\"3\"]");
@@ -157,6 +161,9 @@ describe("mobile responsive contracts", () => {
     expect(css).not.toContain("--work-readable-scale");
     expect(css).not.toContain("scale(var(--work-readable-scale");
 
+    expect(productPage).toContain("atlas-chat-response-full");
+    expect(productPage).toContain("atlas-chat-response-phone");
+    expect(productPage).toContain("lang === \"da\" ? \"Færdig: fil.\" : \"Done: file.\"");
     expect(productPage).not.toContain("scale(var(--atlas-window-readable-scale");
     expect(productPage).not.toContain("scale(var(--atlas-chat-readable-scale");
     expect(productPage).not.toContain("scale(var(--atlas-cursor-readable-scale");
