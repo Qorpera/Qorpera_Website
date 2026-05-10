@@ -1820,6 +1820,133 @@
   }
 }
 
+@media (max-width: 640px) {
+  html,
+  body {
+    max-width: 100%;
+  }
+
+  main,
+  section,
+  article,
+  figure {
+    max-width: 100%;
+  }
+
+  .work-machine-scroll-shell {
+    --work-stage-height: 560px;
+    min-height: auto;
+  }
+
+  .work-machine-sticky {
+    position: static;
+    top: auto;
+  }
+
+  .work-machine-visual {
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .work-machine-stage {
+    min-height: var(--work-stage-height);
+  }
+
+  .work-assembly-line {
+    min-height: var(--work-stage-height);
+    padding: 48px 12px 24px;
+  }
+
+  .work-input-chute {
+    left: 12px;
+    top: 86px;
+    width: 92px;
+    height: 96px;
+  }
+
+  .work-input-chute-core {
+    width: 64px;
+    height: 52px;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .work-input-port {
+    width: 10px;
+    height: 32px;
+  }
+
+  .work-conveyor {
+    left: 28px;
+    right: 22px;
+    top: 43%;
+    height: 78px;
+  }
+
+  .work-sorter-cell {
+    left: 38%;
+    top: 38%;
+    transform: scale(0.72);
+    transform-origin: center;
+  }
+
+  .work-draft-station {
+    left: 58%;
+    top: 38%;
+    transform: scale(0.72);
+    transform-origin: center;
+  }
+
+  .work-bundle,
+  .work-draft-packet {
+    transform: scale(0.82);
+    transform-origin: center;
+  }
+
+  .work-active-screen {
+    left: 50%;
+    right: auto;
+    bottom: 24px;
+    width: min(330px, calc(100% - 24px));
+    height: 246px;
+    transform: translateX(-50%);
+  }
+
+  .work-screen-panel {
+    height: 100%;
+  }
+
+  .work-screen-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .work-screen-sidebar {
+    display: none;
+  }
+
+  .work-screen-situation-card {
+    display: none;
+  }
+
+  .atlas-machine-stage {
+    min-height: 640px;
+  }
+
+  .atlas-chat-card {
+    top: 47%;
+    width: min(320px, calc(100% - 28px));
+    font-size: 0.95rem;
+  }
+
+  .atlas-chat-thread {
+    padding: 12px;
+  }
+
+  .atlas-chat-bubble {
+    font-size: 13px;
+  }
+}
+
 /* Atlas company-chat machine visual */
 
 .atlas-machine-section {

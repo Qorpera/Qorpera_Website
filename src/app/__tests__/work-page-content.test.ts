@@ -133,6 +133,10 @@ describe("Work page content contract", () => {
     expect(globalCss).toContain("61% { left: 29.6%; top: calc(50% - 80px); opacity: 1");
     expect(globalCss).toContain("workDraftPacketPrimaryLoop");
     expect(globalCss).toContain("workScreenWorkLoop");
+    expect(globalCss).toContain("@media (max-width: 640px)");
+    expect(globalCss).toContain("--work-stage-height: 560px");
+    expect(globalCss).toContain(".work-active-screen");
+    expect(globalCss).toContain(".work-screen-situation-card");
     expect(component).toContain("Email");
     expect(component).toContain("Document");
     expect(component).toContain("Spreadsheet");
