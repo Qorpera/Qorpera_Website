@@ -139,16 +139,22 @@ describe("mobile responsive contracts", () => {
     const productPage = readRepoFile("src/components/product-detail-page.tsx");
 
     expect(css).toContain("--atlas-readable-text-scale: 2.05");
-    expect(css).toContain("--atlas-chat-artboard-width: 620px");
+    expect(css).toContain("--atlas-chat-artboard-width: 560px");
     expect(css).toContain("width: var(--atlas-chat-artboard-width)");
     expect(css).toContain(".atlas-search-panel,\n  .atlas-profile-note,\n  .atlas-cursor {\n    display: none;");
     expect(css).toContain(".atlas-chat-response-phone");
     expect(css).toContain(".atlas-chat-response-full {\n    display: none;");
     expect(css).toContain(".atlas-chat-response-phone {\n    display: block;");
     expect(css).toContain(".atlas-expanded-cta {\n    display: grid;");
+    expect(css).toContain("justify-items: start;");
+    expect(css).toContain("text-align: left;");
     expect(css).toContain("opacity: 1 !important;");
     expect(css).toContain("pointer-events: none !important;");
     expect(css).toContain(".atlas-expanded-cta a {\n    display: none;");
+    expect(css).toContain(".atlas-chat-top {\n    display: none;");
+    expect(css).toContain("width: 310px;");
+    expect(css).toContain("min-height: 132px;");
+    expect(css).toContain("border-radius: 18px;");
     expect(css).toContain("font-size: calc(15px * var(--atlas-readable-text-scale))");
     expect(css).toContain(".atlas-orbit-window[data-atlas-window=\"2\"]");
     expect(css).toContain(".atlas-orbit-window[data-atlas-window=\"3\"]");
@@ -163,7 +169,13 @@ describe("mobile responsive contracts", () => {
 
     expect(productPage).toContain("atlas-chat-response-full");
     expect(productPage).toContain("atlas-chat-response-phone");
-    expect(productPage).toContain("lang === \"da\" ? \"Færdig: fil.\" : \"Done: file.\"");
+    expect(productPage).toContain("Done:");
+    expect(productPage).not.toContain("\"Done: file.\"");
+    expect(productPage).not.toContain("\"Færdig: fil.\"");
+    expect(productPage).toContain("expandedTitle: \"AI with context\"");
+    expect(productPage).toContain("expandedTitle: \"AI med kontekst\"");
+    expect(productPage).not.toContain("expandedTitle: \"AI that knows your operations\"");
+    expect(productPage).not.toContain("expandedTitle: \"AI, der kender jeres drift\"");
     expect(productPage).not.toContain("scale(var(--atlas-window-readable-scale");
     expect(productPage).not.toContain("scale(var(--atlas-chat-readable-scale");
     expect(productPage).not.toContain("scale(var(--atlas-cursor-readable-scale");

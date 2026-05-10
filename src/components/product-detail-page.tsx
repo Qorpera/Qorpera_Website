@@ -132,7 +132,7 @@ const ATLAS_MACHINE_COPY = {
     searchPlaceholder: "Search company",
     searchResultLabel: "Matching company",
     profileNote: "Qorpera Atlas has prepared over 500,000 Danish company profiles.",
-    expandedTitle: "AI that knows your operations",
+    expandedTitle: "AI with context",
     expandedCta: "Try Atlas",
     companies: [
       {
@@ -177,7 +177,7 @@ const ATLAS_MACHINE_COPY = {
     searchPlaceholder: "Søg virksomhed",
     searchResultLabel: "Matchende virksomhed",
     profileNote: "Qorpera Atlas har forberedt over 500.000 danske virksomhedsprofiler.",
-    expandedTitle: "AI, der kender jeres drift",
+    expandedTitle: "AI med kontekst",
     expandedCta: "Prøv Atlas",
     companies: [
       {
@@ -851,7 +851,7 @@ function AtlasContextMachineSection({
                       <div className="atlas-chat-bubble atlas-chat-bubble-ai">
                         <p className="atlas-chat-response-full">{company.reply}</p>
                         <p className="atlas-chat-response-phone">
-                          {lang === "da" ? "Færdig: fil." : "Done: file."}
+                          Done:
                         </p>
                         <span className="atlas-chat-attachment" data-attachment-type={company.attachmentType}>
                           <i aria-hidden="true" />

@@ -3400,7 +3400,7 @@
     --atlas-readable-text-scale: 2.05;
     --atlas-search-artboard-left: 430px;
     --atlas-search-artboard-width: 660px;
-    --atlas-chat-artboard-width: 620px;
+    --atlas-chat-artboard-width: 560px;
     height: calc(var(--atlas-artboard-height) * var(--atlas-artboard-scale));
     width: 100vw;
     max-width: 100vw;
@@ -3500,9 +3500,10 @@
 
   .atlas-orbit-window {
     display: block;
-    width: 250px;
-    min-height: 145px;
-    padding: 32px 24px 18px;
+    width: 310px;
+    min-height: 132px;
+    border-radius: 18px;
+    padding: 28px 30px 18px;
   }
 
   .atlas-orbit-window[data-atlas-window="2"],
@@ -3527,8 +3528,7 @@
   }
 
   .atlas-chat-top {
-    align-items: center;
-    flex-direction: row;
+    display: none;
   }
 
   .atlas-chat-thread {
@@ -3572,6 +3572,8 @@
     left: 24px;
     bottom: 22px;
     max-width: 250px;
+    justify-items: start;
+    text-align: left;
     opacity: 1 !important;
     pointer-events: none !important;
     transform: none !important;
