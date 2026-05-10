@@ -14,6 +14,8 @@ describe("mobile responsive contracts", () => {
 
     expect(landing).toContain("sm:whitespace-nowrap");
     expect(landing).toContain("text-[clamp(32px,11vw,64px)]");
+    expect(landing).toContain("px-5 pb-20 pt-24 sm:px-6 sm:pt-44 lg:px-10");
+    expect(landing).toContain("tracking-[-0.035em]");
     expect(landing).toContain("px-5");
     expect(landing).not.toContain("className=\"whitespace-nowrap underline");
   });
@@ -29,5 +31,21 @@ describe("mobile responsive contracts", () => {
     expect(css).toContain(".atlas-machine-stage");
     expect(css).toContain(".atlas-chat-card");
     expect(css).toContain("max-width: 100%");
+
+    const finalPhoneStageOverride = css.lastIndexOf(
+      ".atlas-machine-stage {\n    min-height: 640px;",
+    );
+    const finalNarrowStageOverride = css.lastIndexOf(
+      ".atlas-machine-stage {\n    min-height: 760px;",
+    );
+    expect(finalPhoneStageOverride).toBeGreaterThan(finalNarrowStageOverride);
+
+    const finalPhoneChatOverride = css.lastIndexOf(
+      ".atlas-chat-card {\n    top: 47%;\n    width: min(320px, calc(100% - 28px));",
+    );
+    const finalNarrowChatOverride = css.lastIndexOf(
+      ".atlas-chat-card {\n    top: 41%;\n    width: min(310px, 78%);",
+    );
+    expect(finalPhoneChatOverride).toBeGreaterThan(finalNarrowChatOverride);
   });
 });

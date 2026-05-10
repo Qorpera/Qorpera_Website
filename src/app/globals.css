@@ -1928,23 +1928,6 @@
     display: none;
   }
 
-  .atlas-machine-stage {
-    min-height: 640px;
-  }
-
-  .atlas-chat-card {
-    top: 47%;
-    width: min(320px, calc(100% - 28px));
-    font-size: 0.95rem;
-  }
-
-  .atlas-chat-thread {
-    padding: 12px;
-  }
-
-  .atlas-chat-bubble {
-    font-size: 13px;
-  }
 }
 
 /* Atlas company-chat machine visual */
@@ -3248,5 +3231,25 @@
   .atlas-cursor {
     width: 18px;
     height: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .atlas-machine-stage {
+    min-height: 640px;
+  }
+
+  .atlas-chat-card {
+    top: 47%;
+    width: min(320px, calc(100% - 28px));
+    font-size: 0.95rem;
+  }
+
+  .atlas-chat-thread {
+    padding: 12px;
+  }
+
+  .atlas-chat-bubble {
+    font-size: 13px;
   }
 }
