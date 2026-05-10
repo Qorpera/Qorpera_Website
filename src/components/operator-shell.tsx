@@ -98,6 +98,23 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
       return;
     }
 
+    const mediaQuery = window.matchMedia("(min-width: 640px)");
+    const closeOnDesktop = () => {
+      if (mediaQuery.matches) {
+        setMobileOpen(false);
+      }
+    };
+
+    closeOnDesktop();
+    mediaQuery.addEventListener("change", closeOnDesktop);
+    return () => mediaQuery.removeEventListener("change", closeOnDesktop);
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) {
+      return;
+    }
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 

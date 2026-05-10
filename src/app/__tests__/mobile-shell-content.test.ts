@@ -32,6 +32,9 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("const previousOverflow = document.body.style.overflow");
     expect(shell).toContain("document.body.style.overflow = previousOverflow");
     expect(shell).toContain("event.key === \"Escape\"");
+    expect(shell).toContain("window.matchMedia(\"(min-width: 640px)\")");
+    expect(shell).toContain("mediaQuery.addEventListener(\"change\", closeOnDesktop)");
+    expect(shell).toContain("mediaQuery.removeEventListener(\"change\", closeOnDesktop)");
     expect(shell).toContain("setMobileOpen(false)");
     expect(shell).toContain("onClick={onClose}");
     expect(shell).toContain("event.stopPropagation()");
