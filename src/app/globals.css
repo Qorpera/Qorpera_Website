@@ -3616,3 +3616,29 @@
     display: none;
   }
 }
+
+.tutorial-video-artboard {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 640px) {
+  .tutorial-video-frame {
+    --tutorial-artboard-width: 960px;
+    --tutorial-artboard-height: 540px;
+    --tutorial-artboard-scale: min(1, calc((100vw - 48px) / var(--tutorial-artboard-width)));
+    min-height: 0;
+    height: calc(var(--tutorial-artboard-height) * var(--tutorial-artboard-scale));
+    aspect-ratio: auto;
+  }
+
+  .tutorial-video-artboard {
+    inset: auto;
+    left: 0;
+    top: 0;
+    width: var(--tutorial-artboard-width);
+    height: var(--tutorial-artboard-height);
+    transform: scale(var(--tutorial-artboard-scale));
+    transform-origin: top left;
+  }
+}
