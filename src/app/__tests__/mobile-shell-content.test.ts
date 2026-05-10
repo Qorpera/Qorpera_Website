@@ -14,6 +14,7 @@ describe("mobile marketing shell", () => {
 
     expect(shell).toContain("const ALL_MOBILE_LINKS");
     expect(shell).toContain("function MobileNav");
+    expect(shell).toContain("const [mobileOpen, setMobileOpen] = useState(false)");
     expect(shell).toContain("aria-label=\"Open navigation\"");
     expect(shell).toContain("aria-label=\"Close navigation\"");
     expect(shell).toContain("aria-controls=\"mobile-navigation\"");
@@ -23,10 +24,17 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("aria-label=\"Mobile navigation\"");
     expect(shell).toContain("returnFocusRef");
     expect(shell).toContain("closeButtonRef.current?.focus()");
+    expect(shell).toContain("returnFocusElement?.focus()");
     expect(shell).toContain("focusableElements");
     expect(shell).toContain("event.key !== \"Tab\"");
+    expect(shell).toContain("event.shiftKey");
     expect(shell).toContain("document.body.style.overflow = \"hidden\"");
+    expect(shell).toContain("const previousOverflow = document.body.style.overflow");
+    expect(shell).toContain("document.body.style.overflow = previousOverflow");
+    expect(shell).toContain("event.key === \"Escape\"");
     expect(shell).toContain("setMobileOpen(false)");
+    expect(shell).toContain("onClick={onClose}");
+    expect(shell).toContain("event.stopPropagation()");
 
     for (const href of [
       "/ai-check",
