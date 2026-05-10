@@ -36,7 +36,7 @@ export function LandingClient() {
       <section className="border-b-[3px] border-[var(--ink)] pb-10 md:pb-14">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.4fr_1fr] md:items-end md:gap-16">
           <FadeIn>
-            <h1 className="max-w-[900px] font-sans text-[clamp(32px,11vw,64px)] font-black leading-[1.04] tracking-[-0.035em] text-[var(--ink)]">
+            <h1 className="max-w-[900px] font-sans text-[clamp(32px,11vw,64px)] sm:text-[clamp(34px,4.5vw,64px)] font-black leading-[1.04] tracking-[-0.035em] text-[var(--ink)]">
               {t("hero_before")}
               <span className="sm:whitespace-nowrap underline decoration-[var(--ink)] underline-offset-[5px] decoration-[6px]">
                 {t("hero_emphasis")}

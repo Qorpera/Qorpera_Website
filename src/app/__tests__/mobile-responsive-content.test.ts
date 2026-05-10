@@ -30,6 +30,7 @@ describe("mobile responsive contracts", () => {
 
     expect(landing).toContain("sm:whitespace-nowrap");
     expect(landing).toContain("text-[clamp(32px,11vw,64px)]");
+    expect(landing).toContain("sm:text-[clamp(34px,4.5vw,64px)]");
     expect(landing).toContain("px-5 pb-20 pt-24 sm:px-6 sm:pt-44 lg:px-10");
     expect(landing).toContain("tracking-[-0.035em]");
     expect(landing).toContain("px-5");
@@ -62,6 +63,15 @@ describe("mobile responsive contracts", () => {
       workPhoneAnchor,
     );
     expect(workInputChuteRule).toContain("display: grid;");
+
+    const workMotionScaleRule = readRuleBlock(
+      css,
+      ".work-bundle",
+      workPhoneAnchor,
+    );
+    expect(workMotionScaleRule).toContain("--work-motion-scale: 0.82;");
+    expect(workMotionScaleRule).not.toContain("transform: scale(0.82);");
+    expect(css).toContain("scale(var(--work-motion-scale, 1))");
 
     const finalPhoneStageOverride = css.lastIndexOf(
       ".atlas-machine-stage {\n    min-height: 640px;",

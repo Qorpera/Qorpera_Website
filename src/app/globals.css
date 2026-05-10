@@ -1662,32 +1662,32 @@
 }
 
 @keyframes workBundleLoop {
-  0%, 76% { left: 35%; top: 50%; opacity: 0; transform: translate(-50%, -50%) scale(0.72); }
-  81% { left: 35%; top: 50%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  88% { left: 57%; top: calc(50% - 8px); opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  94%, 100% { left: 57%; top: calc(50% - 8px); opacity: 0; transform: translate(-50%, -50%) scale(0.82); }
+  0%, 76% { left: 35%; top: 50%; opacity: 0; transform: translate(-50%, -50%) scale(0.72) scale(var(--work-motion-scale, 1)); }
+  81% { left: 35%; top: 50%; opacity: 1; transform: translate(-50%, -50%) scale(1) scale(var(--work-motion-scale, 1)); }
+  88% { left: 57%; top: calc(50% - 8px); opacity: 1; transform: translate(-50%, -50%) scale(1) scale(var(--work-motion-scale, 1)); }
+  94%, 100% { left: 57%; top: calc(50% - 8px); opacity: 0; transform: translate(-50%, -50%) scale(0.82) scale(var(--work-motion-scale, 1)); }
 }
 
 @keyframes workBundleSecondaryLoop {
-  0%, 16% { left: 35%; top: calc(50% + 10px); opacity: 0; transform: translate(-50%, -50%) scale(0.72); }
-  21% { left: 35%; top: calc(50% + 10px); opacity: 1; transform: translate(-50%, -50%) scale(0.98); }
-  31% { left: 57%; top: calc(50% + 4px); opacity: 1; transform: translate(-50%, -50%) scale(0.98); }
-  39%, 79% { left: 57%; top: calc(50% + 4px); opacity: 0; transform: translate(-50%, -50%) scale(0.78); }
-  80%, 100% { left: 35%; top: calc(50% + 10px); opacity: 0; transform: translate(-50%, -50%) scale(0.72); }
+  0%, 16% { left: 35%; top: calc(50% + 10px); opacity: 0; transform: translate(-50%, -50%) scale(0.72) scale(var(--work-motion-scale, 1)); }
+  21% { left: 35%; top: calc(50% + 10px); opacity: 1; transform: translate(-50%, -50%) scale(0.98) scale(var(--work-motion-scale, 1)); }
+  31% { left: 57%; top: calc(50% + 4px); opacity: 1; transform: translate(-50%, -50%) scale(0.98) scale(var(--work-motion-scale, 1)); }
+  39%, 79% { left: 57%; top: calc(50% + 4px); opacity: 0; transform: translate(-50%, -50%) scale(0.78) scale(var(--work-motion-scale, 1)); }
+  80%, 100% { left: 35%; top: calc(50% + 10px); opacity: 0; transform: translate(-50%, -50%) scale(0.72) scale(var(--work-motion-scale, 1)); }
 }
 
 @keyframes workDraftPacketPrimaryLoop {
-  0%, 92% { left: 61%; top: calc(50% - 2px); opacity: 0; transform: translate(-50%, -50%) scale(0.7) rotate(-4deg); }
-  95% { left: 61%; top: calc(50% - 2px); opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
-  99% { left: 81.5%; top: calc(50% - 112px); opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-  100% { left: 81.5%; top: calc(50% - 112px); opacity: 0; transform: translate(-50%, -50%) scale(0.86) rotate(0deg); }
+  0%, 92% { left: 61%; top: calc(50% - 2px); opacity: 0; transform: translate(-50%, -50%) scale(0.7) rotate(-4deg) scale(var(--work-motion-scale, 1)); }
+  95% { left: 61%; top: calc(50% - 2px); opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg) scale(var(--work-motion-scale, 1)); }
+  99% { left: 81.5%; top: calc(50% - 112px); opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg) scale(var(--work-motion-scale, 1)); }
+  100% { left: 81.5%; top: calc(50% - 112px); opacity: 0; transform: translate(-50%, -50%) scale(0.86) rotate(0deg) scale(var(--work-motion-scale, 1)); }
 }
 
 @keyframes workDraftPacketSecondaryLoop {
-  0%, 33% { left: 61%; top: calc(50% - 2px); opacity: 0; transform: translate(-50%, -50%) scale(0.7) rotate(-4deg); }
-  36% { left: 61%; top: calc(50% - 2px); opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
-  43% { left: 81.5%; top: calc(50% - 112px); opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-  47%, 100% { left: 81.5%; top: calc(50% - 112px); opacity: 0; transform: translate(-50%, -50%) scale(0.86) rotate(0deg); }
+  0%, 33% { left: 61%; top: calc(50% - 2px); opacity: 0; transform: translate(-50%, -50%) scale(0.7) rotate(-4deg) scale(var(--work-motion-scale, 1)); }
+  36% { left: 61%; top: calc(50% - 2px); opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg) scale(var(--work-motion-scale, 1)); }
+  43% { left: 81.5%; top: calc(50% - 112px); opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg) scale(var(--work-motion-scale, 1)); }
+  47%, 100% { left: 81.5%; top: calc(50% - 112px); opacity: 0; transform: translate(-50%, -50%) scale(0.86) rotate(0deg) scale(var(--work-motion-scale, 1)); }
 }
 
 @keyframes workScreenWorkLoop {
@@ -1900,7 +1900,7 @@
 
   .work-bundle,
   .work-draft-packet {
-    transform: scale(0.82);
+    --work-motion-scale: 0.82;
     transform-origin: center;
   }
 
