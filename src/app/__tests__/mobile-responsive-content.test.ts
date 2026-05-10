@@ -155,6 +155,8 @@ describe("mobile responsive contracts", () => {
     const atlasPhoneAnchor = "--atlas-readable-text-scale: 2.05";
     const acrylicChatRule = readRuleBlock(css, ".atlas-chat-card", atlasPhoneAnchor);
     expect(acrylicChatRule).toContain("border: 1px solid rgba(255, 255, 255, 0.58);");
+    expect(acrylicChatRule).toContain("outline: 2px solid rgba(15, 17, 23, 0.22);");
+    expect(acrylicChatRule).toContain("outline-offset: -1px;");
     expect(acrylicChatRule).toContain("background: rgba(255, 255, 255, 0.5);");
     expect(acrylicChatRule).toContain("backdrop-filter: blur(16px) saturate(1.15);");
     expect(acrylicChatRule).toContain("-webkit-backdrop-filter: blur(16px) saturate(1.15);");

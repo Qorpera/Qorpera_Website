@@ -3522,6 +3522,8 @@
     top: 35%;
     width: var(--atlas-chat-artboard-width);
     border: 1px solid rgba(255, 255, 255, 0.58);
+    outline: 2px solid rgba(15, 17, 23, 0.22);
+    outline-offset: -1px;
     background: rgba(255, 255, 255, 0.5);
     -webkit-backdrop-filter: blur(16px) saturate(1.15);
     backdrop-filter: blur(16px) saturate(1.15);
