@@ -35,6 +35,14 @@ const qorperaMarkTiles = [
   [31, 94],
   [84, 94],
 ] as const;
+const qorperaMarkTileClasses = [
+  "head",
+  "hand-left",
+  "hand-right",
+  "body",
+  "foot-left",
+  "foot-right",
+] as const;
 const atlasFontCss = `
 @font-face {
   font-family: 'Archivo';
@@ -1609,6 +1617,9 @@ function AtlasLogoLockup({
 }
 
 export function AtlasMark({
+  ariaHidden = true,
+  ariaLabel = "Atlas",
+  className,
   frame,
   motion = "static",
   size = 48,
@@ -1618,6 +1629,9 @@ export function AtlasMark({
   sideSpreadOverride,
   tileSize = 22.4,
 }: {
+  ariaHidden?: boolean;
+  ariaLabel?: string;
+  className?: string;
   color?: string;
   eyeColor?: string;
   frame: number;
@@ -1640,7 +1654,10 @@ export function AtlasMark({
       width={size}
       height={size}
       viewBox="24 20 84 98"
-      aria-hidden="true"
+      aria-hidden={ariaHidden}
+      aria-label={ariaHidden ? undefined : ariaLabel}
+      className={className}
+      role={ariaHidden ? undefined : "img"}
       style={{ display: "block", color, overflow: "visible" }}
     >
       <g transform={`translate(${movingX.toFixed(2)} ${movingY + celebrateY})`} fill="currentColor">
@@ -1652,14 +1669,33 @@ export function AtlasMark({
           const showEyes = index === 0 && eyes.visible;
 
           return (
-            <g key={index} transform={`translate(${centerX} ${centerY})`}>
-              <g transform={`rotate(${tile.rotate}) scale(${tile.scale})`}>
-                <rect x={-tileSize / 2} y={-tileSize / 2} width={tileSize} height={tileSize} rx={3.9} />
+            <g
+              className={`qorpera-atlas-tile qorpera-atlas-${qorperaMarkTileClasses[index]}`}
+              key={index}
+              transform={`translate(${centerX} ${centerY})`}
+            >
+              <g className="qorpera-atlas-tile-inner" transform={`rotate(${tile.rotate}) scale(${tile.scale})`}>
+                <rect
+                  className="qorpera-atlas-tile-shape"
+                  x={-tileSize / 2}
+                  y={-tileSize / 2}
+                  width={tileSize}
+                  height={tileSize}
+                  rx={3.9}
+                />
                 {showEyes ? (
-                  <g fill={resolvedEyeColor} opacity={eyes.opacity} transform={`translate(${eyes.x} ${eyes.y})`}>
-                    <g transform={`scale(${eyeScale}) translate(0 -1.2) scale(1 ${eyes.scaleY}) translate(0 1.2)`}>
-                      <rect x={-6.15} y={-3.5} width={3.9} height={3.9} rx={0.85} />
-                      <rect x={2.25} y={-3.5} width={3.9} height={3.9} rx={0.85} />
+                  <g
+                    className="qorpera-atlas-eyes"
+                    fill={resolvedEyeColor}
+                    opacity={eyes.opacity}
+                    transform={`translate(${eyes.x} ${eyes.y})`}
+                  >
+                    <g
+                      className="qorpera-atlas-eye-set"
+                      transform={`scale(${eyeScale}) translate(0 -1.2) scale(1 ${eyes.scaleY}) translate(0 1.2)`}
+                    >
+                      <rect className="qorpera-atlas-eye" x={-6.15} y={-3.5} width={3.9} height={3.9} rx={0.85} />
+                      <rect className="qorpera-atlas-eye" x={2.25} y={-3.5} width={3.9} height={3.9} rx={0.85} />
                     </g>
                   </g>
                 ) : null}

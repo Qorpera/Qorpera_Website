@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { FadeIn } from "@/components/motion-primitives";
+import { QorperaAtlasFigure } from "@/components/qorpera-atlas-figure";
 import { useLang } from "@/lib/lang-context";
 
 const COPY = {
@@ -76,8 +77,8 @@ const workSituations = [
     title: "Logo Land launch signal",
     action: "Draft launch follow-up",
     countLabel: "4 inputs",
-    bundleClass: "work-bundle-primary",
-    draftClass: "work-draft-packet-primary",
+    deliverables: ["Prepared reply", "Context notes", "Review route"],
+    situationClass: "work-situation-card-primary",
     screenClass: "work-screen-situation-card-primary",
     inputs: [
       {
@@ -116,8 +117,8 @@ const workSituations = [
     title: "Logo Land renewal review",
     action: "Prepare renewal agenda",
     countLabel: "3 inputs",
-    bundleClass: "work-bundle-secondary",
-    draftClass: "work-draft-packet-secondary",
+    deliverables: ["Agenda draft", "Renewal risks", "Decision owner"],
+    situationClass: "work-situation-card-secondary",
     screenClass: "work-screen-situation-card-secondary",
     inputs: [
       {
@@ -153,56 +154,20 @@ const activeWorkRows = [
   ["Customer email", "Sent"],
 ] as const;
 
-const draftLineWidths = ["92%", "74%", "86%", "58%"] as const;
-
 function WorkSorterCell() {
   return (
     <div className="work-sorter-cell">
-      <div className="work-sorter-mast" />
-      <div className="work-sorter-head">
-        <span className="work-sorter-scan" aria-hidden="true" />
-        <span className="work-sorter-mark">Q</span>
-      </div>
-
-      <div className="work-sorter-arm-primary">
-        <span className="work-sorter-shoulder" />
-        <span className="work-sorter-upper" />
-        <span className="work-sorter-forearm" />
-        <span className="work-sorter-gripper" />
-      </div>
-
-      <div className="work-sorter-arm-side">
-        <span className="work-sorter-shoulder" />
-        <span className="work-sorter-upper" />
-        <span className="work-sorter-forearm" />
-        <span className="work-sorter-gripper" />
-      </div>
-
-    </div>
-  );
-}
-
-function WorkDraftStation() {
-  return (
-    <div className="work-draft-station">
-      <div className="work-draft-mast" />
-      <div className="work-draft-head">
-        <span />
-        <strong>Q</strong>
-      </div>
-      <div className="work-draft-arm-primary">
-        <span className="work-draft-shoulder" />
-        <span className="work-draft-upper" />
-        <span className="work-draft-forearm" />
-        <span className="work-draft-gripper" />
-      </div>
-
-      <div className="work-draft-arm-side">
-        <span className="work-draft-shoulder" />
-        <span className="work-draft-upper" />
-        <span className="work-draft-forearm" />
-        <span className="work-draft-gripper" />
-      </div>
+      <span className="work-sorter-shadow" aria-hidden="true" />
+      <span className="work-sorter-figure-frame">
+        <QorperaAtlasFigure
+          className="work-sorter-figure"
+          height={132}
+          sideSpread={0.75}
+          tileSize={24.5}
+          title="Qorpera Work"
+          width={132}
+        />
+      </span>
     </div>
   );
 }
@@ -219,17 +184,7 @@ function WorkExecutionModel() {
           <figure className="work-machine-visual">
             <div className="work-machine-stage">
               <div className="work-visual-brand">Qorpera Work</div>
-
               <div className="work-assembly-line" aria-hidden="true">
-                <div className="work-input-chute">
-                  <div className="work-input-chute-core">
-                    <span className="work-input-port" />
-                    <span className="work-input-port" />
-                    <span className="work-input-port" />
-                  </div>
-                  <div className="work-input-chute-mouth" />
-                </div>
-
                 <div className="work-conveyor">
                   <div className="work-conveyor-frame">
                     <div className="work-conveyor-rail work-conveyor-rail-top" />
@@ -286,60 +241,40 @@ function WorkExecutionModel() {
 
                 <WorkSorterCell />
 
-                <div className={`work-bundle ${primarySituation.bundleClass}`}>
-                  <div className="work-bundle-icons">
-                    {primarySituation.inputs.map((input) => (
-                      <span key={input.id}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          alt=""
-                          decoding="async"
-                          draggable={false}
-                          height={18}
-                          loading="eager"
-                          src={input.favicon}
-                          width={18}
-                        />
-                      </span>
-                    ))}
-                  </div>
-                  <strong>{primarySituation.title}</strong>
-                  <span>{primarySituation.countLabel}</span>
-                </div>
-
-                <div className={`work-bundle ${secondarySituation.bundleClass}`}>
-                  <div className="work-bundle-icons">
-                    {secondarySituation.inputs.map((input) => (
-                      <span key={`${input.id}-second-situation`}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          alt=""
-                          decoding="async"
-                          draggable={false}
-                          height={18}
-                          loading="eager"
-                          src={input.favicon}
-                          width={18}
-                        />
-                      </span>
-                    ))}
-                  </div>
-                  <strong>Proactive work</strong>
-                  <span>{secondarySituation.countLabel}</span>
-                </div>
-
-                <WorkDraftStation />
-
                 {workSituations.map((situation) => (
-                  <div className={`work-draft-packet ${situation.draftClass}`} key={situation.draftClass}>
-                    <div className="work-draft-packet-top">
-                      <strong>{situation.action}</strong>
-                      <span>Ready</span>
-                    </div>
-                    <div className="work-draft-packet-lines">
-                      {draftLineWidths.map((width, index) => (
-                        <span key={`${situation.id}-${width}-${index}`} style={{ width }} />
+                  <div className={`work-situation-card ${situation.situationClass}`} key={situation.situationClass}>
+                    <span className="work-situation-status" aria-hidden="true">
+                      <span className="work-processing-cog" />
+                      <span className="work-situation-check">
+                        <span />
+                      </span>
+                    </span>
+                    <div className="work-situation-icons">
+                      {situation.inputs.map((input) => (
+                        <span key={`${situation.id}-${input.id}-situation`}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            alt=""
+                            decoding="async"
+                            draggable={false}
+                            height={18}
+                            loading="eager"
+                            src={input.favicon}
+                            width={18}
+                          />
+                        </span>
                       ))}
+                    </div>
+                    <strong>{situation.title}</strong>
+                    <span>{situation.countLabel}</span>
+                    <div className="work-situation-proposal">
+                      <span className="work-situation-proposal-label">Proposal</span>
+                      <strong>{situation.action}</strong>
+                      <div className="work-situation-deliverables">
+                        {situation.deliverables.map((deliverable) => (
+                          <span key={`${situation.id}-${deliverable}`}>{deliverable}</span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -410,6 +345,17 @@ function WorkExecutionModel() {
                 </div>
               </div>
             </div>
+            <figcaption className="work-visual-cta">
+              <h3>
+                <span className="work-visual-cta-line">
+                  Wake up to <span className="work-visual-cta-emphasis">Drafts</span>,
+                </span>
+                <span className="work-visual-cta-action-row">
+                  <span>not <span className="work-visual-cta-emphasis">Tasks</span></span>
+                  <Link href="/signup?product=qorpera-work">Try Work</Link>
+                </span>
+              </h3>
+            </figcaption>
           </figure>
         </div>
       </div>

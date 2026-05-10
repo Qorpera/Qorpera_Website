@@ -68,14 +68,14 @@ describe("mobile responsive contracts", () => {
 
     expect(css).toContain("@media (max-width: 640px)");
     expect(css).toContain(".work-machine-scroll-shell");
-    expect(css).toContain("--work-stage-height: 560px");
-    expect(css).toContain(".work-input-chute");
+    expect(css).toContain("--work-stage-height: 640px");
+    expect(css).toContain(".work-conveyor");
     expect(css).toContain(".work-active-screen");
     expect(css).toContain(".atlas-machine-stage");
     expect(css).toContain(".atlas-chat-card");
     expect(css).toContain("max-width: 100%");
 
-    const workPhoneAnchor = "--work-stage-height: 560px";
+    const workPhoneAnchor = "--work-stage-height: 640px";
     const workActiveScreenRule = readRuleBlock(
       css,
       ".work-active-screen",
@@ -83,16 +83,17 @@ describe("mobile responsive contracts", () => {
     );
     expect(workActiveScreenRule).toContain("top: auto;");
 
-    const workInputChuteRule = readRuleBlock(
+    const workConveyorRule = readRuleBlock(
       css,
-      ".work-input-chute",
+      ".work-conveyor",
       workPhoneAnchor,
     );
-    expect(workInputChuteRule).toContain("display: grid;");
+    expect(workConveyorRule).toContain("left: -44px;");
+    expect(workConveyorRule).toContain("right: 0;");
 
     const workMotionScaleRule = readRuleBlock(
       css,
-      ".work-bundle",
+      ".work-situation-card",
       workPhoneAnchor,
     );
     expect(workMotionScaleRule).toContain("--work-motion-scale: 0.82;");
