@@ -16,6 +16,7 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("const DATA_HOSTING_LINK");
     expect(shell).toContain("const STANDALONE_MOBILE_LINKS");
     expect(shell).toContain("function MobileNavCategory");
+    expect(shell).toContain("function MobileNavSubcategory");
     expect(shell).toContain("function MobileNavLink");
     expect(shell).toContain("function MobileNav");
     expect(shell).toContain("const [mobileOpen, setMobileOpen] = useState(false)");
@@ -42,14 +43,21 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("mediaQuery.removeEventListener(\"change\", closeOnDesktop)");
     expect(shell).toContain("setMobileOpen(false)");
     expect(shell).toContain("setOpenCategory");
+    expect(shell).toContain("setOpenSubcategory");
     expect(shell).toContain("aria-expanded={isOpen}");
     expect(shell).toContain("onClick={onClose}");
     expect(shell).toContain("event.stopPropagation()");
     expect(shell).toContain("mobile-nav-scroll");
+    expect(shell).toContain("overflow-y-auto overflow-x-hidden");
+    expect(shell).toContain("gap-3 overflow-y-auto overflow-x-hidden py-3");
+    expect(shell).toContain("min-h-10");
+    expect(shell).toContain("py-1.5");
     expect(shell).toContain("STANDALONE_MOBILE_LINKS.map");
     expect(shell).toContain("NAV.filter(isGroup).map");
     expect(shell).toContain("item.sections ? (");
+    expect(shell).toContain("item.key === \"learn\"");
     expect(shell).toContain("section.children?.map");
+    expect(shell).toContain("subcategoryKey={section.key}");
     expect(shell).toContain("TRY_OPTIONS.map");
     expect(shell).toContain("en: \"Products\"");
     expect(shell).toContain("en: \"Try Qorpera\"");
@@ -91,5 +99,7 @@ describe("mobile marketing shell", () => {
     expect(shell).not.toContain("en: \"Primary\"");
     expect(shell).not.toContain("en: \"Product\"");
     expect(shell).not.toContain("inset-x-3 top-3");
+    expect(shell).not.toContain("overflow-y-auto py-4 pr-1");
+    expect(shell).not.toContain("min-h-11");
   });
 });

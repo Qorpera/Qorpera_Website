@@ -228,6 +228,7 @@ function MobileNav({
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [openCategory, setOpenCategory] = useState<string | null>(null);
+  const [openSubcategory, setOpenSubcategory] = useState<string | null>(null);
 
   useEffect(() => {
     const returnFocusElement = returnFocusRef.current;
@@ -304,7 +305,7 @@ function MobileNav({
           </button>
         </div>
 
-        <nav className="mobile-nav-scroll grid min-h-0 gap-5 overflow-y-auto py-4 pr-1" aria-label="Mobile navigation">
+        <nav className="mobile-nav-scroll grid min-h-0 w-full max-w-full gap-3 overflow-y-auto overflow-x-hidden py-3" aria-label="Mobile navigation">
           {STANDALONE_MOBILE_LINKS.map((item) => (
             <MobileNavLink key={item.href} item={item} lang={lang} onClose={onClose} standalone />
           ))}
@@ -318,30 +319,48 @@ function MobileNav({
               onToggle={() => setOpenCategory((current) => (current === item.key ? null : item.key))}
             >
               {item.sections ? (
-                <div className="grid gap-4">
-                  {item.sections.map((section) => (
-                    <div
-                      key={section.key}
-                      className="grid gap-1 border-t border-[var(--border)]/70 pt-3 first:border-t-0 first:pt-0"
-                    >
-                      {section.href ? (
-                        <MobileNavLink
-                          item={{ href: section.href, da: section.da, en: section.en }}
-                          lang={lang}
-                          onClose={onClose}
-                          variant="section"
-                        />
-                      ) : (
-                        <p className="px-1 font-sans text-[12px] font-bold uppercase tracking-[1.3px] text-[var(--ink-muted)]">
-                          {section[lang]}
-                        </p>
-                      )}
-                      {section.children?.map((child) => (
-                        <MobileNavLink key={child.href} item={child} lang={lang} onClose={onClose} />
-                      ))}
-                    </div>
-                  ))}
-                </div>
+                item.key === "learn" ? (
+                  <div className="grid gap-2">
+                    {item.sections.map((section) => (
+                      <MobileNavSubcategory
+                        key={section.key}
+                        subcategoryKey={section.key}
+                        title={section[lang]}
+                        isOpen={openSubcategory === section.key}
+                        onToggle={() => setOpenSubcategory((current) => (current === section.key ? null : section.key))}
+                      >
+                        {section.children?.map((child) => (
+                          <MobileNavLink key={child.href} item={child} lang={lang} onClose={onClose} />
+                        ))}
+                      </MobileNavSubcategory>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid gap-3">
+                    {item.sections.map((section) => (
+                      <div
+                        key={section.key}
+                        className="grid gap-1 border-t border-[var(--border)]/70 pt-2 first:border-t-0 first:pt-0"
+                      >
+                        {section.href ? (
+                          <MobileNavLink
+                            item={{ href: section.href, da: section.da, en: section.en }}
+                            lang={lang}
+                            onClose={onClose}
+                            variant="section"
+                          />
+                        ) : (
+                          <p className="px-1 font-sans text-[12px] font-bold uppercase tracking-[1.3px] text-[var(--ink-muted)]">
+                            {section[lang]}
+                          </p>
+                        )}
+                        {section.children?.map((child) => (
+                          <MobileNavLink key={child.href} item={child} lang={lang} onClose={onClose} />
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                )
               ) : (
                 item.children.map((child) => (
                   <MobileNavLink key={child.href} item={child} lang={lang} onClose={onClose} />
@@ -380,21 +399,57 @@ function MobileNavCategory({
   children: React.ReactNode;
 }) {
   return (
-    <section className="grid gap-2">
+    <section className="grid min-w-0 gap-2">
       <button
         type="button"
         aria-expanded={isOpen}
         aria-controls={`mobile-nav-category-${categoryKey}`}
-        className="flex min-h-12 items-center justify-between border-b border-[var(--ink)]/15 bg-transparent py-2 font-sans text-[13px] font-black uppercase tracking-[1.6px] text-[var(--ink)]"
+        className="flex min-h-10 w-full min-w-0 max-w-full items-center justify-between border-b border-[var(--ink)]/15 bg-transparent py-1.5 font-sans text-[13px] font-black uppercase tracking-[1.6px] text-[var(--ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
         onClick={onToggle}
       >
-        <span>{title}</span>
+        <span className="min-w-0 truncate">{title}</span>
         <span className={`text-[18px] leading-none text-[var(--ink-muted)] transition-transform ${isOpen ? "rotate-45" : ""}`} aria-hidden="true">
           +
         </span>
       </button>
       {isOpen ? (
         <div id={`mobile-nav-category-${categoryKey}`} className="grid gap-1">
+          {children}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+function MobileNavSubcategory({
+  subcategoryKey,
+  title,
+  isOpen,
+  onToggle,
+  children,
+}: {
+  subcategoryKey: string;
+  title: string;
+  isOpen: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="grid min-w-0 gap-1 border-t border-[var(--border)]/70 pt-1.5 first:border-t-0 first:pt-0">
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={`mobile-nav-subcategory-${subcategoryKey}`}
+        className="flex min-h-10 w-full min-w-0 max-w-full items-center justify-between bg-transparent px-1 py-1.5 font-sans text-[12px] font-bold uppercase tracking-[1.3px] text-[var(--ink-muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
+        onClick={onToggle}
+      >
+        <span className="min-w-0 truncate">{title}</span>
+        <span className={`text-[17px] leading-none transition-transform ${isOpen ? "rotate-45" : ""}`} aria-hidden="true">
+          +
+        </span>
+      </button>
+      {isOpen ? (
+        <div id={`mobile-nav-subcategory-${subcategoryKey}`} className="grid gap-1">
           {children}
         </div>
       ) : null}
@@ -418,7 +473,7 @@ function MobileNavLink({
   return (
     <Link
       href={item.href}
-      className={`flex min-h-11 items-center justify-between gap-4 border-b border-[var(--border)]/70 py-2 font-sans leading-tight text-[var(--ink)] no-underline ${
+      className={`flex min-h-10 w-full min-w-0 max-w-full items-center justify-between gap-4 border-b border-[var(--border)]/70 py-1.5 font-sans leading-tight text-[var(--ink)] no-underline ${
         standalone
           ? "text-[18px] font-semibold"
           : variant === "section"
@@ -427,7 +482,7 @@ function MobileNavLink({
       }`}
       onClick={onClose}
     >
-      <span>{item[lang]}</span>
+      <span className="min-w-0 truncate">{item[lang]}</span>
       <span className="shrink-0 text-[var(--ink-muted)]" aria-hidden="true">-&gt;</span>
     </Link>
   );
