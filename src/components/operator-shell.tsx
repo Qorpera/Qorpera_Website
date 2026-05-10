@@ -19,8 +19,8 @@ const NAV: NavItem[] = [
   AI_ANALYSIS_LINK,
   {
     key: "product",
-    da: "Produkt",
-    en: "Product",
+    da: "Produkter",
+    en: "Products",
     children: [
       { href: "/atlas", da: "Atlas", en: "Atlas" },
       { href: "/work", da: "Work", en: "Work" },
@@ -281,7 +281,7 @@ function MobileNav({
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
-        className="absolute inset-x-3 top-3 flex max-h-[calc(100vh-1.5rem)] flex-col overflow-hidden border border-[var(--ink)]/12 bg-[rgba(251,250,247,0.94)] p-5 shadow-[0_30px_70px_-34px_rgba(15,17,23,0.65)]"
+        className="absolute inset-x-0 top-0 flex max-h-screen flex-col overflow-hidden border-b border-[var(--ink)]/12 bg-[rgba(251,250,247,0.94)] p-5 shadow-[0_30px_70px_-34px_rgba(15,17,23,0.65)]"
         onKeyDown={handleDialogKeyDown}
         onClick={(event) => event.stopPropagation()}
       >

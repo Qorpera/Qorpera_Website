@@ -26,6 +26,7 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("role=\"dialog\"");
     expect(shell).toContain("aria-modal=\"true\"");
     expect(shell).toContain("aria-label=\"Mobile navigation\"");
+    expect(shell).toContain("className=\"absolute inset-x-0 top-0");
     expect(shell).toContain("returnFocusRef");
     expect(shell).toContain("closeButtonRef.current?.focus()");
     expect(shell).toContain("returnFocusElement?.focus()");
@@ -50,6 +51,7 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("item.sections ? (");
     expect(shell).toContain("section.children?.map");
     expect(shell).toContain("TRY_OPTIONS.map");
+    expect(shell).toContain("en: \"Products\"");
     expect(shell).toContain("en: \"Try Qorpera\"");
 
     const desktopTopLevelBeforeProduct = shell.slice(
@@ -87,5 +89,7 @@ describe("mobile marketing shell", () => {
     expect(shell).not.toContain("const ALL_MOBILE_LINKS");
     expect(shell).not.toContain("const PRIMARY_MOBILE_LINKS");
     expect(shell).not.toContain("en: \"Primary\"");
+    expect(shell).not.toContain("en: \"Product\"");
+    expect(shell).not.toContain("inset-x-3 top-3");
   });
 });
