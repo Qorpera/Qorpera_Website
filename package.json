@@ -10,8 +10,6 @@
     "motion:audio": "node scripts/run-python.mjs scripts/mix-atlas-audio.py",
     "motion:render": "remotion render src/motion/index.tsx AtlasShowcase public/demos/atlas-showcase-remotion.mp4",
     "motion:still": "remotion still src/motion/index.tsx AtlasShowcase public/demos/atlas-showcase-frame.png --frame=1260",
-    "preview:watch": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/preview-watch.ps1",
-    "preview:watch:once": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/preview-watch.ps1 -Once -VerboseLog",
     "start": "next start",
     "lint": "eslint",
     "seo:gsc": "node scripts/gsc-agent.mjs",
