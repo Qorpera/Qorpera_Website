@@ -133,4 +133,29 @@ describe("mobile responsive contracts", () => {
     expect(css).toContain("width: var(--atlas-artboard-width)");
     expect(css).toContain("transform: scale(var(--atlas-artboard-scale))");
   });
+
+  test("keeps important product illustration labels readable after phone artboard scaling", () => {
+    const css = readRepoFile("src/app/globals.css");
+    const productPage = readRepoFile("src/components/product-detail-page.tsx");
+
+    expect(css).toContain("--atlas-readable-scale");
+    expect(css).toContain("--atlas-window-readable-scale");
+    expect(css).toContain("--atlas-chat-readable-scale");
+    expect(css).toContain("--atlas-search-readable-scale");
+    expect(css).toContain("--atlas-search-readable-left: 490px");
+    expect(css).toContain("--atlas-bookmark-readable-scale");
+    expect(css).toContain("left: var(--atlas-search-readable-left)");
+    expect(css).toContain("scale(var(--atlas-search-readable-scale, 1))");
+    expect(css).toContain("scale(var(--atlas-bookmark-readable-scale, 1))");
+    expect(css).toContain(".atlas-orbit-window[data-atlas-window=\"2\"]");
+    expect(css).toContain(".atlas-orbit-window[data-atlas-window=\"3\"]");
+    expect(css).toContain(".atlas-orbit-window[data-atlas-window=\"4\"]");
+    expect(css).toContain("display: none;");
+
+    expect(productPage).toContain("scale(var(--atlas-window-readable-scale, 1))");
+    expect(productPage).toContain("scale(var(--atlas-chat-readable-scale, 1))");
+
+    expect(css).toContain("--work-readable-scale");
+    expect(css).toContain("scale(var(--work-readable-scale, 1))");
+  });
 });

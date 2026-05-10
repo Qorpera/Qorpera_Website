@@ -675,7 +675,7 @@ function atlasWindowStyle(
     "--atlas-window-content-opacity": contentOpacity,
     opacity: motion.opacity,
     filter: `blur(${motion.blur}px)`,
-    transform: atlasOrbitTransform({ ...motion, depthBoost }),
+    transform: `${atlasOrbitTransform({ ...motion, depthBoost })} scale(var(--atlas-window-readable-scale, 1))`,
   } as CSSProperties;
 }
 
@@ -700,7 +700,7 @@ function atlasChatStyle(company: AtlasCompanyKey, timeline: AtlasTimeline): CSSP
     return {
       opacity: visible,
       filter: `blur(${(1 - visible) * 1.2}px)`,
-      transform: `translate(-50%, -50%) scale(${mix(0.98, 1, visible)})`,
+      transform: `translate(-50%, -50%) scale(${mix(0.98, 1, visible)}) scale(var(--atlas-chat-readable-scale, 1))`,
     };
   }
 
@@ -712,7 +712,7 @@ function atlasChatStyle(company: AtlasCompanyKey, timeline: AtlasTimeline): CSSP
   return {
     opacity,
     filter: `blur(${(1 - opacity) * 1.2}px)`,
-    transform: `translate(-50%, -50%) scale(${mix(0.98, 1, opacity)})`,
+    transform: `translate(-50%, -50%) scale(${mix(0.98, 1, opacity)}) scale(var(--atlas-chat-readable-scale, 1))`,
   };
 }
 
@@ -865,7 +865,7 @@ function AtlasContextMachineSection({
                     left: searchState.cursorLeft,
                     opacity: searchState.cursorOpacity,
                     top: searchState.cursorTop,
-                    transform: `translate(-50%, -50%) rotate(-8deg) scale(${searchState.cursorScale})`,
+                    transform: `translate(-50%, -50%) rotate(-8deg) scale(${searchState.cursorScale}) scale(var(--atlas-cursor-readable-scale, 1))`,
                   }}
                 />
               </div>
