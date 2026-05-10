@@ -9,6 +9,18 @@ function readRepoFile(relativePath: string) {
 }
 
 describe("tutorial walkthrough responsive visuals", () => {
+  test("keeps the tutorials page focused on the platform trailer", () => {
+    const client = readRepoFile("src/app/learn/tutorials/client.tsx");
+
+    expect(client).toContain("<PlatformVideoTile platform={platform} active={active} />");
+    expect(client).toContain("{active.cta}");
+    expect(client).toContain("{active.back}");
+    expect(client).not.toContain("Detailed feature tutorials");
+    expect(client).not.toContain("featureHeading");
+    expect(client).not.toContain("TutorialTile");
+    expect(client).not.toContain("active.features.map");
+  });
+
   test("scales walkthrough video thumbnails as fixed artboards on phones", () => {
     const client = readRepoFile("src/app/learn/tutorials/client.tsx");
     const css = readRepoFile("src/app/globals.css");

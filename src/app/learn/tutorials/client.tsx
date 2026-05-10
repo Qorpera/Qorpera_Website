@@ -8,17 +8,10 @@ import { useLang } from "@/lib/lang-context";
 
 type PlatformKey = "atlas" | "work";
 
-type TutorialItem = {
-  duration: string;
-  title: string;
-  body: string;
-};
-
 type PlatformContent = {
   name: string;
   videoTitle: string;
   videoMeta: string;
-  features: readonly TutorialItem[];
   cta: string;
   back: string;
 };
@@ -27,38 +20,11 @@ const COPY = {
   en: {
     title: "Platform walkthroughs.",
     switchLabel: "Choose platform",
-    featureHeading: "Detailed feature tutorials",
     platforms: {
       atlas: {
         name: "Atlas",
         videoTitle: "Qorpera Atlas",
         videoMeta: "Platform walkthrough",
-        features: [
-          {
-            duration: "2 min",
-            title: "Company search",
-            body:
-              "Find an existing Danish company profile and understand which sources are already available.",
-          },
-          {
-            duration: "3 min",
-            title: "Private workspace setup",
-            body:
-              "Move from public profile to private workspace with company-specific data and controlled access.",
-          },
-          {
-            duration: "4 min",
-            title: "Evidence-backed answers",
-            body:
-              "See how Atlas keeps answers tied to documents, events, customers, people, and operating memory.",
-          },
-          {
-            duration: "4 min",
-            title: "Competitor comparison",
-            body:
-              "Compare a company result against local peers and produce a short report grounded in known sources.",
-          },
-        ],
         cta: "Try Qorpera Atlas",
         back: "Read more",
       },
@@ -66,32 +32,6 @@ const COPY = {
         name: "Work",
         videoTitle: "Qorpera Work",
         videoMeta: "Platform walkthrough",
-        features: [
-          {
-            duration: "2 min",
-            title: "Situation feed",
-            body:
-              "Scan changes, risks, follow-ups, and opportunities that Qorpera has detected across connected tools.",
-          },
-          {
-            duration: "3 min",
-            title: "Draft review",
-            body:
-              "Review generated work with attached evidence, uncertainty, and the reasoning behind the recommendation.",
-          },
-          {
-            duration: "4 min",
-            title: "Approval controls",
-            body:
-              "Keep humans in charge with approval surfaces designed for repeated operational supervision.",
-          },
-          {
-            duration: "4 min",
-            title: "Work packages",
-            body:
-              "Prepare longer pieces of work that combine documents, messages, tasks, and next-step plans.",
-          },
-        ],
         cta: "Try Qorpera Work",
         back: "Back to Work",
       },
@@ -100,38 +40,11 @@ const COPY = {
   da: {
     title: "Platform walkthroughs.",
     switchLabel: "Vælg platform",
-    featureHeading: "Detaljerede feature-tutorials",
     platforms: {
       atlas: {
         name: "Atlas",
         videoTitle: "Qorpera Atlas",
         videoMeta: "Platform walkthrough",
-        features: [
-          {
-            duration: "2 min",
-            title: "Virksomhedssøgning",
-            body:
-              "Find en eksisterende dansk virksomhedsprofil og forstå hvilke kilder der allerede er tilgængelige.",
-          },
-          {
-            duration: "3 min",
-            title: "Privat workspace",
-            body:
-              "Gå fra offentlig profil til privat arbejdsrum med virksomhedsspecifik data og kontrolleret adgang.",
-          },
-          {
-            duration: "4 min",
-            title: "Evidensbundne svar",
-            body:
-              "Se hvordan Atlas holder svar bundet til dokumenter, events, kunder, mennesker og virksomhedshukommelse.",
-          },
-          {
-            duration: "4 min",
-            title: "Konkurrentanalyse",
-            body:
-              "Sammenlign en virksomheds resultater med lokale peers og lav en kort rapport baseret på kendte kilder.",
-          },
-        ],
         cta: "Prøv Qorpera Atlas",
         back: "Læs mere",
       },
@@ -139,32 +52,6 @@ const COPY = {
         name: "Work",
         videoTitle: "Qorpera Work",
         videoMeta: "Platform walkthrough",
-        features: [
-          {
-            duration: "2 min",
-            title: "Situationsfeed",
-            body:
-              "Scan ændringer, risici, opfølgninger og muligheder som Qorpera har opdaget på tværs af forbundne værktøjer.",
-          },
-          {
-            duration: "3 min",
-            title: "Udkastgennemgang",
-            body:
-              "Gennemgå genereret arbejde med tilknyttet evidens, usikkerhed og ræsonnementet bag anbefalingen.",
-          },
-          {
-            duration: "4 min",
-            title: "Godkendelseskontrol",
-            body:
-              "Hold mennesker i kontrol med godkendelsesflader designet til gentagen operationel supervision.",
-          },
-          {
-            duration: "4 min",
-            title: "Arbejdspakker",
-            body:
-              "Forbered længere stykker arbejde der kombinerer dokumenter, beskeder, opgaver og næste skridt.",
-          },
-        ],
         cta: "Prøv Qorpera Work",
         back: "Tilbage til Work",
       },
@@ -174,45 +61,6 @@ const COPY = {
 
 function isPlatform(value: string | null): value is PlatformKey {
   return value === "atlas" || value === "work";
-}
-
-function TutorialTile({
-  item,
-  index,
-  large = false,
-}: {
-  item: TutorialItem;
-  index: number;
-  large?: boolean;
-}) {
-  return (
-    <article
-      className={
-        large
-          ? "group grid min-h-[420px] grid-rows-[1fr_auto] border border-[rgba(15,17,23,0.22)] bg-[var(--surface-warm)] p-7 transition hover:bg-white sm:p-8"
-          : "grid min-h-[300px] grid-rows-[1fr_auto] border border-[var(--border)] bg-[rgba(251,250,247,0.72)] p-6"
-      }
-    >
-      <div>
-        <div className="flex items-center justify-between gap-4 font-sans text-[12px] font-bold uppercase tracking-[2px] text-[#d25845]">
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <span>{item.duration}</span>
-        </div>
-        <h3
-          className={
-            large
-              ? "mt-8 max-w-[440px] font-sans text-[clamp(30px,3.4vw,48px)] font-bold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]"
-              : "mt-6 max-w-[340px] font-sans text-[clamp(24px,2.5vw,34px)] font-bold leading-[1] tracking-[-0.035em] text-[var(--ink)]"
-          }
-        >
-          {item.title}
-        </h3>
-      </div>
-      <p className="mt-8 max-w-[440px] text-[15px] leading-relaxed text-[var(--ink-soft)]">
-        {item.body}
-      </p>
-    </article>
-  );
 }
 
 function AtlasHomeThumbnail() {
@@ -406,22 +254,6 @@ export function TutorialsClient() {
         <FadeIn>
           <PlatformVideoTile platform={platform} active={active} />
         </FadeIn>
-      </section>
-
-      <section className="mx-auto w-full max-w-[1290px] px-6 py-14 lg:px-10">
-        <FadeIn>
-          <h2 className="max-w-[760px] font-sans text-[clamp(34px,5vw,64px)] font-bold leading-[0.96] tracking-[-0.045em] text-[var(--ink)]">
-            {copy.featureHeading}
-          </h2>
-        </FadeIn>
-
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {active.features.map((item, index) => (
-            <FadeIn key={`${platform}-feature-${item.title}`} delay={index * 0.04}>
-              <TutorialTile item={item} index={index} />
-            </FadeIn>
-          ))}
-        </div>
       </section>
 
       <FadeIn delay={0.12}>
