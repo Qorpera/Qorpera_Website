@@ -3427,9 +3427,9 @@
   }
 
   .atlas-visual-brand {
-    min-width: 230px;
-    height: 64px;
-    font-size: 24px;
+    min-width: 160px;
+    height: 48px;
+    font-size: 18px;
   }
 
   .atlas-search-panel,
@@ -3521,7 +3521,21 @@
   .atlas-chat-card {
     top: 35%;
     width: var(--atlas-chat-artboard-width);
+    isolation: isolate;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: calc(1.06rem * var(--atlas-readable-text-scale));
+  }
+
+  .atlas-chat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
     border: 1px solid rgba(255, 255, 255, 0.58);
+    border-radius: inherit;
     outline: 2px solid rgba(15, 17, 23, 0.22);
     outline-offset: -1px;
     background: rgba(255, 255, 255, 0.5);
@@ -3530,7 +3544,12 @@
     box-shadow:
       inset 0 0 0 1px rgba(255, 255, 255, 0.42),
       0 28px 60px -36px rgba(15, 17, 23, 0.64);
-    font-size: calc(1.06rem * var(--atlas-readable-text-scale));
+    pointer-events: none;
+  }
+
+  .atlas-chat-card > * {
+    position: relative;
+    z-index: 1;
   }
 
   .atlas-chat-top {
