@@ -61,6 +61,7 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("TRY_OPTIONS.map");
     expect(shell).toContain("en: \"Products\"");
     expect(shell).toContain("en: \"Try Qorpera\"");
+    expect(shell).not.toContain("en: \"Explore\"");
 
     const desktopTopLevelBeforeProduct = shell.slice(
       shell.indexOf("const NAV: NavItem[] = ["),

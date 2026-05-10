@@ -115,4 +115,22 @@ describe("mobile responsive contracts", () => {
     );
     expect(finalPhoneChatOverride).toBeGreaterThan(finalNarrowChatOverride);
   });
+
+  test("scales product machine illustrations as fixed-ratio artboards on phones", () => {
+    const css = readRepoFile("src/app/globals.css");
+
+    expect(css).toContain("--work-artboard-width: 1180px");
+    expect(css).toContain("--work-artboard-height: 760px");
+    expect(css).toContain("--work-artboard-scale: min(1, calc(100vw / var(--work-artboard-width)))");
+    expect(css).toContain("height: calc(var(--work-artboard-height) * var(--work-artboard-scale))");
+    expect(css).toContain("width: var(--work-artboard-width)");
+    expect(css).toContain("transform: scale(var(--work-artboard-scale))");
+
+    expect(css).toContain("--atlas-artboard-width: 1180px");
+    expect(css).toContain("--atlas-artboard-height: 720px");
+    expect(css).toContain("--atlas-artboard-scale: min(1, calc(100vw / var(--atlas-artboard-width)))");
+    expect(css).toContain("height: calc(var(--atlas-artboard-height) * var(--atlas-artboard-scale))");
+    expect(css).toContain("width: var(--atlas-artboard-width)");
+    expect(css).toContain("transform: scale(var(--atlas-artboard-scale))");
+  });
 });

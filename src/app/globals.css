@@ -3305,3 +3305,163 @@
     font-size: 13px;
   }
 }
+
+@media (max-width: 640px) {
+  .work-machine-visual {
+    --work-artboard-width: 1180px;
+    --work-artboard-height: 760px;
+    --work-artboard-scale: min(1, calc(100vw / var(--work-artboard-width)));
+    height: calc(var(--work-artboard-height) * var(--work-artboard-scale));
+    width: 100vw;
+    max-width: 100vw;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .work-machine-stage {
+    width: var(--work-artboard-width);
+    height: var(--work-artboard-height);
+    min-height: 0;
+    transform: scale(var(--work-artboard-scale));
+    transform-origin: top left;
+  }
+
+  .work-machine-headline {
+    left: 34%;
+    top: calc(50% - 300px);
+    max-width: 980px;
+    font-size: 52px;
+    white-space: nowrap;
+  }
+
+  .work-assembly-line {
+    min-height: var(--work-artboard-height);
+    padding: 64px 32px 36px;
+  }
+
+  .work-conveyor {
+    left: -64px;
+    right: 15.2%;
+    top: 50%;
+    height: 112px;
+  }
+
+  .work-sorter-cell {
+    left: calc(18.8% - 25px);
+    top: calc(50% - 218px);
+    transform: none;
+  }
+
+  .work-draft-station {
+    left: calc(49% - 25px);
+    top: calc(50% - 218px);
+    transform: none;
+  }
+
+  .work-bundle,
+  .work-draft-packet {
+    --work-motion-scale: 1;
+  }
+
+  .work-active-screen {
+    left: auto;
+    right: 3.1%;
+    top: calc(50% - 198px);
+    bottom: auto;
+    width: min(388px, 27vw);
+    min-width: 318px;
+    height: 378px;
+    transform: none;
+  }
+
+  .work-screen-layout {
+    grid-template-columns: 62px 1fr;
+  }
+
+  .work-screen-sidebar,
+  .work-screen-situation-card {
+    display: grid;
+  }
+
+  .atlas-machine-visual {
+    --atlas-artboard-width: 1180px;
+    --atlas-artboard-height: 720px;
+    --atlas-artboard-scale: min(1, calc(100vw / var(--atlas-artboard-width)));
+    height: calc(var(--atlas-artboard-height) * var(--atlas-artboard-scale));
+    width: 100vw;
+    max-width: 100vw;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .atlas-machine-stage {
+    width: var(--atlas-artboard-width);
+    height: var(--atlas-artboard-height);
+    min-height: 0;
+    transform: scale(var(--atlas-artboard-scale));
+    transform-origin: top left;
+  }
+
+  .atlas-machine-ring-outer {
+    width: 78%;
+    height: 52%;
+  }
+
+  .atlas-machine-ring-inner {
+    width: 56%;
+    height: 36%;
+  }
+
+  .atlas-search-panel {
+    left: clamp(300px, calc(5.4vw + 260px), 348px);
+    top: 28px;
+    width: min(390px, calc(100% - 48px));
+  }
+
+  .atlas-profile-note {
+    right: clamp(18px, 2.8vw, 42px);
+    bottom: clamp(18px, 3.4vw, 48px);
+    width: min(720px, calc(100% - 48px));
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .atlas-orbit-window {
+    display: block;
+    width: 172px;
+    min-height: 102px;
+    padding: 19px 16px 14px;
+  }
+
+  .atlas-orbit-window[data-atlas-window="2"],
+  .atlas-orbit-window[data-atlas-window="5"] {
+    display: block;
+  }
+
+  .atlas-orbit-window strong {
+    font-size: 13px;
+  }
+
+  .atlas-orbit-window p {
+    font-size: 11px;
+  }
+
+  .atlas-chat-card {
+    top: 40%;
+    width: min(440px, 62%);
+    font-size: 1.06rem;
+  }
+
+  .atlas-chat-top {
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .atlas-chat-thread {
+    padding: 14px;
+  }
+
+  .atlas-chat-bubble {
+    font-size: 0.98rem;
+  }
+}

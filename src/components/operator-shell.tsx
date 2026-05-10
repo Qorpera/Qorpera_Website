@@ -28,8 +28,8 @@ const NAV: NavItem[] = [
     sections: [
       {
         key: "explore",
-        da: "Udforsk",
-        en: "Explore",
+        da: "",
+        en: "",
         children: [
           { href: "/atlas", da: "Atlas", en: "Atlas" },
           { href: "/work", da: "Work", en: "Work" },
@@ -349,11 +349,11 @@ function MobileNav({
                             onClose={onClose}
                             variant="section"
                           />
-                        ) : (
+                        ) : section[lang] ? (
                           <p className="px-1 font-sans text-[12px] font-bold uppercase tracking-[1.3px] text-[var(--ink-muted)]">
                             {section[lang]}
                           </p>
-                        )}
+                        ) : null}
                         {section.children?.map((child) => (
                           <MobileNavLink key={child.href} item={child} lang={lang} onClose={onClose} />
                         ))}
@@ -727,11 +727,11 @@ function NavDropdown({ item, lang }: { item: NavGroup; lang: "da" | "en" }) {
                           />
                         </svg>
                       </Link>
-                    ) : (
+                    ) : section[lang] ? (
                       <p className="mb-2 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">
                         {section[lang]}
                       </p>
-                    )}
+                    ) : null}
                     {section.children?.map((child) => (
                       <MenuLink
                         key={child.href}
