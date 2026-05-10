@@ -79,12 +79,39 @@ const TRY_OPTIONS: NavLeaf[] = [
   { href: "/signup?product=qorpera-work", da: "Qorpera Work", en: "Qorpera Work" },
 ];
 
+const ALL_MOBILE_LINKS: NavLeaf[] = [
+  ...NAV.flatMap((item) => (isGroup(item) ? item.children : [item])),
+  ...TRY_OPTIONS,
+];
+
 const menuPanelStyle = {
   animation: "qorperaMenuIn 170ms cubic-bezier(0.16, 1, 0.3, 1) both",
 };
 
 export function MarketingShell({ children }: { children: React.ReactNode }) {
   const { lang } = useLang();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [mobileOpen]);
 
   return (
     <div className="min-h-screen">
@@ -125,12 +152,66 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
             )}
             <TryQorperaMenu lang={lang} />
           </nav>
-          <div className="sm:hidden">
-            <TryQorperaMenu lang={lang} />
-          </div>
+          <button
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded={mobileOpen}
+            className="grid h-10 w-10 place-items-center border border-[var(--ink)]/15 bg-white/70 sm:hidden"
+            onClick={() => setMobileOpen(true)}
+          >
+            <span className="grid w-5 gap-1" aria-hidden="true">
+              <span className="h-0.5 bg-[var(--ink)]" />
+              <span className="h-0.5 bg-[var(--ink)]" />
+              <span className="h-0.5 bg-[var(--ink)]" />
+            </span>
+          </button>
         </div>
       </header>
+      {mobileOpen ? <MobileNav lang={lang} onClose={() => setMobileOpen(false)} /> : null}
       <main className="pt-16">{children}</main>
+    </div>
+  );
+}
+
+function MobileNav({ lang, onClose }: { lang: "da" | "en"; onClose: () => void }) {
+  return (
+    <div className="fixed inset-0 z-[60] bg-[rgba(15,17,23,0.28)] backdrop-blur-[2px] sm:hidden" onClick={onClose}>
+      <div
+        className="absolute inset-x-3 top-3 max-h-[calc(100vh-1.5rem)] overflow-y-auto border border-[var(--ink)]/12 bg-[rgba(251,250,247,0.98)] p-5 shadow-[0_30px_70px_-34px_rgba(15,17,23,0.65)]"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
+          <Link
+            href="/"
+            className="font-sans text-[19px] font-black leading-none tracking-[-0.03em] text-[var(--ink)] no-underline"
+            onClick={onClose}
+          >
+            Qorpera
+          </Link>
+          <button
+            type="button"
+            aria-label="Close navigation"
+            className="grid h-10 w-10 place-items-center border border-[var(--ink)]/15 bg-white"
+            onClick={onClose}
+          >
+            <span className="text-2xl leading-none" aria-hidden="true">x</span>
+          </button>
+        </div>
+
+        <nav className="grid gap-1 py-4" aria-label="Mobile navigation">
+          {ALL_MOBILE_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="flex min-h-11 items-center justify-between border-b border-[var(--border)]/70 py-2 font-sans text-[18px] font-semibold leading-tight text-[var(--ink)] no-underline"
+              onClick={onClose}
+            >
+              <span>{item[lang]}</span>
+              <span className="text-[var(--ink-muted)]" aria-hidden="true">-&gt;</span>
+            </Link>
+          ))}
+        </nav>
+      </div>
     </div>
   );
 }
