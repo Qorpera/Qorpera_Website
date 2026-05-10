@@ -8,6 +8,22 @@ function readRepoFile(relativePath: string) {
   return readFileSync(path.join(root, relativePath), "utf8");
 }
 
+function readRuleBlock(css: string, selector: string, after: string) {
+  const start = css.indexOf(after);
+  expect(start).toBeGreaterThanOrEqual(0);
+
+  const selectorStart = css.indexOf(selector, start);
+  expect(selectorStart).toBeGreaterThanOrEqual(0);
+
+  const blockStart = css.indexOf("{", selectorStart);
+  expect(blockStart).toBeGreaterThanOrEqual(0);
+
+  const blockEnd = css.indexOf("}", blockStart);
+  expect(blockEnd).toBeGreaterThan(blockStart);
+
+  return css.slice(selectorStart, blockEnd + 1);
+}
+
 describe("mobile responsive contracts", () => {
   test("keeps the landing hero from forcing phone-width overflow", () => {
     const landing = readRepoFile("src/app/landing-client.tsx");
@@ -31,6 +47,21 @@ describe("mobile responsive contracts", () => {
     expect(css).toContain(".atlas-machine-stage");
     expect(css).toContain(".atlas-chat-card");
     expect(css).toContain("max-width: 100%");
+
+    const workPhoneAnchor = "--work-stage-height: 560px";
+    const workActiveScreenRule = readRuleBlock(
+      css,
+      ".work-active-screen",
+      workPhoneAnchor,
+    );
+    expect(workActiveScreenRule).toContain("top: auto;");
+
+    const workInputChuteRule = readRuleBlock(
+      css,
+      ".work-input-chute",
+      workPhoneAnchor,
+    );
+    expect(workInputChuteRule).toContain("display: grid;");
 
     const finalPhoneStageOverride = css.lastIndexOf(
       ".atlas-machine-stage {\n    min-height: 640px;",
