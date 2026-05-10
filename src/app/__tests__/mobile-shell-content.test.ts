@@ -20,6 +20,7 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("id=\"mobile-navigation\"");
     expect(shell).toContain("role=\"dialog\"");
     expect(shell).toContain("aria-modal=\"true\"");
+    expect(shell).toContain("aria-label=\"Mobile navigation\"");
     expect(shell).toContain("returnFocusRef");
     expect(shell).toContain("closeButtonRef.current?.focus()");
     expect(shell).toContain("focusableElements");
