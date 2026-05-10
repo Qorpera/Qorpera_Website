@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile Phone Preview Workspace - Visual Spec</title>
+  <style>
+    :root {
+      --ink: #151515;
+      --ink-soft: #4d4a44;
+      --muted: #7a756b;
+      --paper: #fffdf7;
+      --sand: #f1eadc;
+      --sand-2: #e5ddcc;
+      --line: #d5cbb8;
+      --blue: #2563eb;
+      --red: #d25845;
+      --green: #208f62;
+      --shadow: 0 24px 70px rgba(21, 21, 21, 0.13);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 22% 0%, rgba(255, 255, 255, 0.72), transparent 34rem),
+        var(--sand);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 54px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      gap: 42px;
+      align-items: end;
+      padding: 42px 0 34px;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 720px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 7vw, 82px);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 0.92;
+    }
+
+    .lede {
+      margin: 0;
+      color: var(--ink-soft);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      line-height: 1.35;
+    }
+
+    .workspace-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto auto auto;
+      gap: 10px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      background: #fbf7ed;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    .control {
+      display: flex;
+      min-height: 38px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 0 12px;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .icon-button {
+      display: grid;
+      min-width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(360px, 0.95fr) minmax(420px, 1.05fr);
+      gap: 28px;
+      align-items: stretch;
+      padding: 28px;
+      background:
+        linear-gradient(rgba(21, 21, 21, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(21, 21, 21, 0.035) 1px, transparent 1px),
+        #f7f1e7;
+      background-size: 34px 34px;
+    }
+
+    .phone-zone {
+      display: grid;
+      place-items: center;
+      min-height: 620px;
+    }
+
+    .phone {
+      position: relative;
+      width: 310px;
+      height: 632px;
+      border: 11px solid #111318;
+      border-radius: 46px;
+      background: #111318;
+      box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+        0 26px 62px rgba(21, 21, 21, 0.28);
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      z-index: 3;
+      width: 116px;
+      height: 29px;
+      transform: translateX(-50%);
+      border-radius: 0 0 18px 18px;
+      background: #111318;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 34px;
+      background: var(--paper);
+    }
+
+    .status {
+      display: flex;
+      height: 28px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 19px 0 17px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      min-width: 38px;
+      height: 15px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: #ff453a;
+      color: white;
+      font-size: 9px;
+    }
+
+    .site-header {
+      display: flex;
+      height: 44px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee6d8;
+      padding: 0 18px;
+      background: rgba(255, 253, 247, 0.92);
+      font-size: 16px;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+    }
+
+    .menu-icon {
+      display: grid;
+      gap: 4px;
+      width: 23px;
+    }
+
+    .menu-icon span {
+      height: 2px;
+      background: var(--ink);
+    }
+
+    .site {
+      padding: 28px 19px 92px;
+    }
+
+    .kicker {
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .site h2 {
+      margin: 12px 0 0;
+      font-size: 32px;
+      letter-spacing: -0.055em;
+      line-height: 0.98;
+    }
+
+    .site p {
+      margin: 18px 0 0;
+      color: var(--ink-soft);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.43;
+    }
+
+    .cta {
+      display: inline-flex;
+      height: 42px;
+      align-items: center;
+      margin-top: 22px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      padding: 0 15px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .drawer {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 78px;
+      z-index: 2;
+      border: 1px solid rgba(21, 21, 21, 0.14);
+      background: rgba(255, 253, 247, 0.98);
+      box-shadow: 0 22px 50px rgba(21, 21, 21, 0.16);
+      padding: 14px;
+    }
+
+    .drawer-title {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .drawer-link {
+      min-height: 34px;
+      border: 1px solid #e6dccb;
+      background: #fff;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .safari-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 58px;
+      align-items: center;
+      border-top: 1px solid #e6e6e6;
+      background: rgba(255, 255, 255, 0.94);
+      color: #7d8a9d;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .side {
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 247, 0.9);
+      padding: 20px;
+    }
+
+    .panel h3,
+    .panel h4 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .panel p {
+      margin: 10px 0 0;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .flow {
+      margin-top: 15px;
+    }
+
+    .flow svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .node {
+      fill: #fffdf7;
+      stroke: #cfc2ae;
+      stroke-width: 1.4;
+    }
+
+    .node-blue {
+      fill: #edf4ff;
+      stroke: #9bb8ef;
+    }
+
+    .node-green {
+      fill: #edf8f2;
+      stroke: #8fcfb1;
+    }
+
+    .node-dark {
+      fill: #151515;
+      stroke: #151515;
+    }
+
+    .label {
+      fill: var(--ink);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .label-small {
+      fill: var(--ink-soft);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .label-light {
+      fill: #fff;
+    }
+
+    .arrow {
+      fill: none;
+      stroke: #746b5e;
+      stroke-width: 1.7;
+      marker-end: url(#arrow);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 7px 9px;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .coverage {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .coverage-card {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 18px;
+    }
+
+    .coverage-card b {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .coverage-card span {
+      display: block;
+      margin-top: 9px;
+      color: var(--ink-soft);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 920px) {
+      header,
+      .stage,
+      .coverage {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .phone-zone {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topline,
+      .toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        display: grid;
+      }
+
+      .stage {
+        padding: 16px;
+      }
+
+      .phone {
+        width: 280px;
+        height: 572px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <span>Qorpera visual spec</span>
+      <span>Mobile phone preview workspace</span>
+    </div>
+
+    <header>
+      <h1>Inspect the real site in a phone frame.</h1>
+      <p class="lede">
+        The workspace is an internal review surface: choose a route, choose a device, and see the actual app rendered at phone dimensions while mobile navigation and layout fixes are verified.
+      </p>
+    </header>
+
+    <section class="workspace-card" aria-label="Phone preview workspace mockup">
+      <div class="toolbar" aria-label="Workspace controls">
+        <div class="control">Route <strong>/atlas</strong></div>
+        <div class="control">Device <strong>iPhone 14</strong></div>
+        <div class="control">Orientation <strong>Portrait</strong></div>
+        <div class="icon-button" aria-label="Reload">↻</div>
+        <div class="icon-button" aria-label="Open selected route">↗</div>
+      </div>
+
+      <div class="stage">
+        <div class="phone-zone">
+          <div class="phone" aria-label="Phone frame rendering selected page">
+            <div class="screen">
+              <div class="status">
+                <span class="status-pill">07:39</span>
+                <span>5G 100%</span>
+              </div>
+              <div class="site-header">
+                <span>Qorpera</span>
+                <span class="menu-icon" aria-label="Mobile menu"><span></span><span></span><span></span></span>
+              </div>
+              <div class="drawer" aria-label="Mobile navigation drawer">
+                <div class="drawer-title">Mobile navigation</div>
+                <div class="drawer-grid">
+                  <div class="drawer-link">AI Analysis</div>
+                  <div class="drawer-link">Data & Hosting</div>
+                  <div class="drawer-link">Atlas</div>
+                  <div class="drawer-link">Work</div>
+                  <div class="drawer-link">Use cases</div>
+                  <div class="drawer-link">Docs</div>
+                </div>
+              </div>
+              <div class="site">
+                <div class="kicker">Selected route: /atlas</div>
+                <h2>AI chat, extended by the company around it.</h2>
+                <p>Large product visuals collapse into phone-safe layouts while the main offer and calls to action remain visible.</p>
+                <a class="cta" href="#">Try Atlas</a>
+              </div>
+              <div class="safari-bar" aria-label="Phone browser chrome">
+                <span>‹</span><span>›</span><span>□</span><span>⌂</span><span>▣</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="side">
+          <section class="panel">
+            <h3>User-facing behavior</h3>
+            <p>
+              The user sees a dev workspace, not a marketing page. The phone frame renders the selected site route exactly as an iframe would, making clipped text, missing navigation, and overflow visible while reviewing.
+            </p>
+            <div class="chips" aria-label="Device presets">
+              <span class="chip">iPhone SE</span>
+              <span class="chip">iPhone 14/15</span>
+              <span class="chip">Pixel 7</span>
+              <span class="chip">Narrow stress</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h3>Mechanical flow</h3>
+            <p>
+              Controls update local state. The iframe receives a known route and the frame receives preset dimensions. Reload changes an iframe key without changing the route list.
+            </p>
+            <div class="flow" aria-label="Mechanics diagram">
+              <svg viewBox="0 0 540 330" role="img" aria-labelledby="flowTitle flowDesc">
+                <title id="flowTitle">Phone preview workspace mechanics</title>
+                <desc id="flowDesc">Route and device controls feed local state, which sets iframe source, frame dimensions, and verification targets.</desc>
+                <defs>
+                  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                    <path d="M0,0 L0,6 L9,3 z" fill="#746b5e"></path>
+                  </marker>
+                </defs>
+
+                <path class="arrow" d="M130 62 H222"></path>
+                <path class="arrow" d="M130 143 H222"></path>
+                <path class="arrow" d="M130 224 H222"></path>
+                <path class="arrow" d="M322 143 H407"></path>
+                <path class="arrow" d="M272 108 V82 H407"></path>
+                <path class="arrow" d="M272 178 V220 H407"></path>
+
+                <rect class="node" x="18" y="30" width="112" height="64" rx="8"></rect>
+                <text class="label" x="34" y="58">Route</text>
+                <text class="label-small" x="34" y="76">known list only</text>
+
+                <rect class="node" x="18" y="111" width="112" height="64" rx="8"></rect>
+                <text class="label" x="34" y="139">Device</text>
+                <text class="label-small" x="34" y="157">preset width</text>
+
+                <rect class="node" x="18" y="192" width="112" height="64" rx="8"></rect>
+                <text class="label" x="34" y="220">Reload</text>
+                <text class="label-small" x="34" y="238">iframe key</text>
+
+                <rect class="node-blue" x="222" y="101" width="100" height="84" rx="10"></rect>
+                <text class="label" x="242" y="136">Local</text>
+                <text class="label" x="242" y="154">state</text>
+
+                <rect class="node-green" x="407" y="50" width="114" height="64" rx="8"></rect>
+                <text class="label" x="429" y="78">Iframe src</text>
+                <text class="label-small" x="429" y="96">real app route</text>
+
+                <rect class="node-green" x="407" y="130" width="114" height="64" rx="8"></rect>
+                <text class="label" x="430" y="158">Frame size</text>
+                <text class="label-small" x="430" y="176">phone viewport</text>
+
+                <rect class="node-dark" x="407" y="210" width="114" height="64" rx="8"></rect>
+                <text class="label label-light" x="430" y="238">Verify</text>
+                <text class="label-small label-light" x="430" y="256">overflow + nav</text>
+              </svg>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="coverage" aria-label="Implementation coverage">
+      <div class="coverage-card">
+        <b>Routes</b>
+        <span>Home, Atlas, Work, AI Check, Data Hosting, Use Cases, Docs, Signup, Contact, About.</span>
+      </div>
+      <div class="coverage-card">
+        <b>Navigation</b>
+        <span>Phone header gets a complete drawer instead of hiding the primary site paths.</span>
+      </div>
+      <div class="coverage-card">
+        <b>Visuals</b>
+        <span>Atlas and Work hero machines degrade into phone-safe layouts without blocking content.</span>
+      </div>
+      <div class="coverage-card">
+        <b>Verification</b>
+        <span>Inspect iPhone SE and iPhone 14/15 presets for clipped text, overflow, and CTA access.</span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

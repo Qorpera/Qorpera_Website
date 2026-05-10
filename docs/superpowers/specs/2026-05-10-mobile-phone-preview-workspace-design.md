@@ -1,5 +1,7 @@
 # Mobile Phone Preview Workspace Design
 
+Companion visual artifact: [2026-05-10-mobile-phone-preview-workspace-design.html](./2026-05-10-mobile-phone-preview-workspace-design.html)
+
 ## Objective
 
 Create an internal workspace where Qorpera can be inspected through realistic phone-sized frames while the actual site runs in an iframe. The workspace should make mobile layout problems visible quickly and give us a stable place to verify responsive fixes across the main marketing pages.
