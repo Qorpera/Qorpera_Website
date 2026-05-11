@@ -74,10 +74,22 @@ const workSituations = [
   {
     id: "primary",
     company: "Logo Land",
-    title: "Logo Land launch signal",
-    action: "Draft launch follow-up",
-    countLabel: "4 inputs",
-    deliverables: ["Prepared reply", "Context notes", "Review route"],
+    title: "Potential customer",
+    action: "Draft customer follow-up",
+    files: [
+      {
+        name: "Customer-brief.doc",
+        favicon: "https://ssl.gstatic.com/docs/documents/images/kix-favicon-2023q4.ico",
+      },
+      {
+        name: "Signal-sheet.xlsx",
+        favicon: "https://ssl.gstatic.com/docs/spreadsheets/favicon3.ico",
+      },
+      {
+        name: "Review-route.doc",
+        favicon: "https://ssl.gstatic.com/docs/documents/images/kix-favicon-2023q4.ico",
+      },
+    ],
     situationClass: "work-situation-card-primary",
     screenClass: "work-screen-situation-card-primary",
     inputs: [
@@ -114,10 +126,22 @@ const workSituations = [
   {
     id: "secondary",
     company: "Logo Land",
-    title: "Logo Land renewal review",
-    action: "Prepare renewal agenda",
-    countLabel: "3 inputs",
-    deliverables: ["Agenda draft", "Renewal risks", "Decision owner"],
+    title: "Service complaints",
+    action: "Prepare service response",
+    files: [
+      {
+        name: "Complaint-response.doc",
+        favicon: "https://ssl.gstatic.com/docs/documents/images/kix-favicon-2023q4.ico",
+      },
+      {
+        name: "Service-log.xlsx",
+        favicon: "https://ssl.gstatic.com/docs/spreadsheets/favicon3.ico",
+      },
+      {
+        name: "Escalation-notes.doc",
+        favicon: "https://ssl.gstatic.com/docs/documents/images/kix-favicon-2023q4.ico",
+      },
+    ],
     situationClass: "work-situation-card-secondary",
     screenClass: "work-screen-situation-card-secondary",
     inputs: [
@@ -148,9 +172,23 @@ const workSituations = [
 
 const [primarySituation, secondarySituation] = workSituations;
 
+const workSituationDraftLineCount = 11;
+const screenSituationDraftLineCount = 8;
+
+const workSituationTrace = [
+  ["context", "Scan attached inputs"],
+  ["signals", "Extract fresh signals"],
+  ["playbook", "Match company playbook"],
+  ["similar", "Compare precedents"],
+  ["stakeholders", "Resolve stakeholders"],
+  ["risks", "Score risk window"],
+  ["draft", "Assemble draft"],
+  ["handoff", "Prepare review route"],
+] as const;
+
 const activeWorkRows = [
-  ["Logo Land launch", "Review"],
-  ["Renewal agenda", "Prepared"],
+  ["Potential customer", "Review"],
+  ["Service complaints", "Prepared"],
   ["Customer email", "Sent"],
 ] as const;
 
@@ -243,36 +281,97 @@ function WorkExecutionModel() {
 
                 {workSituations.map((situation) => (
                   <div className={`work-situation-card ${situation.situationClass}`} key={situation.situationClass}>
-                    <span className="work-situation-status" aria-hidden="true">
-                      <span className="work-processing-cog" />
-                      <span className="work-situation-check">
-                        <span />
+                    <div className="work-situation-surface">
+                      <div className="work-situation-verification">
+                        <div className="work-situation-verification-copy">
+                          <span className="work-situation-verification-state work-situation-verification-state-pending">
+                            Verifying...
+                          </span>
+                          <strong className="work-situation-verification-state work-situation-verification-state-complete">
+                            Verified
+                          </strong>
+                        </div>
+                        <span className="work-situation-verification-meter" aria-hidden="true" />
+                      </div>
+                      <span className="work-situation-status" aria-hidden="true">
+                        <span className="work-processing-cog" />
                       </span>
-                    </span>
-                    <div className="work-situation-icons">
-                      {situation.inputs.map((input) => (
-                        <span key={`${situation.id}-${input.id}-situation`}>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            alt=""
-                            decoding="async"
-                            draggable={false}
-                            height={18}
-                            loading="eager"
-                            src={input.favicon}
-                            width={18}
-                          />
-                        </span>
-                      ))}
-                    </div>
-                    <strong>{situation.title}</strong>
-                    <span>{situation.countLabel}</span>
-                    <div className="work-situation-proposal">
-                      <span className="work-situation-proposal-label">Proposal</span>
-                      <strong>{situation.action}</strong>
-                      <div className="work-situation-deliverables">
-                        {situation.deliverables.map((deliverable) => (
-                          <span key={`${situation.id}-${deliverable}`}>{deliverable}</span>
+                      <div className="work-situation-frame">
+                        <div className="work-situation-main">
+                          <div className="work-situation-icons">
+                            {situation.inputs.map((input) => (
+                              <span key={`${situation.id}-${input.id}-situation`}>
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                  alt=""
+                                  decoding="async"
+                                  draggable={false}
+                                  height={18}
+                                  loading="eager"
+                                  src={input.favicon}
+                                  width={18}
+                                />
+                              </span>
+                            ))}
+                          </div>
+                          <strong>{situation.title}</strong>
+                        </div>
+                      </div>
+                      <div className="work-situation-trace">
+                        <div className="work-situation-trace-track">
+                          <div className="work-situation-trace-roll">
+                            {workSituationTrace.map(([id, label]) => (
+                              <span
+                                className={`work-situation-trace-roll-row work-situation-trace-roll-${id}`}
+                                key={`${situation.id}-${id}-roll`}
+                              >
+                                <strong className="work-situation-trace-text">{label}</strong>
+                              </span>
+                            ))}
+                          </div>
+                          <div className="work-situation-trace-hold">
+                            {workSituationTrace.slice(-3).map(([id, label]) => (
+                              <span
+                                className={`work-situation-trace-hold-line work-situation-trace-hold-${id}`}
+                                key={`${situation.id}-${id}-hold`}
+                              >
+                                <strong className="work-situation-trace-text">{label}</strong>
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="work-situation-document">
+                        <span className="work-situation-document-label">Draft proposal</span>
+                        <strong className="work-situation-document-title">{situation.action}</strong>
+                        <div className="work-situation-document-lines">
+                          {Array.from({ length: workSituationDraftLineCount }).map((_, lineIndex) => (
+                            <span key={`${situation.id}-draft-line-${lineIndex}`} />
+                          ))}
+                        </div>
+                      </div>
+                      <div className="work-situation-document-attachments">
+                        {situation.files.slice(0, 2).map((file) => (
+                          <span
+                            className="work-situation-document-attachment"
+                            data-attachment-type={file.name.endsWith(".xlsx") ? "xlsx" : "doc"}
+                            key={`${situation.id}-${file.name}`}
+                          >
+                            <span className="work-situation-document-file" aria-hidden="true">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                alt=""
+                                className="work-situation-document-attachment-icon"
+                                decoding="async"
+                                draggable={false}
+                                height={14}
+                                loading="eager"
+                                src={file.favicon}
+                                width={14}
+                              />
+                            </span>
+                            <span>{file.name}</span>
+                          </span>
                         ))}
                       </div>
                     </div>
@@ -330,9 +429,41 @@ function WorkExecutionModel() {
                     </div>
                     {workSituations.map((situation) => (
                       <div className={`work-screen-situation-card ${situation.screenClass}`} key={situation.screenClass}>
-                        <span className="work-screen-situation-company">{situation.company}</span>
-                        <strong>{situation.title}</strong>
-                        <p>{situation.action}</p>
+                        <div className="work-screen-situation-workspace">
+                          <div className="work-screen-situation-copy">
+                            <span className="work-screen-situation-company">{situation.company}</span>
+                            <strong>{situation.title}</strong>
+                            <p>{situation.action}</p>
+                          </div>
+                          <div className="work-screen-situation-draft-lines" aria-hidden="true">
+                            {Array.from({ length: screenSituationDraftLineCount }).map((_, lineIndex) => (
+                              <span key={`${situation.id}-screen-draft-line-${lineIndex}`} />
+                            ))}
+                          </div>
+                          <div className="work-screen-situation-files">
+                            {situation.files.slice(0, 2).map((file) => (
+                              <span
+                                className="work-screen-situation-file"
+                                data-attachment-type={file.name.endsWith(".xlsx") ? "xlsx" : "doc"}
+                                key={`${situation.id}-screen-${file.name}`}
+                              >
+                                <span className="work-screen-situation-file-icon" aria-hidden="true">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img
+                                    alt=""
+                                    decoding="async"
+                                    draggable={false}
+                                    height={14}
+                                    loading="eager"
+                                    src={file.favicon}
+                                    width={14}
+                                  />
+                                </span>
+                                <span>{file.name}</span>
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                         <div className="work-screen-situation-actions">
                           <span>Approve</span>
                           <strong>Sent</strong>
