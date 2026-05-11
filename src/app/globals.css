@@ -499,8 +499,11 @@
 }
 
 .work-machine-scroll-shell {
-  --work-stage-height: clamp(720px, 84vh, 940px);
-  min-height: calc(var(--work-stage-height) + 108vh);
+  --work-artboard-width: 1920px;
+  --work-artboard-height: 920px;
+  --work-artboard-scale: min(1, calc(100vw / var(--work-artboard-width)));
+  --work-stage-height: var(--work-artboard-height);
+  min-height: calc((var(--work-artboard-height) * var(--work-artboard-scale)) + 108vh);
   position: relative;
 }
 
@@ -512,11 +515,15 @@
 
 .work-machine-visual {
   position: relative;
-  width: 100%;
+  width: 100vw;
+  max-width: 100vw;
+  height: calc(var(--work-artboard-height) * var(--work-artboard-scale));
+  box-sizing: border-box;
+  margin-left: calc(50% - 50vw);
   overflow: hidden;
   border: 1px solid rgba(15, 17, 23, 0.12);
   border-radius: 0;
-  background: #e8e4da;
+  background: #f3f3f3;
   box-shadow:
     0 1px 2px rgba(15, 17, 23, 0.05),
     0 32px 72px -44px rgba(15, 17, 23, 0.42);
@@ -524,9 +531,14 @@
 
 .work-machine-stage {
   position: relative;
-  min-height: var(--work-stage-height);
+  left: 50%;
+  width: var(--work-artboard-width);
+  height: var(--work-artboard-height);
+  min-height: 0;
   overflow: hidden;
-  background-color: #e8e4da;
+  transform: translateX(-50%) scale(var(--work-artboard-scale));
+  transform-origin: top center;
+  background-color: #f3f3f3;
   background-image:
     linear-gradient(rgba(15, 17, 23, 0.055) 1px, transparent 1px),
     linear-gradient(90deg, rgba(15, 17, 23, 0.045) 1px, transparent 1px);
@@ -644,11 +656,11 @@
   --work-processing-center: calc(var(--work-robot-center) + 150px);
   --work-thought-left: calc(var(--work-robot-center) + 25px);
   --work-thought-y: calc(var(--work-line-y) - 245px);
-  --work-screen-target-left: calc(99.2% - 150px - min(409px, 31.9vw) - 222px);
+  --work-screen-target-left: calc(99.2% - 781px);
   --work-screen-target-y: calc(50% - 77px);
   --work-robot-scale: 1.77;
   position: relative;
-  min-height: var(--work-stage-height);
+  min-height: var(--work-artboard-height);
   overflow: hidden;
   padding: 64px 32px 36px;
 }
@@ -943,9 +955,9 @@
   width: var(--work-situation-base-width);
   height: var(--work-situation-base-height);
   overflow: hidden;
-  border: 1px solid rgba(15, 17, 23, 0.2);
+  border: 1px solid var(--ink);
   border-radius: 18px 18px 18px 8px;
-  background: #fffaf0;
+  background: #fff;
   box-shadow: 0 18px 42px -30px rgba(15, 17, 23, 0.7);
   transform-origin: top left;
   will-change: width, height, top;
@@ -956,6 +968,7 @@
 }
 
 .work-situation-card-primary .work-situation-surface {
+  background: #fff;
   animation: workSituationSurfacePrimaryLoop var(--work-loop) ease-in-out infinite;
 }
 
@@ -1267,7 +1280,7 @@
 
 .work-situation-verification-copy {
   position: relative;
-  height: 18px;
+  height: 24px;
   min-width: 0;
   transform: translateX(-40px);
 }
@@ -1282,12 +1295,16 @@
   color: var(--ink);
   font-size: 13px;
   font-weight: 950;
-  line-height: 18px;
+  line-height: 24px;
   text-overflow: ellipsis;
   white-space: nowrap;
   opacity: 0;
   transform: translateY(5px);
   will-change: opacity, transform;
+}
+
+.work-situation-verification .work-situation-verification-state-complete {
+  font-size: 19px;
 }
 
 .work-situation-card-primary .work-situation-verification-state-pending {
@@ -1336,11 +1353,11 @@
 }
 
 .work-situation-card-primary .work-situation-verification-meter::after {
-  animation: workSituationVerificationMeterFillPrimaryLoop var(--work-loop) ease-in-out infinite;
+  animation: workSituationVerificationMeterFillPrimaryLoop var(--work-loop) linear infinite;
 }
 
 .work-situation-card-secondary .work-situation-verification-meter::after {
-  animation: workSituationVerificationMeterFillSecondaryLoop var(--work-loop) ease-in-out infinite;
+  animation: workSituationVerificationMeterFillSecondaryLoop var(--work-loop) linear infinite;
 }
 
 .work-processing-cog {
@@ -1726,8 +1743,8 @@
   right: calc(0.8% + 150px);
   top: calc(50% - 362px);
   z-index: 7;
-  width: min(818px, 63.8vw);
-  min-width: 740px;
+  width: 818px;
+  min-width: 0;
   height: 569px;
   border: 1px solid rgba(15, 17, 23, 0.18);
   border-radius: 24px;
@@ -1904,6 +1921,54 @@
   box-shadow: 0 12px 30px -26px rgba(15, 17, 23, 0.64);
 }
 
+.work-screen-situation-list {
+  display: grid;
+  gap: 5px;
+  min-height: 290px;
+  overflow: hidden;
+  padding: 10px;
+}
+
+.work-screen-situation-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px 3px;
+  font-family: var(--font-dm-sans), sans-serif;
+}
+
+.work-screen-situation-list-head span,
+.work-screen-situation-row span {
+  color: rgba(15, 17, 23, 0.52);
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.work-screen-situation-list-head strong {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.work-screen-situation-stage {
+  display: grid;
+  max-height: 0;
+  min-height: 0;
+  overflow: hidden;
+  margin-bottom: -5px;
+  animation: workScreenSituationStageLoop var(--work-loop) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: max-height, margin-bottom;
+}
+
+.work-screen-situation-stage > * {
+  grid-area: 1 / 1;
+}
+
 .work-screen-draft-lines {
   display: grid;
   gap: 5px;
@@ -1989,84 +2054,195 @@
   font-weight: 900;
 }
 
-.work-screen-situation-card {
-  position: absolute;
-  left: 92px;
-  right: 18px;
-  top: 86px;
-  z-index: 4;
+.work-screen-situation-row-stack {
   display: grid;
-  min-height: 320px;
-  align-content: space-between;
-  gap: 14px;
-  border: 1px solid rgba(15, 17, 23, 0.14);
-  border-radius: 14px;
+  gap: 5px;
+  margin-top: 0;
+  animation: workScreenRowsShiftLoop var(--work-loop) ease-in-out infinite;
+  will-change: transform;
+}
+
+.work-screen-situation-row,
+.work-screen-queue .work-screen-situation-row {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr) 68px;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  border: 1px solid rgba(15, 17, 23, 0.12);
+  border-radius: 9px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(249, 248, 243, 0.96));
-  padding: 16px;
-  opacity: 0;
-  transform: translateY(18px) scale(0.96);
-  filter: blur(1px);
-  box-shadow: 0 22px 42px -30px rgba(15, 17, 23, 0.78);
-  will-change: opacity, transform, filter;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(251, 250, 247, 0.74));
+  padding: 7px 9px;
+  opacity: 0.94;
+  transform: translateY(0);
+  will-change: max-height, opacity, padding, transform;
 }
 
-.work-screen-situation-card-primary {
-  animation: workScreenSituationPrimaryLoop var(--work-loop) ease-in-out infinite;
-}
-
-.work-screen-situation-card-secondary {
-  animation: workScreenSituationSecondaryLoop var(--work-loop) ease-in-out infinite;
-}
-
-.work-screen-situation-company {
-  color: #d25845;
+.work-screen-situation-row strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
   font-family: var(--font-dm-sans), sans-serif;
-  font-size: 11px;
+  font-size: 11.5px;
+  font-weight: 900;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.work-screen-situation-row em {
+  justify-self: end;
+  min-width: 0;
+  color: rgba(15, 17, 23, 0.62);
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 10px;
+  font-style: normal;
   font-weight: 900;
   line-height: 1;
   text-transform: uppercase;
 }
 
+.work-screen-situation-row-active {
+  border-color: rgba(210, 88, 69, 0.22);
+}
+
+.work-screen-situation-row-pending,
+.work-screen-situation-row-incoming {
+  border-color: rgba(66, 133, 244, 0.2);
+}
+
+.work-screen-situation-row-complete,
+.work-screen-situation-row-completed {
+  border-color: rgba(47, 143, 85, 0.22);
+}
+
+.work-screen-situation-row-incoming {
+  max-height: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+}
+
+.work-screen-situation-row-incoming-primary {
+  animation: workScreenIncomingRowLoop var(--work-loop) ease-in-out infinite;
+}
+
+.work-screen-situation-row-incoming-secondary {
+  animation: workScreenIncomingRowSecondaryLoop var(--work-loop) ease-in-out infinite;
+}
+
+.work-screen-situation-row-completed {
+  max-height: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
+  opacity: 0;
+  animation: workScreenCompletedRowSecondaryLoop var(--work-loop) ease-in-out infinite;
+}
+
+.work-screen-situation-row-completed-primary {
+  animation: workScreenCompletedRowLoop var(--work-loop) ease-in-out infinite;
+}
+
+.work-screen-completed-row-stage {
+  display: grid;
+  max-height: 0;
+  min-height: 0;
+  overflow: hidden;
+  margin-top: -5px;
+  animation: workScreenCompletedStageLoop var(--work-loop) ease-in-out infinite;
+  will-change: max-height, margin-top;
+}
+
+.work-screen-completed-row-stage > * {
+  grid-area: 1 / 1;
+}
+
+.work-screen-list-controls {
+  display: none;
+}
+
+.work-screen-situation-card {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  max-height: 0;
+  min-height: 0;
+  overflow: hidden;
+  align-content: start;
+  gap: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0 12px;
+  opacity: 0;
+  transform: translateY(-4px);
+  filter: blur(0.6px);
+  box-shadow: 0 16px 32px -28px rgba(15, 17, 23, 0.78);
+  will-change: max-height, opacity, padding, transform;
+}
+
+.work-screen-situation-card-primary {
+  animation: workScreenSituationPrimaryLoop var(--work-loop) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.work-screen-situation-card-secondary {
+  animation: workScreenSituationSecondaryLoop var(--work-loop) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 .work-screen-situation-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(180px, 0.48fr);
-  gap: 13px 16px;
+  grid-template-columns: minmax(0, 198px) minmax(0, 1fr);
+  gap: 9px 12px;
 }
 
 .work-screen-situation-copy {
   display: grid;
   align-content: start;
-  gap: 8px;
+  gap: 5px;
 }
 
 .work-screen-situation-card strong {
   color: var(--ink);
   font-family: var(--font-dm-sans), sans-serif;
-  font-size: 20px;
+  font-size: 17px;
   line-height: 1.08;
 }
 
 .work-screen-situation-card p {
   margin: 0;
   color: rgba(15, 17, 23, 0.68);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 800;
   line-height: 1.25;
 }
 
+.work-screen-situation-card-primary .work-screen-situation-workspace,
+.work-screen-situation-card-primary .work-screen-situation-actions {
+  animation: workScreenSituationCollapsePrimaryLoop var(--work-loop) ease-in-out infinite;
+}
+
+.work-screen-situation-card-secondary .work-screen-situation-workspace,
+.work-screen-situation-card-secondary .work-screen-situation-actions {
+  animation: workScreenSituationCollapseSecondaryLoop var(--work-loop) ease-in-out infinite;
+}
+
 .work-screen-situation-draft-lines {
   display: grid;
-  gap: 7px;
+  gap: 5px;
   min-width: 0;
   border-left: 1px solid rgba(15, 17, 23, 0.12);
-  padding-left: 15px;
-  padding-top: 3px;
+  padding-left: 12px;
+  padding-top: 2px;
 }
 
 .work-screen-situation-draft-lines span {
   display: block;
-  height: 7px;
+  height: 6px;
   border-radius: 999px;
   background: rgba(15, 17, 23, 0.12);
 }
@@ -2101,23 +2277,23 @@
   grid-column: 1 / -1;
   display: flex;
   flex-wrap: nowrap;
-  gap: 10px;
+  gap: 8px;
   align-items: center;
   border-top: 1px solid rgba(15, 17, 23, 0.12);
-  padding-top: 13px;
+  padding-top: 8px;
 }
 
 .work-screen-situation-file {
   display: inline-grid;
-  grid-template-columns: 30px minmax(0, 1fr);
+  grid-template-columns: 26px minmax(0, 1fr);
   align-items: center;
-  column-gap: 8px;
+  column-gap: 7px;
   width: min(210px, 48%);
-  min-height: 46px;
+  min-height: 36px;
   border: 1px solid rgba(66, 133, 244, 0.28);
   border-radius: 7px;
   background: linear-gradient(90deg, rgba(66, 133, 244, 0.14) 0 34px, #f7f9ff 34px);
-  padding: 7px 10px 7px 7px;
+  padding: 5px 9px 5px 6px;
 }
 
 .work-screen-situation-file[data-attachment-type="xlsx"] {
@@ -2127,8 +2303,8 @@
 
 .work-screen-situation-file-icon {
   display: grid;
-  width: 27px;
-  height: 30px;
+  width: 23px;
+  height: 26px;
   place-items: center;
   border-radius: 4px;
   background: white;
@@ -2136,8 +2312,8 @@
 }
 
 .work-screen-situation-file-icon img {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   object-fit: contain;
 }
 
@@ -2146,7 +2322,7 @@
   overflow: hidden;
   color: rgba(15, 17, 23, 0.72);
   font-family: var(--font-dm-sans), sans-serif;
-  font-size: 11.5px;
+  font-size: 10.5px;
   font-weight: 850;
   line-height: 1.08;
   text-overflow: ellipsis;
@@ -2160,9 +2336,7 @@
   gap: 8px;
 }
 
-.work-screen-situation-actions span,
-.work-screen-situation-actions strong,
-.work-send-pulse {
+.work-screen-situation-actions span {
   display: grid;
   height: 23px;
   place-items: center;
@@ -2174,50 +2348,80 @@
   text-transform: uppercase;
 }
 
-.work-screen-situation-actions span {
+.work-screen-approve-button {
+  position: relative;
+  overflow: hidden;
   min-width: 128px;
   background: var(--ink);
   color: white;
+  transform-origin: center;
+  will-change: background, color, transform;
 }
 
-.work-screen-situation-actions strong {
-  min-width: 68px;
-  border: 1px solid rgba(15, 17, 23, 0.12);
-  color: #4b8c52;
-  opacity: 0;
-  animation: workSituationSentStateLoop var(--work-loop) ease-in-out infinite;
+.work-screen-situation-card-primary .work-screen-approve-button {
+  animation: workScreenApproveButtonPrimaryLoop var(--work-loop) ease-in-out infinite;
 }
 
-.work-send-pulse {
-  position: absolute;
-  left: 226px;
-  top: 390px;
-  z-index: 5;
-  min-width: 62px;
-  background: #4b8c52;
-  color: white;
+.work-screen-situation-card-secondary .work-screen-approve-button {
+  animation: workScreenApproveButtonSecondaryLoop var(--work-loop) ease-in-out infinite;
+}
+
+.work-screen-approve-button-label,
+.work-screen-approved-button-label {
+  grid-area: 1 / 1;
+  transition: none;
+  will-change: opacity, transform;
+}
+
+.work-screen-situation-card-primary .work-screen-approve-button-label {
+  animation: workScreenApproveLabelPrimaryLoop var(--work-loop) ease-in-out infinite;
+}
+
+.work-screen-situation-card-secondary .work-screen-approve-button-label {
+  animation: workScreenApproveLabelSecondaryLoop var(--work-loop) ease-in-out infinite;
+}
+
+.work-screen-approved-button-label {
   opacity: 0;
-  transform: translateY(8px) scale(0.82);
-  animation: workSendPulseLoop var(--work-loop) ease-in-out infinite;
-  box-shadow: 0 14px 26px -20px rgba(15, 17, 23, 0.9);
+  transform: translateY(6px);
+}
+
+.work-screen-situation-card-primary .work-screen-approved-button-label {
+  animation: workScreenApprovedLabelPrimaryLoop var(--work-loop) ease-in-out infinite;
+}
+
+.work-screen-situation-card-secondary .work-screen-approved-button-label {
+  animation: workScreenApprovedLabelSecondaryLoop var(--work-loop) ease-in-out infinite;
 }
 
 .work-approval-cursor {
   position: absolute;
   z-index: 6;
-  width: 22px;
-  height: 26px;
-  background: var(--ink);
-  clip-path: polygon(0 0, 0 100%, 30% 76%, 45% 100%, 62% 92%, 47% 68%, 82% 68%);
+  display: block;
+  width: 30px;
+  height: 34px;
+  overflow: visible;
   opacity: 0;
   transform: rotate(-8deg) scale(0.9);
-  transform-origin: 3px 3px;
+  transform-origin: 4px 4px;
   animation: workApprovalCursorLoop var(--work-loop) ease-in-out infinite;
   filter: drop-shadow(0 10px 10px rgba(15, 17, 23, 0.32));
+  pointer-events: none;
 }
 
-.work-approval-cursor::after {
-  content: none;
+.work-approval-cursor path {
+  vector-effect: non-scaling-stroke;
+}
+
+.work-approval-cursor-arrow {
+  animation: workApprovalCursorArrowLoop var(--work-loop) step-end infinite;
+}
+
+.work-approval-cursor-pointer {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center 18%;
+  animation: workApprovalCursorPointerLoop var(--work-loop) ease-in-out infinite;
 }
 
 @keyframes workBeltMove {
@@ -2344,23 +2548,24 @@
 
 @keyframes workSituationCardPrimaryLoop {
   0%, 8% { left: var(--work-thought-left); top: var(--work-thought-y); width: 444px; height: var(--work-situation-expanded-height); opacity: 0; transform: translateY(-46%) scale(0.78) scale(var(--work-motion-scale, 1)); }
-  12%, 49% { left: var(--work-thought-left); top: var(--work-thought-y); width: 444px; height: var(--work-situation-expanded-height); opacity: 1; transform: translateY(-50%) scale(1) scale(var(--work-motion-scale, 1)); }
-  53.25% { left: var(--work-screen-target-left); top: var(--work-screen-target-y); width: 444px; opacity: 1; height: var(--work-situation-expanded-height); transform: translateY(-50%) scale(1) rotate(0deg) scale(var(--work-motion-scale, 1)); }
-  54%, 100% { left: var(--work-screen-target-left); top: var(--work-screen-target-y); width: 444px; opacity: 0; height: var(--work-situation-expanded-height); transform: translateY(-50%) scale(1) rotate(0deg) scale(var(--work-motion-scale, 1)); }
+  12%, 43.7% { left: var(--work-thought-left); top: var(--work-thought-y); width: 444px; height: var(--work-situation-expanded-height); opacity: 1; transform: translateY(-50%) scale(1) scale(var(--work-motion-scale, 1)); }
+  47.95% { left: var(--work-screen-target-left); top: var(--work-screen-target-y); width: 444px; opacity: 1; height: var(--work-situation-expanded-height); transform: translateY(-50%) scale(1) rotate(0deg) scale(var(--work-motion-scale, 1)); }
+  48.12%, 100% { left: var(--work-screen-target-left); top: var(--work-screen-target-y); width: 444px; opacity: 0; height: var(--work-situation-expanded-height); transform: translateY(-50%) scale(1) rotate(0deg) scale(var(--work-motion-scale, 1)); }
 }
 
 @keyframes workSituationCardSecondaryLoop {
   0%, 62% { left: var(--work-thought-left); top: var(--work-thought-y); width: 444px; height: var(--work-situation-expanded-height); opacity: 0; transform: translateY(-46%) scale(0.78) scale(var(--work-motion-scale, 1)); }
-  64%, 95.75% { left: var(--work-thought-left); top: var(--work-thought-y); width: 444px; height: var(--work-situation-expanded-height); opacity: 1; transform: translateY(-50%) scale(1) scale(var(--work-motion-scale, 1)); }
-  100% { left: var(--work-screen-target-left); top: var(--work-screen-target-y); width: 444px; opacity: 1; height: var(--work-situation-expanded-height); transform: translateY(-50%) scale(1) rotate(0deg) scale(var(--work-motion-scale, 1)); }
+  64%, 92.08% { left: var(--work-thought-left); top: var(--work-thought-y); width: 444px; height: var(--work-situation-expanded-height); opacity: 1; transform: translateY(-50%) scale(1) scale(var(--work-motion-scale, 1)); }
+  96.33% { left: var(--work-screen-target-left); top: var(--work-screen-target-y); width: 444px; opacity: 1; height: var(--work-situation-expanded-height); transform: translateY(-50%) scale(1) rotate(0deg) scale(var(--work-motion-scale, 1)); }
+  96.5%, 100% { left: var(--work-screen-target-left); top: var(--work-screen-target-y); width: 444px; opacity: 0; height: var(--work-situation-expanded-height); transform: translateY(-50%) scale(1) rotate(0deg) scale(var(--work-motion-scale, 1)); }
 }
 
 @keyframes workSituationSurfacePrimaryLoop {
   0%, 12.2% { width: var(--work-situation-base-width); height: var(--work-situation-base-height); top: 0; }
   13.2%, 22% { width: var(--work-situation-base-width); height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap)); top: 0; }
   23%, 28.2% { width: 444px; height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap)); top: 0; }
-  29.32%, 35% { width: 444px; height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-attachments-height)); top: 0; }
-  36.12%, 53.25% { top: calc(-1 * var(--work-situation-verify-height)); height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-attachments-height) + var(--work-situation-verify-height)); width: 444px; }
+  29.32%, 31.9% { width: 444px; height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-attachments-height)); top: 0; }
+  32.12%, 53.25% { top: calc(-1 * var(--work-situation-verify-height)); height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-attachments-height) + var(--work-situation-verify-height)); width: 444px; }
   54%, 100% { width: var(--work-situation-base-width); height: var(--work-situation-base-height); top: 0; }
 }
 
@@ -2368,19 +2573,19 @@
   0%, 64.4% { width: var(--work-situation-base-width); height: var(--work-situation-base-height); top: 0; }
   65.2%, 72% { width: var(--work-situation-base-width); height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap)); top: 0; }
   73%, 78.2% { width: 444px; height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap)); top: 0; }
-  79.32%, 85% { width: 444px; height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-attachments-height)); top: 0; }
-  86.12%, 100% { top: calc(-1 * var(--work-situation-verify-height)); height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-attachments-height) + var(--work-situation-verify-height)); width: 444px; }
+  79.32%, 81.9% { width: 444px; height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-attachments-height)); top: 0; }
+  82.12%, 100% { top: calc(-1 * var(--work-situation-verify-height)); height: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-attachments-height) + var(--work-situation-verify-height)); width: 444px; }
 }
 
 @keyframes workSituationFramePrimaryLoop {
-  0%, 35% { top: 0; }
-  36.12%, 53.25% { top: var(--work-situation-verify-height); }
+  0%, 31.9% { top: 0; }
+  32.12%, 53.25% { top: var(--work-situation-verify-height); }
   54%, 100% { top: 0; }
 }
 
 @keyframes workSituationFrameSecondaryLoop {
-  0%, 85% { top: 0; }
-  86.12%, 100% { top: var(--work-situation-verify-height); }
+  0%, 81.9% { top: 0; }
+  82.12%, 100% { top: var(--work-situation-verify-height); }
 }
 
 @keyframes workSituationStatusPrimaryLoop {
@@ -2392,76 +2597,76 @@
 }
 
 @keyframes workSituationCogPrimaryLoop {
-  0%, 42.1%, 54%, 100% { opacity: 1; }
-  42.8%, 53.25% { opacity: 0; }
+  0%, 38.1%, 54%, 100% { opacity: 1; }
+  38.8%, 53.25% { opacity: 0; }
 }
 
 @keyframes workSituationCogSecondaryLoop {
-  0%, 92.1% { opacity: 1; }
-  92.8%, 100% { opacity: 0; }
+  0%, 88.1% { opacity: 1; }
+  88.8%, 100% { opacity: 0; }
 }
 
 @keyframes workSituationStatusVerifiedPrimaryLoop {
-  0%, 42.1% { opacity: 0; transform: scale(0.72); }
-  42.8% { opacity: 1; transform: scale(1.12); }
-  43.6%, 53.25% { opacity: 1; transform: scale(1); }
+  0%, 38.1% { opacity: 0; transform: scale(0.72); }
+  38.8% { opacity: 1; transform: scale(1.12); }
+  39.6%, 53.25% { opacity: 1; transform: scale(1); }
   54%, 100% { opacity: 0; transform: scale(0.78); }
 }
 
 @keyframes workSituationStatusVerifiedSecondaryLoop {
-  0%, 92.1% { opacity: 0; transform: scale(0.72); }
-  92.8% { opacity: 1; transform: scale(1.12); }
-  93.6%, 100% { opacity: 1; transform: scale(1); }
+  0%, 88.1% { opacity: 0; transform: scale(0.72); }
+  88.8% { opacity: 1; transform: scale(1.12); }
+  89.6%, 100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes workSituationStatusCheckPrimaryLoop {
-  0%, 42.4% { clip-path: inset(0 100% 0 0); opacity: 0; transform: rotate(45deg) scale(0.68); }
-  43.2% { clip-path: inset(0 0 0 0); opacity: 1; transform: rotate(45deg) scale(1.08); }
-  44%, 53.25% { clip-path: inset(0 0 0 0); opacity: 1; transform: rotate(45deg) scale(1); }
+  0%, 38.4% { clip-path: inset(0 100% 0 0); opacity: 0; transform: rotate(45deg) scale(0.68); }
+  39.2% { clip-path: inset(0 0 0 0); opacity: 1; transform: rotate(45deg) scale(1.08); }
+  40%, 53.25% { clip-path: inset(0 0 0 0); opacity: 1; transform: rotate(45deg) scale(1); }
   54%, 100% { clip-path: inset(0 0 0 0); opacity: 0; transform: rotate(45deg) scale(0.82); }
 }
 
 @keyframes workSituationStatusCheckSecondaryLoop {
-  0%, 92.4% { clip-path: inset(0 100% 0 0); opacity: 0; transform: rotate(45deg) scale(0.68); }
-  93.2% { clip-path: inset(0 0 0 0); opacity: 1; transform: rotate(45deg) scale(1.08); }
-  94%, 100% { clip-path: inset(0 0 0 0); opacity: 1; transform: rotate(45deg) scale(1); }
+  0%, 88.4% { clip-path: inset(0 100% 0 0); opacity: 0; transform: rotate(45deg) scale(0.68); }
+  89.2% { clip-path: inset(0 0 0 0); opacity: 1; transform: rotate(45deg) scale(1.08); }
+  90%, 100% { clip-path: inset(0 0 0 0); opacity: 1; transform: rotate(45deg) scale(1); }
 }
 
 @keyframes workSituationDocumentPrimaryLoop {
   0%, 22% { clip-path: inset(0 100% 0 0); opacity: 0; top: 0; transform: translateX(-10px); }
-  24%, 35% { clip-path: inset(0 0 0 0); opacity: 1; top: 0; transform: translateX(0); }
-  36.12%, 53.25% { clip-path: inset(0 0 0 0); opacity: 1; top: var(--work-situation-verify-height); transform: translateX(0); }
+  24%, 31.9% { clip-path: inset(0 0 0 0); opacity: 1; top: 0; transform: translateX(0); }
+  32.12%, 53.25% { clip-path: inset(0 0 0 0); opacity: 1; top: var(--work-situation-verify-height); transform: translateX(0); }
   54%, 100% { clip-path: inset(0 100% 0 0); opacity: 0; top: 0; transform: translateX(-6px); }
 }
 
 @keyframes workSituationDocumentSecondaryLoop {
   0%, 72% { clip-path: inset(0 100% 0 0); opacity: 0; top: 0; transform: translateX(-10px); }
-  74%, 85% { clip-path: inset(0 0 0 0); opacity: 1; top: 0; transform: translateX(0); }
-  86.12%, 100% { clip-path: inset(0 0 0 0); opacity: 1; top: var(--work-situation-verify-height); transform: translateX(0); }
+  74%, 81.9% { clip-path: inset(0 0 0 0); opacity: 1; top: 0; transform: translateX(0); }
+  82.12%, 100% { clip-path: inset(0 0 0 0); opacity: 1; top: var(--work-situation-verify-height); transform: translateX(0); }
 }
 
 @keyframes workSituationVerificationPrimaryLoop {
-  0%, 35% { clip-path: inset(100% 0 0 0); opacity: 0; transform: translateY(8px); }
-  36.12%, 53.25% { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
+  0%, 31.9% { clip-path: inset(100% 0 0 0); opacity: 0; transform: translateY(8px); }
+  32.12%, 53.25% { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
   54%, 100% { clip-path: inset(0 0 0 0); opacity: 0; transform: translateY(4px); }
 }
 
 @keyframes workSituationVerificationSecondaryLoop {
-  0%, 85% { clip-path: inset(100% 0 0 0); opacity: 0; transform: translateY(8px); }
-  86.12%, 100% { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
+  0%, 81.9% { clip-path: inset(100% 0 0 0); opacity: 0; transform: translateY(8px); }
+  82.12%, 100% { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
 }
 
 @keyframes workSituationTracePrimaryLoop {
   0%, 12.2% { top: var(--work-situation-base-height); clip-path: inset(0 0 100% 0); opacity: 0; transform: translateY(-10px); }
-  13.2%, 35% { top: var(--work-situation-base-height); clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
-  36.12%, 53.25% { top: calc(var(--work-situation-base-height) + var(--work-situation-verify-height)); clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
+  13.2%, 31.9% { top: var(--work-situation-base-height); clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
+  32.12%, 53.25% { top: calc(var(--work-situation-base-height) + var(--work-situation-verify-height)); clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
   54%, 100% { top: var(--work-situation-base-height); clip-path: inset(0 0 100% 0); opacity: 0; transform: translateY(4px); }
 }
 
 @keyframes workSituationTraceSecondaryLoop {
   0%, 64.4% { top: var(--work-situation-base-height); clip-path: inset(0 0 100% 0); opacity: 0; transform: translateY(-10px); }
-  65.2%, 85% { top: var(--work-situation-base-height); clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
-  86.12%, 100% { top: calc(var(--work-situation-base-height) + var(--work-situation-verify-height)); clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
+  65.2%, 81.9% { top: var(--work-situation-base-height); clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
+  82.12%, 100% { top: calc(var(--work-situation-base-height) + var(--work-situation-verify-height)); clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
 }
 
 @keyframes workSituationThoughtTrackPrimaryLoop {
@@ -2817,52 +3022,50 @@
 }
 
 @keyframes workSituationVerificationPendingPrimaryLoop {
-  0%, 35.92% { opacity: 0; transform: translateY(5px); }
-  36.12%, 41.4% { opacity: 1; transform: translateY(0); }
-  42.4%, 100% { opacity: 0; transform: translateY(-4px); }
+  0%, 31.92% { opacity: 0; transform: translateY(5px); }
+  32.12%, 37.4% { opacity: 1; transform: translateY(0); }
+  38.4%, 100% { opacity: 0; transform: translateY(-4px); }
 }
 
 @keyframes workSituationVerificationPendingSecondaryLoop {
-  0%, 85.92% { opacity: 0; transform: translateY(5px); }
-  86.12%, 91.4% { opacity: 1; transform: translateY(0); }
-  92.4%, 100% { opacity: 0; transform: translateY(-4px); }
+  0%, 81.92% { opacity: 0; transform: translateY(5px); }
+  82.12%, 87.4% { opacity: 1; transform: translateY(0); }
+  88.4%, 100% { opacity: 0; transform: translateY(-4px); }
 }
 
 @keyframes workSituationVerificationCompletePrimaryLoop {
-  0%, 41.8% { opacity: 0; transform: translateY(5px); }
-  42.4%, 53.25% { opacity: 1; transform: translateY(0); }
+  0%, 37.8% { opacity: 0; transform: translateY(5px); }
+  38.4%, 53.25% { opacity: 1; transform: translateY(0); }
   54%, 100% { opacity: 0; transform: translateY(-4px); }
 }
 
 @keyframes workSituationVerificationCompleteSecondaryLoop {
-  0%, 91.8% { opacity: 0; transform: translateY(5px); }
-  92.4%, 100% { opacity: 1; transform: translateY(0); }
+  0%, 87.8% { opacity: 0; transform: translateY(5px); }
+  88.4%, 100% { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes workSituationVerificationMeterPrimaryLoop {
-  0%, 35.92% { opacity: 0; transform: translateY(2px); }
-  36.12%, 42.4% { opacity: 1; transform: translateY(0); }
-  44%, 100% { opacity: 0; transform: translateY(-1px); }
+  0%, 31.92% { opacity: 0; transform: translateY(2px); }
+  32.12%, 38.4% { opacity: 1; transform: translateY(0); }
+  40%, 100% { opacity: 0; transform: translateY(-1px); }
 }
 
 @keyframes workSituationVerificationMeterSecondaryLoop {
-  0%, 85.92% { opacity: 0; transform: translateY(2px); }
-  86.12%, 92.4% { opacity: 1; transform: translateY(0); }
-  94%, 100% { opacity: 0; transform: translateY(-1px); }
+  0%, 81.92% { opacity: 0; transform: translateY(2px); }
+  82.12%, 88.4% { opacity: 1; transform: translateY(0); }
+  90%, 100% { opacity: 0; transform: translateY(-1px); }
 }
 
 @keyframes workSituationVerificationMeterFillPrimaryLoop {
-  0%, 35.92% { transform: scaleX(0); }
-  36.12% { transform: scaleX(0.08); }
-  39.2% { transform: scaleX(0.62); }
-  42.4%, 100% { transform: scaleX(1); }
+  0%, 31.92% { transform: scaleX(0); }
+  32.12% { transform: scaleX(0); animation-timing-function: linear; }
+  35.26%, 100% { transform: scaleX(1); }
 }
 
 @keyframes workSituationVerificationMeterFillSecondaryLoop {
-  0%, 85.92% { transform: scaleX(0); }
-  86.12% { transform: scaleX(0.08); }
-  89.2% { transform: scaleX(0.62); }
-  92.4%, 100% { transform: scaleX(1); }
+  0%, 81.92% { transform: scaleX(0); }
+  82.12% { transform: scaleX(0); animation-timing-function: linear; }
+  85.26%, 100% { transform: scaleX(1); }
 }
 
 @keyframes workSituationDocumentLabelPrimaryLoop {
@@ -2954,14 +3157,14 @@
 }
 
 @keyframes workSituationDocumentAttachmentsWrapPrimaryLoop {
-  0%, 35% { top: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + 10px); }
-  36.12%, 53.25% { top: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-verify-height) + 10px); }
+  0%, 31.9% { top: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + 10px); }
+  32.12%, 53.25% { top: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-verify-height) + 10px); }
   54%, 100% { top: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + 10px); }
 }
 
 @keyframes workSituationDocumentAttachmentsWrapSecondaryLoop {
-  0%, 85% { top: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + 10px); }
-  86.12%, 100% { top: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-verify-height) + 10px); }
+  0%, 81.9% { top: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + 10px); }
+  82.12%, 100% { top: calc(var(--work-situation-base-height) + var(--work-situation-trace-height) + var(--work-situation-trace-bottom-gap) + var(--work-situation-verify-height) + 10px); }
 }
 
 @keyframes workSituationDocumentAttachmentsPrimaryLoop {
@@ -2977,10 +3180,66 @@
   81%, 100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+@keyframes workScreenIncomingRowLoop {
+  0%, 43.69% { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-10px) scale(0.98); }
+  43.86% { max-height: 20px; padding-top: 4px; padding-bottom: 4px; opacity: 0.72; transform: translateY(-4px) scale(0.99); }
+  44.18% { max-height: 42px; padding-top: 8px; padding-bottom: 8px; opacity: 1; transform: translateY(1px) scale(1.015); }
+  44.52%, 48.44% { max-height: 38px; padding-top: 7px; padding-bottom: 7px; opacity: 1; transform: translateY(0) scale(1); }
+  48.45%, 100% { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+
+@keyframes workScreenIncomingRowSecondaryLoop {
+  0%, 92.07% { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-10px) scale(0.98); }
+  92.24% { max-height: 20px; padding-top: 4px; padding-bottom: 4px; opacity: 0.72; transform: translateY(-4px) scale(0.99); }
+  92.56% { max-height: 42px; padding-top: 8px; padding-bottom: 8px; opacity: 1; transform: translateY(1px) scale(1.015); }
+  92.9%, 96.82% { max-height: 38px; padding-top: 7px; padding-bottom: 7px; opacity: 1; transform: translateY(0) scale(1); }
+  96.83%, 100% { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+
+@keyframes workScreenRowsShiftLoop {
+  0%, 100% { transform: translateY(0); }
+}
+
+@keyframes workScreenSituationStageLoop {
+  0%, 28.92% { max-height: 190px; margin-bottom: 0; }
+  30.2%, 43.69% { max-height: 0; margin-bottom: -5px; }
+  43.86% { max-height: 20px; margin-bottom: -2px; }
+  44.18% { max-height: 42px; margin-bottom: 0; }
+  44.52%, 48.45% { max-height: 38px; margin-bottom: 0; animation-timing-function: linear; }
+  49.73%, 82.42% { max-height: 190px; margin-bottom: 0; }
+  83.7%, 92.07% { max-height: 0; margin-bottom: -5px; }
+  92.24% { max-height: 20px; margin-bottom: -2px; }
+  92.56% { max-height: 42px; margin-bottom: 0; }
+  92.9%, 96.83% { max-height: 38px; margin-bottom: 0; animation-timing-function: linear; }
+  98.11%, 100% { max-height: 190px; margin-bottom: 0; }
+}
+
+@keyframes workScreenCompletedRowLoop {
+  0%, 82.12% { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-8px) scale(0.98); }
+  84.32% { max-height: 38px; padding-top: 7px; padding-bottom: 7px; opacity: 1; transform: translateY(1px) scale(1.02); }
+  87.42%, 92.07% { max-height: 38px; padding-top: 7px; padding-bottom: 7px; opacity: 0.92; transform: translateY(0) scale(1); }
+  92.24%, 100% { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+
+@keyframes workScreenCompletedRowSecondaryLoop {
+  0%, 28.62% { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-8px) scale(0.98); }
+  30.82% { max-height: 38px; padding-top: 7px; padding-bottom: 7px; opacity: 1; transform: translateY(1px) scale(1.02); }
+  33.92%, 47.95% { max-height: 38px; padding-top: 7px; padding-bottom: 7px; opacity: 0.92; transform: translateY(0) scale(1); }
+  48.12%, 100% { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-8px) scale(0.98); }
+}
+
+@keyframes workScreenCompletedStageLoop {
+  0%, 28.62% { max-height: 0; margin-top: -5px; }
+  30.82%, 47.95% { max-height: 38px; margin-top: 0; }
+  48.12%, 82.12% { max-height: 0; margin-top: -5px; }
+  84.32%, 92.07% { max-height: 38px; margin-top: 0; }
+  92.24%, 100% { max-height: 0; margin-top: -5px; }
+}
+
 @keyframes workScreenWorkLoop {
-  0%, 38%, 94% { opacity: 0.52; transform: translateY(0); }
+  0%, 38%, 94% { opacity: 0.82; transform: translateY(0); }
   44%, 99% { opacity: 1; transform: translateY(0); }
-  50%, 100% { opacity: 0.7; transform: translateY(0); }
+  50%, 100% { opacity: 0.9; transform: translateY(0); }
 }
 
 @keyframes workScreenQueueLoop {
@@ -2990,99 +3249,107 @@
 }
 
 @keyframes workScreenSituationPrimaryLoop {
-  0%, 53.8% { opacity: 0; transform: translateY(18px) scale(0.96); filter: blur(1px); }
-  54.2%, 68% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-  73%, 100% { opacity: 0; transform: translateY(-12px) scale(0.98); filter: blur(0.8px); }
+  0%, 48.44% { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-4px); filter: blur(0.6px); }
+  48.45% { max-height: 38px; padding-top: 7px; padding-bottom: 7px; opacity: 1; transform: translateY(0); filter: blur(0); animation-timing-function: linear; }
+  49.73%, 82.41% { max-height: 190px; padding-top: 12px; padding-bottom: 12px; opacity: 1; transform: translateY(0); filter: blur(0); }
+  82.42% { max-height: 190px; padding-top: 12px; padding-bottom: 12px; opacity: 1; transform: translateY(0); filter: blur(0); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  83.06% { max-height: 38px; padding-top: 7px; padding-bottom: 7px; opacity: 1; transform: translateY(0); filter: blur(0); }
+  83.7%, 100% { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-4px); filter: blur(0.6px); }
 }
 
 @keyframes workScreenSituationSecondaryLoop {
-  0%, 13% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-  18%, 96% { opacity: 0; transform: translateY(-12px) scale(0.98); filter: blur(0.8px); }
-  98.8%, 100% { opacity: 0; transform: translateY(18px) scale(0.96); filter: blur(1px); }
+  0%, 28.91% { max-height: 190px; padding-top: 12px; padding-bottom: 12px; opacity: 1; transform: translateY(0); filter: blur(0); }
+  28.92% { max-height: 190px; padding-top: 12px; padding-bottom: 12px; opacity: 1; transform: translateY(0); filter: blur(0); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  29.56% { max-height: 38px; padding-top: 7px; padding-bottom: 7px; opacity: 1; transform: translateY(0); filter: blur(0); }
+  30.2%, 96.82% { max-height: 0; padding-top: 0; padding-bottom: 0; opacity: 0; transform: translateY(-4px); filter: blur(0.6px); }
+  96.83% { max-height: 38px; padding-top: 7px; padding-bottom: 7px; opacity: 1; transform: translateY(0); filter: blur(0); animation-timing-function: linear; }
+  98.11%, 100% { max-height: 190px; padding-top: 12px; padding-bottom: 12px; opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes workScreenSituationCollapsePrimaryLoop {
+  0%, 48.44% { opacity: 0; transform: scale(0.96); }
+  49.73%, 82.42% { opacity: 1; transform: scale(1); }
+  83.7%, 100% { opacity: 0; transform: scale(0.96); }
+}
+
+@keyframes workScreenSituationCollapseSecondaryLoop {
+  0%, 28.92% { opacity: 1; transform: scale(1); }
+  30.2%, 96.82% { opacity: 0; transform: scale(0.96); }
+  98.11%, 100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes workApprovalCursorLoop {
-  0%, 4% { left: 72%; top: 58%; opacity: 0; transform: rotate(-8deg) scale(0.9); }
-  6% { left: 62%; top: 35%; opacity: 1; transform: rotate(-8deg) scale(1); }
-  10% { left: 46%; top: 44%; opacity: 1; transform: rotate(-8deg) scale(1); }
-  14% { left: 32%; top: 74%; opacity: 1; transform: rotate(-8deg) scale(1); }
-  15% { left: 32%; top: 74%; opacity: 1; transform: rotate(-8deg) scale(0.82); }
-  18%, 54% { left: 32%; top: 74%; opacity: 0; transform: rotate(-8deg) scale(0.9); }
-  56% { left: 62%; top: 35%; opacity: 1; transform: rotate(-8deg) scale(1); }
-  61% { left: 46%; top: 44%; opacity: 1; transform: rotate(-8deg) scale(1); }
-  67% { left: 32%; top: 74%; opacity: 1; transform: rotate(-8deg) scale(1); }
-  68% { left: 32%; top: 74%; opacity: 1; transform: rotate(-8deg) scale(0.82); }
-  72%, 100% { left: 32%; top: 74%; opacity: 0; transform: rotate(-8deg) scale(0.9); }
+  0%, 14.62% { left: 44px; top: 548px; opacity: 0; transform: rotate(-8deg) scale(0.9); }
+  14.63% { left: 44px; top: 548px; opacity: 1; transform: rotate(-8deg) scale(1); animation-timing-function: linear; }
+  16.58% { left: 208px; top: 290px; opacity: 1; transform: rotate(-8deg) scale(1); }
+  /* cursor tip lands on the Approve control */
+  18.71% { left: 208px; top: 290px; opacity: 1; transform: rotate(-8deg) scale(0.82); }
+  19.16%, 20.41% { left: 208px; top: 290px; opacity: 1; transform: rotate(-8deg) scale(1); }
+  21.11%, 68.12% { left: 208px; top: 290px; opacity: 0; transform: rotate(-8deg) scale(0.9); }
+  68.13% { left: 44px; top: 548px; opacity: 1; transform: rotate(-8deg) scale(1); animation-timing-function: linear; }
+  70.08% { left: 208px; top: 290px; opacity: 1; transform: rotate(-8deg) scale(1); }
+  /* cursor tip lands on the Approve control */
+  72.21% { left: 208px; top: 290px; opacity: 1; transform: rotate(-8deg) scale(0.82); }
+  72.66%, 73.91% { left: 208px; top: 290px; opacity: 1; transform: rotate(-8deg) scale(1); }
+  74.61%, 100% { left: 208px; top: 290px; opacity: 0; transform: rotate(-8deg) scale(0.9); }
 }
 
-@keyframes workSendPulseLoop {
-  0%, 14.5% { opacity: 0; transform: translateY(8px) scale(0.82); }
-  16% { opacity: 1; transform: translateY(0) scale(1); }
-  20%, 68.5% { opacity: 0; transform: translateY(-8px) scale(0.86); }
-  70% { opacity: 1; transform: translateY(0) scale(1); }
-  74%, 100% { opacity: 0; transform: translateY(-8px) scale(0.86); }
+@keyframes workApprovalCursorArrowLoop {
+  0%, 16.57% { opacity: 1; }
+  16.58%, 21.11% { opacity: 0; }
+  21.12%, 70.07% { opacity: 1; }
+  70.08%, 74.61% { opacity: 0; }
+  74.62%, 100% { opacity: 1; }
 }
 
-@keyframes workSituationSentStateLoop {
-  0%, 14% { opacity: 0; }
-  16%, 19% { opacity: 1; }
-  22%, 68% { opacity: 0; }
-  70%, 73% { opacity: 1; }
-  76%, 100% { opacity: 0; }
+@keyframes workApprovalCursorPointerLoop {
+  0%, 16.57% { opacity: 0; transform: scale(1); }
+  16.58%, 18.7% { opacity: 1; transform: scale(1); }
+  18.71% { opacity: 1; transform: scale(0.86) translateY(1px); }
+  19.16%, 20.41% { opacity: 1; transform: scale(1); }
+  21.11%, 70.07% { opacity: 0; transform: scale(1); }
+  70.08%, 72.2% { opacity: 1; transform: scale(1); }
+  72.21% { opacity: 1; transform: scale(0.86) translateY(1px); }
+  72.66%, 73.91% { opacity: 1; transform: scale(1); }
+  74.61%, 100% { opacity: 0; transform: scale(1); }
 }
 
-@media (max-width: 1040px) {
-  .work-assembly-line {
-    --work-screen-target-left: calc(99.2% - 235px - 222px);
-  }
-
-  .work-active-screen {
-    right: 0.8%;
-    width: 470px;
-    min-width: 0;
-  }
-
-  .work-sorter-cell {
-    left: calc(var(--work-robot-center) - 101px);
-  }
+@keyframes workScreenApproveButtonPrimaryLoop {
+  0%, 72.2% { background: var(--ink); color: white; transform: scale(1); }
+  72.21% { background: #4b8c52; color: white; transform: scale(1.06); }
+  82.42% { background: #4b8c52; color: white; transform: scale(1); }
+  82.57%, 100% { background: var(--ink); color: white; transform: scale(1); }
 }
 
-@media (max-width: 900px) {
-  .work-assembly-line {
-    --work-line-center: calc(48% - 28px);
-    --work-line-y: calc(60% - 50px);
-    --work-screen-target-left: calc(100% - 18px - min(270px, calc(50% - 18px)) - 222px);
-    --work-screen-target-y: calc(50% + 268px);
-    min-height: 760px;
-    padding: 56px 18px 28px;
-  }
+@keyframes workScreenApproveLabelPrimaryLoop {
+  0%, 72.2% { opacity: 1; transform: translateY(0); }
+  72.21%, 82.42% { opacity: 0; transform: translateY(-6px); }
+  82.57%, 100% { opacity: 1; transform: translateY(0); }
+}
 
-  .work-conveyor {
-    left: -56px;
-    right: 4%;
-    top: var(--work-line-y);
-    height: 144px;
-  }
+@keyframes workScreenApprovedLabelPrimaryLoop {
+  0%, 72.2% { opacity: 0; transform: translateY(6px); }
+  72.21%, 82.42% { opacity: 1; transform: translateY(0); }
+  82.57%, 100% { opacity: 0; transform: translateY(6px); }
+}
 
-  .work-active-screen {
-    right: 18px;
-    top: calc(50% + 70px);
-    width: min(540px, calc(100% - 36px));
-    min-width: 0;
-    height: 395px;
-  }
+@keyframes workScreenApproveButtonSecondaryLoop {
+  0%, 18.7% { background: var(--ink); color: white; transform: scale(1); }
+  18.71% { background: #4b8c52; color: white; transform: scale(1.06); }
+  28.92% { background: #4b8c52; color: white; transform: scale(1); }
+  29.07%, 100% { background: var(--ink); color: white; transform: scale(1); }
+}
 
-  .work-active-screen::before {
-    display: none;
-  }
+@keyframes workScreenApproveLabelSecondaryLoop {
+  0%, 18.7% { opacity: 1; transform: translateY(0); }
+  18.71%, 28.92% { opacity: 0; transform: translateY(-6px); }
+  29.07%, 100% { opacity: 1; transform: translateY(0); }
+}
 
-  .work-active-screen::after {
-    display: none;
-  }
-
-  .work-sorter-cell {
-    left: calc(var(--work-robot-center) - 101px);
-  }
+@keyframes workScreenApprovedLabelSecondaryLoop {
+  0%, 18.7% { opacity: 0; transform: translateY(6px); }
+  18.71%, 28.92% { opacity: 1; transform: translateY(0); }
+  29.07%, 100% { opacity: 0; transform: translateY(6px); }
 }
 
 @media (max-width: 760px) {
@@ -3090,13 +3357,9 @@
     min-height: auto;
   }
 
-  .work-assembly-line {
-    --work-screen-target-left: calc(50% - 222px);
-    --work-screen-target-y: calc(100% - 173px);
-  }
-
   .work-machine-sticky {
     position: static;
+    top: auto;
   }
 
   .work-machine-visual {
@@ -3105,10 +3368,6 @@
 
   .work-visual-cta {
     display: none;
-  }
-
-  .work-machine-stage {
-    min-height: 720px;
   }
 }
 
@@ -3123,79 +3382,6 @@
   article,
   figure {
     max-width: 100%;
-  }
-
-  .work-machine-scroll-shell {
-    --work-stage-height: 640px;
-    min-height: auto;
-  }
-
-  .work-machine-sticky {
-    position: static;
-    top: auto;
-  }
-
-  .work-machine-visual {
-    width: 100vw;
-    max-width: 100vw;
-    border-left: 0;
-    border-right: 0;
-  }
-
-  .work-machine-stage {
-    min-height: var(--work-stage-height);
-  }
-
-  .work-assembly-line {
-    --work-line-center: calc(50% - 22px);
-    --work-line-y: calc(58% - 50px);
-    min-height: var(--work-stage-height);
-    padding: 48px 12px 24px;
-  }
-
-  .work-conveyor {
-    left: -44px;
-    right: 0;
-    top: var(--work-line-y);
-    height: 106px;
-  }
-
-  .work-sorter-cell {
-    left: calc(var(--work-robot-center) - 101px);
-    top: calc(var(--work-line-y) - 108px);
-    transform: scale(0.82);
-    transform-origin: bottom center;
-  }
-
-  .work-situation-card {
-    --work-motion-scale: 0.82;
-    transform-origin: center;
-  }
-
-  .work-active-screen {
-    left: 50%;
-    right: auto;
-    top: auto;
-    bottom: 24px;
-    width: min(380px, calc(100% - 24px));
-    height: 271px;
-    transform: translateX(-50%);
-  }
-
-  .work-screen-panel {
-    height: 100%;
-  }
-
-  .work-screen-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .work-screen-sidebar {
-    display: none;
-  }
-
-  .work-screen-situation-card {
-    display: none;
   }
 
 }
@@ -4529,78 +4715,6 @@
 }
 
 @media (max-width: 640px) {
-  .work-machine-visual {
-    --work-artboard-width: 1180px;
-    --work-artboard-height: 760px;
-    --work-artboard-scale: min(1, calc(100vw / var(--work-artboard-width)));
-    height: calc(var(--work-artboard-height) * var(--work-artboard-scale));
-    width: 100vw;
-    max-width: 100vw;
-    border-left: 0;
-    border-right: 0;
-  }
-
-  .work-machine-stage {
-    width: var(--work-artboard-width);
-    height: var(--work-artboard-height);
-    min-height: 0;
-    transform: scale(var(--work-artboard-scale));
-    transform-origin: top left;
-  }
-
-  .work-visual-brand {
-    min-width: 330px;
-    height: 90px;
-    font-size: 36px;
-  }
-
-  .work-assembly-line {
-    --work-line-center: calc(42.4% - 32px);
-    --work-line-y: calc(62% - 50px);
-    --work-screen-target-left: calc(100% - 582px);
-    --work-screen-target-y: calc(50% - 38px);
-    min-height: var(--work-artboard-height);
-    padding: 64px 32px 36px;
-  }
-
-  .work-conveyor {
-    left: -64px;
-    right: 15.2%;
-    top: var(--work-line-y);
-    height: 158px;
-  }
-
-  .work-sorter-cell {
-    left: calc(var(--work-robot-center) - 101px);
-    top: calc(var(--work-line-y) - 108px);
-    transform: scale(var(--work-robot-scale));
-    transform-origin: bottom center;
-  }
-
-  .work-situation-card {
-    --work-motion-scale: 1;
-  }
-
-  .work-active-screen {
-    left: auto;
-    right: -140px;
-    top: calc(50% - 338px);
-    bottom: auto;
-    width: 1000px;
-    min-width: 0;
-    height: 601px;
-    transform: none;
-  }
-
-  .work-screen-layout {
-    grid-template-columns: 62px 1fr;
-  }
-
-  .work-screen-sidebar,
-  .work-screen-situation-card {
-    display: grid;
-  }
-
   .atlas-machine-visual {
     --atlas-artboard-width: 1180px;
     --atlas-artboard-height: 720px;

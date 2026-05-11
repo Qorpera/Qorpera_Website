@@ -186,10 +186,12 @@ const workSituationTrace = [
   ["handoff", "Prepare review route"],
 ] as const;
 
-const activeWorkRows = [
-  ["Potential customer", "Review"],
-  ["Service complaints", "Prepared"],
-  ["Customer email", "Sent"],
+const screenSituationRows = [
+  { group: "Active situations", title: "Renewal check-in", state: "Active", rowClass: "work-screen-situation-row-active" },
+  { group: "Active situations", title: "Ops handoff", state: "Active", rowClass: "work-screen-situation-row-active" },
+  { group: "Pending situations", title: "Invoice follow-up", state: "Pending", rowClass: "work-screen-situation-row-pending" },
+  { group: "Pending situations", title: "Vendor review", state: "Pending", rowClass: "work-screen-situation-row-pending" },
+  { group: "Complete situations", title: "Customer email", state: "Complete", rowClass: "work-screen-situation-row-complete" },
 ] as const;
 
 function WorkSorterCell() {
@@ -397,81 +399,123 @@ function WorkExecutionModel() {
                         <span />
                       </div>
                       <div className="work-screen-main">
-                          <div className="work-screen-status-row">
-                            <span>Prepared draft</span>
-                            <strong>Human review</strong>
+                        <div className="work-screen-work-card work-screen-situation-list">
+                          <div className="work-screen-situation-list-head">
+                            <span>Existing situations</span>
+                            <strong>Situation rows</strong>
                           </div>
-                          <div className="work-screen-work-card">
-                            <div className="work-screen-draft-head">
-                              <span>Needs review</span>
-                              <strong>Logo Land</strong>
+                          <div className="work-screen-situation-stage">
+                            <div className="work-screen-situation-row work-screen-situation-row-incoming work-screen-situation-row-incoming-secondary">
+                              <span>Pending situations</span>
+                              <strong>Service complaints</strong>
+                              <em>New situation</em>
                             </div>
-                            <div className="work-screen-draft-lines">
-                              <span />
-                            <span />
-                            <span />
+                            <div className="work-screen-situation-row work-screen-situation-row-incoming work-screen-situation-row-incoming-primary">
+                              <span>Pending situations</span>
+                              <strong>Potential customer</strong>
+                              <em>New situation</em>
+                            </div>
+                            {workSituations.map((situation) => (
+                              <div className={`work-screen-situation-card ${situation.screenClass}`} key={situation.screenClass}>
+                                <div className="work-screen-situation-workspace">
+                                  <div className="work-screen-situation-copy">
+                                    <strong>{situation.title}</strong>
+                                    <p>{situation.action}</p>
+                                  </div>
+                                  <div className="work-screen-situation-draft-lines" aria-hidden="true">
+                                    {Array.from({ length: screenSituationDraftLineCount }).map((_, lineIndex) => (
+                                      <span key={`${situation.id}-screen-draft-line-${lineIndex}`} />
+                                    ))}
+                                  </div>
+                                  <div className="work-screen-situation-files">
+                                    {situation.files.slice(0, 2).map((file) => (
+                                      <span
+                                        className="work-screen-situation-file"
+                                        data-attachment-type={file.name.endsWith(".xlsx") ? "xlsx" : "doc"}
+                                        key={`${situation.id}-screen-${file.name}`}
+                                      >
+                                        <span className="work-screen-situation-file-icon" aria-hidden="true">
+                                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                                          <img
+                                            alt=""
+                                            decoding="async"
+                                            draggable={false}
+                                            height={14}
+                                            loading="eager"
+                                            src={file.favicon}
+                                            width={14}
+                                          />
+                                        </span>
+                                        <span>{file.name}</span>
+                                      </span>
+                                    ))}
+                                  </div>
+                                </div>
+                                <div className="work-screen-situation-actions">
+                                  <span className="work-screen-approve-button">
+                                    <span className="work-screen-approve-button-label">Approve</span>
+                                    <span className="work-screen-approved-button-label">Approved</span>
+                                  </span>
+                                </div>
+                              </div>
+                            ))}
                           </div>
-                          <div className="work-screen-controls">
+                          <div className="work-screen-queue work-screen-situation-row-stack">
+                            {screenSituationRows.map((row, index) => (
+                              <div
+                                className={`work-screen-situation-row work-screen-queue-row work-screen-queue-row-${index + 1} ${row.rowClass}`}
+                                key={`${row.group}-${row.title}`}
+                              >
+                                <span>{row.group}</span>
+                                <strong>{row.title}</strong>
+                                <em>{row.state}</em>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="work-screen-completed-row-stage">
+                            <div className="work-screen-situation-row work-screen-situation-row-completed">
+                              <span>Complete situations</span>
+                              <strong>Service complaints</strong>
+                              <em>Completed</em>
+                            </div>
+                            <div className="work-screen-situation-row work-screen-situation-row-completed work-screen-situation-row-completed-primary">
+                              <span>Complete situations</span>
+                              <strong>Potential customer</strong>
+                              <em>Completed</em>
+                            </div>
+                          </div>
+                          <div className="work-screen-controls work-screen-list-controls" aria-hidden="true">
                             <span>Approve</span>
                             <span>Edit</span>
                             <span>Hold</span>
                           </div>
                         </div>
-                        <div className="work-screen-queue">
-                          {activeWorkRows.map(([label, state], index) => (
-                            <div className={`work-screen-queue-row work-screen-queue-row-${index + 1}`} key={label}>
-                              <span>{label}</span>
-                              <strong>{state}</strong>
-                            </div>
-                          ))}
-                        </div>
                       </div>
                     </div>
-                    {workSituations.map((situation) => (
-                      <div className={`work-screen-situation-card ${situation.screenClass}`} key={situation.screenClass}>
-                        <div className="work-screen-situation-workspace">
-                          <div className="work-screen-situation-copy">
-                            <span className="work-screen-situation-company">{situation.company}</span>
-                            <strong>{situation.title}</strong>
-                            <p>{situation.action}</p>
-                          </div>
-                          <div className="work-screen-situation-draft-lines" aria-hidden="true">
-                            {Array.from({ length: screenSituationDraftLineCount }).map((_, lineIndex) => (
-                              <span key={`${situation.id}-screen-draft-line-${lineIndex}`} />
-                            ))}
-                          </div>
-                          <div className="work-screen-situation-files">
-                            {situation.files.slice(0, 2).map((file) => (
-                              <span
-                                className="work-screen-situation-file"
-                                data-attachment-type={file.name.endsWith(".xlsx") ? "xlsx" : "doc"}
-                                key={`${situation.id}-screen-${file.name}`}
-                              >
-                                <span className="work-screen-situation-file-icon" aria-hidden="true">
-                                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                                  <img
-                                    alt=""
-                                    decoding="async"
-                                    draggable={false}
-                                    height={14}
-                                    loading="eager"
-                                    src={file.favicon}
-                                    width={14}
-                                  />
-                                </span>
-                                <span>{file.name}</span>
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                        <div className="work-screen-situation-actions">
-                          <span>Approve</span>
-                          <strong>Sent</strong>
-                        </div>
-                      </div>
-                    ))}
-                    <div className="work-send-pulse">Sent</div>
-                    <div className="work-approval-cursor" />
+                    <svg
+                      aria-hidden="true"
+                      className="work-approval-cursor"
+                      focusable="false"
+                      viewBox="0 0 30 34"
+                    >
+                      <path
+                        className="work-approval-cursor-arrow"
+                        d="M4 3.5 4 30.5 12.3 22.5 16.3 31.2 21.4 28.9 17.2 20.7 26.8 20.7 4 3.5Z"
+                        fill="#fff"
+                        stroke="#111"
+                        strokeLinejoin="round"
+                        strokeWidth={3}
+                      />
+                      <path
+                        className="work-approval-cursor-pointer"
+                        d="M12 3.5c1.45 0 2.6 1.15 2.6 2.6v8.2l0.85-0.9c0.78-0.84 2.1-0.9 2.96-0.12 0.4 0.36 0.62 0.83 0.68 1.33 0.9-0.42 2.02-0.2 2.68 0.58 0.35 0.42 0.53 0.93 0.53 1.45 0.82-0.2 1.72 0.08 2.28 0.78 0.48 0.6 0.62 1.4 0.38 2.13l-1.5 5.4c-0.78 2.78-3.32 4.7-6.22 4.7h-3.22c-2.08 0-4.02-1.04-5.17-2.77l-4.02-6.05c-0.56-0.84-0.35-1.97 0.47-2.55 0.76-0.54 1.8-0.43 2.43 0.26l2.67 2.88V6.1c0-1.45 1.15-2.6 2.6-2.6Z"
+                        fill="#fff"
+                        stroke="#111"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2.6}
+                      />
+                    </svg>
                   </div>
                 </div>
               </div>

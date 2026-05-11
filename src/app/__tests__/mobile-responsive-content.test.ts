@@ -63,41 +63,38 @@ describe("mobile responsive contracts", () => {
     expect(css).toContain("background-color: transparent");
   });
 
-  test("adds phone-specific visual simplification rules", () => {
+  test("keeps Work as a scaled artboard while simplifying phone-only chrome", () => {
     const css = readRepoFile("src/app/globals.css");
 
     expect(css).toContain("@media (max-width: 640px)");
     expect(css).toContain(".work-machine-scroll-shell");
-    expect(css).toContain("--work-stage-height: 640px");
+    expect(css).toContain("--work-artboard-width: 1920px");
+    expect(css).toContain("--work-stage-height: var(--work-artboard-height);");
+    expect(css).toContain("height: calc(var(--work-artboard-height) * var(--work-artboard-scale))");
+    expect(css).toContain("transform: translateX(-50%) scale(var(--work-artboard-scale))");
+    expect(css).not.toContain("--work-stage-height: 640px");
+    expect(css).not.toContain("--work-line-center: calc(50% - 22px)");
     expect(css).toContain(".work-conveyor");
     expect(css).toContain(".work-active-screen");
     expect(css).toContain(".atlas-machine-stage");
     expect(css).toContain(".atlas-chat-card");
     expect(css).toContain("max-width: 100%");
 
-    const workPhoneAnchor = "--work-stage-height: 640px";
-    const workActiveScreenRule = readRuleBlock(
+    const workTabletAnchor = "@media (max-width: 760px)";
+    const workStickyRule = readRuleBlock(
       css,
-      ".work-active-screen",
-      workPhoneAnchor,
+      ".work-machine-sticky",
+      workTabletAnchor,
     );
-    expect(workActiveScreenRule).toContain("top: auto;");
+    expect(workStickyRule).toContain("position: static;");
+    expect(workStickyRule).toContain("top: auto;");
 
-    const workConveyorRule = readRuleBlock(
+    const workCtaRule = readRuleBlock(
       css,
-      ".work-conveyor",
-      workPhoneAnchor,
+      ".work-visual-cta",
+      workTabletAnchor,
     );
-    expect(workConveyorRule).toContain("left: -44px;");
-    expect(workConveyorRule).toContain("right: 0;");
-
-    const workMotionScaleRule = readRuleBlock(
-      css,
-      ".work-situation-card",
-      workPhoneAnchor,
-    );
-    expect(workMotionScaleRule).toContain("--work-motion-scale: 0.82;");
-    expect(workMotionScaleRule).not.toContain("transform: scale(0.82);");
+    expect(workCtaRule).toContain("display: none;");
     expect(css).toContain("scale(var(--work-motion-scale, 1))");
 
     const finalPhoneStageOverride = css.lastIndexOf(
@@ -120,15 +117,17 @@ describe("mobile responsive contracts", () => {
   test("scales product machine illustrations as fixed-ratio artboards on phones", () => {
     const css = readRepoFile("src/app/globals.css");
 
-    expect(css).toContain("--work-artboard-width: 1180px");
-    expect(css).toContain("--work-artboard-height: 760px");
+    expect(css).toContain("--work-artboard-width: 1920px");
+    expect(css).toContain("--work-artboard-height: 920px");
     expect(css).toContain("--work-artboard-scale: min(1, calc(100vw / var(--work-artboard-width)))");
     expect(css).toContain("height: calc(var(--work-artboard-height) * var(--work-artboard-scale))");
     expect(css).toContain("width: var(--work-artboard-width)");
-    expect(css).toContain("transform: scale(var(--work-artboard-scale))");
+    expect(css).toContain("transform: translateX(-50%) scale(var(--work-artboard-scale))");
+    expect(css).not.toContain("--work-artboard-width: 1180px");
 
     expect(css).toContain("--atlas-artboard-width: 1180px");
     expect(css).toContain("--atlas-artboard-height: 720px");
+    expect(css).toContain("--work-artboard-height: 920px");
     expect(css).toContain("--atlas-artboard-scale: min(1, calc(100vw / var(--atlas-artboard-width)))");
     expect(css).toContain("height: calc(var(--atlas-artboard-height) * var(--atlas-artboard-scale))");
     expect(css).toContain("width: var(--atlas-artboard-width)");
