@@ -24,6 +24,47 @@ describe("Work page content contract", () => {
 
     expect(route).toContain("WorkDetailPage");
     expect(route).not.toContain("ProductDetailPage product=\"work\"");
+    expect(component).toContain("function WorkHero");
+    expect(component).toContain("<WorkHero />");
+    expect(component).not.toContain("<WorkExecutionModel />");
+    expect(component).toContain("work-page-hero");
+    expect(component).toContain("Qorpera");
+    expect(component).toContain("Get started with AI-Supervised work");
+    expect(component).toContain("<WorkHomepageVisual />");
+    expect(component).toContain('<Link href="/signup?product=qorpera-work">Try Work</Link>');
+    expect(component).not.toContain("Continue reading");
+    expect(component).toContain("id=\"work-details\"");
+    expect(component).toContain("product-page-lower-band work-page-lower-band");
+    expect(component).toContain("product-page-detail-grid work-page-details-grid");
+    expect(component).toContain("product-page-cta-section");
+    expect(globalCss).toContain(".work-page-hero");
+    expect(globalCss).toContain("margin-left: calc(50% - 50vw);");
+    expect(globalCss).toContain("width: 100vw;");
+    expect(globalCss).toContain("background: var(--surface);");
+    expect(globalCss).toContain("--work-page-hero-bg: var(--surface);");
+    expect(globalCss).toContain("--product-detail-band: #dbdad0;");
+    expect(globalCss).toContain("--product-detail-top-pad: 120px;");
+    expect(globalCss).toMatch(/\.product-page-lower-band \{[\s\S]*?background: var\(--product-detail-band\);/);
+    expect(globalCss).toMatch(/\.product-page-detail-grid \{[\s\S]*?padding: var\(--product-detail-top-pad\) 24px 64px;/);
+    expect(globalCss).toContain("grid-template-columns: minmax(320px, 0.86fr) minmax(480px, 1.14fr);");
+    expect(globalCss).toContain("padding: 88px 90px 82px;");
+    expect(globalCss).toMatch(
+      /\.work-page-hero-copy a \{[\s\S]*?font-family: Arial, Helvetica, sans-serif;[\s\S]*?font-weight: 400;[\s\S]*?letter-spacing: 0\.01em;/,
+    );
+    expect(component).toContain("bg-[var(--surface)] text-[var(--ink)]");
+    expect(component).toContain("border border-[rgba(15,17,23,0.14)] bg-white");
+    expect(component).toContain("text-[rgba(15,17,23,0.58)]");
+    expect(component).toContain("bg-[rgba(15,17,23,0.34)]");
+    expect(component).not.toContain("bg-[var(--surface-warm)]");
+    expect(component).not.toContain("text-[#d25845]");
+    expect(component).not.toContain("bg-[#d25845]");
+    expect(globalCss).toContain("filter: none;");
+    expect(globalCss).toContain(".work-page-hero-art .work-active-screen::after {\n  display: block;");
+    expect(globalCss).toContain("box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);");
+    expect(globalCss).toContain(".work-page-hero-art .homepage-work-ground-figure,\n.work-page-hero-art .homepage-work-screen-peeker {\n  filter: none;");
+    expect(globalCss).toContain(".work-page-hero-art .homepage-work-ground-face,\n.work-page-hero-art .homepage-work-ground-hand,\n.work-page-hero-art .homepage-work-ground-foot");
+    expect(globalCss).toContain("box-shadow: none;");
+    expect(globalCss).not.toContain("drop-shadow(0 34px 56px");
     expect(component).toContain("Qorpera Work execution model");
     expect(globalCss).toContain("--work-artboard-width: 1920px;");
     expect(globalCss).toContain("--work-artboard-height: 920px;");
@@ -580,6 +621,10 @@ describe("Work page content contract", () => {
     expect(component).toContain("Approval before action");
     expect(component).toContain("/learn/tutorials?platform=work");
     expect(component).toContain("See Work in motion");
+    expect(component).toContain("bg-[var(--ink)] p-8 text-white");
+    expect(component).toContain("hover:bg-[var(--accent)]");
+    expect(component).toContain("text-white/72");
+    expect(component).toContain("group-hover:text-[var(--accent)]");
   });
 
   test("keeps Work visual square-edged and shortens Atlas visual CTA", () => {

@@ -13,7 +13,6 @@ type NavItem = NavLeaf | NavGroup;
 const isGroup = (item: NavItem): item is NavGroup => "children" in item;
 
 const AI_ANALYSIS_LINK: NavLeaf = { href: "/ai-check", da: "Kør AI-analyse", en: "Run AI Analysis" };
-const DATA_HOSTING_LINK: NavLeaf = { href: "/data-hosting", da: "Data & Hosting", en: "Data & Hosting" };
 
 const NAV: NavItem[] = [
   AI_ANALYSIS_LINK,
@@ -44,9 +43,7 @@ const NAV: NavItem[] = [
     children: [
       { href: "/learn/tutorials", da: "Tutorials", en: "Tutorials" },
       { href: "/learn/faq", da: "FAQ", en: "FAQ" },
-      { href: "/use-cases", da: "Eksempler", en: "Use cases" },
       { href: "/documents", da: "Dokumentation", en: "Documentation" },
-      DATA_HOSTING_LINK,
       { href: "/about", da: "Om", en: "About" },
       { href: "/research", da: "Research", en: "Research" },
       { href: "/news", da: "Nyheder", en: "News" },
@@ -59,7 +56,6 @@ const NAV: NavItem[] = [
         children: [
           { href: "/learn/tutorials", da: "Tutorials", en: "Tutorials" },
           { href: "/learn/faq", da: "FAQ", en: "FAQ" },
-          { href: "/use-cases", da: "Eksempler", en: "Use cases" },
           { href: "/documents", da: "Dokumentation", en: "Documentation" },
         ],
       },
@@ -68,7 +64,6 @@ const NAV: NavItem[] = [
         da: "Virksomhed",
         en: "Company",
         children: [
-          DATA_HOSTING_LINK,
           { href: "/about", da: "Om", en: "About" },
           { href: "/research", da: "Research", en: "Research" },
           { href: "/news", da: "Nyheder", en: "News" },
@@ -94,6 +89,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
   const { lang } = useLang();
   const [mobileOpen, setMobileOpen] = useState(false);
   const mobileButtonRef = useRef<HTMLButtonElement>(null);
+  const headerClassName = "fixed top-0 left-0 right-0 z-50 bg-[rgba(247,247,246,0.85)] backdrop-blur-[20px]";
 
   useEffect(() => {
     const isPhonePreview = new URLSearchParams(window.location.search).has("phonePreview");
@@ -163,7 +159,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
         }
 
       `}</style>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[rgba(251,250,247,0.85)] backdrop-blur-[20px]">
+      <header className={headerClassName}>
         <div className="mx-auto flex h-16 max-w-[1290px] items-center justify-between px-6 lg:px-10">
           <Link
             href="/"

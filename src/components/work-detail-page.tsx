@@ -212,16 +212,65 @@ function WorkSorterCell() {
   );
 }
 
-function WorkExecutionModel() {
+function HomepageWorkGroundFigure() {
   return (
-    <section
-      aria-label="Qorpera Work execution model"
-      className="work-machine-section"
-    >
-      <h1 className="sr-only">Work by Qorpera</h1>
-      <div className="work-machine-scroll-shell">
-        <div className="work-machine-sticky">
-          <figure className="work-machine-visual">
+    <span className="homepage-work-ground-figure">
+      <span className="homepage-work-ground-face">
+        <span className="homepage-work-ground-eye homepage-work-ground-eye-left" />
+        <span className="homepage-work-ground-eye homepage-work-ground-eye-right" />
+      </span>
+      <span className="homepage-work-ground-body" />
+      <span className="homepage-work-ground-hand homepage-work-ground-hand-left" />
+      <span className="homepage-work-ground-hand homepage-work-ground-hand-right" />
+      <span className="homepage-work-ground-foot homepage-work-ground-foot-left" />
+      <span className="homepage-work-ground-foot homepage-work-ground-foot-right" />
+    </span>
+  );
+}
+
+function HomepageWorkScreenFigures() {
+  const face = (
+    <span className="homepage-work-screen-face">
+      <span className="homepage-work-screen-eye" />
+      <span className="homepage-work-screen-eye" />
+    </span>
+  );
+
+  return (
+    <div className="homepage-work-screen-figures" aria-hidden="true">
+      <span className="homepage-work-screen-peeker homepage-work-screen-peeker-top">
+        <span className="homepage-work-screen-hand homepage-work-screen-hand-top-left" />
+        <span className="homepage-work-screen-hand homepage-work-screen-hand-top-right" />
+        {face}
+      </span>
+      <HomepageWorkGroundFigure />
+      <span className="homepage-work-screen-peeker homepage-work-screen-peeker-bottom">
+        <span className="homepage-work-screen-hand homepage-work-screen-hand-bottom-grip" />
+        {face}
+        <span className="homepage-work-screen-body" />
+        <span className="homepage-work-screen-free-arm" />
+        <span className="homepage-work-screen-leg homepage-work-screen-leg-left" />
+        <span className="homepage-work-screen-leg homepage-work-screen-leg-right" />
+      </span>
+    </div>
+  );
+}
+
+function WorkMachineFigure({
+  className = "",
+  showCta = true,
+  showHomepageScreenFigures = false,
+}: {
+  className?: string;
+  showCta?: boolean;
+  showHomepageScreenFigures?: boolean;
+}) {
+  const figureClassName = className
+    ? `work-machine-visual ${className}`
+    : "work-machine-visual";
+
+  return (
+          <figure className={figureClassName}>
             <div className="work-machine-stage">
               <div className="work-visual-brand">Qorpera Work</div>
               <div className="work-assembly-line" aria-hidden="true">
@@ -281,7 +330,7 @@ function WorkExecutionModel() {
 
                 <WorkSorterCell />
 
-                {workSituations.map((situation) => (
+                {!showHomepageScreenFigures ? workSituations.map((situation) => (
                   <div className={`work-situation-card ${situation.situationClass}`} key={situation.situationClass}>
                     <div className="work-situation-surface">
                       <div className="work-situation-verification">
@@ -378,9 +427,10 @@ function WorkExecutionModel() {
                       </div>
                     </div>
                   </div>
-                ))}
+                )) : null}
 
                 <div className="work-active-screen">
+                  {showHomepageScreenFigures ? <HomepageWorkScreenFigures /> : null}
                   <div className="work-screen-panel">
                     <div className="work-screen-chrome" aria-hidden="true">
                       <span />
@@ -520,22 +570,70 @@ function WorkExecutionModel() {
                 </div>
               </div>
             </div>
-            <figcaption className="work-visual-cta">
-              <h3>
-                <span className="work-visual-cta-line">
-                  Wake up to <span className="work-visual-cta-emphasis">Drafts</span>,
-                </span>
-                <span className="work-visual-cta-action-row">
-                  <span>not <span className="work-visual-cta-emphasis">Tasks</span></span>
-                  <Link href="/signup?product=qorpera-work">Try Work</Link>
-                </span>
-              </h3>
-            </figcaption>
+            {showCta ? (
+              <figcaption className="work-visual-cta">
+                <h3>
+                  <span className="work-visual-cta-line">
+                    Wake up to <span className="work-visual-cta-emphasis">Drafts</span>,
+                  </span>
+                  <span className="work-visual-cta-action-row">
+                    <span>not <span className="work-visual-cta-emphasis">Tasks</span></span>
+                    <Link href="/signup?product=qorpera-work">Try Work</Link>
+                  </span>
+                </h3>
+              </figcaption>
+            ) : null}
           </figure>
+  );
+}
+
+function WorkHero() {
+  return (
+    <section aria-labelledby="work-page-title" className="work-page-hero">
+      <div className="work-page-hero-panel">
+        <div className="work-page-hero-copy">
+          <h1 id="work-page-title">
+            <span>Qorpera</span>
+            {" "}
+            <span>Work</span>
+          </h1>
+          <p>Get started with AI-Supervised work</p>
+          <Link href="/signup?product=qorpera-work">Try Work</Link>
+        </div>
+        <div className="work-page-hero-art">
+          <WorkHomepageVisual />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function WorkExecutionModel() {
+  return (
+    <section
+      aria-label="Qorpera Work execution model"
+      className="work-machine-section"
+    >
+      <h1 className="sr-only">Work by Qorpera</h1>
+      <div className="work-machine-scroll-shell">
+        <div className="work-machine-sticky">
+          <WorkMachineFigure />
         </div>
       </div>
 
     </section>
+  );
+}
+
+export function WorkHomepageVisual() {
+  return (
+    <div className="homepage-work-visual" aria-hidden="true">
+      <WorkMachineFigure
+        className="work-machine-visual-homepage"
+        showCta={false}
+        showHomepageScreenFigures
+      />
+    </div>
   );
 }
 
@@ -545,54 +643,56 @@ export function WorkDetailPage() {
 
   return (
     <main className="bg-[var(--surface)] text-[var(--ink)]">
-      <WorkExecutionModel />
+      <WorkHero />
 
-      <section className="mx-auto grid w-full max-w-[1548px] gap-5 px-6 py-16 lg:grid-cols-2 lg:px-10">
-        {copy.details.map((detail, index) => (
-          <FadeIn delay={index * 0.06} key={detail.title}>
-            <article className="flex min-h-[390px] h-full flex-col border border-[rgba(15,17,23,0.18)] bg-[var(--surface-warm)] p-8 sm:p-10">
-              <p className="font-sans text-[12px] font-semibold uppercase tracking-[2px] text-[#d25845]">
-                {detail.label}
-              </p>
-              <h2 className="mt-6 max-w-[560px] font-sans text-[clamp(30px,4.2vw,58px)] font-bold leading-[0.96] tracking-[-0.04em] text-[var(--ink)]">
-                {detail.title}
-              </h2>
-              <p className="mt-7 max-w-[620px] text-[17px] leading-relaxed text-[var(--ink-soft)]">
-                {detail.body}
-              </p>
-              <ul className="mt-8 space-y-3 font-sans text-[14px] leading-relaxed text-[var(--ink)]">
-                {detail.points.map((point) => (
-                  <li className="grid grid-cols-[12px_1fr] gap-3" key={point}>
-                    <span className="mt-2 h-1.5 w-1.5 bg-[#d25845]" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
+      <div id="work-details" className="product-page-lower-band work-page-lower-band">
+        <section className="product-page-detail-grid work-page-details-grid">
+          {copy.details.map((detail, index) => (
+            <FadeIn delay={index * 0.06} key={detail.title}>
+              <article className="flex min-h-[390px] h-full flex-col border border-[rgba(15,17,23,0.14)] bg-white p-8 sm:p-10">
+                <p className="font-sans text-[12px] font-semibold uppercase tracking-[2px] text-[rgba(15,17,23,0.58)]">
+                  {detail.label}
+                </p>
+                <h2 className="mt-6 max-w-[560px] font-sans text-[clamp(30px,4.2vw,58px)] font-bold leading-[0.96] tracking-[-0.04em] text-[var(--ink)]">
+                  {detail.title}
+                </h2>
+                <p className="mt-7 max-w-[620px] text-[17px] leading-relaxed text-[var(--ink-soft)]">
+                  {detail.body}
+                </p>
+                <ul className="mt-8 space-y-3 font-sans text-[14px] leading-relaxed text-[var(--ink)]">
+                  {detail.points.map((point) => (
+                    <li className="grid grid-cols-[12px_1fr] gap-3" key={point}>
+                      <span className="mt-2 h-1.5 w-1.5 bg-[rgba(15,17,23,0.34)]" aria-hidden="true" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </FadeIn>
+          ))}
+        </section>
+
+        <section className="product-page-cta-section">
+          <FadeIn delay={0.08}>
+            <Link
+              href="/learn/tutorials?platform=work"
+              className="group grid min-h-[320px] items-end border border-[rgba(15,17,23,0.2)] bg-[var(--ink)] p-8 text-white no-underline transition hover:bg-[var(--accent)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center"
+            >
+              <div>
+                <h2 className="max-w-[720px] font-sans text-[clamp(34px,5vw,72px)] font-bold leading-[0.96] tracking-[-0.04em]">
+                  {copy.ctaTitle}
+                </h2>
+                <p className="mt-6 max-w-[620px] text-[17px] leading-relaxed text-white/72">
+                  {copy.ctaBody}
+                </p>
+              </div>
+              <span className="mt-8 inline-flex h-12 items-center justify-center border border-white/36 px-5 font-sans text-sm font-bold text-white transition group-hover:bg-white group-hover:text-[var(--accent)] lg:mt-0">
+                {copy.ctaLabel} -&gt;
+              </span>
+            </Link>
           </FadeIn>
-        ))}
-      </section>
-
-      <section className="mx-auto w-full max-w-[1548px] px-6 pb-24 lg:px-10">
-        <FadeIn delay={0.08}>
-          <Link
-            href="/learn/tutorials?platform=work"
-            className="group grid min-h-[320px] items-end border border-[rgba(15,17,23,0.2)] bg-[var(--ink)] p-8 text-white no-underline transition hover:bg-[var(--ink-soft)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center"
-          >
-            <div>
-              <h2 className="max-w-[720px] font-sans text-[clamp(34px,5vw,72px)] font-bold leading-[0.96] tracking-[-0.04em]">
-                {copy.ctaTitle}
-              </h2>
-              <p className="mt-6 max-w-[620px] text-[17px] leading-relaxed text-white/72">
-                {copy.ctaBody}
-              </p>
-            </div>
-            <span className="mt-8 inline-flex h-12 items-center justify-center border border-white/36 px-5 font-sans text-sm font-bold text-white transition group-hover:bg-white group-hover:text-[var(--ink)] lg:mt-0">
-              {copy.ctaLabel} -&gt;
-            </span>
-          </Link>
-        </FadeIn>
-      </section>
+        </section>
+      </div>
     </main>
   );
 }

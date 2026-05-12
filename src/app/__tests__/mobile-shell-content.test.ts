@@ -13,7 +13,6 @@ describe("mobile marketing shell", () => {
     const shell = readRepoFile("src/components/operator-shell.tsx");
 
     expect(shell).toContain("const AI_ANALYSIS_LINK");
-    expect(shell).toContain("const DATA_HOSTING_LINK");
     expect(shell).toContain("const STANDALONE_MOBILE_LINKS");
     expect(shell).toContain("function MobileNavCategory");
     expect(shell).toContain("function MobileNavSubcategory");
@@ -70,20 +69,12 @@ describe("mobile marketing shell", () => {
     expect(desktopTopLevelBeforeProduct).toContain("AI_ANALYSIS_LINK");
     expect(desktopTopLevelBeforeProduct).not.toContain("DATA_HOSTING_LINK");
 
-    const companySection = shell.slice(
-      shell.indexOf("key: \"company\""),
-      shell.indexOf("key: \"company\"") + 500,
-    );
-    expect(companySection).toContain("DATA_HOSTING_LINK");
-
     for (const href of [
       "/ai-check",
-      "/data-hosting",
       "/atlas",
       "/work",
       "/learn/tutorials",
       "/learn/faq",
-      "/use-cases",
       "/documents",
       "/about",
       "/research",
@@ -94,6 +85,9 @@ describe("mobile marketing shell", () => {
       expect(shell).toContain(`href: "${href}"`);
     }
 
+    expect(shell).not.toContain("DATA_HOSTING_LINK");
+    expect(shell).not.toContain("href: \"/data-hosting\"");
+    expect(shell).not.toContain("href: \"/use-cases\"");
     expect(shell).not.toContain("<div className=\"sm:hidden\">\n            <TryQorperaMenu");
     expect(shell).not.toContain("const ALL_MOBILE_LINKS");
     expect(shell).not.toContain("const PRIMARY_MOBILE_LINKS");

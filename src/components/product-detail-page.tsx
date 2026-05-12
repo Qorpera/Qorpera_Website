@@ -413,6 +413,16 @@ function getAtlasTimeline(progress: number) {
   };
 }
 
+function getAtlasIdleTimeline(progress: number): AtlasTimeline {
+  return {
+    progress,
+    settledCompany: "arcme",
+    searchProgress: 0,
+    searchTarget: null,
+    whirl: null,
+  };
+}
+
 function useAtlasProgress() {
   const [progress, setProgress] = useState(0);
 
@@ -577,6 +587,10 @@ function atlasOrbitTransform({
   ].join(" ");
 }
 
+function atlasBlurFilter(blur: number) {
+  return blur > 0.001 ? `blur(${blur}px)` : undefined;
+}
+
 function atlasCardMotion(
   layout: {
     orbitAngle: string;
@@ -590,11 +604,17 @@ function atlasCardMotion(
   index: number,
   timeline: AtlasTimeline,
   kind: "window" | "plane",
+  radiusScale = 1,
+  homepageTopCardYOffset = 0,
+  homepageLeftOrbitRadiusInset = 0,
 ) {
   const baseAngle = Number.parseFloat(layout.orbitAngle);
   const radiusNudge = kind === "window" ? 24 : 30;
-  const baseRadius = Number.parseFloat(layout.orbitRadius) + radiusNudge;
-  const baseY = Number.parseFloat(layout.orbitY);
+  const leftOrbitRadiusInset = baseAngle < -50 && baseAngle > -150 ? homepageLeftOrbitRadiusInset : 0;
+  const baseRadius = (Number.parseFloat(layout.orbitRadius) + radiusNudge) * radiusScale - leftOrbitRadiusInset;
+  const rawBaseY = Number.parseFloat(layout.orbitY);
+  const topCardYOffset = rawBaseY <= -150 ? homepageTopCardYOffset : 0;
+  const baseY = rawBaseY + topCardYOffset;
   const baseFace = Number.parseFloat(layout.orbitFace);
   const baseRx = Number.parseFloat(layout.orbitRx ?? layout.rx ?? "0");
   const baseRz = Number.parseFloat(layout.rz ?? "0");
@@ -603,7 +623,7 @@ function atlasCardMotion(
   const idlePhase = timeline.progress * Math.PI * 2 + index * 1.7;
   const idleDepthPhase = timeline.progress * Math.PI * 2 + index * 0.91;
   const idle = Math.sin(idlePhase) * (kind === "window" ? 7 : 9);
-  const idleRadius = Math.cos(idleDepthPhase) * (kind === "window" ? 10 : 16);
+  const idleRadius = Math.cos(idleDepthPhase) * (kind === "window" ? 10 : 16) * radiusScale;
   const idleY = Math.sin(idleDepthPhase + 0.8) * (kind === "window" ? 8 : 12);
   const idleRx = Math.sin(idlePhase + 0.6) * (kind === "window" ? 2.4 : 3.4);
   const idleRz = Math.cos(idleDepthPhase + 1.1) * (kind === "window" ? 2 : 3.6);
@@ -664,8 +684,19 @@ function atlasWindowStyle(
   layout: (typeof ATLAS_WINDOW_LAYOUTS)[number],
   index: number,
   timeline: AtlasTimeline,
+  radiusScale = 1,
+  homepageTopCardYOffset = 0,
+  homepageLeftOrbitRadiusInset = 0,
 ): CSSProperties {
-  const motion = atlasCardMotion(layout, index, timeline, "window");
+  const motion = atlasCardMotion(
+    layout,
+    index,
+    timeline,
+    "window",
+    radiusScale,
+    homepageTopCardYOffset,
+    homepageLeftOrbitRadiusInset,
+  );
   const depthBoost = index === 5 ? 120 : 0;
   const contentOpacity = timeline.whirl
     ? Math.max(1 - smoothstep(0, 0.08, timeline.whirl.progress), smoothstep(0.82, 0.92, timeline.whirl.progress))
@@ -674,7 +705,7 @@ function atlasWindowStyle(
   return {
     "--atlas-window-content-opacity": contentOpacity,
     opacity: motion.opacity,
-    filter: `blur(${motion.blur}px)`,
+    filter: atlasBlurFilter(motion.blur),
     transform: atlasOrbitTransform({ ...motion, depthBoost }),
   } as CSSProperties;
 }
@@ -683,13 +714,24 @@ function atlasSpacePlaneStyle(
   layout: (typeof ATLAS_SPACE_PLANE_LAYOUTS)[number],
   index: number,
   timeline: AtlasTimeline,
+  radiusScale = 1,
+  homepageTopCardYOffset = 0,
+  homepageLeftOrbitRadiusInset = 0,
 ): CSSProperties {
-  const motion = atlasCardMotion(layout, index, timeline, "plane");
+  const motion = atlasCardMotion(
+    layout,
+    index,
+    timeline,
+    "plane",
+    radiusScale,
+    homepageTopCardYOffset,
+    homepageLeftOrbitRadiusInset,
+  );
   return {
     width: layout.width,
     height: layout.height,
     opacity: motion.opacity,
-    filter: `blur(${motion.blur}px)`,
+    filter: atlasBlurFilter(motion.blur),
     transform: atlasOrbitTransform(motion),
   } as CSSProperties;
 }
@@ -719,15 +761,39 @@ function atlasChatStyle(company: AtlasCompanyKey, timeline: AtlasTimeline): CSSP
 function AtlasContextMachineSection({
   hero = false,
   lang,
+  disableEntryAnimation = false,
+  idleCompanyMotion = false,
+  homepageHiddenPlaneIndexes = [],
+  lockedExpanded = false,
+  homepageOrbitRadiusScale = 1,
+  homepageTopCardYOffset = 0,
+  homepageLeftOrbitRadiusInset = 0,
+  pageVisual = false,
+  showExpandedCta = true,
+  showChatCards = true,
+  showHomepageProfileCard = false,
+  strippedModel = false,
 }: {
+  disableEntryAnimation?: boolean;
   hero?: boolean;
+  homepageHiddenPlaneIndexes?: number[];
+  homepageLeftOrbitRadiusInset?: number;
+  homepageOrbitRadiusScale?: number;
+  homepageTopCardYOffset?: number;
+  idleCompanyMotion?: boolean;
   lang: keyof typeof ATLAS_MACHINE_COPY;
+  lockedExpanded?: boolean;
+  pageVisual?: boolean;
+  showChatCards?: boolean;
+  showExpandedCta?: boolean;
+  showHomepageProfileCard?: boolean;
+  strippedModel?: boolean;
 }) {
   const copy = ATLAS_MACHINE_COPY[lang];
   const expansionRef = useRef<HTMLDivElement>(null);
   const progress = useAtlasProgress();
-  const expansion = useAtlasExpansion(expansionRef, hero);
-  const timeline = getAtlasTimeline(progress);
+  const expansion = useAtlasExpansion(expansionRef, lockedExpanded || hero || pageVisual);
+  const timeline = idleCompanyMotion ? getAtlasIdleTimeline(progress) : getAtlasTimeline(progress);
   const searchTargetName = timeline.searchTarget ? getCompanyName(copy.companies, timeline.searchTarget) : "";
   const searchState = getAtlasSearchState(timeline, searchTargetName);
   const searchTarget = timeline.searchTarget
@@ -742,155 +808,270 @@ function AtlasContextMachineSection({
   } as CSSProperties;
   const expandedCtaOpacity = smoothstep(0.58, 0.86, expansion.progress);
   const expandedCtaInteractive = expandedCtaOpacity > 0.7;
+  const shouldShowSearch = !strippedModel;
+  const shouldShowCursor = !strippedModel;
+  const shouldShowOrbitWindows = !strippedModel || pageVisual;
+  const shouldShowProfileNote = !strippedModel;
+  const shouldShowVisualBrand = !strippedModel;
+  const shouldShowChatCards = showChatCards && !strippedModel;
+  const shouldShowExpandedCta = showExpandedCta && !strippedModel;
+  const shouldShowHomepageProfileCard = showHomepageProfileCard && (!strippedModel || pageVisual);
 
   return (
     <section
       className={
-        hero
+        pageVisual
+          ? "atlas-machine-section atlas-machine-section-page-visual"
+          : hero
           ? "atlas-machine-section atlas-machine-section-hero"
           : "border-b border-[var(--border)] py-10 lg:min-h-[calc(100vh-64px)] lg:py-12"
       }
     >
-      <div className={`atlas-machine-scroll-shell ${hero ? "atlas-machine-scroll-shell-hero" : ""}`} ref={expansionRef}>
+      <div
+        className={`atlas-machine-scroll-shell ${hero ? "atlas-machine-scroll-shell-hero" : ""} ${pageVisual ? "atlas-machine-scroll-shell-page-visual" : ""}`}
+        ref={expansionRef}
+      >
         <div className="atlas-machine-sticky">
-          <FadeIn delay={0.08}>
-            <figure className="atlas-machine-visual" aria-label={copy.ariaLabel} style={expansionStyle}>
+          <FadeIn
+            className={disableEntryAnimation ? "atlas-machine-fade-static" : undefined}
+            delay={0.08}
+          >
+            <figure
+              className={`atlas-machine-visual ${strippedModel ? "atlas-machine-visual-stripped" : ""}`}
+              aria-label={copy.ariaLabel}
+              style={expansionStyle}
+            >
               <div className="atlas-machine-stage" aria-hidden="true">
                 <div className="atlas-machine-ring atlas-machine-ring-outer" />
                 <div className="atlas-machine-ring atlas-machine-ring-inner" />
-                <div className="atlas-visual-brand">Qorpera Atlas</div>
+                {shouldShowVisualBrand ? <div className="atlas-visual-brand">Qorpera Atlas</div> : null}
 
-                <div className="atlas-search-panel">
-                  <span>{copy.searchLabel}</span>
-                  <div
-                    className="atlas-search-input"
-                    style={{ "--atlas-search-pulse": searchState.inputPulse } as CSSProperties}
-                  >
-                    <i />
-                    <span
-                      className="atlas-search-placeholder"
-                      style={{ opacity: searchState.query ? 0 : 1 }}
+                {shouldShowSearch ? (
+                  <div className="atlas-search-panel">
+                    <span>{copy.searchLabel}</span>
+                    <div
+                      className="atlas-search-input"
+                      style={{ "--atlas-search-pulse": searchState.inputPulse } as CSSProperties}
                     >
-                      {copy.searchPlaceholder}
-                    </span>
-                    <b className="atlas-search-query" style={{ opacity: searchState.query ? 1 : 0 }}>
-                      {searchState.query}
-                    </b>
-                  </div>
-                  <div
-                    className="atlas-search-dropdown"
-                    style={{
-                      opacity: searchState.dropdownOpacity,
-                      transform: `translateY(${mix(-6, 0, searchState.dropdownOpacity)}px)`,
-                      visibility: searchState.dropdownOpacity > 0.02 ? "visible" : "hidden",
-                    }}
-                  >
-                    {searchTarget ? (
-                      <div
-                        className="atlas-search-result"
-                        data-company={searchTarget.key}
-                        style={{
-                          "--atlas-result-pulse": searchState.resultPulse,
-                        } as CSSProperties}
+                      <i />
+                      <span
+                        className="atlas-search-placeholder"
+                        style={{ opacity: searchState.query ? 0 : 1 }}
                       >
-                        <span>{copy.searchResultLabel}</span>
-                        <strong>{searchTarget.name}</strong>
-                        <p>{searchTarget.resultMeta}</p>
-                      </div>
-                    ) : null}
+                        {copy.searchPlaceholder}
+                      </span>
+                      <b className="atlas-search-query" style={{ opacity: searchState.query ? 1 : 0 }}>
+                        {searchState.query}
+                      </b>
+                    </div>
+                    <div
+                      className="atlas-search-dropdown"
+                      style={{
+                        opacity: searchState.dropdownOpacity,
+                        transform: `translateY(${mix(-6, 0, searchState.dropdownOpacity)}px)`,
+                        visibility: searchState.dropdownOpacity > 0.02 ? "visible" : "hidden",
+                      }}
+                    >
+                      {searchTarget ? (
+                        <div
+                          className="atlas-search-result"
+                          data-company={searchTarget.key}
+                          style={{
+                            "--atlas-result-pulse": searchState.resultPulse,
+                          } as CSSProperties}
+                        >
+                          <span>{copy.searchResultLabel}</span>
+                          <strong>{searchTarget.name}</strong>
+                          <p>{searchTarget.resultMeta}</p>
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
-                </div>
+                ) : null}
 
                 <div className="atlas-window-orbit">
                   {ATLAS_SPACE_PLANE_LAYOUTS.map((plane, index) => (
-                    <div
-                      className={`atlas-space-plane ${plane.tone === "dark" ? "atlas-space-plane-dark" : ""}`}
-                      data-atlas-plane={index}
-                      key={`${plane.orbitAngle}-${plane.orbitY}`}
-                      style={atlasSpacePlaneStyle(plane, index, timeline)}
-                    />
+                    homepageHiddenPlaneIndexes.includes(index) ? null : (
+                      <div
+                        className={`atlas-space-plane ${plane.tone === "dark" ? "atlas-space-plane-dark" : ""}`}
+                        data-atlas-plane={index}
+                        key={`${plane.orbitAngle}-${plane.orbitY}`}
+                        style={atlasSpacePlaneStyle(
+                          plane,
+                          index,
+                          timeline,
+                          homepageOrbitRadiusScale,
+                          homepageTopCardYOffset,
+                          homepageLeftOrbitRadiusInset,
+                        )}
+                      />
+                    )
                   ))}
 
-                  {copy.windows.map((window, index) => (
-                    <div
-                      className="atlas-orbit-window"
-                      data-atlas-window={index}
-                      key={window.title}
-                      style={atlasWindowStyle(ATLAS_WINDOW_LAYOUTS[index], index, timeline)}
-                    >
-                      <div className="atlas-window-bar">
-                        <span />
-                        <span />
-                        <span />
+                  {shouldShowOrbitWindows
+                    ? copy.windows.map((window, index) => (
+                      <div
+                        className="atlas-orbit-window"
+                        data-atlas-window={index}
+                        key={window.title}
+                        style={atlasWindowStyle(
+                          ATLAS_WINDOW_LAYOUTS[index],
+                          index,
+                          timeline,
+                          homepageOrbitRadiusScale,
+                          homepageTopCardYOffset,
+                          homepageLeftOrbitRadiusInset,
+                        )}
+                      >
+                        <div className="atlas-window-bar">
+                          <span />
+                          <span />
+                          <span />
+                        </div>
+                        <strong>{window.title}</strong>
+                        <p>{window.body}</p>
                       </div>
-                      <strong>{window.title}</strong>
-                      <p>{window.body}</p>
-                    </div>
-                  ))}
-
+                    ))
+                    : null}
                 </div>
 
-                <div className="atlas-profile-note">
-                  <span>{copy.profileNote}</span>
-                </div>
+                {shouldShowHomepageProfileCard ? (
+                  <div className="atlas-homepage-profile-card">
+                    <strong>Context Profile</strong>
+                  </div>
+                ) : null}
 
-                {copy.companies.map((company) => (
-                  <div
-                    className="atlas-chat-card"
-                    data-company={company.key}
-                    key={company.key}
-                    style={atlasChatStyle(company.key, timeline)}
-                  >
-                    <div className="atlas-chat-top">
-                      <span>
-                        {company.chatTitle}
-                      </span>
-                    </div>
-                    <div className="atlas-chat-thread">
-                      <p className="atlas-chat-bubble atlas-chat-bubble-user">{company.prompt}</p>
-                      <div className="atlas-chat-bubble atlas-chat-bubble-ai">
-                        <p className="atlas-chat-response-full">{company.reply}</p>
-                        <p className="atlas-chat-response-phone">
-                          Done:
-                        </p>
-                        <span className="atlas-chat-attachment" data-attachment-type={company.attachmentType}>
-                          <i aria-hidden="true" />
-                          <b>{company.attachmentLabel}</b>
+                {shouldShowProfileNote ? (
+                  <div className="atlas-profile-note">
+                    <span>{copy.profileNote}</span>
+                  </div>
+                ) : null}
+
+                {shouldShowChatCards
+                  ? copy.companies.map((company) => (
+                    <div
+                      className="atlas-chat-card"
+                      data-company={company.key}
+                      key={company.key}
+                      style={atlasChatStyle(company.key, timeline)}
+                    >
+                      <div className="atlas-chat-top">
+                        <span>
+                          {company.chatTitle}
                         </span>
                       </div>
+                      <div className="atlas-chat-thread">
+                        <p className="atlas-chat-bubble atlas-chat-bubble-user">{company.prompt}</p>
+                        <div className="atlas-chat-bubble atlas-chat-bubble-ai">
+                          <p className="atlas-chat-response-full">{company.reply}</p>
+                          <p className="atlas-chat-response-phone">
+                            Done:
+                          </p>
+                          <span className="atlas-chat-attachment" data-attachment-type={company.attachmentType}>
+                            <i aria-hidden="true" />
+                            <b>{company.attachmentLabel}</b>
+                          </span>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))
+                  : null}
 
-                <div
-                  className="atlas-cursor"
-                  style={{
-                    left: searchState.cursorLeft,
-                    opacity: searchState.cursorOpacity,
-                    top: searchState.cursorTop,
-                    transform: `translate(-50%, -50%) rotate(-8deg) scale(${searchState.cursorScale})`,
-                  }}
-                />
+                {shouldShowCursor ? (
+                  <div
+                    className="atlas-cursor"
+                    style={{
+                      left: searchState.cursorLeft,
+                      opacity: searchState.cursorOpacity,
+                      top: searchState.cursorTop,
+                      transform: `translate(-50%, -50%) rotate(-8deg) scale(${searchState.cursorScale})`,
+                    }}
+                  />
+                ) : null}
               </div>
-              <figcaption
-                aria-hidden={!expandedCtaInteractive}
-                className="atlas-expanded-cta"
-                style={{
-                  opacity: expandedCtaOpacity,
-                  pointerEvents: expandedCtaInteractive ? "auto" : "none",
-                  transform: `translateY(${mix(18, 0, expandedCtaOpacity)}px)`,
-                }}
-              >
-                <h3>{copy.expandedTitle}</h3>
-                <Link href="/signup?product=qorpera-atlas" tabIndex={expandedCtaInteractive ? 0 : -1}>
-                  {copy.expandedCta}
-                </Link>
-              </figcaption>
+              {shouldShowExpandedCta ? (
+                <figcaption
+                  aria-hidden={!expandedCtaInteractive}
+                  className="atlas-expanded-cta"
+                  style={{
+                    opacity: expandedCtaOpacity,
+                    pointerEvents: expandedCtaInteractive ? "auto" : "none",
+                    transform: `translateY(${mix(18, 0, expandedCtaOpacity)}px)`,
+                  }}
+                >
+                  <h3>{copy.expandedTitle}</h3>
+                  <Link href="/signup?product=qorpera-atlas" tabIndex={expandedCtaInteractive ? 0 : -1}>
+                    {copy.expandedCta}
+                  </Link>
+                </figcaption>
+              ) : null}
             </figure>
           </FadeIn>
         </div>
       </div>
     </section>
+  );
+}
+
+export function AtlasHomepageVisual({ lang }: { lang: keyof typeof ATLAS_MACHINE_COPY }) {
+  return (
+    <div className="homepage-atlas-visual" aria-hidden="true">
+      <AtlasContextMachineSection
+        hero
+        disableEntryAnimation
+        homepageHiddenPlaneIndexes={[3, 4, 5, 6]}
+        homepageLeftOrbitRadiusInset={100}
+        homepageOrbitRadiusScale={0.76}
+        homepageTopCardYOffset={80}
+        idleCompanyMotion
+        lang={lang}
+        lockedExpanded
+        showChatCards={false}
+        showExpandedCta={false}
+        showHomepageProfileCard
+      />
+    </div>
+  );
+}
+
+function AtlasPageHero({ lang }: { lang: keyof typeof ATLAS_MACHINE_COPY }) {
+  return (
+    <section aria-labelledby="atlas-page-title" className="atlas-page-hero">
+      <div className="atlas-page-hero-panel">
+        <div className="atlas-page-hero-copy">
+          <h1 id="atlas-page-title">
+            <span>Qorpera</span>
+            {" "}
+            <span>Atlas</span>
+          </h1>
+          <p>Connect your data, and supercharge your work with AI</p>
+          <Link href="/signup?product=qorpera-atlas">Try Atlas</Link>
+        </div>
+        <div className="atlas-page-hero-art">
+          <AtlasPageVisual lang={lang} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AtlasPageVisual({ lang }: { lang: keyof typeof ATLAS_MACHINE_COPY }) {
+  return (
+    <div className="atlas-page-visual" aria-hidden="true">
+      <AtlasContextMachineSection
+        disableEntryAnimation
+        homepageLeftOrbitRadiusInset={120}
+        homepageOrbitRadiusScale={0.89}
+        homepageTopCardYOffset={88}
+        idleCompanyMotion
+        lang={lang}
+        pageVisual
+        showChatCards={false}
+        showExpandedCta={false}
+        showHomepageProfileCard
+        strippedModel
+      />
+    </div>
   );
 }
 
@@ -900,9 +1081,9 @@ export function ProductDetailPage({ product }: { product: ProductKey }) {
   const isAtlas = product === "atlas";
 
   return (
-    <div className={isAtlas ? "w-full pb-24" : "mx-auto w-full max-w-[1290px] px-6 pb-24 pt-28 sm:pt-32 lg:px-10"}>
+    <div className={isAtlas ? "w-full" : "mx-auto w-full max-w-[1290px] px-6 pb-24 pt-28 sm:pt-32 lg:px-10"}>
       {isAtlas ? (
-        <AtlasContextMachineSection hero lang={lang} />
+        <AtlasPageHero lang={lang} />
       ) : (
         <header className="pb-12">
           <FadeIn>
@@ -918,11 +1099,12 @@ export function ProductDetailPage({ product }: { product: ProductKey }) {
         </header>
       )}
 
-      <div className={isAtlas ? "mx-auto w-full max-w-[1548px] px-6 lg:px-10" : ""}>
+      <div id={isAtlas ? "atlas-details" : undefined} className={isAtlas ? "product-page-lower-band atlas-page-lower-band" : ""}>
+        <div className={isAtlas ? "product-page-lower-inner" : ""}>
         <section
           className={
             isAtlas
-              ? "grid gap-5 border-b border-[var(--border)] py-16 lg:grid-cols-2"
+              ? "product-page-detail-grid atlas-page-detail-grid"
               : "grid gap-10 border-b border-[var(--border)] py-16 lg:grid-cols-2"
           }
         >
@@ -964,7 +1146,7 @@ export function ProductDetailPage({ product }: { product: ProductKey }) {
         </section>
 
         {isAtlas ? (
-          <section className="py-10">
+          <section className="product-page-cta-section atlas-page-cta-section">
             <FadeIn delay={0.08}>
               <Link
                 href="/learn/tutorials?platform=atlas"
@@ -1022,6 +1204,7 @@ export function ProductDetailPage({ product }: { product: ProductKey }) {
             </FadeIn>
           </section>
         ) : null}
+        </div>
       </div>
     </div>
   );

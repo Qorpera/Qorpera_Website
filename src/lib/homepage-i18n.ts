@@ -37,10 +37,40 @@ export const HP: Record<string, L> = {
   },
 
   // ── Section 1 — what it feels like ────────────────────────────────────
-  sec2_kicker: {
-    en: "01 — What it feels like",
-    da: "01 — Hvordan det føles",
+  // Product visuals
+  visuals_atlas_label: {
+    en: "Atlas",
+    da: "Atlas",
   },
+  visuals_atlas_title: {
+    en: "The company context layer",
+    da: "Virksomhedens kontekstlag",
+  },
+  visuals_atlas_body: {
+    en: "Atlas gives AI the customers, documents, people, and operating memory it needs before work begins.",
+    da: "Atlas giver AI de kunder, dokumenter, mennesker og den driftshukommelse, den skal bruge, fÃ¸r arbejdet begynder.",
+  },
+  visuals_atlas_link: {
+    en: "See Atlas",
+    da: "Se Atlas",
+  },
+  visuals_work_label: {
+    en: "Work",
+    da: "Work",
+  },
+  visuals_work_title: {
+    en: "The supervised execution surface",
+    da: "Fladen til superviseret eksekvering",
+  },
+  visuals_work_body: {
+    en: "Work turns situations into prepared drafts, evidence, and approvals before anything reaches the outside world.",
+    da: "Work omsÃ¦tter situationer til forberedte udkast, evidens og godkendelser, fÃ¸r noget nÃ¥r omverdenen.",
+  },
+  visuals_work_link: {
+    en: "See Work",
+    da: "Se Work",
+  },
+
   sec2_title: {
     en: "Tomorrow's work, drafted overnight.",
     da: "Morgendagens arbejde, udarbejdet mens du sov.",
@@ -67,10 +97,6 @@ export const HP: Record<string, L> = {
   },
 
   // ── Section 2 — what you actually need ────────────────────────────────
-  sec3_kicker: {
-    en: "02 — What you actually need",
-    da: "02 — Det du faktisk har brug for",
-  },
   sec3_title: {
     en: "The AI you want takes its time.",
     da: "Den AI, du vil have, tager sig god tid.",
