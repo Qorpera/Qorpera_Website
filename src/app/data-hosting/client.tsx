@@ -217,7 +217,7 @@ export function DataHostingClient() {
             </p>
           </FadeIn>
           <FadeIn delay={0.08}>
-            <p className="max-w-[500px] font-serif text-[18px] leading-[1.7] text-[var(--ink-soft)]">
+            <p className="max-w-[500px] font-sans text-[18px] leading-[1.7] text-[var(--ink-soft)]">
               {copy.lead}
             </p>
           </FadeIn>
@@ -232,7 +232,7 @@ export function DataHostingClient() {
                 <h2 className="font-sans text-[13px] font-semibold uppercase tracking-[1.7px] text-[#d25845]">
                   {title}
                 </h2>
-                <p className="mt-3 font-serif text-[16px] leading-[1.6] text-[var(--ink)]">
+                <p className="mt-3 font-sans text-[16px] leading-[1.6] text-[var(--ink)]">
                   {body}
                 </p>
               </article>
@@ -258,14 +258,14 @@ export function DataHostingClient() {
                   <h2 className="font-sans text-[clamp(28px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.02em]">
                     {section.title}
                   </h2>
-                  <p className="mt-6 max-w-[820px] font-serif text-[18px] leading-[1.7] text-[var(--ink-soft)]">
+                  <p className="mt-6 max-w-[820px] font-sans text-[18px] leading-[1.7] text-[var(--ink-soft)]">
                     {section.body}
                   </p>
                   <ul className="mt-8 grid gap-4 md:grid-cols-3">
                     {section.points.map((point) => (
                       <li
                         key={point}
-                        className="border-t border-[var(--border)] pt-4 font-serif text-[16px] leading-[1.55]"
+                        className="border-t border-[var(--border)] pt-4 font-sans text-[16px] leading-[1.55]"
                       >
                         {point}
                       </li>

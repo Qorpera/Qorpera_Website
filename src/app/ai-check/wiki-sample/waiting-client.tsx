@@ -229,7 +229,7 @@ function BasicReportTab({ data }: { data: BasicReportStash }) {
           </span>
           .
         </h1>
-        <p className="mt-6 max-w-[720px] font-serif text-[18px] leading-[1.6] tracking-[-0.006em] text-[var(--ink-soft)]">
+        <p className="mt-6 max-w-[720px] font-sans text-[18px] leading-[1.6] tracking-[-0.006em] text-[var(--ink-soft)]">
           {data.narrative}
         </p>
       </section>
@@ -290,7 +290,7 @@ function VideoDemoSection({ lang }: { lang: "da" | "en" }) {
       <h2 className="mb-5 font-serif text-[clamp(26px,3.4vw,36px)] font-normal italic leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
         {lang === "da" ? "Sådan kommer I i gang med AI" : "How we get you started with AI"}
       </h2>
-      <p className="mb-8 max-w-[640px] font-serif text-[17px] leading-[1.6] tracking-[-0.006em] text-[var(--ink-soft)]">
+      <p className="mb-8 max-w-[640px] font-sans text-[17px] leading-[1.6] tracking-[-0.006em] text-[var(--ink-soft)]">
         {lang === "da"
           ? "En kort rundvisning af hvordan Qorpera forbinder til jeres værktøjer, lærer jeres virksomhed at kende og gradvist tager over."
           : "A short tour of how Qorpera connects to your tools, learns your business, and gradually takes over."}
@@ -436,7 +436,7 @@ function RunningState({
         <h2 className="mb-7 font-serif text-[clamp(26px,3.4vw,36px)] font-normal italic leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
           {t("platform_title")}
         </h2>
-        <div className="space-y-5 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+        <div className="space-y-5 font-sans text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
           <p>{t("platform_p1")}</p>
           <p>{t("platform_p2")}</p>
           <p>{t("platform_p3")}</p>
@@ -484,7 +484,7 @@ function ResultState({
         <h1 className="font-sans text-[clamp(32px,5vw,52px)] font-extrabold leading-[1.05] tracking-[-0.035em] text-[var(--ink)]">
           {headline}
         </h1>
-        <p className="mt-6 max-w-[680px] font-serif text-[20px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
+        <p className="mt-6 max-w-[680px] font-sans text-[20px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
           {t("reveal_lead")}
         </p>
       </section>
@@ -536,7 +536,7 @@ function ResultState({
                   <h3 className="font-sans text-[17px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 font-serif text-[15px] leading-[1.55] text-[var(--ink-soft)]">
+                  <p className="mt-1.5 font-sans text-[15px] leading-[1.55] text-[var(--ink-soft)]">
                     {item.oneLiner}
                   </p>
                 </div>
@@ -569,7 +569,7 @@ function ResultState({
         <h3 className="mb-4 max-w-[620px] font-sans text-[clamp(26px,3.4vw,36px)] font-bold leading-[1.15] tracking-[-0.02em] text-[var(--ink)]">
           {t("next_title")}
         </h3>
-        <p className="mb-7 max-w-[620px] font-serif text-[17px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
+        <p className="mb-7 max-w-[620px] font-sans text-[17px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
           {t("next_body")}
         </p>
         <a
@@ -619,7 +619,7 @@ function PageArticle({
         {page.summary}
       </p>
 
-      <div className="mt-7 max-w-[720px] space-y-5 font-serif text-[17.5px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+      <div className="mt-7 max-w-[720px] space-y-5 font-sans text-[17.5px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
         {renderBodyWithCitations(page.body, page.citations)}
       </div>
 
@@ -649,7 +649,7 @@ function PageArticle({
             {page.contradictions.map((c, i) => (
               <li
                 key={i}
-                className="border-l border-[var(--border)] pl-5 font-serif text-[16.5px] leading-[1.6] text-[var(--ink-soft)]"
+                className="border-l border-[var(--border)] pl-5 font-sans text-[16.5px] leading-[1.6] text-[var(--ink-soft)]"
               >
                 <p className="font-medium text-[var(--ink)]">{c.claim}</p>
                 <p className="mt-2 italic">
@@ -683,7 +683,7 @@ function PageArticle({
             {page.downstreamEffects.map((d, i) => (
               <li
                 key={i}
-                className="font-serif text-[16.5px] leading-[1.6] text-[var(--ink-soft)]"
+                className="font-sans text-[16.5px] leading-[1.6] text-[var(--ink-soft)]"
               >
                 {d.summary}
               </li>
@@ -697,7 +697,7 @@ function PageArticle({
         <p className="mb-1 font-sans text-[11px] font-semibold uppercase tracking-[2px] text-[var(--ink-muted)]">
           {lang === "da" ? "Hvad Qorpera ville følge" : "What Qorpera would track next"}
         </p>
-        <p className="font-serif text-[16.5px] leading-[1.65] text-[var(--ink-soft)]">
+        <p className="font-sans text-[16.5px] leading-[1.65] text-[var(--ink-soft)]">
           {page.whatQorperaWouldTrackNext}
         </p>
       </div>
@@ -817,7 +817,7 @@ function CorpusSummary({
       >
         {lang === "da" ? "Hvad vi læste" : "What we read"}
       </p>
-      <p className="font-serif text-[16px] leading-[1.6] text-[var(--ink-soft)]">
+      <p className="font-sans text-[16px] leading-[1.6] text-[var(--ink-soft)]">
         {lang === "da"
           ? `I alt ${summary.totalItemsRead} elementer — ${parts.join(", ")}.`
           : `${summary.totalItemsRead} items total — ${parts.join(", ")}.`}
@@ -847,7 +847,7 @@ function FailureState({ lang }: { lang: "da" | "en" }) {
       <h1 className="mb-6 font-sans text-[clamp(28px,4vw,42px)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[var(--ink)]">
         {t("fail_title")}
       </h1>
-      <p className="mb-8 max-w-[580px] font-serif text-[18px] leading-[1.6] text-[var(--ink-soft)]">
+      <p className="mb-8 max-w-[580px] font-sans text-[18px] leading-[1.6] text-[var(--ink-soft)]">
         {t("fail_body")}
       </p>
       <Link

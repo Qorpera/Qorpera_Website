@@ -4,7 +4,7 @@ import Link from "next/link";
    Doc page primitives — editorial register.
 
    Display / UI  : DM Sans (var(--font-sans))
-   Body          : Newsreader serif (var(--font-serif)), 18/1.7
+   Body          : Qorpera Sans (var(--font-sans)), 18/1.7
    Kickers       : uppercase, tracking-[2px], red #d25845
    Rules         : 3px ink border for page title, hairlines between
                    chapters, left-border pulled quote for callouts
@@ -31,7 +31,7 @@ export function PageHeader({
 
 export function P({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mt-5 font-serif text-[18px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+    <p className="mt-5 font-sans text-[18px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
       {children}
     </p>
   );
@@ -99,7 +99,7 @@ export function DocLink({
 
 export function UL({ children }: { children: React.ReactNode }) {
   return (
-    <ul className="mt-5 list-disc space-y-2 pl-5 font-serif text-[18px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)] marker:text-[var(--ink-muted)]">
+    <ul className="mt-5 list-disc space-y-2 pl-5 font-sans text-[18px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)] marker:text-[var(--ink-muted)]">
       {children}
     </ul>
   );

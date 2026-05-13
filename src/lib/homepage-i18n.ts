@@ -3,11 +3,11 @@ type L = { da: string; en: string };
 export const HP: Record<string, L> = {
   // ── Hero ──────────────────────────────────────────────────────────────
   hero_before: {
-    en: "Transforming your work with ",
+    en: "Transforming work",
     da: "Transformerer jeres arbejde med ",
   },
   hero_emphasis: {
-    en: "AI",
+    en: "with AI",
     da: "AI",
   },
   hero_after: {
@@ -80,11 +80,11 @@ export const HP: Record<string, L> = {
     da: "En kunde sender en vanskelig e-mail kl. 23. En kollega har brug for hjælp med en rapport. En ændring i kalenderen rykker fredagens møde frem. Mens du sover, ser Qorpera det ske. Og fordi den ved, du ikke venter ved tastaturet, tager den sig god tid.",
   },
   sec2_p2: {
-    en: "It reads how you've written to this kind of customer before, what usual success criteria for that kind of report looks like, and what preparation Friday's meeting would require. It considers several ways to respond, discards the ones that sound off, and picks the one that fits your voice and the nuance of the situation. Where it isn't sure, it says so.",
+    en: "",
     da: "Den læser, hvordan du har skrevet til denne slags kunde før, hvordan de sædvanlige succeskriterier for den slags rapport ser ud, og hvilken forberedelse fredagens møde ville kræve. Den overvejer flere måder at svare på, forkaster dem, der lyder forkert, og vælger den, der passer til din tone og situationens nuance. Hvor den er i tvivl, siger den det.",
   },
   sec2_p3: {
-    en: "In the morning, you open your workspace. The situation is laid out clearly — what happened, why it matters, what Qorpera thinks you should do, and why. A draft sits below it, waiting for review. You read, perhaps adjust a sentence, approve, and move on.",
+    en: "In the morning, you open your workspace. The situations are laid out clearly — what happened, why it matters, what Qorpera thinks you should do, and why. A draft sits below it, waiting for review. You read, perhaps adjust a sentence, approve, and move on.",
     da: "Om morgenen åbner du dit arbejdsrum. Situationen er lagt tydeligt frem — hvad der skete, hvorfor det betyder noget, hvad Qorpera mener, du bør gøre, og hvorfor. Et udkast ligger under det, klar til gennemgang. Du læser, justerer måske en sætning, godkender, og går videre.",
   },
   sec2_close: {
@@ -92,8 +92,8 @@ export const HP: Record<string, L> = {
     da: "Du vågner op til udkast, ikke opgaver.",
   },
   sec2_link: {
-    en: "Read the architecture",
-    da: "Læs arkitekturen",
+    en: "See the platform",
+    da: "Se platformen",
   },
 
   // ── Section 2 — what you actually need ────────────────────────────────
@@ -110,8 +110,8 @@ export const HP: Record<string, L> = {
     da: "At tænke er billigere end at tage fejl.",
   },
   sec3_link: {
-    en: "See the platform",
-    da: "Se platformen",
+    en: "Read the architecture",
+    da: "Læs arkitekturen",
   },
 
   // ── AI-Tjek (rendered inline as a sub-hero) ──────────────────────────

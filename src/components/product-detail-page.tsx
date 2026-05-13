@@ -1091,7 +1091,7 @@ export function ProductDetailPage({ product }: { product: ProductKey }) {
               {copy.title}
             </h2>
             {copy.intro ? (
-              <p className="mt-5 max-w-2xl font-serif text-[22px] leading-[1.45] text-[var(--ink)]">
+              <p className="mt-5 max-w-2xl font-sans text-[22px] leading-[1.45] text-[var(--ink)]">
                 {copy.intro}
               </p>
             ) : null}
@@ -1113,7 +1113,7 @@ export function ProductDetailPage({ product }: { product: ProductKey }) {
               <div
                 className={
                   isAtlas
-                    ? "flex min-h-[390px] h-full flex-col border border-[rgba(15,17,23,0.18)] bg-[var(--surface-warm)] p-8 sm:p-10"
+                    ? "flex min-h-[390px] h-full flex-col border border-[rgba(15,17,23,0.18)] bg-white p-8 sm:p-10"
                     : ""
                 }
               >

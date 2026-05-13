@@ -5,13 +5,11 @@ import { sendReportEmail } from "@/lib/email";
 import { verifyTurnstile } from "@/lib/turnstile";
 import {
   ApiRequestError,
-  actionSubject,
   apiJson,
   boundedNumber,
   fieldString,
   isEmail,
   readJsonBody,
-  signActionToken,
 } from "@/lib/api-security";
 
 const DATA_DIR = path.join(process.cwd(), "data");
@@ -78,12 +76,7 @@ export async function POST(request: NextRequest) {
       console.error("[calculator-lead] Email send failed:", result.error);
     }
 
-    const narrativeToken = signActionToken({
-      action: "generate_narrative",
-      subject: actionSubject(lead.companyName),
-    });
-
-    return apiJson({ ok: true, narrativeToken });
+    return apiJson({ ok: true });
   } catch (err) {
     if (err instanceof ApiRequestError) {
       return apiJson({ ok: false, error: err.code }, { status: err.status });

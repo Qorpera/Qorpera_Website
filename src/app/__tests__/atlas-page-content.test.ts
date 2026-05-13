@@ -37,6 +37,14 @@ describe("Atlas page content contract", () => {
     expect(component).toContain("id={isAtlas ? \"atlas-details\" : undefined}");
     expect(component).toContain("product-page-lower-band atlas-page-lower-band");
     expect(component).toContain("product-page-detail-grid atlas-page-detail-grid");
+    expect(component).toContain("AI shaped for real work.");
+    expect(component).toContain("Build your private company profile.");
+    expect(component).toContain(
+      '? "flex min-h-[390px] h-full flex-col border border-[rgba(15,17,23,0.18)] bg-white p-8 sm:p-10"',
+    );
+    expect(component).not.toContain(
+      '? "flex min-h-[390px] h-full flex-col border border-[rgba(15,17,23,0.18)] bg-[var(--surface-warm)] p-8 sm:p-10"',
+    );
     expect(component).toContain("product-page-cta-section atlas-page-cta-section");
     expect(component).toContain("pageVisual");
     expect(component).toContain("strippedModel");

@@ -43,7 +43,7 @@ export function AboutClient() {
             </h2>
           </FadeIn>
           <FadeIn delay={0.1}>
-            <p className="max-w-[440px] font-serif text-[17px] leading-[1.55] tracking-[-0.006em] text-[var(--ink)]">
+            <p className="max-w-[440px] font-sans text-[17px] leading-[1.55] tracking-[-0.006em] text-[var(--ink)]">
               {t("shell_subtitle")}
             </p>
           </FadeIn>
@@ -82,7 +82,7 @@ export function AboutClient() {
             <h2 className="mt-4 font-sans text-[clamp(28px,3.2vw,40px)] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)]">
               {t("philosophy_title")}
             </h2>
-            <div className="mt-10 space-y-6 font-serif text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
+            <div className="mt-10 space-y-6 font-sans text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
               <p>{t("philosophy_p1")}</p>
               <p>{t("philosophy_p2")}</p>
             </div>
@@ -115,7 +115,7 @@ export function AboutClient() {
                 <h3 className="col-span-1 font-sans text-[20px] font-bold leading-[1.2] tracking-[-0.01em] text-[var(--ink)] md:col-span-1">
                   {p.title}
                 </h3>
-                <p className="col-span-2 font-serif text-[18px] leading-[1.55] text-[var(--ink)] md:col-span-1">
+                <p className="col-span-2 font-sans text-[18px] leading-[1.55] text-[var(--ink)] md:col-span-1">
                   {p.text}
                 </p>
               </li>
@@ -134,7 +134,7 @@ export function AboutClient() {
             <h2 className="mt-4 font-sans text-[clamp(28px,3.2vw,40px)] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)]">
               {t("goal_title")}
             </h2>
-            <div className="mt-10 space-y-6 font-serif text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
+            <div className="mt-10 space-y-6 font-sans text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
               <p>{t("goal_p1")}</p>
               <p>{t("goal_p2")}</p>
             </div>
@@ -168,7 +168,7 @@ function EditorialBlock({
       <h2 className="mt-4 font-sans text-[clamp(28px,3.2vw,40px)] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)]">
         {title}
       </h2>
-      <div className="mt-8 space-y-6 font-serif text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
+      <div className="mt-8 space-y-6 font-sans text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
         {paragraphs.map((p, i) => (
           <p key={i}>{p}</p>
         ))}

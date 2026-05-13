@@ -153,7 +153,7 @@ export function LlmAgentArchitecturePost() {
                   <h3 className="mt-7 font-serif text-[28px] italic leading-[1.08] tracking-[-0.02em] text-[var(--ink)]">
                     {related.title}
                   </h3>
-                  <p className="mt-4 line-clamp-3 font-serif text-[15px] leading-[1.5] text-[var(--ink-soft)]">
+                  <p className="mt-4 line-clamp-3 font-sans text-[15px] leading-[1.5] text-[var(--ink-soft)]">
                     {related.deck}
                   </p>
                   <div className="mt-auto flex items-end justify-end pt-6">

@@ -39,7 +39,7 @@ export function NewsClient() {
           <h1 className="mt-4 font-sans text-[clamp(34px,5vw,64px)] font-black leading-[1] tracking-[-0.04em] text-[var(--ink)]">
             {copy.title}
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl font-serif text-[21px] leading-[1.45] text-[var(--ink)]">
+          <p className="mx-auto mt-6 max-w-2xl font-sans text-[21px] leading-[1.45] text-[var(--ink)]">
             {copy.intro}
           </p>
         </FadeIn>

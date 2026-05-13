@@ -116,7 +116,7 @@ export function FaqSearchClient() {
                 <h3 className="mt-3 font-sans text-[22px] font-bold leading-[1.15] tracking-[-0.01em]">
                   {entry.question}
                 </h3>
-                <p className="mt-3 font-serif text-[16px] leading-[1.6] text-[var(--ink-soft)]">
+                <p className="mt-3 font-sans text-[16px] leading-[1.6] text-[var(--ink-soft)]">
                   {entry.answer}
                 </p>
                 <Link
@@ -157,7 +157,7 @@ export function FaqSearchClient() {
                       <h3 className="font-sans text-[18px] font-bold leading-[1.25]">
                         {entry.question}
                       </h3>
-                      <p className="mt-2 font-serif text-[15px] leading-[1.6] text-[var(--ink-soft)]">
+                      <p className="mt-2 font-sans text-[15px] leading-[1.6] text-[var(--ink-soft)]">
                         {entry.answer}
                       </p>
                       <Link

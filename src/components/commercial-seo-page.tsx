@@ -62,7 +62,7 @@ export function CommercialSeoPage({ page }: { page: CommercialSeoPageContent }) 
               <p className="mt-8 max-w-[760px] font-serif text-[clamp(21px,2.4vw,31px)] italic leading-[1.3] text-[var(--ink)]">
                 {page.eyebrow}
               </p>
-              <p className="mt-7 max-w-[700px] font-serif text-[18px] leading-[1.7] text-[var(--ink-soft)]">
+              <p className="mt-7 max-w-[700px] font-sans text-[18px] leading-[1.7] text-[var(--ink-soft)]">
                 {page.hero}
               </p>
               <div className="mt-9 flex flex-wrap gap-4 font-sans text-[14px] font-semibold">
@@ -115,14 +115,14 @@ export function CommercialSeoPage({ page }: { page: CommercialSeoPageContent }) 
                   <h2 className="font-sans text-[clamp(28px,4vw,48px)] font-bold leading-[1.06] tracking-[-0.02em]">
                     {section.title}
                   </h2>
-                  <p className="mt-6 font-serif text-[18px] leading-[1.7] text-[var(--ink-soft)]">
+                  <p className="mt-6 font-sans text-[18px] leading-[1.7] text-[var(--ink-soft)]">
                     {section.body}
                   </p>
                   <ul className="mt-8 grid gap-4 md:grid-cols-3">
                     {section.points.map((point) => (
                       <li
                         key={point}
-                        className="border-t border-[var(--border)] pt-4 font-serif text-[16px] leading-[1.55] text-[var(--ink)]"
+                        className="border-t border-[var(--border)] pt-4 font-sans text-[16px] leading-[1.55] text-[var(--ink)]"
                       >
                         {point}
                       </li>
@@ -152,7 +152,7 @@ export function CommercialSeoPage({ page }: { page: CommercialSeoPageContent }) 
                   <h3 className="mt-3 font-sans text-[28px] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)]">
                     {link.title}
                   </h3>
-                  <p className="mt-4 font-serif text-[17px] leading-[1.6] text-[var(--ink-soft)]">
+                  <p className="mt-4 font-sans text-[17px] leading-[1.6] text-[var(--ink-soft)]">
                     {link.body}
                   </p>
                 </Link>
@@ -172,7 +172,7 @@ export function CommercialSeoPage({ page }: { page: CommercialSeoPageContent }) 
                   <h2 className="font-sans text-[22px] font-bold tracking-[-0.01em]">
                     {faq.question}
                   </h2>
-                  <p className="mt-3 font-serif text-[17px] leading-[1.65] text-[var(--ink-soft)]">
+                  <p className="mt-3 font-sans text-[17px] leading-[1.65] text-[var(--ink-soft)]">
                     {faq.answer}
                   </p>
                 </article>

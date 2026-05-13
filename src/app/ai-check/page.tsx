@@ -56,14 +56,14 @@ function MethodologySection() {
           <h3 className="mt-12 font-sans text-[20px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
             What is AI transformation?
           </h3>
-          <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+          <p className="mt-4 font-sans text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
             AI transformation measures the degree to which AI is reshaping a given occupation. The
             concept comes from a research project by Andrej Karpathy (March 2026) that systematically
             scored 342 occupations against the Bureau of Labor Statistics&apos; detailed job descriptions.
             The score doesn&apos;t predict whether the job disappears — it indicates whether the way the
             work is done is changing.
           </p>
-          <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+          <p className="mt-4 font-sans text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
             The score is <em className="italic">not</em> a prediction of job loss, a share of automatable
             hours, or a measure of current AI adoption. It&apos;s a directional indicator of{" "}
             <em className="italic">where</em> AI will have the most impact — not <em className="italic">how much</em>.
@@ -77,7 +77,7 @@ function MethodologySection() {
           <h3 className="mt-14 font-sans text-[20px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
             Denmark and AI — key figures
           </h3>
-          <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+          <p className="mt-4 font-sans text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
             Denmark is a European frontrunner on AI adoption:
           </p>
           <ul className="mt-5 space-y-3 border-t border-[var(--border)] pt-5">
@@ -87,7 +87,7 @@ function MethodologySection() {
               { bold: "70% of Danish AI use is limited to ChatGPT", rest: "for simple text generation.", src: "Dansk Erhverv" },
               { bold: "74% of Danish SMB leaders cite employees' skills gap", rest: "as the biggest barrier to AI adoption.", src: "Dansk Erhverv" },
             ].map((item, i) => (
-              <li key={i} className="font-serif text-[16.5px] leading-[1.6] text-[var(--ink-soft)]">
+              <li key={i} className="font-sans text-[16.5px] leading-[1.6] text-[var(--ink-soft)]">
                 <strong className="font-semibold text-[var(--ink)]">{item.bold}</strong> {item.rest}{" "}
                 <span className="font-sans text-[12px] text-[var(--ink-muted)]">({item.src})</span>
               </li>
@@ -103,7 +103,7 @@ function MethodologySection() {
           <h3 className="mt-14 font-sans text-[20px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
             How the analysis works
           </h3>
-          <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+          <p className="mt-4 font-sans text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
             The analysis follows a structured four-step method:
           </p>
           <ol className="mt-6 border-t border-[var(--border)]">
@@ -124,14 +124,14 @@ function MethodologySection() {
                   <h4 className="font-sans text-[17px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
                     {step.title}
                   </h4>
-                  <p className="mt-1.5 font-serif text-[16px] leading-[1.55] text-[var(--ink-soft)]">
+                  <p className="mt-1.5 font-sans text-[16px] leading-[1.55] text-[var(--ink-soft)]">
                     {step.desc}
                   </p>
                 </div>
               </li>
             ))}
           </ol>
-          <p className="mt-6 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+          <p className="mt-6 font-sans text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
             We deliberately <em className="italic">don&apos;t</em> show hours, money, or percentages. Karpathy&apos;s
             score measures the degree to which AI is reshaping an occupation — not a linear share of
             automatable hours. A 9/10 score doesn&apos;t mean 90% of work time can be automated; it means
@@ -142,7 +142,7 @@ function MethodologySection() {
           <h3 className="mt-14 font-sans text-[20px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
             What does it mean for your business?
           </h3>
-          <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+          <p className="mt-4 font-sans text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
             The result is a transformation curve for your team. Roles with <em className="italic">Major shift</em>{" "}
             or <em className="italic">Fundamental change</em> are in the same zone as translators, bookkeepers
             and software developers — occupations where the way the work is done is already fundamentally
@@ -155,7 +155,7 @@ function MethodologySection() {
           <h3 className="mt-14 font-sans text-[20px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
             About Qorpera
           </h3>
-          <p className="mt-4 font-serif text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+          <p className="mt-4 font-sans text-[17px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
             Qorpera is how your team becomes expert at working with AI — on their actual jobs. The
             platform connects your tools, gives every employee an AI companion that learns their work,
             and builds competence through real daily decisions. No technical prerequisites. No generic

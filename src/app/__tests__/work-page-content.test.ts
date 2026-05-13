@@ -54,7 +54,7 @@ describe("Work page content contract", () => {
     expect(component).toContain("bg-[var(--surface)] text-[var(--ink)]");
     expect(component).toContain("border border-[rgba(15,17,23,0.14)] bg-white");
     expect(component).toContain("text-[rgba(15,17,23,0.58)]");
-    expect(component).toContain("bg-[rgba(15,17,23,0.34)]");
+    expect(component).not.toContain("bg-[rgba(15,17,23,0.34)]");
     expect(component).not.toContain("bg-[var(--surface-warm)]");
     expect(component).not.toContain("text-[#d25845]");
     expect(component).not.toContain("bg-[#d25845]");
@@ -619,12 +619,20 @@ describe("Work page content contract", () => {
     expect(component).not.toContain("Evidence-backed proposal");
     expect(component).toContain("Proposals with evidence");
     expect(component).toContain("Approval before action");
+    expect(component).not.toContain("detail.points");
+    expect(component).not.toContain("Source context stays attached to every proposal.");
+    expect(component).not.toContain("Approval surfaces keep humans in control of external action.");
+    expect(component).not.toContain("<ul className=\"mt-8 space-y-3");
     expect(component).toContain("/learn/tutorials?platform=work");
     expect(component).toContain("See Work in motion");
+    expect(component).toContain("Open Tutorials");
+    expect(component).not.toContain("Open Work walkthrough");
     expect(component).toContain("bg-[var(--ink)] p-8 text-white");
-    expect(component).toContain("hover:bg-[var(--accent)]");
+    expect(component).toContain("hover:bg-[var(--ink-soft)]");
+    expect(component).not.toContain("hover:bg-[var(--accent)]");
     expect(component).toContain("text-white/72");
-    expect(component).toContain("group-hover:text-[var(--accent)]");
+    expect(component).toContain("group-hover:text-[var(--ink)]");
+    expect(component).not.toContain("group-hover:text-[var(--accent)]");
   });
 
   test("keeps Work visual square-edged and shortens Atlas visual CTA", () => {

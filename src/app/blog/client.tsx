@@ -46,14 +46,13 @@ export function BlogIndexClient() {
       <header className="border-b-[3px] border-[var(--ink)] pb-5 text-center md:pb-6">
         <FadeIn>
           <h1
-            className="font-sans text-[clamp(32px,4.5vw,56px)] font-black leading-[1] tracking-[-0.04em] text-[var(--ink)]"
-            style={{ WebkitTextStroke: "1.5px currentColor" }}
+            className="font-serif text-[clamp(32px,4.5vw,56px)] font-semibold leading-[1] tracking-[-0.035em] text-[var(--ink)]"
           >
             RESEARCH
           </h1>
         </FadeIn>
         <FadeIn delay={0.08}>
-          <p className="mt-4 font-serif text-[15px] italic leading-[1.5] text-[var(--ink-soft)]">
+          <p className="mt-4 font-sans text-[15px] leading-[1.5] text-[var(--ink-soft)]">
             Notes on architecture, memory, and supervised AI execution.
           </p>
         </FadeIn>
@@ -88,7 +87,7 @@ export function BlogIndexClient() {
                   <h2 className="mt-3 font-serif text-[clamp(30px,3.8vw,44px)] font-normal italic leading-[1.05] tracking-[-0.035em] text-[var(--ink)] decoration-[var(--ink)]/40 underline-offset-[6px] group-hover:underline">
                     {featured.title}
                   </h2>
-                  <p className="mt-5 max-w-[620px] font-serif text-[19px] leading-[1.5] text-[var(--ink-soft)]">
+                  <p className="mt-5 max-w-[620px] font-sans text-[19px] leading-[1.5] text-[var(--ink-soft)]">
                     {featured.deck}
                   </p>
                   <p className="mt-6 font-sans text-[14px] font-medium text-[var(--ink-soft)]">

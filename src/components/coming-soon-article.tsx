@@ -82,7 +82,7 @@ function LatestArticleCard({ post }: { post: BlogPost }) {
           <h3 className="mt-4 font-serif text-[26px] italic leading-[1.1] tracking-[-0.02em] text-[var(--ink)]">
             {post.title}
           </h3>
-          <p className="mt-3 line-clamp-2 font-serif text-[15px] leading-[1.5] text-[var(--ink-soft)]">
+          <p className="mt-3 line-clamp-2 font-sans text-[15px] leading-[1.5] text-[var(--ink-soft)]">
             {post.deck}
           </p>
         </div>

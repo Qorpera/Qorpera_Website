@@ -2,9 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { jsPDF } from "jspdf";
-import { WS } from "@/lib/wiki-sample-i18n";
 import {
   ROLES,
   ROLE_MAP,
@@ -25,7 +23,7 @@ import { Turnstile } from "@/components/turnstile";
 
    Editorial register: warm paper, DM Sans + Newsreader, red kickers,
    ink primary buttons. Functional behavior preserved — 3-step wizard,
-   validation, email gate with Turnstile, narrative API, PDF.
+   validation, email gate with Turnstile, deterministic report, PDF.
    ────────────────────────────────────────────────────────────── */
 
 type AnalysisMode = "" | "company" | "team" | "self";
@@ -85,31 +83,6 @@ function hexToRgb(hex: string) {
     g: parseInt(hex.slice(3, 5), 16),
     b: parseInt(hex.slice(5, 7), 16),
   };
-}
-
-/* Brand marks for the provider-picker buttons. Inline SVGs so they render
-   reliably without any image loading step. Sized to sit cleanly next to
-   the button label. */
-function GoogleMark() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true">
-      <path fill="#fff" d="M17.64 9.2c0-.64-.06-1.25-.17-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z" />
-      <path fill="#fff" fillOpacity="0.85" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.83.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.32A9 9 0 0 0 9 18z" />
-      <path fill="#fff" fillOpacity="0.7" d="M3.97 10.72a5.41 5.41 0 0 1 0-3.44V4.96H.96a9 9 0 0 0 0 8.08l3.01-2.32z" />
-      <path fill="#fff" fillOpacity="0.55" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.96l3.01 2.32C4.68 5.16 6.66 3.58 9 3.58z" />
-    </svg>
-  );
-}
-
-function MicrosoftMark() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 23 23" aria-hidden="true">
-      <path fill="currentColor" d="M1 1h10v10H1z" fillOpacity="0.85" />
-      <path fill="currentColor" d="M12 1h10v10H12z" fillOpacity="0.65" />
-      <path fill="currentColor" d="M1 12h10v10H1z" fillOpacity="0.65" />
-      <path fill="currentColor" d="M12 12h10v10H12z" fillOpacity="0.85" />
-    </svg>
-  );
 }
 
 /* Render *word* as Newsreader serif italic emphasis — matches the
@@ -291,71 +264,6 @@ function FancySelect({
   );
 }
 
-/* ── OAuth error banner ──────────────────────────────────── */
-
-const OAUTH_ERROR_MESSAGES: Record<
-  string,
-  { da: string; en: string }
-> = {
-  access_denied: {
-    da: "Google-forbindelsen blev afbrudt. Ingen data blev hentet.",
-    en: "The Google connection was cancelled. No data was pulled.",
-  },
-  no_job: {
-    da: "Din session udløb, før vi kunne starte analysen. Prøv igen — det tager 30 sekunder.",
-    en: "Your session expired before we could start the analysis. Give it another go — takes 30 seconds.",
-  },
-  bad_state: {
-    da: "Vi kunne ikke bekræfte forbindelsen sikkert. Prøv igen. Kontakt os, hvis det gentager sig.",
-    en: "We couldn't verify the connection securely. Try again. Reach out if it keeps happening.",
-  },
-  missing_params: {
-    da: "Google vendte tilbage med ufuldstændige data. Prøv igen, eller skift browser.",
-    en: "Google returned incomplete data. Try again, or switch browsers.",
-  },
-};
-
-function OauthErrorBanner({
-  code,
-  lang,
-  onDismiss,
-}: {
-  code: string;
-  lang: "da" | "en";
-  onDismiss: () => void;
-}) {
-  const known = OAUTH_ERROR_MESSAGES[code];
-  const message = known
-    ? known[lang]
-    : lang === "da"
-      ? `Der opstod en fejl ved Google-forbindelsen (${code}). Prøv igen, eller skriv til contact@qorpera.com.`
-      : `Something went wrong with the Google connection (${code}). Try again, or reach out at contact@qorpera.com.`;
-
-  return (
-    <div className="mb-8 flex items-start gap-4 rounded-xl border border-[#d25845]/40 bg-[#d25845]/[0.06] px-5 py-4">
-      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#d25845] font-sans text-[11px] font-bold text-white">
-        !
-      </span>
-      <div className="flex-1">
-        <p className="font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
-          {lang === "da" ? "Forbindelsen mislykkedes" : "Connection failed"}
-        </p>
-        <p className="mt-1 font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
-          {message}
-        </p>
-      </div>
-      <button
-        type="button"
-        onClick={onDismiss}
-        className="shrink-0 cursor-pointer font-sans text-[13px] font-semibold text-[var(--ink-soft)] transition hover:text-[var(--ink)]"
-        aria-label={lang === "da" ? "Luk" : "Dismiss"}
-      >
-        ×
-      </button>
-    </div>
-  );
-}
-
 /* ── Component ────────────────────────────────────────────── */
 
 export function Calculator() {
@@ -377,8 +285,6 @@ export function Calculator() {
   const [contactEmail, setContactEmail] = useState("");
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileReset, setTurnstileReset] = useState(0);
-  const [llmNarrative, setLlmNarrative] = useState<string | null>(null);
-  const [narrativeLoading, setNarrativeLoading] = useState(false);
 
   const [errors, setErrors] = useState<Record<string, boolean>>({});
 
@@ -386,34 +292,9 @@ export function Calculator() {
   const [analyzeSteps, setAnalyzeSteps] = useState<boolean[]>([false, false, false, false, false]);
   const [reportReady, setReportReady] = useState(false);
 
-  const [wsLoading, setWsLoading] = useState(false);
-  const [wsError, setWsError] = useState<string | null>(null);
-  const [wsTurnstileToken, setWsTurnstileToken] = useState<string | null>(null);
-  const [wsTurnstileReset, setWsTurnstileReset] = useState(0);
-  const [oauthError, setOauthError] = useState<string | null>(null);
-  const router = useRouter();
-
-  // OAuth callbacks from /api/wiki-sample/callback redirect here with an
-  // ?oauth_error=... query string when anything goes wrong (state mismatch,
-  // missing job, access denied by the user, etc.). Surface it as a banner
-  // and clean the URL so a refresh doesn't re-trigger it.
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const err = params.get("oauth_error");
-    if (!err) return;
-    setOauthError(err);
-    params.delete("oauth_error");
-    const qs = params.toString();
-    const clean = window.location.pathname + (qs ? `?${qs}` : "");
-    window.history.replaceState(null, "", clean);
-  }, []);
-
-  const ws = useCallback((key: string) => WS[key]?.[lang] ?? key, [lang]);
-
   const t = useCallback((key: string) => UI[key]?.[lang] ?? key, [lang]);
 
-  // Lead capture + narrative generation fire once when the report is ready.
+  // Lead capture fires once when the deterministic report is ready.
   // Using an effect keyed to `reportReady` (not a direct call from goStep(2))
   // so derived values like weightedScore and reportRows are stable — this
   // matters in self mode where companyRoles was just set synchronously.
@@ -441,13 +322,12 @@ export function Calculator() {
     return Object.keys(errs).length === 0;
   }
 
-  /** Fire the lead capture, then use its short-lived server token for narrative generation. */
+  /** Fire the lead capture; the report itself stays deterministic and local. */
   async function submitLead() {
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRe.test(contactEmail.trim()) || !turnstileToken) return;
-    let narrativeToken: string | null = null;
     try {
-      const leadRes = await fetch("/api/calculator-lead", {
+      await fetch("/api/calculator-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -462,42 +342,9 @@ export function Calculator() {
           turnstileToken,
         }),
       });
-      const leadData = (await leadRes.json().catch(() => null)) as {
-        narrativeToken?: string;
-      } | null;
-      narrativeToken = leadData?.narrativeToken ?? null;
     } catch {
-      narrativeToken = null;
+      // Lead capture is best-effort; the local report remains available.
     }
-
-    if (!narrativeToken) return;
-
-    setNarrativeLoading(true);
-    fetch("/api/generate-narrative", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        companyName: companyName.trim(),
-        industry,
-        lang,
-        reportRows: reportRows.map((r) => ({
-          name: r.name,
-          count: r.count,
-          tier: r.tier,
-        })),
-        highCriticalCount,
-        totalRoleCategories: reportRows.length,
-        weightedScore,
-        industryAvg,
-        narrativeToken,
-      }),
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.narrative) setLlmNarrative(data.narrative);
-      })
-      .catch(() => {})
-      .finally(() => setNarrativeLoading(false));
   }
 
   function goStep(n: number) {
@@ -528,10 +375,8 @@ export function Calculator() {
         setCompanyRoles([{ id: selfRoleId, count: 1 }]);
         setEmpCount("1");
       }
-      // Drop into the opt-in choice screen. runAnalysis fires only when the
-      // user skips the personalized deep-dive — rendered as phase="choice"
-      // when !analyzing && !reportReady.
       setStep(2);
+      runAnalysis();
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -644,88 +489,6 @@ export function Calculator() {
       return `Baseret på AI-eksponeringsdata for 342 erhverv har ${highCriticalCount} ud af ${reportRows.length} rollekategorier i ${companyName}’s team Stor omstilling eller Grundlæggende ændring. De mest eksponerede roller er ${top3Str} — alle i domæner hvor AI allerede transformerer arbejdsgange markant. Dette er ikke en forudsigelse om jobtab — det er en indikation af, hvor jeres team står overfor fundamental forandring. Sammenlignet med branchegennemsnittet for ${indLabel} ligger jeres virksomhed ${cmp}.`;
     }
     return `Based on AI exposure data for 342 occupations, ${highCriticalCount} out of ${reportRows.length} role categories on ${companyName}’s team have Major shift or Fundamental change. The most exposed roles are ${top3Str} — all in domains where AI is already fundamentally transforming workflows. This isn’t a prediction of job loss — it’s an indication of where your team faces fundamental change. Compared to the ${indLabel} industry average, your company is ${cmp}.`;
-  }
-
-  /* ── Wiki-sample CTA handler ─────────────────────────── */
-
-  async function startWikiSample(provider: "google" | "microsoft") {
-    if (wsLoading) return;
-    if (!wsTurnstileToken) {
-      setWsError("turnstile_pending");
-      return;
-    }
-    setWsLoading(true);
-    setWsError(null);
-    try {
-      // Propagate AI-Check mode to the wiki-sample ranker so it biases
-      // scope targets accordingly ("self" → reader-heavy pages, "team" →
-      // team-heavy, "company" → company-heavy).
-      const resolvedMode: "company" | "team" | "self" =
-        mode === "team" || mode === "self" ? mode : "company";
-      const res = await fetch("/api/wiki-sample/start", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: contactEmail.trim(),
-          companyName: companyName.trim() || (TEMPLATES[industry]?.label[lang] ?? ""),
-          industry,
-          lang,
-          provider,
-          mode: resolvedMode,
-          // Fresh Turnstile token from the wiki-sample CTA widget (the email-gate
-          // one is single-use and long expired by the time the user gets here).
-          turnstileToken: wsTurnstileToken,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok || !data.token) {
-        setWsError(data.error ?? "failed");
-        setWsLoading(false);
-        // Turnstile tokens are single-use; force a fresh challenge on retry.
-        setWsTurnstileReset((n) => n + 1);
-        setWsTurnstileToken(null);
-        return;
-      }
-
-      // Stash the basic calculator report so the waiting page can offer it
-      // as a second tab while the wiki-sample runs. Keyed by the sample token
-      // so it survives the OAuth round-trip but can't collide with another
-      // run. Tier labels are pre-resolved here so the waiting page doesn't
-      // have to import calculator-data.
-      try {
-        const stash = {
-          companyName: companyName.trim() || (TEMPLATES[industry]?.label[lang] ?? ""),
-          industryLabel: TEMPLATES[industry]?.label[lang] ?? "",
-          employeeCount: parseInt(empCount) || totalEmp,
-          mode: resolvedMode,
-          lang,
-          weightedScore: Math.round(weightedScore * 100) / 100,
-          highCriticalCount,
-          totalRoles: reportRows.length,
-          industryAvg: Math.round(industryAvg * 100) / 100,
-          reportRows: reportRows.map((r) => ({
-            name: r.name,
-            count: r.count,
-            tier: r.tier,
-            tierLabel: TIERS[r.tier].label[lang],
-            tierColor: TIERS[r.tier].pillBg,
-          })),
-          narrative: narrative(),
-        };
-        localStorage.setItem(`qorpera:br:${data.token}`, JSON.stringify(stash));
-      } catch {
-        // localStorage can throw in private browsing / quota — non-fatal.
-      }
-
-      if (data.redirectUrl) {
-        window.location.href = data.redirectUrl;
-        return;
-      }
-      router.push(`/ai-check/wiki-sample?token=${data.token}`);
-    } catch {
-      setWsError("network");
-      setWsLoading(false);
-    }
   }
 
   /* ── PDF generation ───────────────────────────────────── */
@@ -853,7 +616,7 @@ export function Calculator() {
     y += 5;
     doc.setFontSize(8);
     doc.setTextColor(ink);
-    const narrativeLines = doc.splitTextToSize(llmNarrative ?? narrative(), cw);
+    const narrativeLines = doc.splitTextToSize(narrative(), cw);
     doc.text(narrativeLines, margin, y);
     y += narrativeLines.length * 3.5 + 8;
 
@@ -953,14 +716,6 @@ export function Calculator() {
           </span>
         </div>
 
-        {oauthError && (
-          <OauthErrorBanner
-            code={oauthError}
-            lang={lang}
-            onDismiss={() => setOauthError(null)}
-          />
-        )}
-
         {/* ── Step progress ── */}
         {mode !== "" && step < 2 && (
           <div className="mb-12">
@@ -1010,7 +765,7 @@ export function Calculator() {
             <h1 className="mb-5 font-sans text-[clamp(32px,5.2vw,52px)] font-extrabold leading-[1.05] tracking-[-0.035em] text-[var(--ink)]">
               {t("mode_title_1")} {renderEmphasis(`*${t("mode_title_2")}?*`)}
             </h1>
-            <p className="mb-12 max-w-[580px] font-serif text-[19px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
+                <p className="mb-12 max-w-[580px] font-sans text-[19px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
               {t("mode_sub")}
             </p>
             <ul className="border-t border-[var(--border)]">
@@ -1032,7 +787,7 @@ export function Calculator() {
                       <h3 className="font-sans text-[19px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
                         {m.title}
                       </h3>
-                      <p className="mt-1.5 font-serif text-[16px] leading-[1.55] text-[var(--ink-soft)]">
+                    <p className="mt-1.5 font-sans text-[16px] leading-[1.55] text-[var(--ink-soft)]">
                         {m.desc}
                       </p>
                     </div>
@@ -1066,7 +821,7 @@ export function Calculator() {
             <h1 className="mb-5 font-sans text-[clamp(32px,5.2vw,52px)] font-extrabold leading-[1.05] tracking-[-0.035em] text-[var(--ink)]">
               {t(mode === "team" ? "team_hero_1" : "hero_1")} {lang === "da" ? "for " : "to "}{renderEmphasis(lang === "da" ? "*AI-transformation?*" : "*AI transformation?*")}
             </h1>
-            <p className="mb-12 max-w-[580px] font-serif text-[19px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
+                <p className="mb-12 max-w-[580px] font-sans text-[19px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
               {t("hero_sub")}
             </p>
 
@@ -1177,7 +932,7 @@ export function Calculator() {
             <h1 className="mb-5 font-sans text-[clamp(32px,5.2vw,52px)] font-extrabold leading-[1.05] tracking-[-0.035em] text-[var(--ink)]">
               {t("self_hero_1")} {lang === "da" ? "for " : "to "}{renderEmphasis(lang === "da" ? "*AI-transformation?*" : "*AI transformation?*")}
             </h1>
-            <p className="mb-12 max-w-[580px] font-serif text-[19px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
+                <p className="mb-12 max-w-[580px] font-sans text-[19px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
               {t("hero_sub")}
             </p>
 
@@ -1269,7 +1024,7 @@ export function Calculator() {
             <h1 className="mb-5 font-sans text-[clamp(32px,5.2vw,52px)] font-extrabold leading-[1.05] tracking-[-0.035em] text-[var(--ink)]">
               {t("team_1")} {renderEmphasis(lang === "da" ? "*ud?*" : "*look like?*")}
             </h1>
-            <p className="mb-10 max-w-[580px] font-serif text-[18px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
+              <p className="mb-10 max-w-[580px] font-sans text-[18px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
               {t("team_sub")}
             </p>
 
@@ -1366,93 +1121,10 @@ export function Calculator() {
         )}
 
         {/* ═══════════════════════════════════
-            STEP 2 — Personalized opt-in → Analyzing → Report
+            STEP 2 — Analyzing → Report
             ═══════════════════════════════════ */}
         {step === 2 && (
           <>
-            {/* ── Opt-in choice: personalized deep-dive vs basic report ── */}
-            {!analyzing && !reportReady && (
-              <div className="animate-[fadeCalcIn_0.4s_ease]">
-                <button
-                  onClick={() => goStep(mode === "self" ? 0 : 1)}
-                  className="mb-5 font-sans text-[12px] font-medium text-[var(--ink-muted)] underline-offset-[3px] transition hover:text-[var(--ink)] hover:underline"
-                >
-                  ← {t("back")}
-                </button>
-                <p className="mb-4 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
-                  {mode === "self"
-                    ? (lang === "da" ? "02 · Før din rapport" : "02 · Before your report")
-                    : (lang === "da" ? "03 · Før din rapport" : "03 · Before your report")}
-                </p>
-                <h2 className="mb-5 font-sans text-[clamp(28px,4.5vw,44px)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[var(--ink)]">
-                  {ws("cta_title")}
-                </h2>
-                <p className="mb-8 max-w-[580px] font-serif text-[17px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
-                  {ws("cta_body")}
-                </p>
-
-                <div className="mb-4 flex flex-wrap gap-3">
-                  <button
-                    onClick={() => startWikiSample("google")}
-                    disabled={wsLoading}
-                    className="inline-flex items-center gap-2.5 rounded-[10px] bg-[var(--ink)] px-7 py-3.5 font-sans text-[15px] font-semibold text-white transition hover:bg-[var(--ink-soft)] disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    <GoogleMark />
-                    {wsLoading
-                      ? (lang === "da" ? "Starter…" : "Starting…")
-                      : (lang === "da" ? "Forbind Google →" : "Connect Google →")}
-                  </button>
-                  <button
-                    onClick={() => startWikiSample("microsoft")}
-                    disabled={wsLoading}
-                    className="inline-flex items-center gap-2.5 rounded-[10px] border border-[var(--ink)] bg-transparent px-7 py-3.5 font-sans text-[15px] font-semibold text-[var(--ink)] transition hover:bg-[var(--ink)] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    <MicrosoftMark />
-                    {wsLoading
-                      ? (lang === "da" ? "Starter…" : "Starting…")
-                      : (lang === "da" ? "Forbind Microsoft →" : "Connect Microsoft →")}
-                  </button>
-                </div>
-
-                <p className="mb-4 font-sans text-[12px] text-[var(--ink-muted)]">
-                  {ws("cta_meta")}
-                </p>
-
-                {/* Fresh Turnstile token required by the wiki-sample start
-                    endpoint — the step-0 token was already consumed by the
-                    lead-capture POST and is single-use. */}
-                <div className="flex items-center">
-                  <Turnstile
-                    onToken={(token) => setWsTurnstileToken(token)}
-                    onExpire={() => setWsTurnstileToken(null)}
-                    resetKey={wsTurnstileReset}
-                  />
-                </div>
-
-                {wsError && (
-                  <p className="mb-3 font-sans text-[12px] text-[#ef4444]">
-                    {wsError === "turnstile_pending"
-                      ? (lang === "da" ? "Vent venligst et øjeblik på verifikationen." : "Please wait a moment for verification.")
-                      : wsError === "rate_limited_recent_sample"
-                      ? (lang === "da" ? "Denne e-mail har brugt sine 3 analyser denne uge. Prøv igen om et par dage." : "This email has used its 3 analyses this week. Try again in a few days.")
-                      : (lang === "da" ? "Noget gik galt. Prøv igen." : "Something went wrong. Try again.")}
-                  </p>
-                )}
-
-                <div className="mt-10 border-t border-[var(--border)] pt-6">
-                  <button
-                    onClick={() => runAnalysis()}
-                    disabled={wsLoading}
-                    className="font-sans text-[14px] font-medium text-[var(--ink-muted)] underline underline-offset-[4px] decoration-[var(--ink-muted)]/40 transition hover:text-[var(--ink)] hover:decoration-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {lang === "da"
-                      ? "Spring over — vis basisrapporten →"
-                      : "Skip — just show the basic report →"}
-                  </button>
-                </div>
-              </div>
-            )}
-
             {analyzing && (
               <div className="py-16 animate-[fadeCalcIn_0.4s_ease]">
                 <p className="mb-4 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
@@ -1508,7 +1180,7 @@ export function Calculator() {
                         {t("r_hero_of")} {reportRows.length}
                       </span>
                     </div>
-                    <p className="mt-4 max-w-[580px] font-serif text-[20px] leading-[1.45] tracking-[-0.006em] text-[var(--ink)]">
+                    <p className="mt-4 max-w-[580px] font-sans text-[20px] leading-[1.45] tracking-[-0.006em] text-[var(--ink)]">
                       {lang === "da"
                         ? <>rollekategorier i jeres team står overfor{" "}
                             <strong className="font-semibold" style={{ color: TIERS.high.pillBg }}>Stor omstilling</strong>{" "}eller{" "}
@@ -1535,7 +1207,7 @@ export function Calculator() {
                       <p className="mt-2 font-sans text-[44px] font-extrabold leading-none tracking-[-0.02em] text-[var(--ink)]">
                         {s.value}
                       </p>
-                      <p className="mt-2 font-serif text-[14px] leading-[1.45] text-[var(--ink-muted)]">
+                      <p className="mt-2 font-sans text-[14px] leading-[1.45] text-[var(--ink-muted)]">
                         {s.sub}
                       </p>
                     </div>
@@ -1591,7 +1263,7 @@ export function Calculator() {
                     {t("r_urgency_title")}
                   </p>
                   <blockquote className="border-l-[3px] border-[var(--ink)] pl-6">
-                    <p className="font-serif text-[20px] leading-[1.55] tracking-[-0.006em] text-[var(--ink)]">
+                    <p className="font-sans text-[20px] leading-[1.55] tracking-[-0.006em] text-[var(--ink)]">
                       {t("r_urgency_text")}
                     </p>
                     <footer className="mt-3 font-sans text-[12px] text-[var(--ink-muted)]">
@@ -1604,24 +1276,15 @@ export function Calculator() {
                     is shown here unconditionally — no mid-report gate. */}
                 {/* Narrative */}
                 <section className="mb-14">
-                      <p className="mb-4 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
-                        {t("r_narrative")}
-                      </p>
-                      {narrativeLoading ? (
-                        <div className="flex items-center gap-2.5 py-4">
-                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--ink)] border-t-transparent" />
-                          <span className="font-sans text-[14px] text-[var(--ink-muted)]">
-                            {lang === "da" ? "Genererer transformationsanalyse..." : "Generating transformation analysis..."}
-                          </span>
-                        </div>
-                      ) : (
-                        <blockquote className="border-l-[3px] border-[var(--ink)] pl-6">
-                          <p className="font-serif text-[20px] italic leading-[1.55] tracking-[-0.006em] text-[var(--ink)]">
-                            {llmNarrative ?? narrative()}
-                          </p>
-                        </blockquote>
-                      )}
-                    </section>
+                  <p className="mb-4 font-sans text-[11.5px] font-semibold uppercase tracking-[2px]" style={{ color: KICKER_RED }}>
+                    {t("r_narrative")}
+                  </p>
+                  <blockquote className="border-l-[3px] border-[var(--ink)] pl-6">
+                    <p className="font-serif text-[20px] italic leading-[1.55] tracking-[-0.006em] text-[var(--ink)]">
+                      {narrative()}
+                    </p>
+                  </blockquote>
+                </section>
 
                     {/* PDF download */}
                     <div className="mb-14">
@@ -1680,7 +1343,7 @@ export function Calculator() {
                       <h3 className="mb-4 max-w-[560px] font-sans text-[clamp(22px,2.8vw,28px)] font-bold leading-[1.2] tracking-[-0.02em] text-[var(--ink)]">
                         {t("r_cta_title")}
                       </h3>
-                      <p className="mb-6 max-w-[560px] font-serif text-[16px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
+                    <p className="mb-6 max-w-[560px] font-sans text-[16px] leading-[1.55] tracking-[-0.006em] text-[var(--ink-soft)]">
                         {t("r_cta_text")}
                       </p>
                       <a
@@ -1724,11 +1387,6 @@ export function Calculator() {
                       setTurnstileReset((n) => n + 1);
                       setSelfRoleId("");
                       setCompanyRoles([]);
-                      setLlmNarrative(null);
-                      setWsError(null);
-                      setWsLoading(false);
-                      setWsTurnstileToken(null);
-                      setWsTurnstileReset((n) => n + 1);
                       leadFiredRef.current = false;
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}

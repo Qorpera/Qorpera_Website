@@ -370,7 +370,7 @@ function ResearchSources() {
             <p className="font-sans text-[15px] font-semibold leading-[1.35] text-[var(--ink)]">
               <ArticleLink href={source.href}>{source.title}</ArticleLink>
             </p>
-            <p className="mt-1 font-serif text-[16px] leading-[1.45] text-[var(--ink-soft)]">
+            <p className="mt-1 font-sans text-[16px] leading-[1.45] text-[var(--ink-soft)]">
               {source.note}
             </p>
           </div>
@@ -405,7 +405,7 @@ function RelatedResearch({ posts }: { posts: BlogPost[] }) {
             <h3 className="mt-5 font-serif text-[25px] italic leading-[1.08] tracking-[-0.02em] text-[var(--ink)] decoration-[var(--ink)]/40 underline-offset-[5px] group-hover:underline">
               {related.title}
             </h3>
-            <p className="mt-3 line-clamp-3 font-serif text-[15px] leading-[1.45] text-[var(--ink-soft)]">
+            <p className="mt-3 line-clamp-3 font-sans text-[15px] leading-[1.45] text-[var(--ink-soft)]">
               {related.deck}
             </p>
           </a>

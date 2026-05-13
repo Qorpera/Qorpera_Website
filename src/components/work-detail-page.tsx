@@ -14,28 +14,18 @@ const COPY = {
         title: "Proposals with evidence",
         body:
           "Work turns detected situations into prepared output: what happened, why it matters, what Qorpera recommends, and the draft or workflow needed to act.",
-        points: [
-          "Source context stays attached to every proposal.",
-          "Uncertainty is visible before a decision is made.",
-          "Drafts, follow-ups, briefs, and work packages start ready for review.",
-        ],
       },
       {
         label: "02",
         title: "Approval before action",
         body:
           "The product is designed for repeated supervision. People can approve, edit, reject, or delegate only after the work has earned trust.",
-        points: [
-          "Approval surfaces keep humans in control of external action.",
-          "Every decision improves the operating record for that situation type.",
-          "Safe automation starts with review, not silent autonomy.",
-        ],
       },
     ],
     ctaTitle: "See Work in motion.",
     ctaBody:
       "Open the Work walkthrough to see the situation feed, draft review, approval controls, and longer work packages in sequence.",
-    ctaLabel: "Open Work walkthrough",
+    ctaLabel: "Open Tutorials",
   },
   da: {
     srTitle: "Work by Qorpera",
@@ -45,28 +35,18 @@ const COPY = {
         title: "Proposals with evidence",
         body:
           "Work turns detected situations into prepared output: what happened, why it matters, what Qorpera recommends, and the draft or workflow needed to act.",
-        points: [
-          "Source context stays attached to every proposal.",
-          "Uncertainty is visible before a decision is made.",
-          "Drafts, follow-ups, briefs, and work packages start ready for review.",
-        ],
       },
       {
         label: "02",
         title: "Approval before action",
         body:
           "The product is designed for repeated supervision. People can approve, edit, reject, or delegate only after the work has earned trust.",
-        points: [
-          "Approval surfaces keep humans in control of external action.",
-          "Every decision improves the operating record for that situation type.",
-          "Safe automation starts with review, not silent autonomy.",
-        ],
       },
     ],
     ctaTitle: "See Work in motion.",
     ctaBody:
       "Open the Work walkthrough to see the situation feed, draft review, approval controls, and longer work packages in sequence.",
-    ctaLabel: "Open Work walkthrough",
+    ctaLabel: "Open Tutorials",
   },
 } as const;
 
@@ -659,14 +639,6 @@ export function WorkDetailPage() {
                 <p className="mt-7 max-w-[620px] text-[17px] leading-relaxed text-[var(--ink-soft)]">
                   {detail.body}
                 </p>
-                <ul className="mt-8 space-y-3 font-sans text-[14px] leading-relaxed text-[var(--ink)]">
-                  {detail.points.map((point) => (
-                    <li className="grid grid-cols-[12px_1fr] gap-3" key={point}>
-                      <span className="mt-2 h-1.5 w-1.5 bg-[rgba(15,17,23,0.34)]" aria-hidden="true" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
               </article>
             </FadeIn>
           ))}
@@ -676,7 +648,7 @@ export function WorkDetailPage() {
           <FadeIn delay={0.08}>
             <Link
               href="/learn/tutorials?platform=work"
-              className="group grid min-h-[320px] items-end border border-[rgba(15,17,23,0.2)] bg-[var(--ink)] p-8 text-white no-underline transition hover:bg-[var(--accent)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center"
+              className="group grid min-h-[320px] items-end border border-[rgba(15,17,23,0.2)] bg-[var(--ink)] p-8 text-white no-underline transition hover:bg-[var(--ink-soft)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center"
             >
               <div>
                 <h2 className="max-w-[720px] font-sans text-[clamp(34px,5vw,72px)] font-bold leading-[0.96] tracking-[-0.04em]">
@@ -686,7 +658,7 @@ export function WorkDetailPage() {
                   {copy.ctaBody}
                 </p>
               </div>
-              <span className="mt-8 inline-flex h-12 items-center justify-center border border-white/36 px-5 font-sans text-sm font-bold text-white transition group-hover:bg-white group-hover:text-[var(--accent)] lg:mt-0">
+              <span className="mt-8 inline-flex h-12 items-center justify-center border border-white/36 px-5 font-sans text-sm font-bold text-white transition group-hover:bg-white group-hover:text-[var(--ink)] lg:mt-0">
                 {copy.ctaLabel} -&gt;
               </span>
             </Link>

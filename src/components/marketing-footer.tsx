@@ -97,7 +97,7 @@ export function MarketingFooter() {
             <Link href="/" className="inline-block no-underline">
               <QorperaLogo width={48} />
             </Link>
-            <p className="mt-5 max-w-[260px] font-serif text-[14px] leading-[1.5] text-[var(--ink-soft)]">
+            <p className="mt-5 max-w-[260px] font-sans text-[14px] leading-[1.5] text-[var(--ink-soft)]">
               {lang === "da"
                 ? "AI, der faktisk arbejder inde i din virksomhed."
                 : "AI that actually works inside your business."}

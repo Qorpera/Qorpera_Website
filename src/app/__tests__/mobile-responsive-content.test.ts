@@ -31,7 +31,7 @@ describe("mobile responsive contracts", () => {
     expect(landing).toContain("sm:whitespace-nowrap");
     expect(landing).toContain("text-[clamp(32px,11vw,64px)]");
     expect(landing).toContain("sm:text-[clamp(34px,4.5vw,64px)]");
-    expect(landing).toContain("px-5 pb-20 pt-24 sm:px-6 sm:pt-44 lg:px-10");
+    expect(landing).toContain("px-5 pb-20 pt-[100px] sm:px-6 sm:pt-[176px] lg:px-10");
     expect(landing).toContain("tracking-[-0.035em]");
     expect(landing).toContain("px-5");
     expect(landing).not.toContain("className=\"whitespace-nowrap underline");

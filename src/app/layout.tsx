@@ -1,22 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Newsreader } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { MarketingShell } from "@/components/operator-shell";
 import { LangProvider } from "@/lib/lang-context";
 import { getMetadataBase } from "@/lib/site-url";
 
-const dmSans = DM_Sans({
+const qorperaSans = Source_Sans_3({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "900"],
-  variable: "--font-dm-sans",
+  variable: "--font-qorpera-sans",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const qorperaSerif = Source_Serif_4({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  variable: "--font-qorpera-serif",
   display: "swap",
 });
 
@@ -62,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${newsreader.variable}`}>
+    <html lang="en" className={`${qorperaSans.variable} ${qorperaSerif.variable}`}>
       <body>
         <LangProvider>
           <MarketingShell>{children}</MarketingShell>

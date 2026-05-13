@@ -47,3 +47,4 @@ dev.db
 .runtime/
 .secrets/
 .env*.local
+.superpowers/

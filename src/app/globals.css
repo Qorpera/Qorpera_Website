@@ -13,17 +13,20 @@
   --green-soft: #22c55e;
   --border: #d8d3c4;
   --radius: 12px;
-  --font-display: var(--font-dm-sans), 'DM Sans', sans-serif;
-  --font-body: var(--font-newsreader), 'Newsreader', Georgia, serif;
-  /* Override Tailwind's preflight default — body renders in Newsreader */
-  --default-font-family: var(--font-newsreader), 'Newsreader', Georgia, serif;
+  --font-display: var(--font-qorpera-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-qorpera-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-qorpera-serif), "Source Serif 4", Georgia, serif;
+  --font-dm-sans: var(--font-qorpera-sans);
+  --font-newsreader: var(--font-qorpera-serif);
+  /* Override Tailwind's preflight default — body renders in Qorpera Sans. */
+  --default-font-family: var(--font-qorpera-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme inline {
   --color-background: var(--surface);
   --color-foreground: var(--ink);
-  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), "Newsreader", Georgia, serif;
+  --font-sans: var(--font-qorpera-sans), "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-qorpera-serif), "Source Serif 4", Georgia, serif;
 }
 
 @layer base {
@@ -5571,7 +5574,7 @@
   --homepage-center-button-scale: 0.86;
   --homepage-center-title-opacity: 1;
   --homepage-center-title-size: 56px;
-  --homepage-frame-height: 546px;
+  --homepage-frame-height: 666px;
   --homepage-stage-y: -160px;
   --homepage-work-scale: 0.375;
   --homepage-work-x: 0px;

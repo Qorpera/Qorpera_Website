@@ -115,7 +115,7 @@ function SignalRow({ sys, text }: { sys: string; text: string }) {
   return (
     <div className="flex items-start gap-4 border-b border-[var(--border)] py-4 last:border-b-0">
       <ConnectorMark name={sys} size={28} />
-      <p className="font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+      <p className="font-sans text-[15px] leading-[1.55] text-[var(--ink)]">
         {text}
       </p>
     </div>
@@ -149,7 +149,7 @@ function SituationCard({
       <h4 className="mt-2 font-sans text-[19px] font-bold leading-[1.2] tracking-[-0.01em] text-[var(--ink)]">
         {highlightImportant(title)}
       </h4>
-      <p className="mt-3 font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+      <p className="mt-3 font-sans text-[15px] leading-[1.55] text-[var(--ink)]">
         {highlightImportant(desc)}
       </p>
     </div>
@@ -241,7 +241,7 @@ function ResultBlock({
           {pick(result.label, lang)}
         </p>
       </div>
-      <p className="mt-4 font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+      <p className="mt-4 font-sans text-[15px] leading-[1.55] text-[var(--ink)]">
         {pick(result.detail, lang)}
       </p>
     </div>
@@ -427,7 +427,7 @@ function makeProjectSteps(d: ProjectData, lang: Lang): WalkthroughStep[] {
           <h4 className="mt-2 font-sans text-[19px] font-bold leading-[1.2] tracking-[-0.01em] text-[var(--ink)]">
             {highlightImportant(pick(d.brief.title, lang))}
           </h4>
-          <p className="mt-3 font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+          <p className="mt-3 font-sans text-[15px] leading-[1.55] text-[var(--ink)]">
             {highlightImportant(pick(d.brief.desc, lang))}
           </p>
           <div className="mt-4 flex items-center gap-2 font-sans text-[13px] text-[var(--ink)]/70">
@@ -459,7 +459,7 @@ function makeProjectSteps(d: ProjectData, lang: Lang): WalkthroughStep[] {
                 <span className="font-sans text-[11px] font-semibold text-[#d25845] mt-0.5 w-6 shrink-0">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <p className="font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+                <p className="font-sans text-[15px] leading-[1.55] text-[var(--ink)]">
                   {pick(step, lang)}
                 </p>
               </li>
@@ -495,7 +495,7 @@ function makeProjectSteps(d: ProjectData, lang: Lang): WalkthroughStep[] {
                     {w.system}
                   </span>
                 </div>
-                <p className="mt-1 font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+                <p className="mt-1 font-sans text-[15px] leading-[1.55] text-[var(--ink)]">
                   {pick(w.action, lang)}
                 </p>
               </li>
@@ -589,7 +589,7 @@ function makeIdeaSteps(d: IdeaData, lang: Lang): WalkthroughStep[] {
           <h4 className="mt-2 font-sans text-[19px] font-bold leading-[1.2] tracking-[-0.01em] text-[var(--ink)]">
             {highlightImportant(pick(d.hypothesis.title, lang))}
           </h4>
-          <p className="mt-3 font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+          <p className="mt-3 font-sans text-[15px] leading-[1.55] text-[var(--ink)]">
             {highlightImportant(pick(d.hypothesis.body, lang))}
           </p>
         </div>
@@ -606,7 +606,7 @@ function makeIdeaSteps(d: IdeaData, lang: Lang): WalkthroughStep[] {
           <h4 className="mt-2 font-sans text-[18px] font-bold leading-[1.2] tracking-[-0.01em] text-[var(--ink)]">
             {pick(d.concept.title, lang)}
           </h4>
-          <p className="mt-3 font-serif text-[15px] leading-[1.55] text-[var(--ink)]">
+          <p className="mt-3 font-sans text-[15px] leading-[1.55] text-[var(--ink)]">
             {pick(d.concept.body, lang)}
           </p>
           {d.concept.examples && d.concept.examples.length > 0 && (
@@ -614,7 +614,7 @@ function makeIdeaSteps(d: IdeaData, lang: Lang): WalkthroughStep[] {
               {d.concept.examples.map((ex, i) => (
                 <li
                   key={i}
-                  className="flex items-start gap-2 font-serif text-[14px] leading-[1.55] text-[var(--ink)]/80"
+                  className="flex items-start gap-2 font-sans text-[14px] leading-[1.55] text-[var(--ink)]/80"
                 >
                   <span className="mt-2 inline-block h-1 w-1 shrink-0 rounded-full bg-[var(--ink)]/60" />
                   <span>{pick(ex, lang)}</span>

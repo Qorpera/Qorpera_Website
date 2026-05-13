@@ -6,8 +6,9 @@ import { FadeIn } from "@/components/motion-primitives";
    BlogPostShell — editorial blog post layout.
 
    Design system
-     Display / UI    : DM Sans (var(--font-sans))
-     Long-form body  : Newsreader (var(--font-serif)) — honours
+     Display / UI    : Qorpera Sans (var(--font-sans))
+     Titles / heads  : Qorpera Serif (var(--font-serif))
+     Long-form body  : Qorpera Sans (var(--font-sans)) — honours
                        the site's stated body font choice and
                        pairs naturally with the papery hero
      Column          : 720px reading column inside a 1100px
@@ -43,7 +44,7 @@ export function BlogPostShell({
           </p>
         </FadeIn>
         <FadeIn delay={0.08}>
-          <h1 className="mt-4 font-sans text-[clamp(36px,5vw,56px)] font-bold leading-[1.04] tracking-[-0.06em] text-[var(--ink)]">
+          <h1 className="mt-4 font-serif text-[clamp(36px,5vw,56px)] font-semibold leading-[1.04] tracking-[-0.045em] text-[var(--ink)]">
             {title}
           </h1>
         </FadeIn>
@@ -77,9 +78,8 @@ export function BlogPostShell({
 
    Each text primitive centers itself at 720px inside the wider
    1100px article container — so figures can span wider than
-   prose without breakouts. Text sits in Newsreader serif body
-   at 18px/1.72; headings stay DM Sans for a clean display/body
-   contrast.
+   prose without breakouts. Body text sits in Qorpera Sans;
+   headings use Qorpera Serif for an editorial display contrast.
    ────────────────────────────────────────────────────────────── */
 
 const TEXT_COL = "mx-auto max-w-[720px]";
@@ -87,7 +87,7 @@ const TEXT_COL = "mx-auto max-w-[720px]";
 export function Lead({ children }: { children: React.ReactNode }) {
   return (
     <div className={TEXT_COL}>
-      <p className="mb-8 font-serif text-[22px] leading-[1.45] tracking-[-0.01em] text-[var(--ink)]">
+      <p className="mb-8 font-sans text-[22px] leading-[1.45] tracking-[-0.01em] text-[var(--ink)]">
         {children}
       </p>
     </div>
@@ -97,7 +97,7 @@ export function Lead({ children }: { children: React.ReactNode }) {
 export function Para({ children }: { children: React.ReactNode }) {
   return (
     <div className={TEXT_COL}>
-      <p className="mb-6 font-serif text-[19px] font-medium leading-[1.5] tracking-[-0.006em] text-[var(--ink-soft)]">
+      <p className="mb-6 font-sans text-[19px] font-medium leading-[1.5] tracking-[-0.006em] text-[var(--ink-soft)]">
         {children}
       </p>
     </div>
@@ -115,7 +115,7 @@ export function H2({
     <div className={TEXT_COL}>
       <h2
         id={id}
-        className="mt-16 mb-5 scroll-mt-24 font-sans text-[30px] font-semibold leading-[1.08] tracking-[-0.04em] text-[var(--ink)]"
+        className="mt-16 mb-5 scroll-mt-24 font-serif text-[30px] font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--ink)]"
       >
         {children}
       </h2>
@@ -134,7 +134,7 @@ export function H3({
     <div className={TEXT_COL}>
       <h3
         id={id}
-        className="mt-10 mb-3 scroll-mt-24 font-sans text-[22px] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--ink)]"
+        className="mt-10 mb-3 scroll-mt-24 font-serif text-[22px] font-semibold leading-[1.15] tracking-[-0.025em] text-[var(--ink)]"
       >
         {children}
       </h3>
@@ -145,7 +145,7 @@ export function H3({
 export function List({ children }: { children: React.ReactNode }) {
   return (
     <div className={TEXT_COL}>
-      <ul className="mb-7 list-disc space-y-2.5 pl-5 font-serif text-[19px] font-medium leading-[1.5] tracking-[-0.006em] text-[var(--ink-soft)] marker:text-[var(--ink-muted)]">
+      <ul className="mb-7 list-disc space-y-2.5 pl-5 font-sans text-[19px] font-medium leading-[1.5] tracking-[-0.006em] text-[var(--ink-soft)] marker:text-[var(--ink-muted)]">
         {children}
       </ul>
     </div>

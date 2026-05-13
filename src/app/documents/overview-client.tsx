@@ -38,7 +38,7 @@ function Hero({ group, title }: { group: string; title: string }) {
 function Lead({ children }: { children: React.ReactNode }) {
   return (
     <FadeIn delay={0.05}>
-      <p className="font-serif text-[22px] leading-[1.5] tracking-[-0.01em] text-[var(--ink)]">
+      <p className="font-sans text-[22px] leading-[1.5] tracking-[-0.01em] text-[var(--ink)]">
         {children}
       </p>
     </FadeIn>
@@ -55,7 +55,7 @@ function Aside({ children }: { children: React.ReactNode }) {
 
 function Body({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mt-5 font-serif text-[18px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
+    <p className="mt-5 font-sans text-[18px] leading-[1.7] tracking-[-0.006em] text-[var(--ink-soft)]">
       {children}
     </p>
   );
@@ -107,7 +107,7 @@ function NumberedList({
             <h3 className="font-sans text-[18px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
               {item.title}
             </h3>
-            <p className="mt-2 font-serif text-[17px] leading-[1.55] text-[var(--ink-soft)]">
+            <p className="mt-2 font-sans text-[17px] leading-[1.55] text-[var(--ink-soft)]">
               {item.desc}
             </p>
           </div>
@@ -132,7 +132,7 @@ function IntegrationRail({
           <dt className="font-sans text-[14px] font-semibold text-[var(--ink)]">
             {item.name}
           </dt>
-          <dd className="font-serif text-[16px] leading-[1.55] text-[var(--ink-soft)]">
+          <dd className="font-sans text-[16px] leading-[1.55] text-[var(--ink-soft)]">
             {item.desc}
           </dd>
         </div>

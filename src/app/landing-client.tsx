@@ -38,6 +38,7 @@ function mix(from: number, to: number, amount: number) {
 }
 
 const HOMEPAGE_VISUAL_INITIAL_ZOOM_PROGRESS = 0.1;
+const HOMEPAGE_VISUAL_HEIGHT_INCREASE = 120;
 
 function scaleStageToWidth(frameWidth: number, frameHeight: number, stageWidth: number, stageHeight: number) {
   const scale = frameWidth / stageWidth;
@@ -59,7 +60,7 @@ export function LandingClient() {
     atlasX: "0px",
     atlasY: "53.56px",
     cardWidth: "768px",
-    frameHeight: "546px",
+    frameHeight: "666px",
     gap: "0px",
     radius: "4px",
     centerButtonScale: "0.86",
@@ -96,11 +97,11 @@ export function LandingClient() {
       const restCardWidth = !isStackedVisualLayout
         ? Math.min(768, (viewportWidth - 40 - restGap) / 2)
         : mobileCardWidth;
-      const mobileFrameHeight = Math.min(Math.max(mobileCardWidth * 0.62, 300), 440);
+      const mobileFrameHeight = Math.min(Math.max(mobileCardWidth * 0.62, 300), 440) + HOMEPAGE_VISUAL_HEIGHT_INCREASE;
       const restFrameHeight = viewportWidth >= 1024
-        ? Math.min(Math.max(restCardWidth * 0.62, 320), 460) + 100
+        ? Math.min(Math.max(restCardWidth * 0.62, 320), 460) + 100 + HOMEPAGE_VISUAL_HEIGHT_INCREASE
         : !isStackedVisualLayout
-          ? 400
+          ? 400 + HOMEPAGE_VISUAL_HEIGHT_INCREASE
           : mobileFrameHeight;
       const expandedCardWidth = !isStackedVisualLayout ? viewportWidth * 0.5 : mobileCardWidth;
       const expandedGap = 0;
@@ -108,7 +109,7 @@ export function LandingClient() {
         ? Math.min(
             Math.max(expandedCardWidth * 0.62, 340),
             Math.min(viewportHeight * 0.58, 610),
-          ) + 100
+          ) + 100 + HOMEPAGE_VISUAL_HEIGHT_INCREASE
         : mobileFrameHeight;
       const cardWidth = mix(restCardWidth, expandedCardWidth, progress);
       const frameHeight = mix(restFrameHeight, expandedFrameHeight, progress);
@@ -151,6 +152,8 @@ export function LandingClient() {
     };
   }, []);
 
+  const sec2Middle = t("sec2_p2");
+
   const homepageVisualStyle = {
     "--homepage-atlas-scale": homepageVisualLayout.atlasScale,
     "--homepage-atlas-x": homepageVisualLayout.atlasX,
@@ -170,19 +173,19 @@ export function LandingClient() {
   } as CSSProperties;
 
   return (
-    <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-24 sm:px-6 sm:pt-44 lg:px-10">
+    <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-[100px] sm:px-6 sm:pt-[176px] lg:px-10">
       {/* ── Hero ───────────────────────────────────────────── */}
-      <section className="border-b-[3px] border-[var(--ink)] pb-10 md:pb-14">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.4fr_1fr] md:items-end md:gap-16">
-          <FadeIn>
+      <section className="pb-5 md:pb-9">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.4fr_1fr] md:items-stretch md:gap-16">
+          <FadeIn className="flex h-full flex-col justify-between gap-8">
             <h1 className="max-w-[900px] font-sans text-[clamp(32px,11vw,64px)] sm:text-[clamp(34px,4.5vw,64px)] font-black leading-[1.04] tracking-[-0.035em] text-[var(--ink)]">
               {t("hero_before")}
-              <span className="sm:whitespace-nowrap underline decoration-[var(--ink)] underline-offset-[5px] decoration-[6px]">
+              <span className="block sm:whitespace-nowrap">
                 {t("hero_emphasis")}
+                {t("hero_after")}
               </span>
-              {t("hero_after")}
             </h1>
-            <p className="mt-8 font-sans text-[14px] font-medium">
+            <p className="font-sans text-[14px] font-medium">
               <a
                 href="#argument"
                 className="text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 hover:underline"
@@ -192,12 +195,12 @@ export function LandingClient() {
             </p>
           </FadeIn>
           {/* Sub-hero on the right: AI-Tjek offer */}
-          <FadeIn delay={0.1}>
-            <div className="max-w-[440px] md:pb-1">
-              <p className="font-serif text-[17px] leading-[1.55] tracking-[-0.006em] text-[var(--ink)]">
+          <FadeIn delay={0.1} className="flex h-full">
+            <div className="flex h-full max-w-[440px] flex-col justify-end">
+              <p className="font-sans text-[17px] leading-[1.55] tracking-[-0.006em] text-[var(--ink)]">
                 {renderEmphasis(t("sec4_sub"))}
               </p>
-              <p className="mt-4 font-sans text-[14px] font-medium">
+              <p className="mt-8 font-sans text-[14px] font-medium">
                 <a
                   href="/ai-check"
                   className="text-[var(--ink)] underline underline-offset-[4px] decoration-[var(--ink)]/30"
@@ -247,7 +250,7 @@ export function LandingClient() {
                 <span>AI Work</span>
                 <span>Integration</span>
               </h2>
-              <a href="/ai-workforce-integration">
+              <a href="/work">
                 Read More
               </a>
             </div>
@@ -264,9 +267,11 @@ export function LandingClient() {
               <h2 className="font-sans text-[clamp(28px,3.2vw,40px)] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)]">
                 {t("sec2_title")}
               </h2>
-              <div className="mt-8 space-y-6 font-serif text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
+              <div className="mt-8 space-y-6 font-sans text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
                 <p>{t("sec2_p1")}</p>
-                <p>{t("sec2_p2")}</p>
+                {sec2Middle ? (
+                  <p>{sec2Middle}</p>
+                ) : null}
                 <p>{t("sec2_p3")}</p>
               </div>
               <p className="mt-10 font-serif text-[19px] italic leading-[1.45] text-[var(--ink)]">
@@ -274,7 +279,7 @@ export function LandingClient() {
               </p>
               <p className="mt-10 font-sans text-[14px] font-medium">
                 <a
-                  href="/blog/Harnesses-for-Knowledge-Work"
+                  href="/work"
                   className="text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 hover:underline"
                 >
                   {t("sec2_link")} →
@@ -289,7 +294,7 @@ export function LandingClient() {
               <h2 className="font-sans text-[clamp(28px,3.2vw,40px)] font-bold leading-[1.1] tracking-[-0.02em] text-[var(--ink)]">
                 {t("sec3_title")}
               </h2>
-              <div className="mt-8 space-y-6 font-serif text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
+              <div className="mt-8 space-y-6 font-sans text-[20px] leading-[1.62] tracking-[-0.006em] text-[var(--ink)]">
                 <p>{t("sec3_p1")}</p>
               </div>
               <p className="mt-10 font-serif text-[19px] italic leading-[1.45] text-[var(--ink)]">
@@ -297,7 +302,7 @@ export function LandingClient() {
               </p>
               <p className="mt-10 font-sans text-[14px] font-medium">
                 <a
-                  href="/work"
+                  href="/blog/Harnesses-for-Knowledge-Work"
                   className="text-[var(--ink)] underline-offset-[4px] decoration-[var(--ink)]/30 hover:underline"
                 >
                   {t("sec3_link")} →
