@@ -4,9 +4,9 @@ import { MarketingFooter } from "@/components/marketing-footer";
 import { TutorialsClient } from "./client";
 
 export const metadata: Metadata = {
-  title: "Tutorials — Learn Qorpera Atlas",
+  title: "Tutorials — Qorpera Demo Videos",
   description:
-    "Learn how Qorpera Atlas starts from prepared Danish company profiles, connects your knowledge tools, and turns company context into real operational work.",
+    "Qorpera Work demo videos are being finalized. Read more about Qorpera Work, Atlas, the platform, and documentation while the walkthroughs are prepared.",
   alternates: { canonical: "/learn/tutorials" },
 };
 

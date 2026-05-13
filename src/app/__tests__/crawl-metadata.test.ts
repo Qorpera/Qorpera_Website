@@ -45,6 +45,22 @@ describe("crawl metadata", () => {
     });
   });
 
+  test("redirects the retired platform page to Work", async () => {
+    const redirects = await nextConfig.redirects?.();
+    const urls = sitemap().map((entry) => entry.url);
+
+    expect(redirects).toContainEqual({
+      source: "/platform",
+      destination: "/work",
+      permanent: true,
+    });
+    expect(existsSync(join(process.cwd(), "src/app/platform/page.tsx"))).toBe(false);
+    expect(existsSync(join(process.cwd(), "src/app/platform/client.tsx"))).toBe(false);
+    expect(existsSync(join(process.cwd(), "src/lib/platform-i18n.ts"))).toBe(false);
+    expect(existsSync(join(process.cwd(), "src/components/platform-thumbnails.tsx"))).toBe(false);
+    expect(urls).not.toContain("https://qorpera.com/platform");
+  });
+
   test("uses broad homepage search metadata", () => {
     const serialized = JSON.stringify(homeMetadata);
 

@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
         destination: "/blog/Harnesses-for-Knowledge-Work",
         permanent: true,
       },
+      {
+        source: "/platform",
+        destination: "/work",
+        permanent: true,
+      },
     ];
   },
   async headers() {
