@@ -27,6 +27,11 @@ const nextConfig: NextConfig = {
         destination: "/work",
         permanent: true,
       },
+      {
+        source: "/atlas",
+        destination: "/work",
+        permanent: true,
+      },
     ];
   },
   async headers() {

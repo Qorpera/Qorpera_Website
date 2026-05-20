@@ -2,11 +2,9 @@ import process from "node:process";
 
 const SITE_URL = normalizeOrigin(process.env.SEO_SITE_URL || "https://qorpera.com");
 const WORK_URL = normalizeOrigin(process.env.SEO_WORK_URL || "https://work.qorpera.com");
-const ATLAS_URL = normalizeOrigin(process.env.SEO_ATLAS_URL || "https://atlas.qorpera.com");
 
 const INDEXABLE_PATHS = [
   "/",
-  "/atlas",
   "/work",
   "/ai-workforce-integration",
   "/company-context-for-ai",
@@ -134,9 +132,8 @@ async function main() {
   await checkIndexablePages();
   await checkNoindexPages();
 
-  console.log(`\nChecking app hosts: ${WORK_URL}, ${ATLAS_URL}`);
+  console.log(`\nChecking app host: ${WORK_URL}`);
   await checkAppHost("Work", WORK_URL);
-  await checkAppHost("Atlas", ATLAS_URL);
 
   if (failures.length > 0) {
     console.error(`\nSEO live check failed: ${failures.length} issue(s).`);

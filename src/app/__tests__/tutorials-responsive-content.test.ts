@@ -23,7 +23,7 @@ describe("tutorials holding page", () => {
     const css = readRepoFile("src/app/globals.css");
 
     expect(client).toContain('href: "/work"');
-    expect(client).toContain('href: "/atlas"');
+    expect(client).not.toContain('href: "/atlas"');
     expect(client).toContain('href: "/use-cases"');
     expect(client).toContain('href: "/documents"');
     expect(client).not.toContain('href: "/platform"');

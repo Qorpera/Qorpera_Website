@@ -63,9 +63,9 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
         kicker: "Model",
         title: "Integration means memory plus supervised execution",
         body:
-          "Qorpera treats AI workforce integration as two connected layers. Atlas gives AI the company context it needs. Work lets AI propose and execute operational tasks with evidence, approval, and clear ownership.",
+          "Qorpera treats AI workforce integration as one operating model: company context, supervised execution, evidence, approval, and clear ownership in the same Work surface.",
         points: [
-          "Build a private company context layer that AI can reference.",
+          "Connect private company context that AI can reference.",
           "Turn signals from business systems into proposed work.",
           "Keep people in control of approvals, edits, and final decisions.",
         ],
@@ -84,16 +84,10 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
     ],
     productLinks: [
       {
-        href: "/atlas",
-        label: "Atlas",
-        title: "Company context for AI",
-        body: "Create the private company memory layer that makes AI specific to your business.",
-      },
-      {
         href: "/work",
         label: "Work",
-        title: "Supervised execution",
-        body: "Let AI draft, propose, and act with human approval and evidence.",
+        title: "Context plus supervised execution",
+        body: "Let AI draft, propose, and act from company context with human approval and evidence.",
       },
     ],
     faqs: [
@@ -117,14 +111,14 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
   "company-context-for-ai": {
     slug: "company-context-for-ai",
     title: "Company context for AI",
-    metaTitle: "Company context for AI | Atlas by Qorpera",
+    metaTitle: "Company context for AI | Qorpera",
     description:
       "Company context for AI gives models the private business knowledge, documents, customer history, and operating memory they need to produce useful work.",
-    kicker: "Atlas category",
+    kicker: "Category",
     eyebrow: "Generic AI becomes useful only when it understands the business.",
     hero:
       "A model can be intelligent and still be useless inside a company if it does not know the company's customers, language, documents, processes, commitments, and recent decisions.",
-    primaryCta: { href: "/atlas", label: "Explore Atlas" },
+    primaryCta: { href: "/work", label: "Explore Work" },
     secondaryCta: { href: "/ai-check", label: "Run the AI check" },
     proofPoints: [
       { label: "Memory", value: "Documents, decisions, customers, and history" },
@@ -147,7 +141,7 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
         kicker: "Layer",
         title: "A company context layer makes AI business-specific",
         body:
-          "Atlas is built to organize the company knowledge AI needs before it can help with real work. It gives AI a grounded view of the business instead of relying on generic model knowledge.",
+          "Qorpera organizes the company knowledge AI needs before it can help with real work. Work gives AI a grounded view of the business instead of relying on generic model knowledge.",
         points: [
           "Connect documents, customers, people, policies, and operating history.",
           "Create a stable memory layer that can support multiple AI workflows.",
@@ -167,12 +161,6 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
       },
     ],
     productLinks: [
-      {
-        href: "/atlas",
-        label: "Atlas",
-        title: "Build company memory",
-        body: "Give AI the private company context it needs before it acts.",
-      },
       {
         href: "/supervised-ai-execution",
         label: "Next layer",

@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 
 const ROUTES = [
   { label: "Home", path: "/" },
-  { label: "Atlas", path: "/atlas" },
   { label: "Work", path: "/work" },
   { label: "AI Check", path: "/ai-check" },
   { label: "Data Hosting", path: "/data-hosting" },

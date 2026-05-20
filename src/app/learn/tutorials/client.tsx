@@ -17,11 +17,6 @@ const COPY = {
         body: "See how reviewed drafts, briefs, follow-ups, and work packages move from company context to execution.",
       },
       {
-        href: "/atlas",
-        title: "Qorpera Atlas",
-        body: "Read about the private company profile that gives Qorpera its operating context.",
-      },
-      {
         href: "/use-cases",
         title: "Use cases",
         body: "Explore the operational situations where Qorpera can support teams today.",
@@ -43,11 +38,6 @@ const COPY = {
         href: "/work",
         title: "Qorpera Work",
         body: "Se hvordan gennemgåede udkast, briefs, opfølgninger og work packages bevæger sig fra virksomhedscontext til eksekvering.",
-      },
-      {
-        href: "/atlas",
-        title: "Qorpera Atlas",
-        body: "Læs om den private virksomhedsprofil, der giver Qorpera sin operationelle context.",
       },
       {
         href: "/use-cases",

@@ -5,7 +5,6 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import manifest from "@/app/manifest";
 import { metadata as homeMetadata } from "@/app/page";
-import { metadata as atlasMetadata } from "@/app/atlas/page";
 import { metadata as workMetadata } from "@/app/work/page";
 import { metadata as aiCheckMetadata } from "@/app/ai-check/page";
 import { metadata as useCasesMetadata } from "@/app/use-cases/page";
@@ -31,7 +30,8 @@ describe("crawl metadata", () => {
     const entries = sitemap();
 
     expect(entries[0]?.url).toBe("https://qorpera.com");
-    expect(entries[1]?.url).toBe("https://qorpera.com/atlas");
+    expect(entries.map((entry) => entry.url)).not.toContain("https://qorpera.com/atlas");
+    expect(entries.map((entry) => entry.url)).toContain("https://qorpera.com/work");
   });
 
   test("redirects www traffic to the apex domain", async () => {
@@ -86,12 +86,20 @@ describe("crawl metadata", () => {
     expect(existsSync(join(process.cwd(), "src/app/icon.tsx"))).toBe(true);
   });
 
-  test("uses branded product metadata for Atlas and Work", () => {
-    expect(atlasMetadata.title).toEqual({
-      absolute: "Atlas by Qorpera | AI company context platform",
-    });
-    expect(atlasMetadata.alternates).toEqual({ canonical: "/atlas" });
+  test("redirects the retired Atlas page to Work", async () => {
+    const redirects = await nextConfig.redirects?.();
+    const urls = sitemap().map((entry) => entry.url);
 
+    expect(redirects).toContainEqual({
+      source: "/atlas",
+      destination: "/work",
+      permanent: true,
+    });
+    expect(existsSync(join(process.cwd(), "src/app/atlas/page.tsx"))).toBe(false);
+    expect(urls).not.toContain("https://qorpera.com/atlas");
+  });
+
+  test("uses branded product metadata for Work", () => {
     expect(workMetadata.title).toEqual({
       absolute: "Work by Qorpera | Supervised AI execution for operations",
     });
@@ -120,7 +128,7 @@ describe("crawl metadata", () => {
     });
 
     expect(companyContextMetadata.title).toEqual({
-      absolute: "Company context for AI | Atlas by Qorpera",
+      absolute: "Company context for AI | Qorpera",
     });
     expect(companyContextMetadata.alternates).toEqual({
       canonical: "/company-context-for-ai",

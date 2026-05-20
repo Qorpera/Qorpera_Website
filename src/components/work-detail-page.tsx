@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FadeIn } from "@/components/motion-primitives";
-import { QorperaAtlasFigure } from "@/components/qorpera-atlas-figure";
+import { QorperaWorkFigure } from "@/components/qorpera-work-figure";
 import { useLang } from "@/lib/lang-context";
 
 const COPY = {
@@ -179,7 +179,7 @@ function WorkSorterCell() {
     <div className="work-sorter-cell">
       <span className="work-sorter-shadow" aria-hidden="true" />
       <span className="work-sorter-figure-frame">
-        <QorperaAtlasFigure
+        <QorperaWorkFigure
           className="work-sorter-figure"
           height={132}
           sideSpread={0.75}

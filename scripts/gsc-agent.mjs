@@ -16,7 +16,7 @@ const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const API_ROOT = "https://searchconsole.googleapis.com/webmasters/v3";
 const INSPECTION_ROOT = "https://searchconsole.googleapis.com/v1";
-const INTENDED_NOINDEX_HOSTS = new Set(["work.qorpera.com", "atlas.qorpera.com"]);
+const INTENDED_NOINDEX_HOSTS = new Set(["work.qorpera.com"]);
 const INTENDED_NOINDEX_PATHS = new Set([
   "/blog/working-with-ai",
   "/blog/economics-of-ai-supervised-enterprises",
@@ -307,7 +307,6 @@ async function main() {
       ? inspectArgs
       : [
           "https://qorpera.com/",
-          "https://qorpera.com/atlas",
           "https://qorpera.com/work",
           "https://qorpera.com/ai-workforce-integration",
           "https://qorpera.com/company-context-for-ai",

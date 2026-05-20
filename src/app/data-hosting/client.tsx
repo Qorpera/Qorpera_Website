@@ -15,7 +15,7 @@ const COPY = {
     facts: [
       ["EU storage", "Structured application data is stored in Neon Postgres in Frankfurt, Germany."],
       ["Encrypted traffic", "Network traffic uses TLS. Stored data is encrypted at rest by the underlying managed infrastructure."],
-      ["Search boundaries", "Work and Atlas app surfaces are deliberately kept out of public search results."],
+      ["Search boundaries", "Work app surfaces are deliberately kept out of public search results."],
       ["Human control", "Operational AI work is designed around evidence, review, and approval before action."],
     ],
     sections: [
@@ -38,8 +38,7 @@ const COPY = {
         body:
           "Qorpera stores the data needed to run the product experience: account and workspace records, structured operational data, generated outputs, and company context that customers choose to provide or connect.",
         points: [
-          "Atlas centers on company context: documents, customers, people, and operating knowledge.",
-          "Work centers on proposed actions, drafts, approvals, and operational records.",
+          "Work centers on company context, proposed actions, drafts, approvals, and operational records.",
           "AI Check reports are retained for a limited period so users can revisit results.",
         ],
       },
@@ -62,7 +61,7 @@ const COPY = {
         body:
           "Qorpera separates public information from authenticated work. Product access, session boundaries, connector authorization, and revocation are treated as operational controls rather than marketing features.",
         points: [
-          "Users reach Work and Atlas through authenticated app surfaces.",
+          "Users reach Work through authenticated app surfaces.",
           "Connector access should be granted deliberately and revocable by administrators.",
           "AI actions should carry enough context for a person to review before approval.",
         ],
@@ -86,7 +85,7 @@ const COPY = {
         body:
           "The security posture is not only about where data is stored. It is also about how AI work reaches the business: with evidence, uncertainty, and approval paths instead of silent autonomous action.",
         points: [
-          "Atlas gives AI context before it answers.",
+          "Work gives AI context before it drafts or proposes action.",
           "Work routes proposed actions through human review.",
           "The goal is useful AI adoption without giving up operational control.",
         ],
@@ -110,7 +109,7 @@ const COPY = {
     facts: [
       ["EU-opbevaring", "Strukturerede applikationsdata opbevares i Neon Postgres i Frankfurt, Tyskland."],
       ["Krypteret trafik", "Netværkstrafik bruger TLS. Lagrede data krypteres i hvile af den underliggende managed infrastructure."],
-      ["Søgegrænser", "Work- og Atlas-appflader holdes bevidst ude af offentlige søgeresultater."],
+      ["Søgegrænser", "Work-appflader holdes bevidst ude af offentlige søgeresultater."],
       ["Menneskelig kontrol", "Operationelt AI-arbejde er designet omkring evidens, review og godkendelse før handling."],
     ],
     sections: [
@@ -133,8 +132,7 @@ const COPY = {
         body:
           "Qorpera gemmer de data, der kræves for at drive produktoplevelsen: konto- og workspacerecords, strukturerede driftsdata, genererede outputs og virksomhedskontekst, som kunder vælger at give eller forbinde.",
         points: [
-          "Atlas handler om virksomhedskontekst: dokumenter, kunder, mennesker og driftsviden.",
-          "Work handler om foreslåede handlinger, udkast, godkendelser og operationelle records.",
+          "Work handler om virksomhedskontekst, foreslåede handlinger, udkast, godkendelser og operationelle records.",
           "AI Check-rapporter gemmes i en begrænset periode, så brugere kan vende tilbage til resultater.",
         ],
       },
@@ -157,7 +155,7 @@ const COPY = {
         body:
           "Qorpera adskiller offentlig information fra autentificeret arbejde. Produktadgang, sessiongrænser, connector-godkendelse og tilbagekaldelse behandles som driftskontroller frem for marketingfeatures.",
         points: [
-          "Brugere når Work og Atlas gennem autentificerede appflader.",
+          "Brugere når Work gennem autentificerede appflader.",
           "Connectoradgang bør gives bevidst og kunne tilbagekaldes af administratorer.",
           "AI-handlinger bør bære nok kontekst til, at et menneske kan reviewe før godkendelse.",
         ],
@@ -181,7 +179,7 @@ const COPY = {
         body:
           "Sikkerhedspositionen handler ikke kun om, hvor data opbevares. Den handler også om, hvordan AI-arbejde når virksomheden: med evidens, usikkerhed og godkendelsesveje i stedet for stille autonom handling.",
         points: [
-          "Atlas giver AI kontekst, før den svarer.",
+          "Work giver AI kontekst, før den skriver udkast eller foreslår handling.",
           "Work sender foreslåede handlinger gennem menneskelig review.",
           "Målet er brugbar AI-adoption uden at opgive operationel kontrol.",
         ],

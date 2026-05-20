@@ -7,10 +7,9 @@ These pages are the core search entry points and should stay indexable:
 | Page | Primary query target | Role |
 | --- | --- | --- |
 | `/` | Qorpera, AI workforce integration | Brand and category homepage |
-| `/atlas` | Atlas, Atlas by Qorpera, Qorpera Atlas | Product page for company context |
 | `/work` | Work, Work by Qorpera, Qorpera Work | Product page for supervised execution |
 | `/ai-workforce-integration` | AI workforce integration | Commercial category page |
-| `/company-context-for-ai` | company context for AI, AI company memory | Atlas category page |
+| `/company-context-for-ai` | company context for AI, AI company memory | Company-context category page |
 | `/supervised-ai-execution` | supervised AI agents, human-in-the-loop AI | Work category page |
 | `/ai-check` | AI role analysis, AI transformation calculator | Interactive acquisition page |
 | `/use-cases` | AI business operations use cases | Use-case hub |
@@ -23,23 +22,17 @@ App subdomains should stay out of search:
 | Host | Reason |
 | --- | --- |
 | `work.qorpera.com` | App/login surface, not a search landing page |
-| `atlas.qorpera.com` | App/product surface, not a search landing page |
 
 ## Naming Strategy
 
 Use short product names in UI and marketing:
 
-- Atlas
 - Work
 
 Use branded disambiguation in SEO metadata and structured data:
 
-- Atlas by Qorpera
 - Work by Qorpera
-- Qorpera Atlas
 - Qorpera Work
-
-This keeps product names marketable while giving Google clear entity context.
 
 ## Page Backlog
 
@@ -49,7 +42,7 @@ Build commercial pages before broad blog volume.
 | --- | --- | --- | --- | --- |
 | Done | `/ai-workforce-integration` | AI workforce integration | Category education | Defines the category Qorpera wants to own. |
 | P0 | `/ai-business-operations` | AI for business operations, AI operations platform | Commercial category | Bridge homepage messaging into operational examples. |
-| Done | `/company-context-for-ai` | company context for AI, AI company memory | Atlas category | Explains why generic AI fails without company context. |
+| Done | `/company-context-for-ai` | company context for AI, AI company memory | Category education | Explains why generic AI fails without company context. |
 | Done | `/supervised-ai-execution` | supervised AI agents, human-in-the-loop AI | Work category | Explains Work's approval and evidence model. |
 | P1 | `/use-cases/sales-operations` | AI for sales operations | Use case | Focus on follow-ups, account prep, drafts. |
 | P1 | `/use-cases/customer-operations` | AI customer operations | Use case | Support, account management, customer memory. |
@@ -62,7 +55,7 @@ Build commercial pages before broad blog volume.
 
 - Do not index placeholder articles.
 - Do not publish pages without a clear query target and internal link path.
-- Every indexable page should have one primary intent, a unique title, a canonical URL, and links to either Atlas, Work, AI Check, or signup.
+- Every indexable page should have one primary intent, a unique title, a canonical URL, and links to Work, AI Check, or signup.
 - Product/app subdomains should send `X-Robots-Tag: noindex, nofollow`.
 
 ## Monitoring Cadence

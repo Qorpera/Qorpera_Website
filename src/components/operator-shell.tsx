@@ -21,7 +21,6 @@ const NAV: NavItem[] = [
     da: "Produkter",
     en: "Products",
     children: [
-      { href: "/atlas", da: "Atlas", en: "Atlas" },
       { href: "/work", da: "Work", en: "Work" },
     ],
     sections: [
@@ -30,7 +29,6 @@ const NAV: NavItem[] = [
         da: "",
         en: "",
         children: [
-          { href: "/atlas", da: "Atlas", en: "Atlas" },
           { href: "/work", da: "Work", en: "Work" },
         ],
       },
@@ -74,7 +72,6 @@ const NAV: NavItem[] = [
 ];
 
 const TRY_OPTIONS: NavLeaf[] = [
-  { href: "/signup?product=qorpera-atlas", da: "Qorpera Atlas", en: "Qorpera Atlas" },
   { href: "/signup?product=qorpera-work", da: "Qorpera Work", en: "Qorpera Work" },
 ];
 

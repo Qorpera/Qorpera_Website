@@ -4,7 +4,9 @@ import { describe, expect, test } from "vitest";
 import { metadata as workMetadata } from "@/app/work/page";
 
 function readRepoFile(path: string) {
-  return readFileSync(join(process.cwd(), path), "utf8");
+  return readFileSync(join(process.cwd(), path), "utf8")
+    .replace(/^\uFEFF/, "")
+    .replace(/\r\n/g, "\n");
 }
 
 describe("Work page content contract", () => {
@@ -18,8 +20,7 @@ describe("Work page content contract", () => {
   test("uses a dedicated standalone Work hero and walkthrough CTA", () => {
     const route = readRepoFile("src/app/work/page.tsx");
     const component = readRepoFile("src/components/work-detail-page.tsx");
-    const atlasFigure = readRepoFile("src/components/qorpera-atlas-figure.tsx");
-    const atlasShowcase = readRepoFile("src/motion/atlas/AtlasShowcase.tsx");
+    const workFigure = readRepoFile("src/components/qorpera-work-figure.tsx");
     const globalCss = readRepoFile("src/app/globals.css");
 
     expect(route).toContain("WorkDetailPage");
@@ -122,18 +123,16 @@ describe("Work page content contract", () => {
     expect(component).toContain("https://www.google.com/s2/favicons?domain=salesforce.com&sz=64");
     expect(component).toContain("https://calendar.google.com/googlecalendar/images/favicons_2020q4/calendar_31.ico");
     expect(component).toContain("work-sorter-cell");
-    expect(component).toContain("QorperaAtlasFigure");
+    expect(component).toContain("QorperaWorkFigure");
     expect(component).toContain("work-sorter-figure-frame");
     expect(component).toContain("work-sorter-figure");
     expect(component).toContain("tileSize={24.5}");
     expect(component).toContain("sideSpread={0.75}");
-    expect(atlasFigure).toContain('import { AtlasMark } from "@/motion/atlas/AtlasShowcase"');
-    expect(atlasFigure).toContain("<AtlasMark");
-    expect(atlasShowcase).toContain("qorperaMarkTileClasses");
-    expect(atlasShowcase).toContain('"head"');
-    expect(atlasShowcase).toContain("qorpera-atlas-${qorperaMarkTileClasses[index]}");
-    expect(atlasShowcase).toContain("qorpera-atlas-tile-inner");
-    expect(atlasShowcase).toContain("qorpera-atlas-eyes");
+    expect(workFigure).toContain("export function QorperaWorkFigure");
+    expect(workFigure).toContain("qorpera-work-figure");
+    expect(workFigure).toContain("qorpera-work-head");
+    expect(workFigure).toContain("qorpera-work-tile-inner");
+    expect(workFigure).toContain("qorpera-work-eyes");
     expect(component).not.toContain("work-sorter-eye-left");
     expect(component).not.toContain("work-sorter-scan");
     expect(component).not.toContain("work-sorter-head");
@@ -227,7 +226,6 @@ describe("Work page content contract", () => {
     expect(component).not.toContain("work-send-pulse");
     expect(globalCss).toContain(".work-assembly-line");
     expect(globalCss).toContain(".work-visual-brand");
-    expect(globalCss).toContain(".atlas-visual-brand");
     expect(globalCss).toContain("min-width: 192px;");
     expect(globalCss).toContain("height: 57px;");
     expect(globalCss).toContain("font-size: 20px;");
@@ -279,13 +277,13 @@ describe("Work page content contract", () => {
     expect(globalCss).toContain("top: calc(var(--work-line-y) - 108px)");
     expect(globalCss).toContain(".work-sorter-figure-frame");
     expect(globalCss).toContain(".work-sorter-figure");
-    expect(globalCss).toContain(".qorpera-atlas-eyes");
-    expect(globalCss).toContain(".qorpera-atlas-tile-inner");
+    expect(globalCss).toContain(".qorpera-work-eyes");
+    expect(globalCss).toContain(".qorpera-work-tile-inner");
     expect(globalCss).toContain("workSorterHeadThinkLoop");
     expect(globalCss).toContain("workSorterBodyThinkLoop");
     expect(globalCss).toContain("workSorterPickupLeftLoop");
     expect(globalCss).toContain("workSorterPickupRightLoop");
-    expect(globalCss).toContain(".qorpera-atlas-hand-left .qorpera-atlas-tile-shape");
+    expect(globalCss).toContain(".qorpera-work-hand-left .qorpera-work-tile-shape");
     expect(globalCss).toContain("transform: scale(0.96);");
     expect(globalCss).toContain("0%, 9%, 18%, 55%, 64%, 100% { transform: rotate(0deg) translate(0, 12px) scale(1); }");
     expect(globalCss).toContain("64.5% { opacity: 1; transform: scaleY(0.12); }");
@@ -635,14 +633,11 @@ describe("Work page content contract", () => {
     expect(component).not.toContain("group-hover:text-[var(--accent)]");
   });
 
-  test("keeps Work visual square-edged and shortens Atlas visual CTA", () => {
-    const productDetailComponent = readRepoFile("src/components/product-detail-page.tsx");
+  test("keeps Work visual square-edged", () => {
     const globalCss = readRepoFile("src/app/globals.css");
 
     expect(globalCss).toContain("border-radius: 0");
-    expect(productDetailComponent).toContain('expandedCta: "Try Atlas"');
-    expect(productDetailComponent).not.toContain("Try Qorpera Atlas");
-    expect(globalCss).toContain("min-width: 152px");
+    expect(globalCss).toContain("min-width: 150px");
   });
 
   test("shows the Work screen situation lifecycle as rows before and after approval", () => {

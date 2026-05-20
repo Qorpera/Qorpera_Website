@@ -69,7 +69,7 @@ export function FaqSearchClient() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Try: Atlas, supervised execution, data hosting, sales operations..."
+              placeholder="Try: Work, supervised execution, data hosting, sales operations..."
               className="mt-2 w-full rounded-[8px] border border-[var(--border)] bg-white px-4 py-3 font-sans text-[16px] text-[var(--ink)] outline-none transition placeholder:text-[var(--ink-muted)] focus:border-[var(--ink)]"
             />
           </div>
@@ -132,7 +132,7 @@ export function FaqSearchClient() {
           {results.length === 0 && (
             <div className="mt-6 rounded-[8px] border border-[var(--border)] bg-[var(--surface-warm)] p-8">
               <p className="font-serif text-[18px] italic text-[var(--ink)]">
-                No exact match. Try a broader query like “AI adoption”, “Atlas”, “Work”, or
+                No exact match. Try a broader query like “AI adoption”, “Work”, or
                 “security”.
               </p>
             </div>

@@ -71,7 +71,6 @@ describe("mobile marketing shell", () => {
 
     for (const href of [
       "/ai-check",
-      "/atlas",
       "/work",
       "/learn/tutorials",
       "/learn/faq",
@@ -79,12 +78,13 @@ describe("mobile marketing shell", () => {
       "/about",
       "/research",
       "/news",
-      "/signup?product=qorpera-atlas",
       "/signup?product=qorpera-work",
     ]) {
       expect(shell).toContain(`href: "${href}"`);
     }
 
+    expect(shell).not.toContain('href: "/atlas"');
+    expect(shell).not.toContain('href: "/signup?product=qorpera-atlas"');
     expect(shell).not.toContain("DATA_HOSTING_LINK");
     expect(shell).not.toContain("href: \"/data-hosting\"");
     expect(shell).not.toContain("href: \"/use-cases\"");

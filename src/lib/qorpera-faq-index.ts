@@ -37,31 +37,13 @@ export const QORPERA_FAQ_INDEX: QorperaFaqEntry[] = [
     keywords: ["qorpera", "platform", "ai workforce", "business ai"],
   },
   {
-    question: "What is Atlas?",
-    answer:
-      "Atlas is the company context layer. It gives AI access to the private business knowledge, documents, customers, people, and operating history it needs to be useful.",
-    href: "/atlas",
-    linkLabel: "Explore Atlas",
-    category: "Products",
-    keywords: ["atlas", "company memory", "knowledge", "context"],
-  },
-  {
     question: "What is Work?",
     answer:
-      "Work is the supervised execution layer. It lets AI prepare drafts, proposals, follow-ups, and actions while keeping people in control of approval.",
+      "Work is Qorpera's supervised execution surface. It lets AI use company context to prepare drafts, proposals, follow-ups, and actions while keeping people in control of approval.",
     href: "/work",
     linkLabel: "Explore Work",
     category: "Products",
-    keywords: ["work", "execution", "approval", "operations"],
-  },
-  {
-    question: "How do Atlas and Work fit together?",
-    answer:
-      "Atlas gives AI company context. Work uses that context to propose and complete operational work with human approval.",
-    href: "/ai-workforce-integration",
-    linkLabel: "Read about AI workforce integration",
-    category: "AI adoption",
-    keywords: ["atlas", "work", "integration", "ai workforce"],
+    keywords: ["work", "execution", "approval", "operations", "company context"],
   },
   {
     question: "What is AI workforce integration?",
@@ -145,22 +127,13 @@ export const QORPERA_FAQ_INDEX: QorperaFaqEntry[] = [
     keywords: ["data hosting", "security", "privacy", "infrastructure"],
   },
   {
-    question: "Should Work and Atlas app subdomains appear in Google?",
+    question: "Should Work app subdomains appear in Google?",
     answer:
-      "No. App and login surfaces are intentionally kept out of search. Public marketing pages point users to Atlas and Work instead.",
+      "No. App and login surfaces are intentionally kept out of search. Public marketing pages point users to Work instead.",
     href: "/data-hosting",
     linkLabel: "Review trust and hosting",
     category: "Security",
     keywords: ["indexing", "robots", "app", "login", "security"],
-  },
-  {
-    question: "How can I learn how Atlas works?",
-    answer:
-      "The tutorials walk through Atlas from prepared Danish company profiles to added knowledge and operational AI work.",
-    href: "/learn/tutorials",
-    linkLabel: "Open tutorials",
-    category: "Learn",
-    keywords: ["tutorials", "learn", "atlas", "guide"],
   },
   {
     question: "Where can I read Qorpera research and long-form thinking?",
