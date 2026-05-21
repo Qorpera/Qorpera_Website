@@ -7,13 +7,13 @@ import { useLang } from "@/lib/lang-context";
 const COPY = {
   en: {
     eyebrow: "Tutorials",
-    title: "Qorpera Work walkthroughs are almost ready.",
+    title: "Qorpera Desktop walkthroughs are almost ready.",
     body:
-      "We are currently finalizing the demo video for Qorpera Work. Come back when it is ready, or read more about how Qorpera turns company context into supervised work.",
+      "We are currently finalizing the demo video for Qorpera Desktop. Come back when it is ready, or read more about how Qorpera turns company context into supervised work.",
     links: [
       {
-        href: "/work",
-        title: "Qorpera Work",
+        href: "/desktop",
+        title: "Qorpera Desktop",
         body: "See how reviewed drafts, briefs, follow-ups, and work packages move from company context to execution.",
       },
       {
@@ -30,13 +30,13 @@ const COPY = {
   },
   da: {
     eyebrow: "Tutorials",
-    title: "Qorpera Work-gennemgangen er næsten klar.",
+    title: "Qorpera Desktop-gennemgangen er næsten klar.",
     body:
-      "Vi er ved at færdiggøre demovideoen for Qorpera Work. Kom tilbage, når den er klar, eller læs mere om hvordan Qorpera omsætter virksomhedscontext til superviseret arbejde.",
+      "Vi er ved at færdiggøre demovideoen for Qorpera Desktop. Kom tilbage, når den er klar, eller læs mere om hvordan Qorpera omsætter virksomhedscontext til superviseret arbejde.",
     links: [
       {
-        href: "/work",
-        title: "Qorpera Work",
+        href: "/desktop",
+        title: "Qorpera Desktop",
         body: "Se hvordan gennemgåede udkast, briefs, opfølgninger og work packages bevæger sig fra virksomhedscontext til eksekvering.",
       },
       {

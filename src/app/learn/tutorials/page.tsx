@@ -6,7 +6,7 @@ import { TutorialsClient } from "./client";
 export const metadata: Metadata = {
   title: "Tutorials — Qorpera Demo Videos",
   description:
-    "Qorpera Work demo videos are being finalized. Read more about Qorpera Work, use cases, and documentation while the walkthroughs are prepared.",
+    "Qorpera Desktop demo videos are being finalized. Read more about Qorpera Desktop, use cases, and documentation while the walkthroughs are prepared.",
   alternates: { canonical: "/learn/tutorials" },
 };
 

@@ -65,7 +65,7 @@ describe("mobile responsive contracts", () => {
     expect(css).toContain("background-color: transparent");
   });
 
-  test("keeps Work as a scaled artboard while simplifying phone-only chrome", () => {
+  test("keeps Desktop as a scaled artboard while preserving Cloud visual styles", () => {
     const css = readRepoFile("src/app/globals.css");
 
     expect(css).toContain("@media (max-width: 640px)");
@@ -79,8 +79,8 @@ describe("mobile responsive contracts", () => {
     expect(css).toContain(".work-conveyor");
     expect(css).toContain(".work-active-screen");
     expect(css).toContain("max-width: 100%");
-    expect(css).not.toContain(".atlas-machine-stage");
-    expect(css).not.toContain(".atlas-chat-card");
+    expect(css).toContain(".atlas-machine-stage");
+    expect(css).toContain(".atlas-chat-card");
 
     const workTabletAnchor = "@media (max-width: 760px)";
     const workStickyRule = readRuleBlock(
@@ -100,7 +100,7 @@ describe("mobile responsive contracts", () => {
     expect(css).toContain("scale(var(--work-motion-scale, 1))");
   });
 
-  test("scales Work machine illustrations as fixed-ratio artboards on phones", () => {
+  test("scales Desktop and Cloud machine illustrations as fixed-ratio artboards on phones", () => {
     const css = readRepoFile("src/app/globals.css");
 
     expect(css).toContain("--work-artboard-width: 1920px");
@@ -109,9 +109,9 @@ describe("mobile responsive contracts", () => {
     expect(css).toContain("height: calc(var(--work-artboard-height) * var(--work-artboard-scale))");
     expect(css).toContain("width: var(--work-artboard-width)");
     expect(css).toContain("transform: translateX(-50%) scale(var(--work-artboard-scale))");
-    expect(css).not.toContain("--atlas-artboard-width");
-    expect(css).not.toContain("--atlas-artboard-height");
-    expect(css).not.toContain("--atlas-artboard-scale");
+    expect(css).toContain("--atlas-artboard-width");
+    expect(css).toContain("--atlas-artboard-height");
+    expect(css).toContain("--atlas-artboard-scale");
     expect(css).not.toContain("--work-readable-scale");
     expect(css).not.toContain("scale(var(--work-readable-scale");
   });

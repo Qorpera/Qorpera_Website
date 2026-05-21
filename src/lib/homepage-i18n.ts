@@ -38,6 +38,22 @@ export const HP: Record<string, L> = {
 
   // â”€â”€ Section 1 â€” what it feels like â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   // Product visuals
+  visuals_cloud_label: {
+    en: "Cloud",
+    da: "Cloud",
+  },
+  visuals_cloud_title: {
+    en: "The company context layer",
+    da: "Virksomhedens kontekstlag",
+  },
+  visuals_cloud_body: {
+    en: "Qorpera Cloud gives AI the company context it needs before it drafts, compares, or proposes work.",
+    da: "Qorpera Cloud giver AI den virksomhedskontekst, den skal bruge, før den skriver, sammenligner eller foreslår arbejde.",
+  },
+  visuals_cloud_link: {
+    en: "See Cloud",
+    da: "Se Cloud",
+  },
   visuals_work_label: {
     en: "Work",
     da: "Work",

@@ -24,12 +24,17 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/platform",
-        destination: "/work",
+        destination: "/desktop",
         permanent: true,
       },
       {
         source: "/atlas",
-        destination: "/work",
+        destination: "/cloud",
+        permanent: true,
+      },
+      {
+        source: "/work",
+        destination: "/desktop",
         permanent: true,
       },
     ];

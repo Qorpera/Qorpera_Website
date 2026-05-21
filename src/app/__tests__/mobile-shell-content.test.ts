@@ -57,9 +57,10 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("item.key === \"learn\"");
     expect(shell).toContain("section.children?.map");
     expect(shell).toContain("subcategoryKey={section.key}");
-    expect(shell).toContain("TRY_OPTIONS.map");
     expect(shell).toContain("en: \"Products\"");
-    expect(shell).toContain("en: \"Try Qorpera\"");
+    expect(shell).toContain("en: \"Download Qorpera\"");
+    expect(shell).toContain("const DOWNLOAD_LINK");
+    expect(shell).toContain("function DownloadQorperaButton");
     expect(shell).not.toContain("en: \"Explore\"");
 
     const desktopTopLevelBeforeProduct = shell.slice(
@@ -71,20 +72,28 @@ describe("mobile marketing shell", () => {
 
     for (const href of [
       "/ai-check",
-      "/work",
+      "/cloud",
+      "/desktop",
       "/learn/tutorials",
       "/learn/faq",
       "/documents",
       "/about",
       "/research",
       "/news",
-      "/signup?product=qorpera-work",
+      "/signup",
     ]) {
       expect(shell).toContain(`href: "${href}"`);
     }
 
     expect(shell).not.toContain('href: "/atlas"');
+    expect(shell).not.toContain('href: "/work"');
     expect(shell).not.toContain('href: "/signup?product=qorpera-atlas"');
+    expect(shell).not.toContain('href: "/signup?product=qorpera-cloud"');
+    expect(shell).not.toContain('href: "/signup?product=qorpera-desktop"');
+    expect(shell).not.toContain("TRY_OPTIONS");
+    expect(shell).not.toContain("Kolpra");
+    expect(shell).not.toContain("Try Qorpera");
+    expect(shell).not.toContain("Qorpera Atlas");
     expect(shell).not.toContain("DATA_HOSTING_LINK");
     expect(shell).not.toContain("href: \"/data-hosting\"");
     expect(shell).not.toContain("href: \"/use-cases\"");

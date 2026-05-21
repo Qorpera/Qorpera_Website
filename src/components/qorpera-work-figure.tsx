@@ -20,7 +20,7 @@ export function QorperaWorkFigure({
   height = 132,
   sideSpread = 0.75,
   tileSize = 24.5,
-  title = "Qorpera Work",
+  title = "Qorpera Desktop",
   width = 132,
 }: QorperaWorkFigureProps) {
   const size = Math.max(width, height);

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { metadata as workMetadata } from "@/app/work/page";
+import { metadata as desktopMetadata } from "@/app/desktop/page";
 
 function readRepoFile(path: string) {
   return readFileSync(join(process.cwd(), path), "utf8")
@@ -9,16 +9,16 @@ function readRepoFile(path: string) {
     .replace(/\r\n/g, "\n");
 }
 
-describe("Work page content contract", () => {
-  test("keeps Work indexable with product metadata", () => {
-    expect(workMetadata.title).toEqual({
-      absolute: "Work by Qorpera | Supervised AI execution for operations",
+describe("Desktop page content contract", () => {
+  test("keeps Desktop indexable with product metadata", () => {
+    expect(desktopMetadata.title).toEqual({
+      absolute: "Qorpera Desktop | Supervised AI execution for operations",
     });
-    expect(workMetadata.alternates).toEqual({ canonical: "/work" });
+    expect(desktopMetadata.alternates).toEqual({ canonical: "/desktop" });
   });
 
-  test("uses a dedicated standalone Work hero and walkthrough CTA", () => {
-    const route = readRepoFile("src/app/work/page.tsx");
+  test("uses a dedicated standalone Desktop hero and walkthrough CTA", () => {
+    const route = readRepoFile("src/app/desktop/page.tsx");
     const component = readRepoFile("src/components/work-detail-page.tsx");
     const workFigure = readRepoFile("src/components/qorpera-work-figure.tsx");
     const globalCss = readRepoFile("src/app/globals.css");
@@ -30,9 +30,9 @@ describe("Work page content contract", () => {
     expect(component).not.toContain("<WorkExecutionModel />");
     expect(component).toContain("work-page-hero");
     expect(component).toContain("Qorpera");
-    expect(component).toContain("Get started with AI-Supervised work");
+    expect(component).toContain("Get started with Qorpera Desktop");
     expect(component).toContain("<WorkHomepageVisual />");
-    expect(component).toContain('<Link href="/signup?product=qorpera-work">Try Work</Link>');
+    expect(component).toContain('<Link href="/signup?product=qorpera-desktop">Download Qorpera</Link>');
     expect(component).not.toContain("Continue reading");
     expect(component).toContain("id=\"work-details\"");
     expect(component).toContain("product-page-lower-band work-page-lower-band");
@@ -66,7 +66,7 @@ describe("Work page content contract", () => {
     expect(globalCss).toContain(".work-page-hero-art .homepage-work-ground-face,\n.work-page-hero-art .homepage-work-ground-hand,\n.work-page-hero-art .homepage-work-ground-foot");
     expect(globalCss).toContain("box-shadow: none;");
     expect(globalCss).not.toContain("drop-shadow(0 34px 56px");
-    expect(component).toContain("Qorpera Work execution model");
+    expect(component).toContain("Qorpera Desktop execution model");
     expect(globalCss).toContain("--work-artboard-width: 1920px;");
     expect(globalCss).toContain("--work-artboard-height: 920px;");
     expect(globalCss).toContain("--work-artboard-scale: min(1, calc(100vw / var(--work-artboard-width)));");
@@ -100,8 +100,15 @@ describe("Work page content contract", () => {
     expect(component).toContain("Tasks");
     expect(component).not.toContain("<h3>Wake up to Drafts, not Tasks</h3>");
     expect(component).not.toContain("Proactive AI");
-    expect(component).toContain("/signup?product=qorpera-work");
-    expect(component).toContain("Try Work");
+    expect(component).toContain("/signup?product=qorpera-desktop");
+    expect(component).toContain("Download Qorpera");
+    expect(component).toContain("Qorpera Desktop");
+    expect(component).not.toContain("Qorpera Work");
+    expect(component).not.toContain("Work by Qorpera");
+    expect(component).not.toContain("Download Kolpra");
+    expect(component).not.toContain("Kolpra");
+    expect(component).not.toContain("/signup?product=qorpera-work");
+    expect(component).not.toContain("Try Work");
     expect(component).toContain("work-assembly-line");
     expect(component).toContain("work-conveyor");
     expect(component).toContain("work-conveyor-frame");
@@ -621,8 +628,8 @@ describe("Work page content contract", () => {
     expect(component).not.toContain("Source context stays attached to every proposal.");
     expect(component).not.toContain("Approval surfaces keep humans in control of external action.");
     expect(component).not.toContain("<ul className=\"mt-8 space-y-3");
-    expect(component).toContain("/learn/tutorials?platform=work");
-    expect(component).toContain("See Work in motion");
+    expect(component).toContain("/learn/tutorials?platform=desktop");
+    expect(component).toContain("See Qorpera Desktop in motion");
     expect(component).toContain("Open Tutorials");
     expect(component).not.toContain("Open Work walkthrough");
     expect(component).toContain("bg-[var(--ink)] p-8 text-white");

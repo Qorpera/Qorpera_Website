@@ -3,20 +3,20 @@ import { MarketingFooter } from "@/components/marketing-footer";
 import { WorkDetailPage } from "@/components/work-detail-page";
 import { getSiteUrl } from "@/lib/site-url";
 
-const title = "Work by Qorpera | Supervised AI execution for operations";
+const title = "Qorpera Desktop | Supervised AI execution for operations";
 const description =
-  "Work is Qorpera's supervised AI execution layer for operations: proposals, drafts, follow-ups, and action with human approval.";
+  "Qorpera Desktop is Qorpera's supervised AI execution layer for operations: proposals, drafts, follow-ups, and action with human approval.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: {
-    canonical: "/work",
+    canonical: "/desktop",
   },
   openGraph: {
     title,
     description,
-    url: "/work",
+    url: "/desktop",
     type: "website",
   },
   twitter: {
@@ -26,15 +26,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function WorkPage() {
+export default function DesktopPage() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Work",
-    alternateName: ["Qorpera Work", "Work by Qorpera"],
+    name: "Qorpera Desktop",
+    alternateName: ["Desktop by Qorpera"],
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
-    url: `${getSiteUrl()}/work`,
+    url: `${getSiteUrl()}/desktop`,
     description,
     publisher: {
       "@type": "Organization",

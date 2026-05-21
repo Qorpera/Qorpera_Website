@@ -63,7 +63,7 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
         kicker: "Model",
         title: "Integration means memory plus supervised execution",
         body:
-          "Qorpera treats AI workforce integration as one operating model: company context, supervised execution, evidence, approval, and clear ownership in the same Work surface.",
+          "Qorpera treats AI workforce integration as one operating model: company context, supervised execution, evidence, approval, and clear ownership in the same Qorpera Desktop surface.",
         points: [
           "Connect private company context that AI can reference.",
           "Turn signals from business systems into proposed work.",
@@ -84,8 +84,8 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
     ],
     productLinks: [
       {
-        href: "/work",
-        label: "Work",
+        href: "/desktop",
+        label: "Qorpera Desktop",
         title: "Context plus supervised execution",
         body: "Let AI draft, propose, and act from company context with human approval and evidence.",
       },
@@ -118,7 +118,7 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
     eyebrow: "Generic AI becomes useful only when it understands the business.",
     hero:
       "A model can be intelligent and still be useless inside a company if it does not know the company's customers, language, documents, processes, commitments, and recent decisions.",
-    primaryCta: { href: "/work", label: "Explore Work" },
+    primaryCta: { href: "/desktop", label: "Explore Qorpera Desktop" },
     secondaryCta: { href: "/ai-check", label: "Run the AI check" },
     proofPoints: [
       { label: "Memory", value: "Documents, decisions, customers, and history" },
@@ -141,7 +141,7 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
         kicker: "Layer",
         title: "A company context layer makes AI business-specific",
         body:
-          "Qorpera organizes the company knowledge AI needs before it can help with real work. Work gives AI a grounded view of the business instead of relying on generic model knowledge.",
+          "Qorpera organizes the company knowledge AI needs before it can help with real work. Qorpera Desktop gives AI a grounded view of the business instead of relying on generic model knowledge.",
         points: [
           "Connect documents, customers, people, policies, and operating history.",
           "Create a stable memory layer that can support multiple AI workflows.",
@@ -189,14 +189,14 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
   "supervised-ai-execution": {
     slug: "supervised-ai-execution",
     title: "Supervised AI execution",
-    metaTitle: "Supervised AI execution | Work by Qorpera",
+    metaTitle: "Supervised AI execution | Qorpera Desktop",
     description:
       "Supervised AI execution lets AI draft, propose, and complete operational work with evidence, approval, and human control built into the workflow.",
-    kicker: "Work category",
+    kicker: "Desktop category",
     eyebrow: "AI should act only when the business can see, edit, and approve it.",
     hero:
       "The next step after AI assistance is AI execution. But execution inside a company needs supervision: clear proposals, evidence, permissions, approval flows, and a record of what changed.",
-    primaryCta: { href: "/work", label: "Explore Work" },
+    primaryCta: { href: "/desktop", label: "Explore Qorpera Desktop" },
     secondaryCta: { href: "/signup", label: "Join private beta" },
     proofPoints: [
       { label: "Proposal", value: "AI prepares the work before action" },
@@ -219,7 +219,7 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
         kicker: "Workflow",
         title: "Supervised execution creates a practical middle layer",
         body:
-          "Work lets AI prepare operational outputs and proposed actions, then gives people the controls to approve, adjust, reject, and understand the source evidence.",
+          "Qorpera Desktop lets AI prepare operational outputs and proposed actions, then gives people the controls to approve, adjust, reject, and understand the source evidence.",
         points: [
           "AI detects work from signals across connected tools.",
           "Drafts and actions are presented with context before anything is finalized.",
@@ -240,8 +240,8 @@ export const COMMERCIAL_SEO_PAGES: Record<CommercialSeoPageSlug, CommercialSeoPa
     ],
     productLinks: [
       {
-        href: "/work",
-        label: "Work",
+        href: "/desktop",
+        label: "Qorpera Desktop",
         title: "Execute with approval",
         body: "Turn business signals into proposed work that people can review and approve.",
       },

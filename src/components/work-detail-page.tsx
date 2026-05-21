@@ -7,13 +7,13 @@ import { useLang } from "@/lib/lang-context";
 
 const COPY = {
   en: {
-    srTitle: "Work by Qorpera",
+    srTitle: "Qorpera Desktop",
     details: [
       {
         label: "01",
         title: "Proposals with evidence",
         body:
-          "Work turns detected situations into prepared output: what happened, why it matters, what Qorpera recommends, and the draft or workflow needed to act.",
+          "Qorpera Desktop turns detected situations into prepared output: what happened, why it matters, what Qorpera recommends, and the draft or workflow needed to act.",
       },
       {
         label: "02",
@@ -22,19 +22,19 @@ const COPY = {
           "The product is designed for repeated supervision. People can approve, edit, reject, or delegate only after the work has earned trust.",
       },
     ],
-    ctaTitle: "See Work in motion.",
+    ctaTitle: "See Qorpera Desktop in motion.",
     ctaBody:
-      "Open the Work walkthrough to see the situation feed, draft review, approval controls, and longer work packages in sequence.",
+      "Open the Qorpera Desktop walkthrough to see the situation feed, draft review, approval controls, and longer work packages in sequence.",
     ctaLabel: "Open Tutorials",
   },
   da: {
-    srTitle: "Work by Qorpera",
+    srTitle: "Qorpera Desktop",
     details: [
       {
         label: "01",
         title: "Proposals with evidence",
         body:
-          "Work turns detected situations into prepared output: what happened, why it matters, what Qorpera recommends, and the draft or workflow needed to act.",
+          "Qorpera Desktop turns detected situations into prepared output: what happened, why it matters, what Qorpera recommends, and the draft or workflow needed to act.",
       },
       {
         label: "02",
@@ -43,9 +43,9 @@ const COPY = {
           "The product is designed for repeated supervision. People can approve, edit, reject, or delegate only after the work has earned trust.",
       },
     ],
-    ctaTitle: "See Work in motion.",
+    ctaTitle: "See Qorpera Desktop in motion.",
     ctaBody:
-      "Open the Work walkthrough to see the situation feed, draft review, approval controls, and longer work packages in sequence.",
+      "Open the Qorpera Desktop walkthrough to see the situation feed, draft review, approval controls, and longer work packages in sequence.",
     ctaLabel: "Open Tutorials",
   },
 } as const;
@@ -184,7 +184,7 @@ function WorkSorterCell() {
           height={132}
           sideSpread={0.75}
           tileSize={24.5}
-          title="Qorpera Work"
+          title="Qorpera Desktop"
           width={132}
         />
       </span>
@@ -252,7 +252,7 @@ function WorkMachineFigure({
   return (
           <figure className={figureClassName}>
             <div className="work-machine-stage">
-              <div className="work-visual-brand">Qorpera Work</div>
+              <div className="work-visual-brand">Qorpera Desktop</div>
               <div className="work-assembly-line" aria-hidden="true">
                 <div className="work-conveyor">
                   <div className="work-conveyor-frame">
@@ -558,7 +558,7 @@ function WorkMachineFigure({
                   </span>
                   <span className="work-visual-cta-action-row">
                     <span>not <span className="work-visual-cta-emphasis">Tasks</span></span>
-                    <Link href="/signup?product=qorpera-work">Try Work</Link>
+                    <Link href="/signup?product=qorpera-desktop">Download Qorpera</Link>
                   </span>
                 </h3>
               </figcaption>
@@ -575,10 +575,10 @@ function WorkHero() {
           <h1 id="work-page-title">
             <span>Qorpera</span>
             {" "}
-            <span>Work</span>
+            <span>Desktop</span>
           </h1>
-          <p>Get started with AI-Supervised work</p>
-          <Link href="/signup?product=qorpera-work">Try Work</Link>
+          <p>Get started with Qorpera Desktop</p>
+          <Link href="/signup?product=qorpera-desktop">Download Qorpera</Link>
         </div>
         <div className="work-page-hero-art">
           <WorkHomepageVisual />
@@ -591,10 +591,10 @@ function WorkHero() {
 export function WorkExecutionModel() {
   return (
     <section
-      aria-label="Qorpera Work execution model"
+      aria-label="Qorpera Desktop execution model"
       className="work-machine-section"
     >
-      <h1 className="sr-only">Work by Qorpera</h1>
+      <h1 className="sr-only">Qorpera Desktop</h1>
       <div className="work-machine-scroll-shell">
         <div className="work-machine-sticky">
           <WorkMachineFigure />
@@ -647,7 +647,7 @@ export function WorkDetailPage() {
         <section className="product-page-cta-section">
           <FadeIn delay={0.08}>
             <Link
-              href="/learn/tutorials?platform=work"
+              href="/learn/tutorials?platform=desktop"
               className="group grid min-h-[320px] items-end border border-[rgba(15,17,23,0.2)] bg-[var(--ink)] p-8 text-white no-underline transition hover:bg-[var(--ink-soft)] sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center"
             >
               <div>

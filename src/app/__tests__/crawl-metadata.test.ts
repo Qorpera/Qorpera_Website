@@ -5,7 +5,8 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import manifest from "@/app/manifest";
 import { metadata as homeMetadata } from "@/app/page";
-import { metadata as workMetadata } from "@/app/work/page";
+import { metadata as cloudMetadata } from "@/app/cloud/page";
+import { metadata as desktopMetadata } from "@/app/desktop/page";
 import { metadata as aiCheckMetadata } from "@/app/ai-check/page";
 import { metadata as useCasesMetadata } from "@/app/use-cases/page";
 import { metadata as dataHostingMetadata } from "@/app/data-hosting/page";
@@ -31,7 +32,9 @@ describe("crawl metadata", () => {
 
     expect(entries[0]?.url).toBe("https://qorpera.com");
     expect(entries.map((entry) => entry.url)).not.toContain("https://qorpera.com/atlas");
-    expect(entries.map((entry) => entry.url)).toContain("https://qorpera.com/work");
+    expect(entries.map((entry) => entry.url)).not.toContain("https://qorpera.com/work");
+    expect(entries.map((entry) => entry.url)).toContain("https://qorpera.com/cloud");
+    expect(entries.map((entry) => entry.url)).toContain("https://qorpera.com/desktop");
   });
 
   test("redirects www traffic to the apex domain", async () => {
@@ -45,13 +48,13 @@ describe("crawl metadata", () => {
     });
   });
 
-  test("redirects the retired platform page to Work", async () => {
+  test("redirects the retired platform page to Desktop", async () => {
     const redirects = await nextConfig.redirects?.();
     const urls = sitemap().map((entry) => entry.url);
 
     expect(redirects).toContainEqual({
       source: "/platform",
-      destination: "/work",
+      destination: "/desktop",
       permanent: true,
     });
     expect(existsSync(join(process.cwd(), "src/app/platform/page.tsx"))).toBe(false);
@@ -86,24 +89,34 @@ describe("crawl metadata", () => {
     expect(existsSync(join(process.cwd(), "src/app/icon.tsx"))).toBe(true);
   });
 
-  test("redirects the retired Atlas page to Work", async () => {
+  test("redirects retired product pages to their new product routes", async () => {
     const redirects = await nextConfig.redirects?.();
     const urls = sitemap().map((entry) => entry.url);
 
     expect(redirects).toContainEqual({
       source: "/atlas",
-      destination: "/work",
+      destination: "/cloud",
+      permanent: true,
+    });
+    expect(redirects).toContainEqual({
+      source: "/work",
+      destination: "/desktop",
       permanent: true,
     });
     expect(existsSync(join(process.cwd(), "src/app/atlas/page.tsx"))).toBe(false);
     expect(urls).not.toContain("https://qorpera.com/atlas");
+    expect(urls).not.toContain("https://qorpera.com/work");
   });
 
-  test("uses branded product metadata for Work", () => {
-    expect(workMetadata.title).toEqual({
-      absolute: "Work by Qorpera | Supervised AI execution for operations",
+  test("uses branded product metadata for Cloud and Desktop", () => {
+    expect(cloudMetadata.title).toEqual({
+      absolute: "Qorpera Cloud | AI company context platform",
     });
-    expect(workMetadata.alternates).toEqual({ canonical: "/work" });
+    expect(cloudMetadata.alternates).toEqual({ canonical: "/cloud" });
+    expect(desktopMetadata.title).toEqual({
+      absolute: "Qorpera Desktop | Supervised AI execution for operations",
+    });
+    expect(desktopMetadata.alternates).toEqual({ canonical: "/desktop" });
   });
 
   test("uses self-canonicals for core indexable landing pages", () => {
@@ -135,7 +148,7 @@ describe("crawl metadata", () => {
     });
 
     expect(supervisedExecutionMetadata.title).toEqual({
-      absolute: "Supervised AI execution | Work by Qorpera",
+      absolute: "Supervised AI execution | Qorpera Desktop",
     });
     expect(supervisedExecutionMetadata.alternates).toEqual({
       canonical: "/supervised-ai-execution",

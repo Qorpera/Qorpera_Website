@@ -37,11 +37,11 @@ export const QORPERA_FAQ_INDEX: QorperaFaqEntry[] = [
     keywords: ["qorpera", "platform", "ai workforce", "business ai"],
   },
   {
-    question: "What is Work?",
+    question: "What is Qorpera Desktop?",
     answer:
-      "Work is Qorpera's supervised execution surface. It lets AI use company context to prepare drafts, proposals, follow-ups, and actions while keeping people in control of approval.",
-    href: "/work",
-    linkLabel: "Explore Work",
+      "Qorpera Desktop is Qorpera's supervised execution surface. It lets AI use company context to prepare drafts, proposals, follow-ups, and actions while keeping people in control of approval.",
+    href: "/desktop",
+    linkLabel: "Explore Qorpera Desktop",
     category: "Products",
     keywords: ["work", "execution", "approval", "operations", "company context"],
   },
@@ -127,9 +127,9 @@ export const QORPERA_FAQ_INDEX: QorperaFaqEntry[] = [
     keywords: ["data hosting", "security", "privacy", "infrastructure"],
   },
   {
-    question: "Should Work app subdomains appear in Google?",
+    question: "Should Qorpera Desktop app subdomains appear in Google?",
     answer:
-      "No. App and login surfaces are intentionally kept out of search. Public marketing pages point users to Work instead.",
+      "No. App and login surfaces are intentionally kept out of search. Public marketing pages point users to Qorpera Desktop instead.",
     href: "/data-hosting",
     linkLabel: "Review trust and hosting",
     category: "Security",

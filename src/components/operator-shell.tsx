@@ -21,7 +21,8 @@ const NAV: NavItem[] = [
     da: "Produkter",
     en: "Products",
     children: [
-      { href: "/work", da: "Work", en: "Work" },
+      { href: "/cloud", da: "Qorpera Cloud", en: "Qorpera Cloud" },
+      { href: "/desktop", da: "Qorpera Desktop", en: "Qorpera Desktop" },
     ],
     sections: [
       {
@@ -29,7 +30,8 @@ const NAV: NavItem[] = [
         da: "",
         en: "",
         children: [
-          { href: "/work", da: "Work", en: "Work" },
+          { href: "/cloud", da: "Qorpera Cloud", en: "Qorpera Cloud" },
+          { href: "/desktop", da: "Qorpera Desktop", en: "Qorpera Desktop" },
         ],
       },
     ],
@@ -71,12 +73,8 @@ const NAV: NavItem[] = [
   },
 ];
 
-const TRY_OPTIONS: NavLeaf[] = [
-  { href: "/signup?product=qorpera-work", da: "Qorpera Work", en: "Qorpera Work" },
-];
-
+const DOWNLOAD_LINK: NavLeaf = { href: "/signup", da: "Download Qorpera", en: "Download Qorpera" };
 const STANDALONE_MOBILE_LINKS = [AI_ANALYSIS_LINK];
-const TRY_MOBILE_SECTION_LABEL: L = { da: "Prøv Qorpera", en: "Try Qorpera" };
 
 const menuPanelStyle = {
   animation: "qorperaMenuIn 170ms cubic-bezier(0.16, 1, 0.3, 1) both",
@@ -178,7 +176,7 @@ export function MarketingShell({ children }: { children: React.ReactNode }) {
                 </Link>
               ),
             )}
-            <TryQorperaMenu lang={lang} />
+            <DownloadQorperaButton lang={lang} />
           </nav>
           <button
             ref={mobileButtonRef}
@@ -362,16 +360,7 @@ function MobileNav({
             </MobileNavCategory>
           ))}
 
-          <MobileNavCategory
-            categoryKey="try"
-            title={TRY_MOBILE_SECTION_LABEL[lang]}
-            isOpen={openCategory === "try"}
-            onToggle={() => setOpenCategory((current) => (current === "try" ? null : "try"))}
-          >
-            {TRY_OPTIONS.map((item) => (
-              <MobileNavLink key={item.href} item={item} lang={lang} onClose={onClose} />
-            ))}
-          </MobileNavCategory>
+          <MobileNavLink item={DOWNLOAD_LINK} lang={lang} onClose={onClose} standalone />
         </nav>
       </div>
     </div>
@@ -481,123 +470,14 @@ function MobileNavLink({
   );
 }
 
-function TryQorperaMenu({ lang }: { lang: "da" | "en" }) {
-  const [open, setOpen] = useState(false);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const clear = () => {
-    if (timer.current) {
-      clearTimeout(timer.current);
-      timer.current = null;
-    }
-  };
-  const scheduleOpen = () => {
-    clear();
-    timer.current = setTimeout(() => setOpen(true), 120);
-  };
-  const scheduleClose = () => {
-    clear();
-    timer.current = setTimeout(() => setOpen(false), 180);
-  };
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    const onClick = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onClick);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onClick);
-    };
-  }, [open]);
-
+function DownloadQorperaButton({ lang }: { lang: "da" | "en" }) {
   return (
-    <div
-      ref={wrapRef}
-      className="relative"
-      onMouseEnter={scheduleOpen}
-      onMouseLeave={scheduleClose}
+    <Link
+      href={DOWNLOAD_LINK.href}
+      className="flex h-[34px] w-[174px] items-center justify-center overflow-hidden rounded-lg bg-[var(--ink)] px-4 font-sans text-sm font-semibold leading-5 text-white no-underline shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] transition hover:bg-[var(--ink-soft)]"
     >
-      <button
-        type="button"
-        aria-haspopup="true"
-        aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
-        className="flex h-[34px] w-[154px] items-center justify-between overflow-hidden rounded-lg bg-[var(--ink)] pl-4 font-sans text-sm font-semibold leading-5 text-white shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] transition hover:bg-[var(--ink-soft)]"
-      >
-        <span>Try Qorpera</span>
-        <span className="flex h-full w-10 items-center justify-center border-l border-white/15">
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 12 12"
-            aria-hidden="true"
-            className={`transition-transform ${open ? "rotate-180" : ""}`}
-          >
-            <path
-              d="M3 4.5 6 7.5 9 4.5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </span>
-      </button>
-      {open && (
-        <div
-          role="menu"
-          className="absolute right-0 top-full pt-3"
-          onMouseEnter={clear}
-          onMouseLeave={scheduleClose}
-        >
-          <div
-            className="w-[248px] origin-top-right rounded-2xl bg-[rgba(251,250,247,0.98)] px-6 py-5 shadow-[0_24px_60px_-28px_rgba(15,17,23,0.45)] ring-1 ring-[var(--ink)]/5 backdrop-blur-[20px] will-change-transform"
-            style={menuPanelStyle}
-          >
-            <p className="mb-2 font-sans text-[13px] font-semibold text-[var(--ink-muted)]">
-              Products
-            </p>
-            {TRY_OPTIONS.map((option) => (
-              <Link
-                key={option.href}
-                href={option.href}
-                role="menuitem"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-1.5 text-[18px] leading-6 text-[var(--ink)] no-underline transition hover:underline"
-              >
-                <span>{option[lang]}</span>
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 13 13"
-                  aria-hidden="true"
-                  className="ml-5 text-[var(--ink-muted)]"
-                >
-                  <path
-                    d="M4.2 2.2h6.6v6.6M10.8 2.2 2.2 10.8"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
+      {DOWNLOAD_LINK[lang]}
+    </Link>
   );
 }
 

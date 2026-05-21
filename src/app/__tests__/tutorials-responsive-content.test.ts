@@ -9,12 +9,12 @@ function readRepoFile(relativePath: string) {
 }
 
 describe("tutorials holding page", () => {
-  test("explains that the Qorpera Work demo video is being finalized", () => {
+  test("explains that the Qorpera Desktop demo video is being finalized", () => {
     const client = readRepoFile("src/app/learn/tutorials/client.tsx");
 
-    expect(client).toContain("We are currently finalizing the demo video for Qorpera Work");
+    expect(client).toContain("We are currently finalizing the demo video for Qorpera Desktop");
     expect(client).toContain("Come back when it is ready");
-    expect(client).toContain("Vi er ved at færdiggøre demovideoen for Qorpera Work");
+    expect(client).toContain("Vi er ved at færdiggøre demovideoen for Qorpera Desktop");
     expect(client).toContain("Kom tilbage, når den er klar");
   });
 
@@ -22,7 +22,8 @@ describe("tutorials holding page", () => {
     const client = readRepoFile("src/app/learn/tutorials/client.tsx");
     const css = readRepoFile("src/app/globals.css");
 
-    expect(client).toContain('href: "/work"');
+    expect(client).toContain('href: "/desktop"');
+    expect(client).not.toContain('href: "/work"');
     expect(client).not.toContain('href: "/atlas"');
     expect(client).toContain('href: "/use-cases"');
     expect(client).toContain('href: "/documents"');

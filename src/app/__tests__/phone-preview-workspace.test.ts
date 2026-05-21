@@ -106,7 +106,8 @@ describe("phone preview workspace", () => {
 
     for (const route of [
       "/",
-      "/work",
+      "/cloud",
+      "/desktop",
       "/ai-check",
       "/data-hosting",
       "/use-cases",
@@ -119,6 +120,7 @@ describe("phone preview workspace", () => {
     }
 
     expect(workspace).not.toContain('path: "/atlas"');
+    expect(workspace).not.toContain('path: "/work"');
     expect(workspace).toContain("DEVICE_PRESETS");
     expect(workspace).toContain("iPhone SE");
     expect(workspace).toContain("iPhone 14 / 15");

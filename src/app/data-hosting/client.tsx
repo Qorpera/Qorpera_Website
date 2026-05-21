@@ -15,7 +15,7 @@ const COPY = {
     facts: [
       ["EU storage", "Structured application data is stored in Neon Postgres in Frankfurt, Germany."],
       ["Encrypted traffic", "Network traffic uses TLS. Stored data is encrypted at rest by the underlying managed infrastructure."],
-      ["Search boundaries", "Work app surfaces are deliberately kept out of public search results."],
+      ["Search boundaries", "Qorpera Desktop app surfaces are deliberately kept out of public search results."],
       ["Human control", "Operational AI work is designed around evidence, review, and approval before action."],
     ],
     sections: [
@@ -85,7 +85,7 @@ const COPY = {
         body:
           "The security posture is not only about where data is stored. It is also about how AI work reaches the business: with evidence, uncertainty, and approval paths instead of silent autonomous action.",
         points: [
-          "Work gives AI context before it drafts or proposes action.",
+          "Qorpera Desktop gives AI context before it drafts or proposes action.",
           "Work routes proposed actions through human review.",
           "The goal is useful AI adoption without giving up operational control.",
         ],
