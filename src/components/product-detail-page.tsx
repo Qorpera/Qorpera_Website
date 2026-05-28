@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { QORPERA_DESKTOP_DOWNLOAD_URL } from "@/lib/downloads";
 import { useLang } from "@/lib/lang-context";
 import { FadeIn } from "@/components/motion-primitives";
 
@@ -16,16 +17,16 @@ const PRODUCTS = {
       intro: "",
       sections: [
         {
-          label: "Optimized reasoning",
-          title: "AI shaped for real work.",
+          label: "Operational core",
+          title: "Give every agent the same company memory.",
           body:
-            "Cloud is built for execution: drafting, comparing, preparing, following up, and moving operational work forward. It is not a personal assistant; it is AI designed to work inside a company.",
+            "Qorpera Cloud turns company context into shared infrastructure for agentic models: customers, documents, permissions, decisions, and operating history stay in one place instead of being rebuilt inside every tool.",
         },
         {
-          label: "Company profile",
-          title: "Build your private company profile.",
+          label: "Human control",
+          title: "Move people from task delegation to review.",
           body:
-            "Create a company profile, provide the sources that matter, and give your team a private AI workspace that works with the knowledge tools you choose to connect.",
+            "The cloud gives AI the context to prepare work before a person opens an interface. People still approve, adjust, and own execution, but they review complete proposals rather than manually steering each agent.",
         },
       ],
       points: [
@@ -42,16 +43,16 @@ const PRODUCTS = {
       intro: "",
       sections: [
         {
-          label: "Optimeret tænkning",
-          title: "AI formet til rigtigt arbejde.",
+          label: "Operationel kerne",
+          title: "Giv hver agent den samme virksomhedsviden.",
           body:
-            "Cloud er bygget til eksekvering: udkast, sammenligninger, forberedelse, opfølgning og operationelt arbejde der skal flyttes frem. Det er ikke en personlig assistent; det er AI designet til at arbejde inde i en virksomhed.",
+            "Qorpera Cloud gør virksomhedskontekst til delt infrastruktur for agentiske modeller: kunder, dokumenter, rettigheder, beslutninger og driftshistorik bliver samlet i stedet for at blive genopbygget i hvert værktøj.",
         },
         {
-          label: "Virksomhedsprofil",
-          title: "Byg jeres private virksomhedsprofil.",
+          label: "Menneskelig kontrol",
+          title: "Flyt mennesker fra opgavedelegering til review.",
           body:
-            "Opret en virksomhedsprofil, tilføj de kilder der betyder noget, og giv teamet et privat AI-arbejdsrum der arbejder med de vidensværktøjer I vælger at forbinde.",
+            "Cloud giver AI konteksten til at forberede arbejdet, før et menneske åbner en interface. Mennesker godkender, justerer og ejer stadig eksekveringen, men de reviewer komplette forslag i stedet for at styre hver agent manuelt.",
         },
       ],
       points: [
@@ -154,6 +155,71 @@ const ATLAS_MACHINE_COPY = {
       { title: "Mennesker", body: "Roller, ejere, overdragelser." },
       { title: "Drift", body: "Policy, risici, workflows." },
       { title: "Hukommelse", body: "Fortilfælde og vaner." },
+    ],
+  },
+} as const;
+
+const CLOUD_OPERATING_MODEL_COPY = {
+  en: {
+    kicker: "Operating model",
+    title: "Agents need a core.",
+    intro:
+      "Qorpera Cloud gives agentic models one place to coordinate. Agents work with the cloud, return their work, and the interfaces become screens where people can see what is being created.",
+    coreTitle: "In the cloud",
+    coreSubtitle: "Qorpera Cloud coordinates agents in both directions and sends prepared work into screens.",
+    agenticCloudLabel: "Qorpera Cloud",
+    interfaceLabel: "Interface",
+    agentLabel: "AI Agent",
+    workCreatedLabel: "work appears here",
+    reviewLabel: "Review",
+    approveLabel: "Draft",
+    executeLabel: "Ready",
+    agentRoles: ["Research", "Drafting", "Checking", "Planning", "Follow-up"],
+    workSurfaces: ["Draft", "Review", "Ready"],
+    steps: [
+      {
+        title: "Cloud works with agents",
+        body: "Agents connect to one operational center instead of living inside separate tool screens.",
+      },
+      {
+        title: "Work flows both ways",
+        body: "The cloud sends tasks to agents, receives their work back, and keeps the run connected.",
+      },
+      {
+        title: "Interfaces show created work",
+        body: "People open screens that already contain drafts, reviews, and ready-to-use outputs.",
+      },
+    ],
+  },
+  da: {
+    kicker: "Driftsmodel",
+    title: "Agenter har brug for en kerne.",
+    intro:
+      "Qorpera Cloud giver agentiske modeller ét sted at koordinere. Agenter arbejder med cloud, sender arbejdet tilbage, og interfaces bliver skærme hvor mennesker kan se, hvad der bliver skabt.",
+    coreTitle: "I cloud",
+    coreSubtitle: "Qorpera Cloud koordinerer agenter i begge retninger og sender forberedt arbejde ind i skærme.",
+    agenticCloudLabel: "Qorpera Cloud",
+    interfaceLabel: "Interface",
+    agentLabel: "AI-agent",
+    workCreatedLabel: "arbejdet vises her",
+    reviewLabel: "Review",
+    approveLabel: "Udkast",
+    executeLabel: "Klar",
+    agentRoles: ["Research", "Udkast", "Kontrol", "Plan", "Opfølgning"],
+    workSurfaces: ["Udkast", "Review", "Klar"],
+    steps: [
+      {
+        title: "Cloud arbejder med agenter",
+        body: "Agenter forbindes til én operationel kerne i stedet for at leve inde i separate værktøjsskærme.",
+      },
+      {
+        title: "Arbejdet flyder begge veje",
+        body: "Cloud sender opgaver til agenter, modtager arbejdet tilbage og holder kørslen forbundet.",
+      },
+      {
+        title: "Interfaces viser skabt arbejde",
+        body: "Mennesker åbner skærme, der allerede indeholder udkast, review og klar output.",
+      },
     ],
   },
 } as const;
@@ -944,9 +1010,9 @@ function AtlasContextMachineSection({
                   }}
                 >
                   <h3>{copy.expandedTitle}</h3>
-                  <Link href="/signup?product=qorpera-cloud" tabIndex={expandedCtaInteractive ? 0 : -1}>
+                  <a href={QORPERA_DESKTOP_DOWNLOAD_URL} tabIndex={expandedCtaInteractive ? 0 : -1}>
                     {copy.expandedCta}
-                  </Link>
+                  </a>
                 </figcaption>
               ) : null}
             </figure>
@@ -989,7 +1055,7 @@ function AtlasPageHero({ lang }: { lang: keyof typeof ATLAS_MACHINE_COPY }) {
             <span>Cloud</span>
           </h1>
           <p>Connect your data, and supercharge your work with AI</p>
-          <Link href="/signup?product=qorpera-cloud">Download Qorpera</Link>
+          <a href={QORPERA_DESKTOP_DOWNLOAD_URL}>Download Qorpera</a>
         </div>
         <div className="atlas-page-hero-art">
           <AtlasPageVisual lang={lang} />
@@ -1015,6 +1081,191 @@ function AtlasPageVisual({ lang }: { lang: keyof typeof ATLAS_MACHINE_COPY }) {
         showHomepageProfileCard
         strippedModel
       />
+    </div>
+  );
+}
+
+function CloudOperatingModelSection({ lang }: { lang: keyof typeof CLOUD_OPERATING_MODEL_COPY }) {
+  const copy = CLOUD_OPERATING_MODEL_COPY[lang];
+
+  return (
+    <section
+      className="cloud-operating-model-section"
+      aria-labelledby="cloud-operating-model-title"
+    >
+      <div className="cloud-operating-model-sticky">
+        <div className="cloud-operating-model-copy">
+          <div>
+            <p className="cloud-operating-model-kicker">{copy.kicker}</p>
+            <h2 id="cloud-operating-model-title">{copy.title}</h2>
+          </div>
+          <p>{copy.intro}</p>
+        </div>
+
+        <CoreOperatingModelDiagram copy={copy} />
+      </div>
+    </section>
+  );
+}
+
+function CoreOperatingModelDiagram({
+  copy,
+}: {
+  copy: (typeof CLOUD_OPERATING_MODEL_COPY)[keyof typeof CLOUD_OPERATING_MODEL_COPY];
+}) {
+  const agentNodes = [
+    { left: "17%", top: "20%" },
+    { left: "29%", top: "13%" },
+    { left: "42%", top: "11%" },
+    { left: "55%", top: "16%" },
+    { left: "65%", top: "29%" },
+  ];
+  const agentFlows = [
+    {
+      out: "M31 44 C27 34 22 28 17 24",
+      back: "M17 24 C22 28 27 34 31 44",
+    },
+    {
+      out: "M38 42 C35 30 32 22 29 17",
+      back: "M29 17 C32 22 35 30 38 42",
+    },
+    {
+      out: "M45 41 C45 30 44 21 42 15",
+      back: "M42 15 C44 21 45 30 45 41",
+    },
+    {
+      out: "M52 43 C54 32 55 25 55 20",
+      back: "M55 20 C55 25 54 32 52 43",
+    },
+    {
+      out: "M58 51 C61 44 63 38 65 33",
+      back: "M65 33 C63 38 61 44 58 51",
+    },
+  ];
+  const workSurfaces = [
+    { left: "79%", title: copy.workSurfaces[0], top: "49%" },
+    { left: "93%", title: copy.workSurfaces[1], top: "65%" },
+    { left: "77%", title: copy.workSurfaces[2], top: "82%" },
+  ];
+  const interfacePaths = [
+    "M57 52 C62 50 68 48 72 47",
+    "M58 57 C70 59 81 62 86 63",
+    "M51 61 C60 70 66 78 70 80",
+  ];
+  return (
+    <div className="cloud-orchestration-model" aria-hidden="true">
+      <svg className="cloud-model-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {agentFlows.map((flow, index) => (
+          <g key={`agent-flow-${flow.out}`}>
+            <path className="cloud-core-agent-line cloud-model-line-animated" d={flow.out} />
+            <path className="cloud-core-agent-line cloud-core-agent-return-line cloud-model-line-animated" d={flow.back} />
+            <circle className="cloud-flow-dot cloud-flow-dot-agent-out" r="0.56">
+              <animateMotion
+                begin={`${index === 0 ? 0 : -index * 0.25}s`}
+                dur="2.8s"
+                path={flow.out}
+                repeatCount="indefinite"
+              />
+            </circle>
+            <circle className="cloud-flow-dot cloud-flow-dot-agent-in" r="0.56">
+              <animateMotion
+                begin={`${-(1.35 + index * 0.25)}s`}
+                dur="2.8s"
+                path={flow.back}
+                repeatCount="indefinite"
+              />
+            </circle>
+          </g>
+        ))}
+        {interfacePaths.map((path, index) => (
+          <g key={`interface-path-${path}`}>
+            <path className="cloud-core-interface-line cloud-model-line-animated" d={path} />
+            <circle className="cloud-flow-dot cloud-flow-dot-interface" r="0.56">
+              <animateMotion
+                begin={`${index === 0 ? 0 : -index * 0.32}s`}
+                dur="3s"
+                path={path}
+                repeatCount="indefinite"
+              />
+            </circle>
+          </g>
+        ))}
+      </svg>
+
+      <div className="cloud-orchestration-rail cloud-orchestration-rail-agents">Agent runtime</div>
+      <div className="cloud-orchestration-rail cloud-orchestration-rail-output">Work surfaces</div>
+
+      {agentNodes.map((style, index) => (
+        <CloudAgentModule
+          key={`core-agent-${index}`}
+          label={copy.agentLabel}
+          style={style}
+        />
+      ))}
+
+      <div className="cloud-orchestration-core">
+        <div className="cloud-orchestration-layer cloud-orchestration-layer-base">
+          <span>Data + action services</span>
+        </div>
+        <div className="cloud-orchestration-layer cloud-orchestration-layer-governance">
+          <span>Governance plane</span>
+        </div>
+        <div className="cloud-orchestration-deck">
+          <div className="cloud-orchestration-title">
+            <strong>{copy.agenticCloudLabel}</strong>
+          </div>
+        </div>
+      </div>
+
+      {workSurfaces.map((surface) => (
+        <CloudWorkSurface
+          key={surface.title}
+          style={{ left: surface.left, top: surface.top }}
+          title={surface.title}
+        />
+      ))}
+    </div>
+  );
+}
+
+function CloudAgentModule({
+  label,
+  style,
+}: {
+  label: string;
+  style?: CSSProperties;
+}) {
+  return (
+    <div className="cloud-agent-module" style={style}>
+      <span className="cloud-agent-module-icon">
+        <i />
+        <i />
+      </span>
+      <span>
+        <strong>{label}</strong>
+      </span>
+      <span className="cloud-agent-module-port" />
+    </div>
+  );
+}
+
+function CloudWorkSurface({
+  style,
+  title,
+}: {
+  style: CSSProperties;
+  title: string;
+}) {
+  return (
+    <div className="cloud-work-surface" style={style}>
+      <div className="cloud-work-surface-screen">
+        <strong>{title}</strong>
+        <i />
+        <i />
+      </div>
+      <span className="cloud-work-surface-stand" />
+      <span className="cloud-work-surface-foot" />
+      <span className="cloud-work-surface-port" />
     </div>
   );
 }
@@ -1045,49 +1296,27 @@ export function ProductDetailPage({ product }: { product: ProductKey }) {
 
       <div id={isAtlas ? "atlas-details" : undefined} className={isAtlas ? "product-page-lower-band atlas-page-lower-band" : ""}>
         <div className={isAtlas ? "product-page-lower-inner" : ""}>
-        <section
-          className={
-            isAtlas
-              ? "product-page-detail-grid atlas-page-detail-grid"
-              : "grid gap-10 border-b border-[var(--border)] py-16 lg:grid-cols-2"
-          }
-        >
-          {copy.sections.map((section, index) => (
-            <FadeIn key={section.label} delay={index * 0.06}>
-              <div
-                className={
-                  isAtlas
-                    ? "flex min-h-[390px] h-full flex-col border border-[rgba(15,17,23,0.18)] bg-white p-8 sm:p-10"
-                    : ""
-                }
-              >
-                {!isAtlas ? (
+        {!isAtlas ? (
+          <section className="grid gap-10 border-b border-[var(--border)] py-16 lg:grid-cols-2">
+            {copy.sections.map((section, index) => (
+              <FadeIn key={section.label} delay={index * 0.06}>
+                <div>
                   <p className="font-sans text-[12px] font-semibold uppercase tracking-[2px] text-[#d25845]">
                     {section.label}
                   </p>
-                ) : null}
-                <h3
-                  className={
-                    isAtlas
-                      ? "max-w-[552px] font-sans text-[clamp(26px,4.2vw,56px)] font-bold leading-[0.98] tracking-[-0.04em] text-[var(--ink)]"
-                      : "mt-3 font-sans text-3xl font-bold tracking-[-0.03em] text-[var(--ink)]"
-                  }
-                >
-                  {section.title}
-                </h3>
-                <p
-                  className={
-                    isAtlas
-                      ? "mt-7 max-w-[624px] text-[17px] leading-relaxed text-[var(--ink-soft)]"
-                      : "mt-4 text-[15px] leading-relaxed text-[var(--ink-soft)]"
-                  }
-                >
-                  {section.body}
-                </p>
-              </div>
-            </FadeIn>
-          ))}
-        </section>
+                  <h3 className="mt-3 font-sans text-3xl font-bold tracking-[-0.03em] text-[var(--ink)]">
+                    {section.title}
+                  </h3>
+                  <p className="mt-4 text-[15px] leading-relaxed text-[var(--ink-soft)]">
+                    {section.body}
+                  </p>
+                </div>
+              </FadeIn>
+            ))}
+          </section>
+        ) : null}
+
+        {isAtlas ? <CloudOperatingModelSection lang={lang} /> : null}
 
         {isAtlas ? (
           <section className="product-page-cta-section atlas-page-cta-section">
@@ -1114,37 +1343,16 @@ export function ProductDetailPage({ product }: { product: ProductKey }) {
           </section>
         ) : null}
 
-        {!isAtlas ? (
-          <section className="grid gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr]">
+        {!isAtlas && copy.points.length > 0 ? (
+          <section className="py-14">
             <FadeIn>
-              <div className="rounded-2xl bg-[var(--ink)] p-6 text-white">
-                <ul className="space-y-4">
-                  {copy.points.map((point) => (
-                    <li key={point} className="grid grid-cols-[1rem_1fr] gap-3 text-[15px] leading-relaxed">
-                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-[#d25845]" aria-hidden="true" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </FadeIn>
-            <FadeIn delay={0.08}>
-              <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-warm)] p-6">
-                <h3 className="font-sans text-lg font-semibold text-[var(--ink)]">
-                  {lang === "da" ? "Næste skridt" : "Next step"}
-                </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink-soft)]">
-                  {lang === "da"
-                    ? "Qorpera er stadig i privat beta. Start med en kort introduktion, så finder vi ud af hvilken flade der passer bedst."
-                    : "Qorpera is still in private beta. Start with a short introduction, and we will work out which surface fits best."}
-                </p>
-                <Link
-                  href={`/signup?product=qorpera-${product}`}
-                  className="mt-5 inline-block rounded-lg bg-[var(--ink)] px-5 py-2.5 font-sans text-sm font-semibold text-white no-underline transition hover:bg-[var(--ink-soft)]"
-                >
-                  {copy.cta}
-                </Link>
-              </div>
+              <ul className="grid gap-4 sm:grid-cols-3">
+                {copy.points.map((point) => (
+                  <li key={point} className="border border-[var(--border)] bg-[var(--surface)] p-6 text-sm leading-relaxed text-[var(--ink-soft)]">
+                    {point}
+                  </li>
+                ))}
+              </ul>
             </FadeIn>
           </section>
         ) : null}

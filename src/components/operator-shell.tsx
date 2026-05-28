@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { QORPERA_DESKTOP_DOWNLOAD_URL } from "@/lib/downloads";
 import { useLang } from "@/lib/lang-context";
 
 type L = { da: string; en: string };
@@ -73,7 +74,11 @@ const NAV: NavItem[] = [
   },
 ];
 
-const DOWNLOAD_LINK: NavLeaf = { href: "/signup", da: "Download Qorpera", en: "Download Qorpera" };
+const DOWNLOAD_LINK: NavLeaf = {
+  href: QORPERA_DESKTOP_DOWNLOAD_URL,
+  da: "Download Qorpera",
+  en: "Download Qorpera",
+};
 const STANDALONE_MOBILE_LINKS = [AI_ANALYSIS_LINK];
 
 const menuPanelStyle = {
@@ -452,32 +457,47 @@ function MobileNavLink({
   variant?: "default" | "section";
   standalone?: boolean;
 }) {
+  const className = `flex min-h-10 w-full min-w-0 max-w-full items-center justify-between gap-4 border-b border-[var(--border)]/70 py-1.5 font-sans leading-tight text-[var(--ink)] no-underline ${
+    standalone
+      ? "text-[18px] font-semibold"
+      : variant === "section"
+      ? "text-[15px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]"
+      : "text-[18px] font-semibold"
+  }`;
+  const content = (
+    <>
+      <span className="min-w-0 truncate">{item[lang]}</span>
+      <span className="shrink-0 text-[var(--ink-muted)]" aria-hidden="true">-&gt;</span>
+    </>
+  );
+
+  if (item.href.startsWith("http")) {
+    return (
+      <a href={item.href} className={className} onClick={onClose}>
+        {content}
+      </a>
+    );
+  }
+
   return (
     <Link
       href={item.href}
-      className={`flex min-h-10 w-full min-w-0 max-w-full items-center justify-between gap-4 border-b border-[var(--border)]/70 py-1.5 font-sans leading-tight text-[var(--ink)] no-underline ${
-        standalone
-          ? "text-[18px] font-semibold"
-          : variant === "section"
-          ? "text-[15px] font-bold uppercase tracking-[1px] text-[var(--ink-muted)]"
-          : "text-[18px] font-semibold"
-      }`}
+      className={className}
       onClick={onClose}
     >
-      <span className="min-w-0 truncate">{item[lang]}</span>
-      <span className="shrink-0 text-[var(--ink-muted)]" aria-hidden="true">-&gt;</span>
+      {content}
     </Link>
   );
 }
 
 function DownloadQorperaButton({ lang }: { lang: "da" | "en" }) {
   return (
-    <Link
+    <a
       href={DOWNLOAD_LINK.href}
       className="flex h-[34px] w-[174px] items-center justify-center overflow-hidden rounded-lg bg-[var(--ink)] px-4 font-sans text-sm font-semibold leading-5 text-white no-underline shadow-[0_1px_0_rgba(255,255,255,0.12)_inset] transition hover:bg-[var(--ink-soft)]"
     >
       {DOWNLOAD_LINK[lang]}
-    </Link>
+    </a>
   );
 }
 

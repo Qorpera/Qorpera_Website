@@ -11,6 +11,7 @@ function readRepoFile(relativePath: string) {
 describe("mobile marketing shell", () => {
   test("exposes complete navigation in a phone drawer", () => {
     const shell = readRepoFile("src/components/operator-shell.tsx");
+    const downloads = readRepoFile("src/lib/downloads.ts");
 
     expect(shell).toContain("const AI_ANALYSIS_LINK");
     expect(shell).toContain("const STANDALONE_MOBILE_LINKS");
@@ -61,6 +62,9 @@ describe("mobile marketing shell", () => {
     expect(shell).toContain("en: \"Download Qorpera\"");
     expect(shell).toContain("const DOWNLOAD_LINK");
     expect(shell).toContain("function DownloadQorperaButton");
+    expect(shell).toContain("QORPERA_DESKTOP_DOWNLOAD_URL");
+    expect(shell).toContain("item.href.startsWith(\"http\")");
+    expect(downloads).toContain("Qorpera-Windows-x64-setup.exe");
     expect(shell).not.toContain("en: \"Explore\"");
 
     const desktopTopLevelBeforeProduct = shell.slice(
@@ -80,7 +84,6 @@ describe("mobile marketing shell", () => {
       "/about",
       "/research",
       "/news",
-      "/signup",
     ]) {
       expect(shell).toContain(`href: "${href}"`);
     }
