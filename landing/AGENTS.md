@@ -1,0 +1,260 @@
+# Prototype Instructions
+
+Run the local server yourself and open the preview in the browser available to this environment. Do not give the user server-start instructions when you can run it.
+
+Before making substantial visual changes, use the Product Design plugin's `get-context` skill when the visual source is unclear or no longer matches the current goal. When the user gives durable prototype-specific design feedback, preferences, or decisions, record them in `AGENTS.md`.
+
+When implementing from a selected generated mock, treat that image as the source of truth for layout, component anatomy, density, spacing, color, typography, visible content, and hierarchy.
+
+## Telaio Design Direction
+
+The bar is a page that reads as *clean*. Restraint first: when something is not
+carrying meaning, take it out rather than styling it.
+
+**Pricing** sits below the company file: three real cards with a surface, a
+hairline and a 560px floor, not a hairline grid — the grid version read as a
+spreadsheet. Inside them the deadpan rules hold: mono labels, tabular numerals,
+no badges, no "most popular", no struck-through anchor price. The columns are
+equals; the middle one sits on paper against the others' tint and carries the
+ink button, which says it is the common choice with weight rather than a label.
+The CTA sits ABOVE the includes list, as the reference does. Three tiers, all priced — Basis / Standard /
+Premium. Two things are deliberately NOT columns: an "efter aftale" plan (it
+turns the last column into a phone call rather than a choice, and every CTA
+here is a download) and the free trial. A 0 kr column invites people to pick
+the cheapest thing and stop reading, when the trial applies to all three — it
+is a hairline pill above the table instead, the one badge on the page, and it
+states a fact about every plan rather than promoting one. Numbers in `PLANS`
+are placeholders.
+
+**The hero CTA is the one pill on the page**, and the one control that names
+the visitor's machine (`Download til macOS`). Platform is detected after
+mount, never during render — the Sites build prerenders this page, so a guess
+baked into the HTML would be wrong for most visitors; until it resolves the
+button reads `Download`, which is true everywhere. Every other button keeps
+`--r-button`. The Apple and Windows marks are drawn in `PlatformIcon`, not
+taken from the icon set: its `AppleLogo` is a stylised apple whose leaf floats
+free of the body and reads as a blob at small sizes. The path in use is the
+full-fidelity mark — a simplified one still rendered rough at 1x — at 20px.
+Linux keeps the set's penguin, which is the correct mark there.
+
+**The marketing voice is deadpan** (decided 2026-08-25, after the masthead
+experiment failed): precision instead of persuasion. CTAs say only what they do
+(`Download` — never a slogan on a button), true facts appear as mono key-value rows rather than icon lists, the catchphrase is a 12px mono
+footnote, and nothing lifts, glows or pleads on hover. Marketing chrome uses two
+radii: `--r-button` (5px) and `--r-card` (14px). The product mockups are the
+warm zone and keep their own rounded voice — dry marketing around a warm
+product is the contrast that makes both work.
+
+Site copy is **Danish** (decided 2026-08-24): the product sells into Denmark and
+the page speaks the buyer's language. Product and brand names (Dinero,
+e-conomic, MitID, Qorpera) stay as they are; `lang="da"` is set in `index.html`.
+Internal keys (worker `status`, CSS modifiers) stay English — `statusLabel`
+carries the visitor-facing words. The visitor-facing word for the AI workers is
+**agent** (decided 2026-08-25): agenter, AI-agenter — never medarbejder, which
+read as HR software. People (Toby, Sofia) are mennesker, never agents.
+
+- **White ground.** Not off-white, not paper, not sand.
+- **The hero stands on a white floor, not a colour field.** Grid, ambient occlusion and a faint achromatic lift — nothing else. The blurred radial blobs went the same way the angular lime/cobalt/mint planes did before them: they were the loudest thing on the page. The floor is flat, never perspective; a floor with no horizon has nothing to converge on, and faking a vanishing point would be the one lie in the world.
+- **The floor carries the motion, the cast does not.** Settle once on arrival, then a slow hum sourced from under the composer, with two pressure rings half a cycle apart. This is the only looping motion on the page and it earns the exception: a running machine makes the ground move, so the hum is a signal of the same kind the in-app state loops are, not decoration.
+- **The opening is pinned** (2026-08-26, from the Grok Bot page): a 260vh scroll region with a sticky 100vh stage. Scrolling it plays the scene rather than moving past it — the hero blurs (depth of field, not a fade) and lifts away while the workspace card rises from its peek at the fold and grows to fill the frame. Progress is `--p` (0..1) from scroll position, written by one rAF-throttled listener: the reader is the clock, so it stops when they do. Both layers are absolutely placed in the stage; leaving them in flow made the stage taller than the viewport and clipped the card.
+- **The sky** (2026-08-26): brain at ~1060px, reduced to a hairline contour by the two-mask XOR, tipped 28deg over the top-left corner and looking down into the page — the sun in the corner of a child's drawing. The cloud is a **whole closed contour, cropped only by the edge of the frame** — an earlier version clipped it to the head to hide the legs and left a hard cut hanging in mid-air. A shape must be cut by the window, never by a box inside it. Rotation is a **56deg lean** and the eyes tilt WITH it — counter-rotating them upright made the face read as pasted onto the shape. Every increase in lean pushes the lower eye down, so it has to be checked against BOTH edges it can hide behind: the header above and the shell card below (measured at 1440: header ends 86, eyes 127-440, card starts 477). The bottom fade also has to start low enough not to eat it. Check the rects, never by eye: turning it far enough to throw the legs out (214deg was tried) makes brain stop reading as brain. The legs are handled by placement plus a `linear-gradient` mask that dissolves the lower edge — applied to `.sky`, never to `.sky__body`, whose own two masks are busy making the contour. The eyes are counter-rotated so they stay upright, and they must clear the wordmark (check `.brand-mark` against `.sky__eye` rects, not by eye).
+- The eyes must **never reach the edge of the shape** — not be trimmed by it. The wander runs in the rotated box frame where +x walks toward the edge the eyes already sit near, so travel is kept mostly on +y, into the body. A solid mask on `.sky__face` (89.29% of the face box, centred, since the box is inset -6%) stays as a backstop but should never fire. That mask must sit on a STILL element — the wander lives on an inner `.sky__gaze`, since a mask on the moving layer travels with the eyes and clips nothing.
+- The sky's gaze has **intent, not drift**, and the eyes take **three genuinely different forms**: a narrow slit looking up (thinking hard), the plain tall oval at centre, and a big rounded SQUARE looking down (eager, curious — `sky-square` brings the corners in on a second animation running alongside the blink). Transitions are ~2% of the cycle: it snaps to an intention and holds it. 27s cycle, blink on 7.3s so the two never lock step.
+- Separation closes as the gaze leaves centre, along the eyes' own axis. **Down is the exception**: the eye is 1.6x wider there, so the CENTRES close less — the edge gap still shrinks, which is what reads as closing, and any tighter overlaps the two squares.
+- The down excursion **scales with viewport height** (`--dn`/`--dnl`/`--dnr`, tiers at 940px and 1060px). The shell card is the floor the eyes must not slide behind, and it sits lower in a taller window — pinned to the shortest case it wasted most of the travel.
+- Three animation layers, because each needs a different reference frame: `.sky__gaze` carries the look direction, `.sky__pair` (one full-size layer per eye) carries the separation — expressed as a % of the FACE box, travelling along the eye axis, unit (+0.968, -0.252) — and `.sky__eye` carries the form scale. The eyes sit closer together than their geometric spacing at rest and close further at both extremes.
+- Vertical room is the binding constraint and it is **asymmetric**: the eye pair spans ~313px between the viewport top and the shell card (~477px at 1440), leaving roughly 127px of travel up and only ~37px down. So the up-look is the big one and "searching" reads through the lateral darts, not through depth. The header is NOT a boundary — the eyes pass through empty header space between the wordmark and the nav — but the viewport top and the card both are. Re-measure the whole cycle after any change to size, lean or placement. This is the one sanctioned loop on the page: a sky that holds perfectly still is a ceiling. Everything else still fires once, and reduced motion stops all of it. It lives at the page root so it bleeds behind the header, sits at 13% ink, and drifts up and fades on `--p` so it never argues with the card. Contour, never silhouette: a solid shape that size is a wall, and this has to stay weather. Eyes are rings on the app's own geometry (face layer inset -6%, coordinates are percentages of that layer). `public/creatures/brain-hi.png` is 640px — enough for a 13% contour, and a quarter the weight of 1024.
+- **The product shell is a window, not a slab.** It carries a hairline frame (`0 0 0 1px`), an inset top highlight for the bezel, and layered shadows — the app it depicts has a defined edge, so a shadow-only card reads as a screenshot bleeding into the floor.
+- `.site` needs `position: relative` for the sky, and `.opening` uses `overflow: clip`, never `hidden` — `hidden` makes it a scroll container and silently breaks the sticky stage inside it.
+- The pin is disabled below 900px and under reduced motion: a 260vh sticky region on a phone is a scroll trap, and the scene should simply be there.
+- **The hero is text over the floor; the shell is the hero object.** Title (42px, `Start din virksomhed`), the catchphrase, and a single CTA — then the product shell rises directly below so its top edge (the ledge, cast standing on it) enters inside the first viewport. There is no chat composer in the hero: an input on a marketing page is a promise the page cannot keep, so chat is shown where it is real — the reply field inside the shell screenshot. Do not reintroduce a fake input.
+- **The palette lives in the objects, not the ground.** Lime, mint, cobalt and coral appear in the cast, the kite and the product screen — never as a wash behind them. Every section is white paper; the near-black footer is the only hard dark anchor.
+- Hairlines are `--line` at 11% and `--soft-line` at 7%. Heavier rules read as noise on white.
+- The shell is the proof and it starts at the fold, not below it. The hero text never sits on top of application UI.
+- **The workspace card is two columns, not three** (2026-08-26, adopted from the Grok Bot window): a rail of agents (creature avatar, name, right-aligned time, one-line snippet) and a single thread. The context/computer column is gone — a third column made the card read as a dashboard, and the claim here is a colleague. The thread is bottom-aligned, the way a real thread sits scrolled to its newest message; it must never leave a void above the composer.
+- The thread's grammar: a checklist receipt (Virk / e-conomic / MitID / Rapport) in the same key-value voice as the marketing spec rows, centred grey dividers for system events ("Beskeder fra", "Oprettede rutine"), grey bubbles for agents with coloured inline mentions, one dark right-aligned bubble for the founder, and a handoff chip. Traffic lights and a 16px radius; the wrapper radius matches the card.
+
+## Type
+
+Three faces, three jobs. Do not add a fourth, and do not use one in another's role.
+
+- **Display -- Instrument Serif.** Every headline, the wordmark, card titles. Regular weight only; it is a display serif and does not need bold. Tracking around -0.025em, leading under 1.
+- **Text -- Geist.** Body, navigation, buttons, product UI.
+- **Mono -- Geist Mono.** Only for things that are genuinely data: eyebrows, step and pack numbers, machine stats, status badges. Eyebrows are uppercase, tracked 0.14em, with a lime tick that repeats the crossbar in the mark.
+
+The serif is the whole point: a high-contrast serif against a technical sans makes the company read as an institution and the interface around it read as a machine. Swapping one grotesque for another does not change how a page feels -- that was tried and it looked identical.
+
+The ground is white. Not off-white, not paper, not sand.
+
+## Logo
+
+- **There is no symbol. The mark is the word**, set in the display serif at the
+  same weight as the page's headlines, so the brand reads as the same hand that
+  wrote everything else.
+- A loom glyph stood here for one round (`Delaio` is a coined take on the
+  Italian *telaio*, the loom): a closed frame with weft threads across the
+  opening. It kept reading as a UI icon -- a list view, a text block -- rather
+  than as a mark. Lightening it, standing it upright and sitting it on the
+  baseline fixed the craft without fixing the read, so it came out. It is in the
+  git history; do not restore a symbol without solving that problem first.
+- **The header has no load motion.** The Company41 mark morphed
+  `Company41 -> CompanyAI`; the loom wove its threads in once. A wordmark with
+  nothing to reveal should not be given something to do.
+- The app tile inside the product mockup is the wordmark's initial in the same
+  display serif, white on cobalt.
+- The favicon is Folio, the product mascot, composited by
+  `scripts/make-favicon.mjs`. It was never the wordmark glyph, so it is
+  unaffected by any of this.
+
+## Header
+
+- A flat, full-width bar that belongs to the opening scene and scrolls away with it. It does not stick, shrink, float, or blur.
+- Header components are 25% larger than the original pass: an 85px desktop bar, a wordmark up to 281px wide, 17.5px semibold navigation, and a 43px CTA. Keep the full desktop navigation through 881px; collapse it to the mobile menu only at 880px and below.
+- The shared desktop content frame tops out at 1280px for the header and primary section interiors.
+
+## Friends card
+
+- The "Byg / med venner" headline has a forced line break after "Byg" and uses the exact display font, size, tracking and leading of `Company computers`. On desktop, the full composition shifts 36px right while the headline is pulled 320px left and 120px up into the open upper-middle area; `med venner` must remain one line. Mobile returns to headline-first reading order without either offset. The pair remains within a 1200px frame with a 56px maximum grid gap. The team content is freestanding with no outer border, background, radius, shadow or container padding, while its internal divider remains. Its internal system—title, people rows, avatars, invite control, labels, spacing and agent characters—is 25% larger than the original pass. People and invite rows are name-only with no role, status or join-URL sublines; the visible friends are Toby and Sofia. The "Agenter i arbejde" label is a true eyebrow (11px mono, tracked 0.15em), and this section shows the first five agent characters at 100px, omitting the final teal character so the lineup remains one row.
+
+## Company computers
+
+- This section borrows the anatomy of the Qorpera Desktop hero: a large two-line serif product name and compact CTA on the left, one carefully drawn computer on the right, and the existing colorful agents playing around its frame. Do not return to a grid of separate monitor cards.
+- Keep the left side sparse so the title group—not a tall column of body copy—centres visually against the monitor. The only supporting line is `Hver agent får sin egen.`; below the CTA sit two spec rows (Region — København, Modeller — Alle) in the data voice — never an icon list.
+- The monitor screen shows a restrained Qorpera workspace with real names, tasks, progress and EU-machine context. The screen is product proof, not generic dashboard decoration; keep the surrounding page white. Friends, company computers and company file sit on plain paper — the lime/mint/cobalt washes that used to bridge them were removed on 2026-08-26. With the cast, the kite and the shell all carrying colour, the ground has no business adding more.
+- The company-file section opens directly with `Your entire company in one place.`; do not restore the redundant `The company file` eyebrow above it.
+
+## Staff characters
+
+- The site reuses the desktop app's eight staff silhouettes so a visitor recognises the same characters once they open the app. Keep the two in sync.
+- Art is normalised by `scripts/prepare-creatures.mjs`: every silhouette is rescaled about the canvas centre to one common fill so a single `size` prop reads at the same visual weight, and the app's eye geometry is rewritten with the same transform into `src/creature-data.js`. Never hand-edit that file.
+- Tinting is a CSS mask over `--creature-color`, not an image filter, so one asset serves every brand colour. Light bodies (lime, mint, paper, white, amber) get ink eyes.
+- Lantern is retired. It is gone from `scripts/prepare-creatures.mjs`, so it is absent from the generated data and never shipped. Seven characters remain.
+- Each character keeps one canonical colour everywhere, from the app's profile palette: brain violet, pebble emerald, folio cobalt, wisp coral, ribbon pink, halo orange, bloom teal. The cast should read as a set, not a swatch. Override only where a section background kills the contrast -- brain goes paper on cobalt, and mint sections avoid emerald and teal.
+- **The ledge carries one scene: folio flying a kite.** Four vignettes were tried and read as a sticker sheet; one figure at play reads as a story. The kite is the page's one richly coloured object — paper panels in the cast's palette (coral, mint, cobalt, lime) split by white spars, a sagging flying line, a long S-tail with four bows — drawn as inline SVG because the curves are the beauty. The scene sits on the hero's RIGHT flank (mirrored via scaleX(-1) on the SVG and the flyer, so the raised nub stays on the string's side). The line lands on that nub — he holds it — and the tail sweeps outboard, never crossing the line. Happy on a face with no mouth is the SQUINT, not the stare: eyes scaled shut into ^_^ (scaleY 0.3, blink disabled for this one figure). Wide `stare` eyes plus a backward lean read as fright — that combination is banned as a joy pose. Everything is still. The scene hides below 1024px, where the kite would graze the title.
+- The iron rule that got here: **these are standing figures with fixed limbs — never give them sitting or gripping poses** (swings, slides, jump ropes all failed as pasted deformation). Standing verbs only, and transforms place a body, they do not pose it. Contact shadows via `onLedge` wherever feet meet a surface.
+- A character resting on a surface uses `state="standing"`, which breathes from its feet instead of bobbing. The `idle` bob translates upward and would lift it off the edge.
+- `gazeX`/`gazeY` slide both pupils toward whatever the character is watching; `stare` widens them and stretches the blink cycle so the look holds.
+- Do not try to outline a character with `filter: drop-shadow`. The mask clips the shadow away, so it renders nothing.
+- Motion states mirror the app's: `idle`, `working`, `writing`, `attention`. Body and face carry the same animation and delay so the eyes stay registered. All of it stops under `prefers-reduced-motion`.
+- Characters are decorative: always `aria-hidden`, never the only carrier of meaning.
+
+- **The close** is the last section and the only one allowed to encourage. Furniture stays deadpan — white paper, serif headline, the same OS pill as the hero — but the copy asks for the sale, and the three mono facts underneath (`14 dage gratis · Ingen binding · Maskiner i Danmark`) answer objections rather than shouting past them. The pricing head above it is centred, because the table it introduces is three equal columns.
+- **One download button**, `DownloadButton`, used by the hero and the close. It names the visitor's own OS, detected after mount — never during render, since the Sites build prerenders the page and a guess baked into the HTML is wrong for most readers. Until it resolves the label is plain `Download`, which is true everywhere.
+
+## Hosting
+
+- The Sites handoff (`worker/index.js`, `.openai/hosting.json`,
+  `scripts/prepare-sites-build.mjs`, `tests/sites-worker.test.mjs`) stays
+  intact — `npm run build` still produces `dist/client`, `dist/server` and
+  `dist/.openai/hosting.json`.
+- `vercel.json` builds with plain `vite build` and serves `dist/client` as an
+  SPA. It deliberately skips `prepare-sites-build.mjs`: Vercel has no use for
+  the worker bundle, and running it would only slow the deploy.
+- Staging lives in its own repo and Vercel project. **qorpera.com still
+  serves the old Next.js site** (`Qorpera/Qorpera_Website`, 21 routes
+  including `/terms` and `/privacy`). Do not point the domain here until
+  those pages have somewhere to live and the placeholder prices in `PLANS`
+  are real.
+
+## Brand strings
+
+- Every user-visible name, wordmark, tagline, promise and domain comes from
+  `src/brand.js`. Do not hardcode the company name in JSX. `index.html` uses
+  `%BRAND_NAME%`/`%BRAND_TAGLINE%` placeholders filled by the `brandHtml`
+  plugin in `vite.config.mjs` from that same module -- do not hand-edit its
+  title or `og:` tags.
+- The mark is the exception and cannot be renamed this way: `src/Brand.jsx`
+  and `src/AnimatedBrand.jsx` encode `41` as geometry for the 41-to-AI morph.
+  A Danish name makes the rename a logo rebuild. See `RENAME.md`.
+
+Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts/prepare-sites-build.mjs`, and `tests/sites-worker.test.mjs` intact so the same local prototype can be handed to Sites. Before a Sites handoff, run `npm run build` and `npm run test:sites`; the build must leave `dist/client/index.html`, `dist/server/index.js`, and `dist/.openai/hosting.json`.
+
+## The computer screen is driven, not photographed
+
+The compute section shows a **desktop**: a wallpaper surface with the app
+window inset on it, so the wallpaper reads as padding. Inside the window
+everything is a **skeleton** -- bars, not words -- and a looping agent cursor
+(`.drive`) drives it. Rules:
+
+- **No words in the mock, and no wordmark.** A mock that spells out real
+  headings invites the reader to read the mock instead of the page, and every
+  string in it is a claim someone has to keep true. The app tile is unlettered
+  too: a wordmark shrunk into a 19px square is the one piece of brand on the
+  page rendered too small to read as brand.
+- **The driver is a figure, not a name.** The creature identifies who has the
+  cursor. No chip or ring around it: a ring there fights the click ring for the
+  same few pixels and reads as a second, permanently-open button. The violet
+  belongs to the pointer instead -- a bloom under the arrow and a violet edge
+  on it -- as highlight rather than container.
+- **Clicks must land on controls, and controls must answer.** Five per loop:
+  the rail moves its active mark, the ghost button opens a panel (and closes
+  it before the hand leaves -- a menu left hanging reads as a stuck state), the
+  card takes selection and grows, its button puts a new item at the top of the
+  list, and a row opens to show what is under it.
+- **New items land at the top.** The tail of the list is exactly where the
+  window clips, so an item appended there is added where nobody can see it
+  happen.
+- **Stops are measured in the state the cursor will find, not the resting
+  one.** The card opens on the third click and pushes its own button and the
+  whole list down; the fourth click adds a row above the fifth click's target.
+  Measuring everything once, at rest, put the last two clicks 13-18px above the
+  controls they were meant to hit. Expandables are opened, measured, and shut
+  again during the build.
+- **Things may open; nothing may complete.** Panels, cards and rows expand --
+  that is what makes the screen read as used, and abstract bars appearing
+  claim nothing. What is still forbidden is finishing work: no bar advances, no
+  state flips, no counter ticks. Animating work completing claims work the
+  product has not done.
+- **One miniature, not a reflow.** Every interior length is a multiple of
+  `--u` (1px at the 554px design width, shrinking with the display), so a
+  390px phone shows the same picture as a 1440px desktop. `transform: scale()`
+  cannot do this -- CSS will not divide a length by a length, so the unitless
+  ratio it needs cannot be derived from the container. Hairlines and shadows
+  stay unscaled so they never fall under a physical pixel. **Do not
+  reintroduce fixed px inside the window**: that is what burst the frame at
+  narrow widths in the text version.
+- **Cursor coordinates are measured, never written.** Built from live rects on
+  mount and on resize. The cursor is not part of the scaled subtree, so the
+  rects it reads are already in display coordinates.
+- **Point at the middle, and dwell.** The tip sits on the centre of whatever
+  it touches. The figure trails below-right and crosses a bar or two doing it,
+  which is what a real pointer does -- the older rule that kept it in
+  whitespace was written when the mock still had words underneath, and it left
+  the cursor hovering off-centre of everything. A pointer that never rests
+  reads as a screensaver.
+- **Travel eases; results do not.** Anything a click causes uses `DRIVE_SNAP`
+  and is essentially complete within 0.2s. A result that unfolds over a second
+  reads as a transition being performed at you rather than as something that
+  happened. Only the hand's own movement between controls is eased.
+- **No colour off the pointer.** Violet lives on the arrow's edge and the click
+  ring. A bloom behind the cursor puts a coloured haze on the very screen it is
+  supposed to be pointing at.
+- **The loop starts when the section is looked at, and starts at the
+  beginning.** Left running from page load it is most of the way through by the
+  time anyone scrolls down -- they arrive at a half-open card and a cursor
+  already leaving. Resuming from where it paused has the same fault, so
+  re-entering rewinds to zero. The trigger is a trimmed root band
+  (`rootMargin: "-12% 0px -25% 0px"`), not a ratio: an element taller than the
+  shrunken root can never reach a threshold like 0.4, and this mock's height
+  varies with the viewport.
+- Not built under `prefers-reduced-motion`, or below 300px of window; `.drive`
+  is `opacity: 0` at rest so it never parks in a corner.
+
+Reference for the idea: the Grok Bot page's looping cursor-bot video. Ours is
+DOM and Web Animations rather than an mp4, so it stays sharp and costs no
+bytes.
+
+## What the plans actually differ on
+
+Four axes, in this order: **computer-hours** (the metered resource), priority
+during peak hours, how support answers, and early access to new features.
+
+Agent count is deliberately absent. Agents are not metered -- the machines
+they run on are -- so a plan that counts agents describes a product we do not
+sell. The same rule killed the old lists, which invented MitID/CVR/e-conomic
+integrations, own-region hosting, audit trails and invoicing as tier
+differentiators.
+
+**The hour counts are placeholders, like the prices.** Both are shaped to be
+plausible, not sourced, and both must be replaced with real figures before
+this page answers on qorpera.com.

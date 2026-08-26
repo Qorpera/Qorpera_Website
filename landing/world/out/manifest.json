@@ -1,0 +1,420 @@
+[
+  {
+    "id": "turn-beat-1",
+    "format": "01 The Turn",
+    "title": "Beat 1",
+    "note": "White floor, no light. A company that has not started yet.",
+    "sizes": [
+      "w16x9"
+    ],
+    "size": "w16x9",
+    "w": 1920,
+    "h": 1080,
+    "file": "01-the-turn/turn-beat-1--w16x9.png"
+  },
+  {
+    "id": "turn-beat-2",
+    "format": "01 The Turn",
+    "title": "Beat 2",
+    "note": "The light starts to come up. The composer arrives, empty.",
+    "sizes": [
+      "w16x9"
+    ],
+    "size": "w16x9",
+    "w": 1920,
+    "h": 1080,
+    "file": "01-the-turn/turn-beat-2--w16x9.png"
+  },
+  {
+    "id": "turn-beat-3",
+    "format": "01 The Turn",
+    "title": "Beat 3",
+    "note": "The sentence lands in the composer. Folio steps onto the edge and looks at it.",
+    "sizes": [
+      "w16x9"
+    ],
+    "size": "w16x9",
+    "w": 1920,
+    "h": 1080,
+    "file": "01-the-turn/turn-beat-3--w16x9.png"
+  },
+  {
+    "id": "turn-beat-4",
+    "format": "01 The Turn",
+    "title": "Beat 4",
+    "note": "Full light. The company exists: staff, work, a place to stand.",
+    "sizes": [
+      "w16x9"
+    ],
+    "size": "w16x9",
+    "w": 1920,
+    "h": 1080,
+    "file": "01-the-turn/turn-beat-4--w16x9.png"
+  },
+  {
+    "id": "turn-beat-5",
+    "format": "01 The Turn",
+    "title": "Beat 5",
+    "note": "The turn completes. Same parts, different reading. Nothing was added.",
+    "sizes": [
+      "w16x9"
+    ],
+    "size": "w16x9",
+    "w": 1920,
+    "h": 1080,
+    "file": "01-the-turn/turn-beat-5--w16x9.png"
+  },
+  {
+    "id": "turn-beat-6",
+    "format": "01 The Turn",
+    "title": "Beat 6",
+    "note": "It settles back to 41 and the claim lands.",
+    "sizes": [
+      "w16x9"
+    ],
+    "size": "w16x9",
+    "w": 1920,
+    "h": 1080,
+    "file": "01-the-turn/turn-beat-6--w16x9.png"
+  },
+  {
+    "id": "turn-close",
+    "format": "01 The Turn",
+    "title": "Closing frame",
+    "note": "The end card, cut for vertical and square.",
+    "sizes": [
+      "v9x16",
+      "sq"
+    ],
+    "size": "v9x16",
+    "w": 1080,
+    "h": 1920,
+    "file": "01-the-turn/turn-close--v9x16.png"
+  },
+  {
+    "id": "turn-close",
+    "format": "01 The Turn",
+    "title": "Closing frame",
+    "note": "The end card, cut for vertical and square.",
+    "sizes": [
+      "v9x16",
+      "sq"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "01-the-turn/turn-close--sq.png"
+  },
+  {
+    "id": "one-sentence-logos",
+    "format": "02 One Sentence",
+    "title": "\"a small studio that makes logos\"",
+    "note": "Typed line above, the true next thing below.",
+    "sizes": [
+      "v4x5",
+      "sq",
+      "v9x16"
+    ],
+    "size": "v4x5",
+    "w": 1080,
+    "h": 1350,
+    "file": "02-one-sentence/one-sentence-logos--v4x5.png"
+  },
+  {
+    "id": "one-sentence-logos",
+    "format": "02 One Sentence",
+    "title": "\"a small studio that makes logos\"",
+    "note": "Typed line above, the true next thing below.",
+    "sizes": [
+      "v4x5",
+      "sq",
+      "v9x16"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "02-one-sentence/one-sentence-logos--sq.png"
+  },
+  {
+    "id": "one-sentence-logos",
+    "format": "02 One Sentence",
+    "title": "\"a small studio that makes logos\"",
+    "note": "Typed line above, the true next thing below.",
+    "sizes": [
+      "v4x5",
+      "sq",
+      "v9x16"
+    ],
+    "size": "v9x16",
+    "w": 1080,
+    "h": 1920,
+    "file": "02-one-sentence/one-sentence-logos--v9x16.png"
+  },
+  {
+    "id": "one-sentence-newsletter",
+    "format": "02 One Sentence",
+    "title": "\"a newsletter about danish design\"",
+    "note": "Typed line above, the true next thing below.",
+    "sizes": [
+      "v4x5",
+      "sq",
+      "v9x16"
+    ],
+    "size": "v4x5",
+    "w": 1080,
+    "h": 1350,
+    "file": "02-one-sentence/one-sentence-newsletter--v4x5.png"
+  },
+  {
+    "id": "one-sentence-newsletter",
+    "format": "02 One Sentence",
+    "title": "\"a newsletter about danish design\"",
+    "note": "Typed line above, the true next thing below.",
+    "sizes": [
+      "v4x5",
+      "sq",
+      "v9x16"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "02-one-sentence/one-sentence-newsletter--sq.png"
+  },
+  {
+    "id": "one-sentence-newsletter",
+    "format": "02 One Sentence",
+    "title": "\"a newsletter about danish design\"",
+    "note": "Typed line above, the true next thing below.",
+    "sizes": [
+      "v4x5",
+      "sq",
+      "v9x16"
+    ],
+    "size": "v9x16",
+    "w": 1080,
+    "h": 1920,
+    "file": "02-one-sentence/one-sentence-newsletter--v9x16.png"
+  },
+  {
+    "id": "one-sentence-chair",
+    "format": "02 One Sentence",
+    "title": "\"a shop that sells one chair\"",
+    "note": "Typed line above, the true next thing below.",
+    "sizes": [
+      "v4x5",
+      "sq",
+      "v9x16"
+    ],
+    "size": "v4x5",
+    "w": 1080,
+    "h": 1350,
+    "file": "02-one-sentence/one-sentence-chair--v4x5.png"
+  },
+  {
+    "id": "one-sentence-chair",
+    "format": "02 One Sentence",
+    "title": "\"a shop that sells one chair\"",
+    "note": "Typed line above, the true next thing below.",
+    "sizes": [
+      "v4x5",
+      "sq",
+      "v9x16"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "02-one-sentence/one-sentence-chair--sq.png"
+  },
+  {
+    "id": "one-sentence-chair",
+    "format": "02 One Sentence",
+    "title": "\"a shop that sells one chair\"",
+    "note": "Typed line above, the true next thing below.",
+    "sizes": [
+      "v4x5",
+      "sq",
+      "v9x16"
+    ],
+    "size": "v9x16",
+    "w": 1080,
+    "h": 1920,
+    "file": "02-one-sentence/one-sentence-chair--v9x16.png"
+  },
+  {
+    "id": "portrait-folio",
+    "format": "03 Staff Portrait",
+    "title": "Folio",
+    "note": "Product manager. Lit in #1684ff.",
+    "sizes": [
+      "sq"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "03-staff-portrait/portrait-folio--sq.png"
+  },
+  {
+    "id": "portrait-wisp",
+    "format": "03 Staff Portrait",
+    "title": "Wisp",
+    "note": "Software developer. Lit in #ff365e.",
+    "sizes": [
+      "sq"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "03-staff-portrait/portrait-wisp--sq.png"
+  },
+  {
+    "id": "portrait-brain",
+    "format": "03 Staff Portrait",
+    "title": "Brain",
+    "note": "Agent manager. Lit in #8a4dff.",
+    "sizes": [
+      "sq"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "03-staff-portrait/portrait-brain--sq.png"
+  },
+  {
+    "id": "portrait-pebble",
+    "format": "03 Staff Portrait",
+    "title": "Pebble",
+    "note": "Financial officer. Lit in #00c878.",
+    "sizes": [
+      "sq"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "03-staff-portrait/portrait-pebble--sq.png"
+  },
+  {
+    "id": "portrait-ribbon",
+    "format": "03 Staff Portrait",
+    "title": "Ribbon",
+    "note": "Product designer. Lit in #ff2994.",
+    "sizes": [
+      "sq"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "03-staff-portrait/portrait-ribbon--sq.png"
+  },
+  {
+    "id": "portrait-halo",
+    "format": "03 Staff Portrait",
+    "title": "Halo",
+    "note": "Legal. Lit in #ff642e.",
+    "sizes": [
+      "sq"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "03-staff-portrait/portrait-halo--sq.png"
+  },
+  {
+    "id": "portrait-bloom",
+    "format": "03 Staff Portrait",
+    "title": "Bloom",
+    "note": "Marketing. Lit in #00bfb3.",
+    "sizes": [
+      "sq"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "03-staff-portrait/portrait-bloom--sq.png"
+  },
+  {
+    "id": "night-shift",
+    "format": "04 Night Shift",
+    "title": "Machines start when the work does",
+    "note": "The campaign's only dark frame. Never the opening one.",
+    "sizes": [
+      "w16x9",
+      "v9x16"
+    ],
+    "night": true,
+    "size": "w16x9",
+    "w": 1920,
+    "h": 1080,
+    "file": "04-night-shift/night-shift--w16x9.png"
+  },
+  {
+    "id": "night-shift",
+    "format": "04 Night Shift",
+    "title": "Machines start when the work does",
+    "note": "The campaign's only dark frame. Never the opening one.",
+    "sizes": [
+      "w16x9",
+      "v9x16"
+    ],
+    "night": true,
+    "size": "v9x16",
+    "w": 1080,
+    "h": 1920,
+    "file": "04-night-shift/night-shift--v9x16.png"
+  },
+  {
+    "id": "two-founders",
+    "format": "05 Two Founders",
+    "title": "One file. Two founders.",
+    "note": "Avatars are placeholders until real photography exists — see README.",
+    "sizes": [
+      "sq",
+      "v4x5"
+    ],
+    "size": "sq",
+    "w": 1080,
+    "h": 1080,
+    "file": "05-two-founders/two-founders--sq.png"
+  },
+  {
+    "id": "two-founders",
+    "format": "05 Two Founders",
+    "title": "One file. Two founders.",
+    "note": "Avatars are placeholders until real photography exists — see README.",
+    "sizes": [
+      "sq",
+      "v4x5"
+    ],
+    "size": "v4x5",
+    "w": 1080,
+    "h": 1350,
+    "file": "05-two-founders/two-founders--v4x5.png"
+  },
+  {
+    "id": "proof",
+    "format": "06 Proof",
+    "title": "Your entire company in one place",
+    "note": "No characters crowding it, no colour planes behind it.",
+    "sizes": [
+      "w16x9",
+      "link"
+    ],
+    "size": "w16x9",
+    "w": 1920,
+    "h": 1080,
+    "file": "06-proof/proof--w16x9.png"
+  },
+  {
+    "id": "proof",
+    "format": "06 Proof",
+    "title": "Your entire company in one place",
+    "note": "No characters crowding it, no colour planes behind it.",
+    "sizes": [
+      "w16x9",
+      "link"
+    ],
+    "size": "link",
+    "w": 1200,
+    "h": 628,
+    "file": "06-proof/proof--link.png"
+  }
+]

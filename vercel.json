@@ -1,4 +1,8 @@
 {
-  "buildCommand": "npm run build",
-  "framework": "nextjs"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd landing && npm install",
+  "buildCommand": "cd landing && npx vite build",
+  "outputDirectory": "landing/dist/client",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

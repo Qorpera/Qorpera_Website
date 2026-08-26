@@ -1,0 +1,32 @@
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+
+root = Path(__file__).resolve().parent
+source_path = Path(r"C:\Users\jonas\.codex\generated_images\01a00afb-f0bf-7da0-853d-670ceaeafd8f\exec-d892b6a7-3c3d-4f4f-9956-43a11380ce07.png")
+prototype_path = root / "prototype-hero.png"
+output_path = root / "hero-comparison.png"
+
+target_height = 720
+gap = 22
+label_height = 42
+
+source = Image.open(source_path).convert("RGB")
+prototype = Image.open(prototype_path).convert("RGB")
+
+
+def fit_height(image: Image.Image) -> Image.Image:
+    width = round(image.width * target_height / image.height)
+    return image.resize((width, target_height), Image.Resampling.LANCZOS)
+
+
+source = fit_height(source)
+prototype = fit_height(prototype)
+canvas = Image.new("RGB", (source.width + prototype.width + gap, target_height + label_height), "#e7e5df")
+draw = ImageDraw.Draw(canvas)
+draw.text((12, 13), "REFERENCE", fill="#111111")
+draw.text((source.width + gap + 12, 13), "PROTOTYPE", fill="#111111")
+canvas.paste(source, (0, label_height))
+canvas.paste(prototype, (source.width + gap, label_height))
+canvas.save(output_path)
