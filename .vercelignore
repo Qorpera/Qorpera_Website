@@ -1,8 +1,2 @@
-.env
-.env.*
-!.env.example
-data/
-.data/
-.runtime/
-.secrets/
-*.db
+node_modules
+.git

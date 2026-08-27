@@ -344,13 +344,29 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visib
   position: absolute; inset: 0; padding: 0;
   display: grid; place-items: center;
   opacity: clamp(0, calc(1 - var(--p, 0) * 1.75), 1);
-  filter: blur(calc(var(--p, 0) * 13px));
   transform: translateY(calc(var(--p, 0) * -70px)) scale(calc(1 - var(--p, 0) * 0.05));
-  will-change: opacity, filter, transform;
+  will-change: opacity, transform;
   z-index: 2;
 }
-/* Nudged above centre so the card peeking below it reads as a fold. */
-.pin__stage .hero__content { transform: translateY(-9vh); }
+/* The blur is on the text block, not on the hero box. The box is
+ * `inset: 0` -- a full viewport -- but the only thing drawn in it is this
+ * ~760px block, and a blur re-rasterises its whole layer on every frame that
+ * changes the radius. On a 5120px-wide display that is millions of pixels per
+ * frame to produce an identical picture, and it is what makes the opening
+ * stutter against the scroll. Blurring the block instead is the same image for
+ * a fraction of the area. */
+.pin__stage .hero__content {
+  transform: translateY(-9vh);
+  filter: blur(calc(var(--p, 0) * 13px));
+  will-change: filter;
+}
+
+/* Once the hero has faded out it is still a full-viewport box sitting over the
+ * card at z-index 2, and an invisible element still takes clicks: the hidden
+ * "Download til macOS" link ends up centred over the screen, so the pointer
+ * turns into a hand over nothing and a click downloads. Dropped as soon as the
+ * opacity above reaches zero (p = 1/1.75). */
+.pin.is-past .pin__stage .hero { pointer-events: none; }
 
 /* The card. At p=0 it is pushed down to peek at the fold; at p=1 it is centred
  * at full size. Origin is the top edge so growth reads as rising, not zooming. */

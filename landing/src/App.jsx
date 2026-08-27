@@ -642,6 +642,7 @@ function App() {
     const pin = pinRef.current;
     if (!pin || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     let ticking = false;
+    let wasPast = null;
     function measure() {
       ticking = false;
       const rect = pin.getBoundingClientRect();
@@ -650,6 +651,10 @@ function App() {
       const v = p.toFixed(4);
       pin.style.setProperty("--p", v);
       document.documentElement.style.setProperty("--p", v);
+      /* Past the fade the hero is invisible but still hit-testable, and it
+       * covers the whole stage. Toggled on the crossing only, not per frame. */
+      const past = p > 1 / 1.75;
+      if (past !== wasPast) { wasPast = past; pin.classList.toggle("is-past", past); }
     }
     function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(measure); } }
     measure();
