@@ -55,23 +55,72 @@ const sharedStaff = [
  * be wrong for most people who load it. Until it resolves the button just
  * says "Download", which is true on every platform. */
 const RELEASES_URL = "https://github.com/Qorpera/Qorpera_Base_Releases/releases/latest";
-/* Only claim an OS we actually ship a build for. v0.20.40 publishes an
- * arm64 macOS dmg and nothing else, so Windows and Linux visitors get the
- * plain label and the releases page rather than a button that promises a
- * download we do not have. Update `url` here when those builds exist.
- * The marks themselves are drawn by PlatformIcon, not carried here. */
+const RELEASES_API = "https://api.github.com/repos/Qorpera/Qorpera_Base_Releases/releases/latest";
+
+/* Only ever claim an OS we actually ship a build for. The releases repo
+ * publishes an arm64 macOS dmg and nothing else -- no Windows, no Linux, no
+ * Intel Mac -- so those visitors get a plain "Download" and the releases page
+ * rather than a button promising a file that does not exist. The marks
+ * themselves are drawn by PlatformIcon, not carried here. */
 const PLATFORMS = {
-  mac:     { label: "macOS",   url: "https://github.com/Qorpera/Qorpera_Base_Releases/releases/download/v0.20.40/Qorpera-Base-0.20.40-arm64.dmg" },
-  windows: { label: "Windows", url: null },
-  linux:   { label: "Linux",   url: null },
+  /* Apple Silicon is named because it is the only Mac build there is: an Intel
+   * Mac that downloads this gets an app that will not launch. */
+  mac:      { label: "macOS (Apple Silicon)", desktop: true, ships: true },
+  windows:  { label: "Windows", desktop: true, ships: false },
+  linux:    { label: "Linux", desktop: true, ships: false },
+  /* Phones and tablets cannot run any of it. */
+  handheld: { label: "computer", desktop: false },
 };
+/* A phone is not a Mac. The old test matched /Mac|iPhone|iPad|iPod/ and
+ * returned "mac" for every one of them, so a phone was offered "Download til
+ * macOS" and a tap fetched a 257MB disk image it can never open. Handhelds are
+ * their own answer now -- this is desktop software and the button says so. */
 function detectPlatform() {
   if (typeof navigator === "undefined") return null;
-  const s = `${navigator.userAgentData?.platform ?? ""} ${navigator.platform ?? ""} ${navigator.userAgent ?? ""}`;
-  if (/Mac|iPhone|iPad|iPod/i.test(s)) return "mac";
-  if (/Win/i.test(s)) return "windows";
-  if (/Linux|Android|X11|CrOS/i.test(s)) return "linux";
+  const ua = navigator.userAgent ?? "";
+  const plat = `${navigator.userAgentData?.platform ?? ""} ${navigator.platform ?? ""}`;
+  /* Handhelds first, and iPad before Mac: iPadOS reports itself as MacIntel,
+   * so touch points are the only thing separating it from a desktop Mac. */
+  if (/iPhone|iPod|Android|Mobile/i.test(ua)) return "handheld";
+  if (/iPad/i.test(ua) || (/MacIntel/i.test(plat) && (navigator.maxTouchPoints ?? 0) > 1)) return "handheld";
+  /* Client Hints when the browser has them -- it is the only field that is
+   * actually authoritative. navigator.platform is legacy and can flatly
+   * contradict the user agent, which is how a Windows visitor was told they
+   * were on a Mac; it is used above for the iPad case and nowhere else. */
+  const hint = navigator.userAgentData?.platform ?? "";
+  if (/Windows/i.test(hint)) return "windows";
+  if (/macOS|Mac/i.test(hint)) return "mac";
+  if (/Linux|Chrome OS|CrOS/i.test(hint)) return "linux";
+  /* Fall back to whole tokens, Windows first: a Windows agent string says
+   * "Windows NT" and never "Macintosh", so matching a bare /Mac/ across a
+   * concatenated blob is what let the wrong branch win. */
+  if (/Windows NT|Win64|Win32|WOW64/i.test(ua)) return "windows";
+  if (/Macintosh|Mac OS X/i.test(ua)) return "mac";
+  if (/Linux|X11|CrOS/i.test(ua)) return "linux";
   return null;
+}
+
+/* Resolve the newest macOS build at run time instead of pinning a version in
+ * the source. The pinned URL was already a release out of date -- v0.20.40 in
+ * the code while v0.20.41 shipped -- and a hard-coded one goes stale again on
+ * every release. The releases repo is public, so the API answers an
+ * unauthenticated browser. Until it resolves, and if it never does, the button
+ * points at the releases page: always correct, one click less direct. */
+function useLatestMacBuild(platform) {
+  const [url, setUrl] = useState(null);
+  useEffect(() => {
+    if (platform !== "mac") return undefined;
+    let live = true;
+    fetch(RELEASES_API, { headers: { Accept: "application/vnd.github+json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const asset = data?.assets?.find((x) => /arm64\.dmg$/i.test(x.name));
+        if (live && asset?.browser_download_url) setUrl(asset.browser_download_url);
+      })
+      .catch(() => {});
+    return () => { live = false; };
+  }, [platform]);
+  return url;
 }
 
 /* Placeholder pricing — the shape is right, the numbers are not decided. The
@@ -527,11 +576,19 @@ function PlatformIcon({ platform }) {
  * twice rather than two that almost match. */
 function DownloadButton({ platform, className }) {
   const build = platform ? PLATFORMS[platform] : null;
-  const ready = Boolean(build?.url);
+  const macUrl = useLatestMacBuild(platform);
+  const direct = platform === "mac" ? macUrl : null;
+  /* Name an operating system only when the file for it exists. Saying
+   * "Download til Windows" and then handing over a page of macOS builds is the
+   * same false promise as handing over the dmg itself. */
+  const label = !build ? "Download"
+    : platform === "handheld" ? "Download til computer"
+    : build.ships ? `Download til ${build.label}`
+    : "Download";
   return (
-    <a className={className} href={ready ? build.url : RELEASES_URL} download={ready || undefined}>
-      {build ? <PlatformIcon platform={platform} /> : null}
-      {ready ? `Download til ${build.label}` : "Download"}
+    <a className={className} href={direct ?? RELEASES_URL} download={direct ? true : undefined}>
+      {build?.desktop ? <PlatformIcon platform={platform} /> : null}
+      {label}
     </a>
   );
 }
@@ -694,7 +751,7 @@ function App() {
         <div className="site-header__inner">
         <BrandLockup wordmark={WORDMARK} label={`${NAME} home`} />
         <nav className="desktop-nav" aria-label="Primær navigation"><a href="#product">Produkt</a><a href="#compute">Computere</a><a href="#company-file">Virksomhedsfilen</a><a href="#priser">Priser</a></nav>
-        <a className="download-link" href={APP_DOWNLOAD_URL} download title={`Download ${NAME} til Windows`}>Download</a>
+        <a className="download-link" href={APP_DOWNLOAD_URL} download title={`Download ${NAME}`}>Download</a>
         <button className="mobile-nav-button" type="button" aria-label="Åbn navigation" title="Åbn navigation" onClick={() => setMobileNavOpen((open) => !open)}>{mobileNavOpen ? <X size={24} /> : <List size={24} />}</button>
         {mobileNavOpen ? (
           <nav className="mobile-nav" aria-label="Mobil navigation">
