@@ -1,5 +1,15 @@
 # Current approved direction — V24 (2026-08-31)
 
+## Remove the hero pause control — 2026-08-31
+
+The user rejected the visible pause button on the official website and asked
+for it to be removed. This supersedes the earlier instruction to ship a small
+pause/resume control. Remove its markup, styles and manual toggle state; do
+not relocate the control elsewhere. Preserve the approved animation timings,
+offscreen/tab suspension and automatic `prefers-reduced-motion` behavior.
+Keep the audio trailer's native playback controls unchanged. Deliver the fix
+through the same authorized commit, push and official deployment workflow.
+
 ## Audio trailer and sidebar selection — 2026-08-31
 
 The user requested two changes and explicitly authorized pushing and deploying

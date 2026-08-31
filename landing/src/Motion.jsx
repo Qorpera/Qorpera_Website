@@ -1,4 +1,3 @@
-import { Pause, Play } from "@phosphor-icons/react";
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 
 const MotionContext = createContext(null);
@@ -13,7 +12,6 @@ export function useMotion() {
 }
 
 export function MotionProvider({ children }) {
-  const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -23,24 +21,24 @@ export function MotionProvider({ children }) {
     return () => media.removeEventListener("change", change);
   }, []);
   useEffect(() => {
-    window.QORPERA_AVATARS.setPaused(paused || reduced);
-    document.documentElement.dataset.motionPaused = String(paused || reduced);
+    window.QORPERA_AVATARS.setPaused(reduced);
+    document.documentElement.dataset.motionPaused = String(reduced);
     return () => {
       window.QORPERA_AVATARS.setPaused(false);
       delete document.documentElement.dataset.motionPaused;
     };
-  }, [paused, reduced]);
+  }, [reduced]);
   return (
-    <MotionContext.Provider value={{ paused, setPaused, reduced }}>
+    <MotionContext.Provider value={{ paused: reduced, reduced }}>
       {children}
     </MotionContext.Provider>
   );
 }
 
 /* Retain the approved scene timing; stop its clock offscreen, in hidden tabs,
- * when paused, and when the visitor requests reduced motion. */
+ * and when the visitor requests reduced motion. */
 function useSceneClock(host, duration) {
-  const { paused, reduced } = useMotion();
+  const { reduced } = useMotion();
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const playhead = useRef(0);
@@ -55,7 +53,7 @@ function useSceneClock(host, duration) {
     document.addEventListener("visibilitychange", onVisibility);
     return () => { observer.disconnect(); document.removeEventListener("visibilitychange", onVisibility); };
   }, [host]);
-  const running = visible && pageVisible && !paused && !reduced;
+  const running = visible && pageVisible && !reduced;
   useEffect(() => {
     if (!running) return undefined;
     let frame = 0;
@@ -91,7 +89,7 @@ function NativeAvatar({ state }) {
 
 export function MotionHero({ children }) {
   const host = useRef(null);
-  const { paused, setPaused, reduced } = useMotion();
+  const { reduced } = useMotion();
   const elapsed = useSceneClock(host, HERO_DURATION);
   const phase = reduced || elapsed < 8600 ? "working"
     : elapsed < 11800 ? "writing"
@@ -109,18 +107,6 @@ export function MotionHero({ children }) {
           <div className="motion-hero__artwork">
             <NativeAvatar state={phase === "writing" ? "writing" : "working"} />
           </div>
-          {!reduced ? (
-            <button
-              className="motion-hero__toggle"
-              type="button"
-              aria-label={paused ? "Afspil animationer" : "Pause animationer"}
-              title={paused ? "Afspil animationer" : "Pause animationer"}
-              aria-pressed={paused}
-              onClick={() => setPaused((value) => !value)}
-            >
-              {paused ? <Play size={17} weight="fill" aria-hidden="true" /> : <Pause size={17} weight="fill" aria-hidden="true" />}
-            </button>
-          ) : null}
         </div>
       </div>
     </section>
