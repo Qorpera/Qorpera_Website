@@ -1,0 +1,123 @@
+{
+  "source": ".artifacts/v24-motion-prototype",
+  "approvalDate": "2026-08-31",
+  "heroTypingTransitionMs": 620,
+  "heroGlanceTravelMs": 650,
+  "assets": [
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/acorn-face-plate.png",
+      "destination": "public/avatars/acorn-face-plate.png",
+      "sha256": "5c614d04b953bb26ee86e4d1b27b77dd33fe02ed519470629865b58868a2fa25"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/acorn.png",
+      "destination": "public/avatars/acorn.png",
+      "sha256": "8194242f9d3aa41e7805e0941f0924961c3f946f5216849007591f19ba36a9cc"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/avatar-appearance.js",
+      "destination": "public/avatars/avatar-appearance.js",
+      "sha256": "53351570d2f776844b7d939afaa4cb20d0eec9661b497a10c1f190e57c4f0715"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/avatar-controller.js",
+      "destination": "public/avatars/avatar-controller.js",
+      "sha256": "c741ff9e0647d9fbacd3a44e52d40807930d921f3f2183037cb0732ccca92ba5"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/avatar-state.js",
+      "destination": "public/avatars/avatar-state.js",
+      "sha256": "3fbb8ecd73b2ff8d3855189b34d81c0dbeae732ab40dc244f04c68190ce83004"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/avatar-system.css",
+      "destination": "public/avatars/avatar-system.css",
+      "sha256": "957d417c40431bc68ab4de9c80b2c21a80529de58752c709a407fc761118a25a"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/crown-face-plate.png",
+      "destination": "public/avatars/crown-face-plate.png",
+      "sha256": "f43cd3e681d16ae1cac59d56e9fa726f93e939679f32480fc136c6b687f710cf"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/crown-hero-contour.svg",
+      "destination": "public/avatars/crown-hero-contour.svg",
+      "sha256": "c582deb5ea4043932d4b384a41f04a6fe7ef0ad1826cf409b7b646aa1282e39a"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/crown-hero-hires.png",
+      "destination": "public/avatars/crown-hero-hires.png",
+      "sha256": "655fefbc4e2518a1b38467c88bbe35304158f0b8e6c8619492e366e39afc54d8"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/crown.png",
+      "destination": "public/avatars/crown.png",
+      "sha256": "bb413162895a1cd4f8e8e90af130259e3c2b56725f25f4b2320905667b5d9d81"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/flame-face-plate.png",
+      "destination": "public/avatars/flame-face-plate.png",
+      "sha256": "072ce7f04880e1a96eefccb96e854d7b146b5bd7ec768b16aefb371dbc1ab5ae"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/flame.png",
+      "destination": "public/avatars/flame.png",
+      "sha256": "af83ee1cc390d27b1f4d74cbd69b2aba3b1e54cd23e2edfd9d80931100b76d49"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/ghost-face-plate.png",
+      "destination": "public/avatars/ghost-face-plate.png",
+      "sha256": "c669017f470342663f7e068b9fa1eba552f28b0ded768d398dcac925cb467c44"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/ghost.png",
+      "destination": "public/avatars/ghost.png",
+      "sha256": "ed940a6b6944ae5725dbbdfcc40e6946aea2201b18d331617c8d6fd93528c541"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/heart-face-plate.png",
+      "destination": "public/avatars/heart-face-plate.png",
+      "sha256": "de10a532f68d1ca11e19d1ea8f04379033de12b13a7fb70ff94e1c2009cc9645"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/heart.png",
+      "destination": "public/avatars/heart.png",
+      "sha256": "97a132925665309e51791e93932bc7e93da35981a66a49594a96d895c9606903"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/motion-model.js",
+      "destination": "public/avatars/motion-model.js",
+      "sha256": "30eb41993ac6520ed9201d3985e57599573f1675fc023bfb11d2f89428c2c52b"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/motion-visuals.js",
+      "destination": "public/avatars/motion-visuals.js",
+      "sha256": "628249ad73511582f606c9762d1a1efc6e41b2dc91d0e7fb6e2c097700ed32f8"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/planet-face-plate.png",
+      "destination": "public/avatars/planet-face-plate.png",
+      "sha256": "b88960a113bc0d40ade94f1e43456614618d5b3afe8b8d8a72f6a4162fce61b6"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/planet.png",
+      "destination": "public/avatars/planet.png",
+      "sha256": "1158927776090bf5d4291b83ad0e66557097407819a6d19f71019e42f5d74578"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/rocket-face-plate.png",
+      "destination": "public/avatars/rocket-face-plate.png",
+      "sha256": "ed9d3e5ee703e308dcefac130f451788414ef55085b0a9e40f7f16b2b58987fb"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/avatars/rocket.png",
+      "destination": "public/avatars/rocket.png",
+      "sha256": "d7bd206d09435e1e7144c00b8a24311821d9134be9d57bf52f8ffa47a8c236b0"
+    },
+    {
+      "source": ".artifacts/v24-motion-prototype/public/brand/final/qorpera-wordmark.svg",
+      "destination": "public/brand/final/qorpera-wordmark.svg",
+      "sha256": "ca96c07458573ea8af519860910996ce960f64a5050090c39c76e2305a669cef"
+    }
+  ]
+}

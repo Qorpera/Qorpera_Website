@@ -1,23 +1,8 @@
-/* Qorpera wordmark.
- *
- * There is no symbol. The mark is the word, set in the display serif — the same
- * face and weight as the page's headlines, so the brand reads as the same hand
- * that wrote everything else.
- *
- * A loom glyph stood here for one round (the previous name, Delaio, was a
- * coined take on the Italian telaio, the loom). It was a closed frame with weft threads
- * across the opening, and it kept reading as a UI icon — a list view, a text
- * block — rather than as a mark. Lightening it and standing it upright fixed
- * the craft without fixing the read, so it came out. It is in the history if a
- * symbol is ever wanted again; do not restore it without solving that problem.
- *
- * This also retires the last of the header's load motion. The predecessor
- * morphed `Company41 -> CompanyAI`; the loom wove its threads in once. A
- * wordmark with nothing to reveal should not be given something to do.
- */
+import { NAME } from "./brand.js";
 
-/** The header and footer lockup. Wordmark only. */
-function BrandLockup({ wordmark, href = "#top", label, onClick, className = "" }) {
+/* Supplied outlined lettering keeps the approved wordmark exact, with or
+ * without the material icon. Never reconstruct the lettering with text. */
+function BrandLockup({ href = "#top", label = `${NAME} home`, onClick, surface = "light", className = "", wordmarkOnly = false }) {
   return (
     <a
       className={`brand-mark${className ? ` ${className}` : ""}`}
@@ -25,7 +10,14 @@ function BrandLockup({ wordmark, href = "#top", label, onClick, className = "" }
       aria-label={label}
       onClick={onClick}
     >
-      <span className="brand-mark__word" aria-hidden="true">{wordmark}</span>
+      <img
+        className={wordmarkOnly ? "brand-mark__wordmark" : "brand-mark__lockup"}
+        src={wordmarkOnly ? "/brand/final/qorpera-wordmark.svg" : `/brand/final/qorpera-lockup-${surface}-1600.png`}
+        width={wordmarkOnly ? 251.89163 : 1600}
+        height={wordmarkOnly ? 67.45847 : 400}
+        alt={NAME}
+        decoding="async"
+      />
     </a>
   );
 }

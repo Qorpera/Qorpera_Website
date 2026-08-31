@@ -1,54 +1,31 @@
+// biome-ignore-all lint/a11y/useValidAnchor: These hash links navigate real sections; handlers enhance sticky scrolling and close the mobile menu.
 import {
-  ArrowRight,
-  ArrowUp,
   Check,
-  Database,
-  FileText,
-  GlobeHemisphereWest,
   LinuxLogo,
   List,
-  MagnifyingGlass,
-  Microphone,
-  Monitor,
-  Paperclip,
+  Play,
   Plus,
-  UserCircle,
   X,
 } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
-import { NAME, WORDMARK, DOMAINS, YEAR } from "./brand.js";
+import { NAME, DOMAINS, YEAR } from "./brand.js";
 import { BrandLockup } from "./Brand.jsx";
-import { Creature } from "./Creature.jsx";
+import { AgentAvatar } from "./AgentAvatar.jsx";
+import { ProductPreview } from "./ProductPreview.jsx";
+import { ProductFilm } from "./ProductFilm.jsx";
 import { PersonAvatar } from "./PersonAvatar.jsx";
+import { MotionHero, MotionProvider, useMotion } from "./Motion.jsx";
 
-const workers = [
-  { id: "maya", name: "Maya", role: "Markedsanalytiker", status: "Working", statusLabel: "Arbejder", when: "Nu", snippet: "36 udkast klar, intet sendt endnu", creature: "brain", tint: "violet", screen: "chart", task: "Konkurrentkort", computer: "EU-computer 03", memory: "12,4 GB", progress: 76 },
-  { id: "noah", name: "Noah", role: "Driftsansvarlig", status: "Ready", statusLabel: "Klar", when: "12:04", snippet: "leverandørliste opdateret · 3 mangler", creature: "pebble", tint: "emerald", screen: "table", task: "Leverandørliste", computer: "EU-computer 07", memory: "8,1 GB", progress: 100 },
-  { id: "signe", name: "Signe", role: "Complianceanalytiker", status: "Waiting for you", statusLabel: "Venter på dig", when: "I går", snippet: "venter på din godkendelse", creature: "halo", tint: "orange", screen: "page", task: "Gennemgå dokumentation", computer: "EU-computer 11", memory: "16,0 GB", progress: 58 },
-  { id: "eli", name: "Eli", role: "Kundeansvarlig", status: "Ready", statusLabel: "Klar", when: "man.", snippet: "svarflow kører · 12 svar i går", creature: "bloom", tint: "teal", screen: "chat", task: "Svarflow til leads", computer: "EU-computer 14", memory: "6,8 GB", progress: 100 },
-];
-
-/* `status` stays an internal key — WORKER_STATE and the status-dot CSS modifier
- * classes are derived from it. What the visitor reads is `statusLabel`. */
-const WORKER_STATE = { Working: "working", "Waiting for you": "attention", Ready: "idle" };
-
-
-
+/* People and agent identities from the approved V24 product demo. */
 const friends = [
-  { name: "Toby", role: "Startede den", skin: "#f0c8a0", hair: "#4a3728", hairStyle: "short", shirt: "#2d6ff2", background: "#dbe7ff" },
-  { name: "Sofia", role: "Bygger", skin: "#f6d5b8", hair: "#b5502a", hairStyle: "long", shirt: "#ff365e", background: "#ffe0e6" },
+  { name: "Daniel Mayers", role: "Startede den", photo: "daniel" },
+  { name: "Maya Chen", role: "Bygger", photo: "maya" },
 ];
 
 const sharedStaff = [
-  { name: "brain", tint: "violet", state: "working" },
-  { name: "pebble", tint: "emerald", state: "idle" },
-  { name: "folio", tint: "cobalt", state: "writing" },
-  { name: "wisp", tint: "coral", state: "idle" },
-  { name: "ribbon", tint: "pink", state: "working" },
-  { name: "bloom", tint: "teal", state: "idle" },
+  { name: "crown" }, { name: "rocket" }, { name: "flame" },
+  { name: "ghost" }, { name: "acorn" }, { name: "planet" }, { name: "heart" },
 ];
-
-
 
 /* What the visitor is actually on. Detected after mount, never during render:
  * the Sites build prerenders this page, and a guess baked into the HTML would
@@ -123,51 +100,40 @@ function useLatestMacBuild(platform) {
   return url;
 }
 
-/* Placeholder pricing — the shape is right, the numbers are not decided. The
- * free trial is NOT a tier: a 0 kr column invites people to pick the cheapest
- * thing and stop reading, when the trial applies to all three. It is a badge
- * over the table instead. */
-/* The ladder is computer-hours first, then the three things that scale with
- * them: priority when the estate is busy, how support answers, and who sees
- * new work first. Agent count is deliberately absent -- agents are not the
- * metered resource, the machines they run on are, and a plan that counts
- * agents describes a product we do not sell.
- *
- * NUMBERS ARE PLACEHOLDERS. The hour counts below, like the prices, are shaped
- * to be plausible, not sourced. Both must be replaced with real figures before
- * this page answers on qorpera.com. */
+/* User-supplied storage plans. Usage discounts retain the approved metered
+ * comparison, but hourly prices are not part of the card presentation. */
+const METERED_HOURLY_RATE = 3.5;
 const PLANS = [
   {
-    name: "Basis", price: "129 kr", per: "/md",
-    for: "Én computer og timer til det daglige.",
+    name: "Basis", price: "185 kr", per: "/md",
+    for: "Til det daglige arbejde.",
     cta: "Download", href: RELEASES_URL,
-    includesLabel: "Inkluderer",
     includes: [
-      "1 computer, 20 computertimer om måneden",
-      "Almindelig adgang i myldretiden",
-      "Support på e-mail",
+      "100 GB lagerplads inkluderet",
+      "En medarbejder-computer til hver agent over 74 timer",
+      "Forbind til computer og mobil",
+      "Arbejd i skyen, selvom computeren er slukket",
     ],
   },
   {
-    name: "Standard", price: "499 kr", per: "/md",
-    for: "Flere computere, der kører samtidig.",
+    name: "Standard", price: "630 kr", per: "/md", hourlyRate: 2.2,
+    for: "Mere lagerplads og ekstra computerbrug.",
     cta: "Download", href: RELEASES_URL,
     includesLabel: "Alt i Basis, plus",
     includes: [
-      "3 computere, 100 computertimer om måneden",
+      "250 GB lagerplads inkluderet",
+      "Mere end 3,5× ekstra computerbrug",
       "Prioriteret adgang i myldretiden",
-      "Svar samme arbejdsdag",
     ],
   },
   {
-    name: "Premium", price: "1.234 kr", per: "/md",
-    for: "Mest kraft, højeste prioritet, tidlig adgang.",
+    name: "Dedikeret computer", price: "1.592 kr", per: "/md", hourlyRate: 1.99,
+    for: "Din egen computer hele måneden.",
     cta: "Download", href: RELEASES_URL,
     includesLabel: "Alt i Standard, plus",
     includes: [
-      "10 computere, 300 computertimer om måneden",
-      "Højeste prioritet i myldretiden",
-      "Fast kontaktperson",
+      "500 GB lagerplads inkluderet",
+      "Dedikeret computer hele måneden",
       "Tidlig adgang til nye funktioner",
     ],
   },
@@ -192,8 +158,18 @@ const DRIVE_EASE = "cubic-bezier(.42,0,.18,1)";
 const DRIVE_SNAP = "cubic-bezier(.16,.9,.28,1)";
 
 function useAgentDrive(refs) {
+  const { paused } = useMotion();
+  const playback = useRef({ animations: [], shown: false, paused: false });
   useEffect(() => {
-    const { screen, win, cursor, ring, focus, focusRing, prog, sweep, row, live,
+    const current = playback.current;
+    current.paused = paused;
+    for (const animation of current.animations) {
+      if (paused || !current.shown) animation.pause();
+      else animation.play();
+    }
+  }, [paused]);
+  useEffect(() => {
+    const { screen, win, cursor, ring, focus, focusRing, sweep, row, live,
             rail1, rail2, menu, cardMore, cardBtn, rowDetail, rowExtra } = refs;
     const host = screen.current;
     if (!host || typeof host.animate !== "function") return undefined;
@@ -202,10 +178,17 @@ function useAgentDrive(refs) {
     let anims = [];
     let shown = false;
 
-    const stop = () => { anims.forEach((a) => a.cancel()); anims = []; };
+    const stop = () => {
+      anims.forEach((a) => { a.cancel(); });
+      anims = [];
+      playback.current.animations = anims;
+    };
     /* Held at the first frame -- the cursor is off-screen and invisible there. */
     const hold = () => anims.forEach((a) => { a.pause(); a.currentTime = 0; });
-    const start = () => anims.forEach((a) => { a.currentTime = 0; a.play(); });
+    const start = () => anims.forEach((a) => {
+      a.currentTime = 0;
+      if (playback.current.paused) a.pause(); else a.play();
+    });
 
     const build = () => {
       stop();
@@ -254,7 +237,7 @@ function useAgentDrive(refs) {
       const extraH = open(rowExtra.current);
       const detailH = open(rowDetail.current);
       const rowStop = at(row.current, 0.5, 0.5);
-      [cardMore, rowExtra, rowDetail].forEach((r) => shut(r.current));
+      [cardMore, rowExtra, rowDetail].forEach((r) => { shut(r.current); });
 
       const stops = {
         enter: [box.width * 0.84, box.height * 1.12],
@@ -421,6 +404,7 @@ function useAgentDrive(refs) {
     const seen = new IntersectionObserver(([e]) => {
       if (e.isIntersecting === shown) return;
       shown = e.isIntersecting;
+      playback.current.shown = shown;
       if (shown) start(); else hold();
     }, { threshold: 0, rootMargin: "-12% 0px -25% 0px" });
     seen.observe(host);
@@ -439,6 +423,7 @@ function useAgentDrive(refs) {
       motionOff.removeEventListener("change", build);
       remeasure.disconnect();
       seen.disconnect();
+      playback.current.shown = false;
       stop();
     };
   }, [refs]);
@@ -457,17 +442,18 @@ function CompanyComputer() {
   useAgentDrive(refs);
 
   return (
-    <div className="compute-stage" role="img" aria-label={`En ${NAME}-computer i skyen med agenter omkring sig`}>
-      <Creature name="brain" tint="violet" size={68} state="standing" gazeY={4} className="compute-agent compute-agent--top" />
-      <Creature name="folio" tint="cobalt" size={88} state="working" delay={0.4} gazeX={4} className="compute-agent compute-agent--left" />
-      <Creature name="wisp" tint="coral" size={84} state="attention" delay={1.1} gazeX={-4} className="compute-agent compute-agent--right" />
+    <figure className="compute-stage" aria-label={`En ${NAME}-computer i skyen med agenter omkring sig`}>
+      <AgentAvatar name="flame" size={68} className="compute-agent compute-agent--top" />
+      <AgentAvatar name="crown" size={88} className="compute-agent compute-agent--left" />
+      <AgentAvatar name="heart" size={84} className="compute-agent compute-agent--right" />
 
       <div className="cloud-computer">
         <div className="cloud-computer__frame">
+          <div className="computer-owner"><AgentAvatar name="flame" size={37} /><span className="computer-owner__identity"><strong>Research Analyst</strong><small>Computer</small></span><span className="computer-owner__live">Produktvisning</span></div>
           {/* The display. The wallpaper is the surface; the window sits inset on
               it, so this reads as a machine with a desktop rather than as a
               screenshot cropped to its own content. */}
-          <div className="cloud-computer__screen" ref={(n) => { refs.screen.current = n; }}>
+          <div className="cloud-computer__screen" aria-hidden="true" ref={(n) => { refs.screen.current = n; }}>
             <div className="cloud-desk">
               <div className="cloud-win" ref={(n) => { refs.win.current = n; }}>
                 <header className="cloud-win__bar">
@@ -538,19 +524,18 @@ function CompanyComputer() {
                 deliberately unreadable. */}
             <span className="drive" aria-hidden="true" ref={(n) => { refs.cursor.current = n; }}>
               <span className="drive__ring" ref={(n) => { refs.ring.current = n; }} />
-              <svg className="drive__arrow" viewBox="0 0 12 17" fill="none">
+              <svg className="drive__arrow" viewBox="0 0 12 17" fill="none" aria-hidden="true">
                 <path d="M1 1.2 10.6 10.2 6.2 10.6 8.7 15.2 6.6 16.2 4.2 11.6 1 14.5Z"
-                      fill="#fff" stroke="#7b5cf0" strokeWidth="1.35" strokeLinejoin="round" />
+                      fill="#ff2994" stroke="#ffffff" strokeWidth="1.35" strokeLinejoin="round" />
               </svg>
               <span className="drive__who">
-                <Creature name="brain" tint="violet" size={26} state="idle" />
+                <AgentAvatar name="flame" size={26} />
               </span>
             </span>
           </div>
         </div>
-        <span className="cloud-computer__stand" aria-hidden="true" />
       </div>
-    </div>
+    </figure>
   );
 }
 
@@ -593,132 +578,21 @@ function DownloadButton({ platform, className }) {
   );
 }
 
-function StatusDot({ status }) {
-  return <span className={`status-dot status-dot--${status.toLowerCase().replaceAll(" ", "-")}`} aria-hidden="true" />;
-}
-
-
-/* The workspace card, rebuilt on the Grok Bot window's anatomy: two columns,
- * not three. A rail of agents with avatar / name / time / snippet, and a
- * single thread that reads as a real conversation — checklist, agent
- * mentions, an approval, a routine. The context panel is gone: a third
- * column made the card a dashboard, and the argument here is a colleague. */
-function ProductShell({ selectedWorker, onSelectWorker }) {
-  const worker = workers.find((item) => item.id === selectedWorker) ?? workers[0];
-
-  return (
-    <div className="product-shell" aria-label={`Forhåndsvisning af ${NAME}`}>
-      <aside className="shell-rail">
-        <div className="rail-top">
-          <span className="rail-lights" aria-hidden="true"><i /><i /><i /></span>
-          <button type="button" className="rail-add" aria-label="Ny agent" title="Ny agent"><Plus size={15} /></button>
-        </div>
-        <span className="rail-search"><MagnifyingGlass size={13} /><input aria-label="Søg blandt agenter" placeholder="Søg" readOnly /></span>
-
-        <div className="worker-list">
-          {workers.map((item, index) => (
-            <button type="button" key={item.id} className={`worker-row${item.id === worker.id ? " is-selected" : ""}`} onClick={() => onSelectWorker(item.id)}>
-              <Creature name={item.creature} tint={item.tint} size={26} state={WORKER_STATE[item.status]} delay={index * 0.55} className="worker-row__creature" />
-              <span className="worker-row__body">
-                <span className="worker-row__top"><strong>{item.name}</strong><small>{item.when}</small></span>
-                <span className="worker-row__snippet">{item.snippet}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-
-        <div className="shell-rail__footer">
-          <span className="rail-user">JM</span> Jonas M.
-        </div>
-      </aside>
-
-      <main className="shell-thread">
-        <header className="thread-head">
-          <Creature name={worker.creature} tint={worker.tint} size={19} state="still" />
-          <strong>{worker.task}</strong>
-          <Monitor size={15} className="thread-head__screen" />
-        </header>
-
-        <div className="thread-body">
-          {/* What the agent did, as a receipt — the same grammar as the site's spec rows. */}
-          <ul className="thread-check">
-            <li><Check size={12} weight="bold" /><b>Virk</b><span>CVR trukket · 52 selskaber</span></li>
-            <li><Check size={12} weight="bold" /><b>e-conomic</b><span>3 kontoplaner matchet</span></li>
-            <li><Check size={12} weight="bold" /><b>MitID</b><span>4 fuldmagter bekræftet</span></li>
-            <li><Check size={12} weight="bold" /><b>Rapport</b><span>36 udkast klar · 0 sendt</span></li>
-          </ul>
-
-          <p className="thread-divider">
-            Beskeder fra <i className="dot dot--violet" />Maya og <i className="dot dot--emerald" />Noah
-          </p>
-
-          <div className="bubble">
-            <b className="mention mention--violet">Maya</b> sendte konkurrentkortet videre, og <b className="mention mention--emerald">Noah</b> har markeret de tre leverandører, der mangler dokumentation.
-          </div>
-          <div className="bubble">
-            De 36 udkast ligger i køen på min computer — modtager, emne og et Udkast-mærke på hvert. Intet bliver sendt, før du har set på det.
-          </div>
-
-          <div className="bubble bubble--you">
-            De ti øverste ser rigtige ud. Send dem, og kør det her hver uge.
-            <span className="bubble__react" aria-hidden="true">👍</span>
-          </div>
-
-          <p className="thread-divider">Oprettede rutine <i className="dot dot--ink" />Ugentlig leverandørgennemgang</p>
-
-          <div className="bubble bubble--short">Færdig.</div>
-          <span className="thread-chip"><Creature name="halo" tint="orange" size={13} state="still" /> Signe overtager</span>
-        </div>
-
-        <div className="thread-composer">
-          <button type="button" aria-label="Vedhæft" title="Vedhæft"><Plus size={15} /></button>
-          <input aria-label={`Skriv til ${worker.name}`} placeholder={`Skriv til ${worker.name}`} />
-          <button type="button" className="is-send" aria-label="Send" title="Send"><Microphone size={14} weight="fill" /></button>
-        </div>
-      </main>
-    </div>
-  );
-}
-
 function App() {
-  const [selectedWorker, setSelectedWorker] = useState("maya");
+  const [selectedWorker, setSelectedWorker] = useState("product");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  /* The floor settles once, on arrival, and then the hum carries the page.
-   * Dropping the class afterwards keeps the settle from ever replaying. */
-  const [arriving, setArriving] = useState(true);
+  const [filmOpen, setFilmOpen] = useState(false);
+  const filmTrigger = useRef(null);
+  function showFilm(event) {
+    filmTrigger.current = event.currentTarget;
+    setFilmOpen(true);
+  }
   const [platform, setPlatform] = useState(null);
   useEffect(() => { setPlatform(detectPlatform()); }, []);
-  const pinRef = useRef(null);
-  useEffect(() => {
-    const done = window.setTimeout(() => setArriving(false), 1800);
-    return () => window.clearTimeout(done);
-  }, []);
-  /* Scroll progress through the pinned opening, 0 -> 1, written to --p.
-   * Position, not time: the reader is the clock and it stops when they do. */
-  useEffect(() => {
-    const pin = pinRef.current;
-    if (!pin || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    let ticking = false;
-    let wasPast = null;
-    function measure() {
-      ticking = false;
-      const rect = pin.getBoundingClientRect();
-      const span = rect.height - window.innerHeight;
-      const p = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0;
-      const v = p.toFixed(4);
-      pin.style.setProperty("--p", v);
-      document.documentElement.style.setProperty("--p", v);
-      /* Past the fade the hero is invisible but still hit-testable, and it
-       * covers the whole stage. Toggled on the crossing only, not per frame. */
-      const past = p > 1 / 1.75;
-      if (past !== wasPast) { wasPast = past; pin.classList.toggle("is-past", past); }
-    }
-    function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(measure); } }
-    measure();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
-  }, []);
+  function navigateToProduct(event) {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    setMobileNavOpen(false);
+  }
   useEffect(() => {
     function closeOnEscape(event) {
       if (event.key === "Escape") setMobileNavOpen(false);
@@ -730,32 +604,18 @@ function App() {
 
 
   return (
-    <div className="site" id="top">
-      {/* The sky. Brain, enormous and reduced to a contour, tipped over the
-        * top-left corner and looking down into the page — the sun in the
-        * corner of a child's drawing. It bleeds behind the header, drifts
-        * with the pinned opening, and never competes with the type. */}
-      <div className="sky" aria-hidden="true">
-        <span className="sky__fig">
-          <span className="sky__body" />
-          <span className="sky__face">
-            <span className="sky__gaze">
-              <span className="sky__pair sky__pair--1"><span className="sky__eye sky__eye--1"><i /></span></span>
-              <span className="sky__pair sky__pair--2"><span className="sky__eye sky__eye--2"><i /></span></span>
-            </span>
-          </span>
-        </span>
-      </div>
-      <a className="skip-link" href="#product">Spring til produktet</a>
-      <header className="site-header">
+    <MotionProvider>
+    <div className="site v24-site">
+      <a className="skip-link" href="#product" onClick={navigateToProduct}>Spring til produktet</a>
+      <header className="site-header" id="top">
         <div className="site-header__inner">
-        <BrandLockup wordmark={WORDMARK} label={`${NAME} home`} />
-        <nav className="desktop-nav" aria-label="Primær navigation"><a href="#product">Produkt</a><a href="#compute">Computere</a><a href="#company-file">Virksomhedsfilen</a><a href="#priser">Priser</a></nav>
+        <BrandLockup label={`${NAME} home`} wordmarkOnly />
+        <nav className="desktop-nav" aria-label="Primær navigation"><a href="#product" onClick={navigateToProduct}>Produkt</a><a href="#compute">Computere</a><a href="#company-file">Virksomhedsfilen</a><a href="#priser">Priser</a></nav>
         <a className="download-link" href={APP_DOWNLOAD_URL} download title={`Download ${NAME}`}>Download</a>
-        <button className="mobile-nav-button" type="button" aria-label="Åbn navigation" title="Åbn navigation" onClick={() => setMobileNavOpen((open) => !open)}>{mobileNavOpen ? <X size={24} /> : <List size={24} />}</button>
+        <button className="mobile-nav-button" type="button" aria-label={mobileNavOpen ? "Luk navigation" : "Åbn navigation"} title={mobileNavOpen ? "Luk navigation" : "Åbn navigation"} aria-expanded={mobileNavOpen} aria-controls="mobile-navigation" onClick={() => setMobileNavOpen((open) => !open)}>{mobileNavOpen ? <X size={24} /> : <List size={24} />}</button>
         {mobileNavOpen ? (
-          <nav className="mobile-nav" aria-label="Mobil navigation">
-            <a href="#product" onClick={() => setMobileNavOpen(false)}>Produkt</a><a href="#compute" onClick={() => setMobileNavOpen(false)}>Computere</a><a href="#company-file" onClick={() => setMobileNavOpen(false)}>Virksomhedsfilen</a><a href="#priser" onClick={() => setMobileNavOpen(false)}>Priser</a>
+          <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobil navigation">
+            <a href="#product" onClick={navigateToProduct}>Produkt</a><a href="#compute" onClick={() => setMobileNavOpen(false)}>Computere</a><a href="#company-file" onClick={() => setMobileNavOpen(false)}>Virksomhedsfilen</a><a href="#priser" onClick={() => setMobileNavOpen(false)}>Priser</a>
             <a href={APP_DOWNLOAD_URL} download onClick={() => setMobileNavOpen(false)}>Download</a>
           </nav>
         ) : null}
@@ -763,72 +623,17 @@ function App() {
       </header>
 
       <main>
-        <div className={`opening${arriving ? " is-arriving" : ""}`}>
-          <div className="floor" aria-hidden="true">
-            <span className="floor__air" />
-            <span className="floor__grid" />
-          </div>
-        {/* The pinned opening. A tall scroll region with a sticky stage:
-          * as you scroll it, the hero blurs and lifts away while the
-          * workspace card scales up from its peek at the fold to fill the
-          * frame. Progress is written to --p by one rAF-throttled listener. */}
-        <div className="pin" ref={pinRef}>
-        <div className="pin__stage">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero__content">
-            <h1 id="hero-title">Start din virksomhed</h1>
-            <div className="hero-cta">
-              <DownloadButton platform={platform} className="hero-cta__primary" />
-            </div>
-          </div>
-        </section>
-
-        <section className="product-section" id="product" aria-label="Virksomhedens arbejdsrum">
+        <MotionHero>
+          <DownloadButton platform={platform} className="hero-cta__primary" />
+          <button className="hero-cta__film" type="button" onClick={showFilm}><Play size={15} weight="fill" aria-hidden="true" />Se traileren<span>60 sek</span></button>
+        </MotionHero>
+        <section className="product-section motion-product" id="product" tabIndex={-1} aria-label="Virksomhedens arbejdsrum">
           <div className="section-inner">
             <div className="shell-wrap">
-              {/* The hum lives with its source. The card is running, so the
-                * ground under the card is what moves. */}
-              <span className="shell-hum" aria-hidden="true">
-                <i className="shell-hum__ao" />
-                <i className="shell-hum__ring" />
-                <i className="shell-hum__ring" style={{ "--ring-delay": "3.5s" }} />
-              </span>
-              {/* One scene, not a sticker sheet: folio flying a kite. The
-                * kite is the one richly coloured object on the page — paper
-                * panels in the cast's palette, a sagging string, a long tail
-                * with bows — and folio watches it wide-eyed, leaning back the
-                * way you do under a kite. Everything is still. */}
-              <span className="ledge" aria-hidden="true">
-                <span className="game game--kite">
-                  <svg className="kite" viewBox="0 0 330 470" fill="none" aria-hidden="true">
-                    {/* string: from folio's raised nub, sagging, to the bridle */}
-                    <path d="M247,442 Q188,370 122,206" stroke="#23262d" strokeWidth="2" strokeLinecap="round" />
-                    {/* the kite, tilted into the wind */}
-                    <g transform="rotate(-16 100 130)">
-                      <polygon points="100,64 56,130 100,130" fill="#9be9ca" />
-                      <polygon points="100,64 144,130 100,130" fill="#ff365e" />
-                      <polygon points="56,130 100,210 100,130" fill="#2d6ff2" />
-                      <polygon points="144,130 100,210 100,130" fill="#c9fa2e" />
-                      <line x1="100" y1="64" x2="100" y2="210" stroke="#ffffff" strokeWidth="3" />
-                      <line x1="56" y1="130" x2="144" y2="130" stroke="#ffffff" strokeWidth="3" />
-                    </g>
-                    {/* the tail: a long S with bows in the same paper colours */}
-                    <path d="M122,206 C56,262 128,300 72,354 C42,390 94,418 62,450" stroke="#23262d" strokeWidth="2" strokeLinecap="round" />
-                    <rect x="82" y="242" width="13" height="5" rx="2.5" fill="#ff365e" transform="rotate(-28 88 244)" />
-                    <rect x="100" y="290" width="13" height="5" rx="2.5" fill="#c9fa2e" transform="rotate(18 106 292)" />
-                    <rect x="76" y="340" width="13" height="5" rx="2.5" fill="#9be9ca" transform="rotate(-30 82 342)" />
-                    <rect x="66" y="402" width="13" height="5" rx="2.5" fill="#2d6ff2" transform="rotate(22 72 404)" />
-                  </svg>
-                  <span className="kite__flyer"><Creature name="folio" tint="cobalt" size={56} state="still" onLedge /></span>
-                </span>
-              </span>
-              <ProductShell selectedWorker={selectedWorker} onSelectWorker={setSelectedWorker} />
+              <ProductPreview selectedWorker={selectedWorker} onSelectWorker={setSelectedWorker} onPlayFilm={showFilm} />
             </div>
           </div>
         </section>
-        </div>
-        </div>
-        </div>
 
         <div className="feature-field">
         <section className="friends-section" id="friends" aria-labelledby="friends-title">
@@ -840,11 +645,12 @@ function App() {
             <div className="friends-card">
               <div className="friends-card__top">
                 <strong>Logo Land ApS</strong>
+                <small>Eksempel på et team</small>
               </div>
               <ul className="friends-people">
                 {friends.map((friend) => (
                   <li key={friend.name}>
-                    <PersonAvatar name={friend.name} skin={friend.skin} hair={friend.hair} hairStyle={friend.hairStyle} shirt={friend.shirt} background={friend.background} size={63} />
+                    <PersonAvatar name={friend.name} photo={friend.photo} size={63} />
                     <span><strong>{friend.name}</strong></span>
                   </li>
                 ))}
@@ -856,8 +662,8 @@ function App() {
               <div className="friends-staff">
                 <span className="friends-staff__label">Agenter i arbejde</span>
                 <span className="friends-staff__row">
-                  {sharedStaff.slice(0, -1).map((member, index) => (
-                    <Creature key={member.name} name={member.name} tint={member.tint} size={100} state={member.state} delay={index * 0.5} />
+                  {sharedStaff.map((member) => (
+                    <AgentAvatar key={member.name} name={member.name} size={70} />
                   ))}
                 </span>
               </div>
@@ -871,12 +677,6 @@ function App() {
               <h2 id="compute-title">Agent<br />computere</h2>
               <strong className="compute-copy__lead">Hver agent får sin egen.</strong>
               <a className="compute-cta" href={APP_DOWNLOAD_URL} download>Download</a>
-              {/* The spec, not the pitch: three true facts in the data voice,
-                * same grammar as the machine stats inside the shell. */}
-              <dl className="compute-spec">
-                <div><dt>Region</dt><dd>København</dd></div>
-                <div><dt>Modeller</dt><dd>Alle</dd></div>
-              </dl>
             </div>
 
             <CompanyComputer />
@@ -892,7 +692,7 @@ function App() {
 
             <div className="vault-card">
               <header className="vault-card__top">
-                <Creature name="folio" tint="cobalt" size={52} state="idle" />
+                <AgentAvatar name="crown" size={52} />
                 <div className="vault-card__id">
                   <strong>Logo Land ApS</strong>
                   <small>{DOMAINS.cloud} · Danmark, EU</small>
@@ -904,8 +704,8 @@ function App() {
                   <span className="vault-tile__label">Agenter</span>
                   <strong>7</strong>
                   <span className="vault-tile__art vault-tile__art--staff">
-                    {sharedStaff.map((member, index) => (
-                      <Creature key={member.name} name={member.name} tint={member.tint} size={38} state="idle" delay={index * 0.45} />
+                    {sharedStaff.map((member) => (
+                      <AgentAvatar key={member.name} name={member.name} size={38} />
                     ))}
                   </span>
                 </article>
@@ -934,7 +734,7 @@ function App() {
                   <strong>2</strong>
                   <span className="vault-tile__art vault-tile__art--people">
                     {friends.map((friend) => (
-                      <PersonAvatar key={friend.name} name={friend.name} skin={friend.skin} hair={friend.hair} hairStyle={friend.hairStyle} shirt={friend.shirt} background={friend.background} size={38} />
+                      <PersonAvatar key={friend.name} name={friend.name} photo={friend.photo} size={38} />
                     ))}
                   </span>
                 </article>
@@ -943,29 +743,35 @@ function App() {
           </div>
         </section>
 
-        {/* Pricing. Same deadpan grammar as the rest: a serif heading, mono
-          * spec rows, one price per column and no persuasion — no badges, no
-          * "most popular", no strikethroughs. The numbers are placeholders. */}
+        {/* User-supplied plans; badges describe usage discounts, not a
+          * discount on the monthly subscription that also includes storage. */}
         <section className="price-section" id="priser" aria-labelledby="price-title">
           <div className="section-inner">
             <div className="price-head">
               <h2 id="price-title">Priser</h2>
               <p>Du betaler for computertimer — ikke per agent.</p>
-              <p className="price-trial"><span>14 dage gratis</span> på alle planer — intet betalingskort</p>
+              <p className="price-trial"><span>Prøv gratis</span> på alle planer — intet betalingskort</p>
             </div>
             <div className="price-grid">
               {PLANS.map((plan) => (
                 <article className="plan" key={plan.name}>
-                  <h3 className="plan__name">{plan.name}</h3>
-                  <p className="plan__price"><strong>{plan.price}</strong>{plan.per ? <span>{plan.per}</span> : null}</p>
-                  <p className="plan__for">{plan.for}</p>
+                  <div className="plan__summary">
+                    <h3 className="plan__name">{plan.name}</h3>
+                    {plan.hourlyRate != null && (
+                      <p className="plan__badge">Ca. {Math.round((1 - plan.hourlyRate / METERED_HOURLY_RATE) * 100)}% rabat på forbrug</p>
+                    )}
+                    <p className="plan__price"><strong>{plan.price}</strong>{plan.per ? <span>{plan.per}</span> : null}</p>
+                    <p className="plan__for">{plan.for}</p>
+                  </div>
                   <a className="plan__cta" href={plan.href} download>{plan.cta}</a>
-                  <p className="plan__inclabel">{plan.includesLabel}</p>
-                  <ul className="plan__list">
-                    {plan.includes.map((line) => (
-                      <li key={line}><Check size={15} weight="bold" aria-hidden="true" /><span>{line}</span></li>
-                    ))}
-                  </ul>
+                  <div className="plan__features">
+                    {plan.includesLabel ? <p className="plan__inclabel">{plan.includesLabel}</p> : null}
+                    <ul className="plan__list">
+                      {plan.includes.map((line) => (
+                        <li key={line}><Check size={15} weight="bold" aria-hidden="true" /><span>{line}</span></li>
+                      ))}
+                    </ul>
+                  </div>
                 </article>
               ))}
             </div>
@@ -980,14 +786,14 @@ function App() {
           <div className="close-inner">
             <h2 id="close-title">Byg med AI idag</h2>
             <p className="close-lead">
-              Hent Qorpera, beskriv forretningen med én sætning, og se dit hold gå i gang.
+              Hent {NAME}, beskriv forretningen med én sætning, og se dit hold gå i gang.
               Du behøver ikke vide, hvordan man starter et selskab — det er hele pointen.
             </p>
             <div className="close-cta">
               <DownloadButton platform={platform} className="hero-cta__primary" />
             </div>
             <ul className="close-facts">
-              <li>14 dage gratis</li>
+              <li>Prøv gratis</li>
               <li>Ingen binding</li>
               <li>Maskiner i Danmark</li>
             </ul>
@@ -1000,16 +806,15 @@ function App() {
       <footer className="site-footer">
         <div className="section-inner footer-layout">
           <div className="footer-brand">
-            <a className="footer-brand__link" href="#top" aria-label={`${NAME} home`}>
-              <Creature name="folio" tint="cobalt" size={52} state="still" className="footer-brand__folio" />
-              <span className="footer-brand__wordmark" aria-hidden="true">{WORDMARK}</span>
-            </a>
+            <BrandLockup label={`${NAME} home`} surface="dark" className="brand-mark--footer" />
           </div>
-          <div><a href="#product">Produkt</a><a href="#compute">Computere</a><a href="#company-file">Virksomhedsfilen</a><a href="#priser">Priser</a></div>
+          <div><a href="#product" onClick={navigateToProduct}>Produkt</a><a href="#compute">Computere</a><a href="#company-file">Virksomhedsfilen</a><a href="#priser">Priser</a></div>
           <span>© {YEAR} {NAME}</span>
         </div>
       </footer>
+      {filmOpen ? <ProductFilm onClose={() => setFilmOpen(false)} returnFocusTo={filmTrigger.current} /> : null}
     </div>
+    </MotionProvider>
   );
 }
 

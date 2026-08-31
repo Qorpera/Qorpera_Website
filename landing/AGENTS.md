@@ -1,3 +1,165 @@
+# Current approved direction — V24 (2026-08-31)
+
+## Audio trailer and sidebar selection — 2026-08-31
+
+The user requested two changes and explicitly authorized pushing and deploying
+the website, including the previously approved source changes.
+
+- Co-Founder uses the same selected blue `#0e84ff` and white labels as the
+  department cards and agent rows. Its unselected hover remains warm gray;
+  its green presence indicator is unchanged.
+- The active trailer is the existing `/Users/jonas/Documents/QORPERA UX DEMO.mp4`
+  export: 1920 × 1080, 59.63 seconds, H.264 with stereo AAC audio. The website
+  uses the byte-identical `public/v24/qorpera-v24-audio.mp4` copy recorded in
+  `assets-v24.manifest.json`. Its sampled opening, product and ending scenes
+  match the approved V24 story. Do not regenerate or edit the source video.
+- Show “60 sekunder · Med lyd”. Playback begins with audio after the visitor
+  chooses the trailer; retain native controls, inline mobile playback, close
+  behavior and focus restoration. Do not autoplay sound on page load.
+- Keep the original silent master, Downloads copy, source snapshot and approved
+  motion mockup immutable. The attached `PLATFORM-DEMO-DA.md` is a separate
+  script, not the video asset or an instruction to change the website copy.
+
+## Official production deployment — 2026-08-31
+
+After approving the storage-plan revision, the user explicitly requested that
+the existing website be deployed officially. This authorizes the production
+build and deployment for this release and supersedes the local-only restrictions
+below. The existing Vercel project is `qorpera-production/qorpera`, project ID
+`prj_pzd6MqvqXCsIDa2j3mEjW860IrVU`; do not create a replacement hosting project.
+
+- The initial V24 production deployment to `https://qorpera.com` and
+  `https://www.qorpera.com` was `dpl_HQuYQ1xFpgpx4nf5qZ9nA6JjvdGU`.
+  It was staged, checked, and promoted from an isolated prebuilt copy of the
+  approved `landing/dist/client` files, and is the audio revision's rollback.
+- Release inventory, rollback target and live verification are recorded in
+  `.artifacts/v24-production/`. Keep QA files, credentials, source snapshots
+  and review mockups outside the public deployment.
+- The initial deployment used uncommitted source. The subsequent audio/sidebar
+  request above now authorizes committing and pushing the approved changes.
+- The audio revision's release and verification records belong in
+  `.artifacts/v24-audio-release/`; they are local delivery evidence, not assets
+  to publish with the website. Its optional Danish captions describe the
+  music and UI sounds, without adding dialogue or editing the trailer.
+- The original V24 inputs, approved mockup and separate logo checkout remain
+  read-only. Publishing does not authorize changes to those sources.
+- Cumulative distinct-skill count is now 10 of 10, including Sites hosting.
+  Do not load an additional distinct skill for this task.
+
+## Approved website adoption — 2026-08-31
+
+The user has now approved the refined motion mockup and explicitly requested
+that the website adopt it. The source is `.artifacts/v24-motion-prototype` at
+the website root. This supersedes the earlier instructions to wait for mockup
+selection, the avatar-row hero, and all conflicting historical directions below.
+
+- Keep the approved split hero with a large, centered, left-facing Co-Founder
+  crown, the restored 1254px material and original vector contour. No nodding,
+  vertical movement or speech bubble. Eyes look down at the product UI with
+  650 ms glances. Writing transitions are restored to 620 ms in both directions.
+- Preserve the 23-second scene loop, reduced-motion support and offscreen/tab
+  suspension. Do not ship the mockup's review toolbar, seek/reset controls,
+  fixed-height scroll area, mockup title, or noindex metadata. The website uses
+  normal document scrolling and a compact accessible pause control.
+- The header uses only the supplied outlined Qorpera wordmark, without the
+  icon. Footer and favicons retain the final blue/gold/charcoal brand assets.
+- Keep the tighter friends composition: team left, heading higher and to its
+  right; no outer card background or border. Stack title above team on mobile.
+  Preserve the human photos, invitation treatment and small agent roster.
+- Do not restore the separate Agenter i arbejde carousel. Remove the computer
+  section's Region/København and Modeller/Alle details and extra trailer button.
+  Preserve its animated computer interaction and Download link.
+- Use Prøv gratis, not 14 dage gratis. The latest pricing revision below
+  supersedes the earlier monthly amounts and hourly-rate presentation.
+- Preserve product navigation, department ownership indicators, platform
+  detection, release lookup/fallback, the approved trailer, existing legal
+  routes and hosting configuration. Production delivery follows the explicit
+  authorization above; do not commit without a user request.
+- The approved mockup, original trailer/snapshot, live TikTok source and logo
+  worktree are read-only. Rollback copies and validation live in
+  `.artifacts/v24-site-adoption`; do not ship those review files in public assets.
+- Cumulative skill count is 10 of 10. Reuse the established workflows.
+
+## Storage plan revision — 2026-08-31
+
+The user explicitly revised the actual website pricing after approving adoption.
+Keep this change scoped to the website; the approved mockup stays immutable.
+
+- Monthly amounts: Basis 185 kr, Standard 630 kr (up 50 kr), Dedikeret computer
+  1.592 kr (up 100 kr). The price increases include additional storage.
+- Remove all visible and accessible price/hour comparisons. Standard and
+  Dedikeret computer have top-of-card badges for the existing approximately
+  37% and 43% usage discounts, not subscription discounts. Basis has no badge.
+- Basis has no generic “Inkluderer” heading. Its features are 100 GB storage,
+  “En medarbejder-computer til hver agent over 74 timer”, connection from
+  computer and mobile, and working in the cloud while the computer is off.
+  The 74-hour phrase and “medarbejder-computer” are explicit user copy and
+  supersede the older quota and terminology restrictions for this feature.
+- Standard: “Alt i Basis, plus”, 250 GB storage, more than 3.5× additional
+  computer usage, and priority access at peak times.
+- Dedikeret computer: “Alt i Standard, plus”, 500 GB storage, a dedicated
+  computer for the entire month, and early access to new features.
+- Use readable feature headings instead of the old uppercase generic labels.
+  Preserve the approved hero, animation timings, downloads and other sections.
+
+## Prior V24 directions (historical where superseded above)
+
+The user requested that the existing marketing site adopt the approved V24
+product design. This supersedes the historical serif, wordmark-only, silhouette,
+sky and kite art direction below. Keep the existing Danish marketing copy,
+section anchors, download detection, and release fallback. Pricing follows the
+explicit revision below.
+
+- Use the V24 clean white/warm product UI, original soft colorful avatars,
+  distinct Product/Business department heads, and visible ownership indicators.
+- Human photographs are the approved generated demo identities, not testimonials.
+- Use the separate logo task's approved final pack at
+  `/Users/jonas/.codex/worktrees/5915/Qorpera_Base-step2/assets/brand/qorpera/final`:
+  gold material crown on blue with charcoal eyes, selected tilt and lower-right
+  crop. This supersedes the earlier crown-only identity and the logos pictured
+  in the first three layout mockups. Preserve the supplied 4:1 lockups and use
+  them at 192 CSS px. Do not recreate the mark or wordmark, remove the blue,
+  change the eyes, add motion, or put the rocket into a brand lockup.
+  Product agents and the immutable trailer retain their original V24 artwork.
+- The approved V24 MP4 and snapshot are immutable. Public media are copies;
+  avatar recolors use the snapshot's original appearance renderer.
+- The live qorpera.com page was verified against this landing source on
+  2026-08-31. Older hosting notes below describe an earlier deployment state.
+- Keep legacy Next.js routes and all hosting configuration intact. This task
+  is local only, with no commit or deployment.
+
+## User revision — 2026-08-31
+
+- The supplied pricing table replaces the earlier placeholders: Basis is
+  185 kr/md for 74 hours (2,5 kr/t); Standard is 580 kr/md for 264 hours
+  (2,2 kr/t); Dedikeret computer replaces Premium at 1.492 kr/md for 750 hours
+  (1,99 kr/t). Monthly prices are authoritative; hourly rates are rounded.
+  Existing trial, VAT, support and priority copy remains unchanged; the table
+  does not independently verify those other commercial terms. The dedicated
+  tier must not inherit the old placeholder claim of ten computers.
+- Use “traileren” instead of “produktfilmen” in visible and accessible copy.
+  The approved trailer itself and its path remain unchanged.
+- Decorative rows of all avatars are not the desired visual direction. Use
+  one or two original characters in composed scenes with scale, purposeful
+  movement, and framing inspired by the supplied Grok Bot screenshots. Keep
+  the Qorpera white ground and authentic V24 shapes, textures and colours.
+- The user rejected the implemented research/development handoff, collaboration
+  illustration and oversized outlined Ghost. Revert those three scenes to the
+  preceding V24 layout, while retaining the pricing and “traileren” changes.
+  The restored avatar rows are an interim baseline, not the desired new design.
+- Create multiple distinct image mockups before any further visual changes to
+  the website. Wait for the user to select or refine a mockup before building.
+  Preserve the interactive roster, department heads, ownership indicators,
+  human photographs and existing computer demonstration.
+- Latest mockup feedback: the user sees promise in the first displayed concept
+  with a different hero avatar. The third concept should become a section
+  further down: a carousel presenting individual agents with example jobs.
+  A combined image trials the native Co-Founder crown in the hero and the
+  Customer Success heart in the carousel. The crown choice and combined layout
+  remain proposals awaiting feedback; no visual implementation is approved yet.
+  The reference and prompt are recorded in
+  `.artifacts/v24-mockups/refinement-crown-carousel.json` at the website root.
+
 # Prototype Instructions
 
 Run the local server yourself and open the preview in the browser available to this environment. Do not give the user server-start instructions when you can run it.

@@ -5,22 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>%BRAND_NAME% — %BRAND_TAGLINE%</title>
     <meta name="description" content="AI-agenter, der bygger og driver din virksomhed. Danmark / EU." />
-    <meta name="theme-color" content="#f7f5ef" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="/favicon-256.png" sizes="256x256" type="image/png" />
-    <link rel="apple-touch-icon" href="/favicon-180.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/brand/final/favicon.ico" sizes="any" />
+    <link rel="icon" href="/brand/final/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/brand/final/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="%BRAND_NAME%" />
     <meta property="og:title" content="%BRAND_NAME% — %BRAND_TAGLINE%" />
     <meta property="og:description" content="AI-agenter, der bygger og driver din virksomhed. Danmark / EU." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" as="image" href="/creatures/folio.png" />
-    <link rel="preload" as="image" href="/creatures/brain.png" />
-    <link rel="preload" as="image" href="/creatures/wisp.png" />
-    <link rel="preload" as="image" href="/creatures/bloom.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/v24/fonts/source-sans-3.woff2" crossorigin />
+    <link rel="preload" as="image" href="/avatars/crown-hero-hires.png" />
+    <link rel="stylesheet" href="/avatars/avatar-system.css" />
   </head>
   <body>
     <div id="root"></div>
+    <script src="/avatars/motion-model.js"></script>
+    <script src="/avatars/avatar-appearance.js"></script>
+    <script src="/avatars/motion-visuals.js"></script>
+    <script src="/avatars/avatar-state.js"></script>
+    <script src="/avatars/avatar-controller.js"></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

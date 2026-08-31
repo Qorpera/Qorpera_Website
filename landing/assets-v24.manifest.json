@@ -1,0 +1,232 @@
+{
+  "approvedVersion": 24,
+  "websiteSourceCommit": "70c1900",
+  "movieSha256": "95f2a914dfc0dad6208bab12ee4ec420d89cee4192b78f08a585a5c887a52e36",
+  "currentTrailer": {
+    "source": "/Users/jonas/Documents/QORPERA UX DEMO.mp4",
+    "path": "public/v24/qorpera-v24-audio.mp4",
+    "sha256": "c51da0f4c552cb275053e113c2404b585a35e7d8887572894c582e6cc1fc0f9a",
+    "bytes": 32981473,
+    "width": 1920,
+    "height": 1080,
+    "durationSeconds": 59.62623333333333,
+    "videoCodec": "H.264",
+    "audioCodec": "AAC",
+    "audioChannels": 2,
+    "captions": {
+      "path": "public/v24/qorpera-v24-audio.da.vtt",
+      "language": "da",
+      "description": "Optional music and UI sound description based on the matching iMovie source-media inventory; not a speech transcript."
+    },
+    "method": "Byte-identical copy of the existing audio export; no re-encoding. Original V24 master and silent website copy remain unchanged."
+  },
+  "sourceFilesVerified": 133,
+  "assets": [
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/avatars/crown.png",
+      "path": "public/v24/avatars/crown.png",
+      "sha256": "bb413162895a1cd4f8e8e90af130259e3c2b56725f25f4b2320905667b5d9d81",
+      "bytes": 119267
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/avatars/rocket.png",
+      "path": "public/v24/avatars/rocket.png",
+      "sha256": "d7bd206d09435e1e7144c00b8a24311821d9134be9d57bf52f8ffa47a8c236b0",
+      "bytes": 111923
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/avatars/flame.png",
+      "path": "public/v24/avatars/flame.png",
+      "sha256": "af83ee1cc390d27b1f4d74cbd69b2aba3b1e54cd23e2edfd9d80931100b76d49",
+      "bytes": 105171
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/avatars/acorn.png",
+      "path": "public/v24/avatars/acorn.png",
+      "sha256": "8194242f9d3aa41e7805e0941f0924961c3f946f5216849007591f19ba36a9cc",
+      "bytes": 125562
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/avatars/planet.png",
+      "path": "public/v24/avatars/planet.png",
+      "sha256": "1158927776090bf5d4291b83ad0e66557097407819a6d19f71019e42f5d74578",
+      "bytes": 125538
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/avatars/heart.png",
+      "path": "public/v24/avatars/heart.png",
+      "sha256": "97a132925665309e51791e93932bc7e93da35981a66a49594a96d895c9606903",
+      "bytes": 139515
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/avatars/ghost.png",
+      "path": "public/v24/avatars/ghost.png",
+      "sha256": "ed940a6b6944ae5725dbbdfcc40e6946aea2201b18d331617c8d6fd93528c541",
+      "bytes": 170213
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/department-heads/product-lead-tower-violet.png",
+      "path": "public/v24/department-heads/product-lead-tower-violet.png",
+      "sha256": "73f6704a2234fa8bac06e6019daa4586653f495435a95fe8c8060b09371ba1e6",
+      "bytes": 793603
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/department-heads/business-lead-comet.png",
+      "path": "public/v24/department-heads/business-lead-comet.png",
+      "sha256": "1b277f749d6cf668c9b1f07e15fcb2606c0b0433d8ab8188edeeee6ab4057596",
+      "bytes": 502833
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/profile-photos/daniel-v23.png",
+      "path": "public/v24/people/daniel.png",
+      "sha256": "49349457f2a05fdeb5ae39e08606fa3664c22ef19a204aa844c31fb811ebebba",
+      "bytes": 2150868
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/profile-photos/maya-v23.png",
+      "path": "public/v24/people/maya.png",
+      "sha256": "e70002ee7b1024a6814a343d1265849947ddfcd541803f72b26d328c1837cd59",
+      "bytes": 1966951
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/profile-photos/alex-v23.png",
+      "path": "public/v24/people/alex.png",
+      "sha256": "a7be3d5dea91f638647f4af780af1b26957192aa183ba6890fb47b8b140e47fd",
+      "bytes": 1948832
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/profile-photos/sam-v23.png",
+      "path": "public/v24/people/sam.png",
+      "sha256": "8721c8747510f59e9caabcf5ee7532e80ecdd389aa1594ce1072ffc1b13361d5",
+      "bytes": 2223858
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/filetype-icons/pdf.png",
+      "path": "public/v24/files/pdf.png",
+      "sha256": "716a672417da13a1b706c659c94d8b43dd27161d1023eec5a1abaa349e1325f3",
+      "bytes": 29773
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/filetype-icons/docx.png",
+      "path": "public/v24/files/docx.png",
+      "sha256": "92d6128781d0fa3a91c86835af1c3ccc8cb8433212994a5320885d316665fc0b",
+      "bytes": 36698
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/filetype-icons/xlsx.png",
+      "path": "public/v24/files/xlsx.png",
+      "sha256": "d52bfbbcca83d77433099434b1b8a39c2a148080a5ac93d913336d0ced8b05d6",
+      "bytes": 37263
+    },
+    {
+      "source": "source-snapshot/product-film-ui-handoff/app-source/fonts/source-sans-3-latin-normal.woff2",
+      "path": "public/v24/fonts/source-sans-3.woff2",
+      "sha256": "7a19a7027e125257d310c6dbd78ae3a30b5ea1e3794d60b12bb28227a003bfda",
+      "bytes": 28740
+    },
+    {
+      "source": "qorpera-cofounder-brand-ending-v24-1080p.mp4",
+      "path": "public/v24/qorpera-v24.mp4",
+      "sha256": "95f2a914dfc0dad6208bab12ee4ec420d89cee4192b78f08a585a5c887a52e36",
+      "bytes": 28667577
+    },
+    {
+      "source": "qa/preview-delivered-shortlist.png",
+      "path": "public/v24/product-poster.png",
+      "sha256": "b94a936f9a17ba80de295419552b9182efe2a919354615b2adbc03a635044253",
+      "bytes": 428313
+    }
+  ],
+  "notes": [
+    "Master film and source snapshot are read-only and remain immutable.",
+    "Portraits are the generated V23 demo identities approved in V24, not customer testimonials.",
+    "The final approved brand assets supersede earlier crown-only logo variants.",
+    "Research and marketing avatar colors are exported by replaying the original V24 appearance renderer.",
+    "Business department head uses the exact V24 CSS: hue-rotate(300deg) saturate(2.4) contrast(1.45)."
+  ],
+  "brandAssets": [
+    {
+      "source": "/Users/jonas/.codex/worktrees/5915/Qorpera_Base-step2/assets/brand/qorpera/final/png/qorpera-lockup-light-1600.png",
+      "path": "public/brand/final/qorpera-lockup-light-1600.png",
+      "sha256": "e97d628143da27412644ec5c0a6828efba59592fc0fd40bb5c7650d47da9dc33",
+      "bytes": 254682
+    },
+    {
+      "source": "/Users/jonas/.codex/worktrees/5915/Qorpera_Base-step2/assets/brand/qorpera/final/png/qorpera-lockup-dark-1600.png",
+      "path": "public/brand/final/qorpera-lockup-dark-1600.png",
+      "sha256": "c1f50f1b626738481cea82ba3624bc192b9d33309615fd08e3b933942ef43809",
+      "bytes": 254317
+    },
+    {
+      "source": "/Users/jonas/.codex/worktrees/5915/Qorpera_Base-step2/assets/brand/qorpera/final/web/favicon.svg",
+      "path": "public/brand/final/favicon.svg",
+      "sha256": "8b67d073c5d95a7ab6993010efa812fdd4a758d9c4e1fa0425430b8b7618f067",
+      "bytes": 33769
+    },
+    {
+      "source": "/Users/jonas/.codex/worktrees/5915/Qorpera_Base-step2/assets/brand/qorpera/final/web/favicon.ico",
+      "path": "public/brand/final/favicon.ico",
+      "sha256": "3fff214d2c01e7225a43ace614da8cb6e9742dbc095dd2007c2adf4fbbf64bbe",
+      "bytes": 132295
+    },
+    {
+      "source": "/Users/jonas/.codex/worktrees/5915/Qorpera_Base-step2/assets/brand/qorpera/final/web/apple-touch-icon.png",
+      "path": "public/brand/final/apple-touch-icon.png",
+      "sha256": "bbb4dc03c92127aa500b13de849f56c783f5d74965c5c7aec7f2aa38f5a05c4a",
+      "bytes": 42224
+    }
+  ],
+  "derivedAssets": [
+    {
+      "path": "public/v24/avatars/flame-pink.png",
+      "sha256": "4b674f403a84d8bcf78ca0a6d41774db7a308c01cdf1f762420de65be5a3939f",
+      "bytes": 90820,
+      "method": "Original V24 avatar-appearance.js prepare() and source(); no replacement artwork.",
+      "source": "public/v24/avatars/flame.png",
+      "color": "#ff2994"
+    },
+    {
+      "path": "public/v24/avatars/planet-teal.png",
+      "sha256": "c19632d72ddaa4f3e3bbc341428896939a54eaa9f85fca64d2555272302ba3a5",
+      "bytes": 135446,
+      "method": "Original V24 avatar-appearance.js prepare() and source(); no replacement artwork.",
+      "source": "public/v24/avatars/planet.png",
+      "color": "#00bfb3"
+    },
+    {
+      "path": "public/v24/people/daniel.jpg",
+      "sha256": "72f972ec85604e36b58058a294fd0acc6d26447056b3751cc9acba4a164e9977",
+      "bytes": 12377,
+      "source": "public/v24/people/daniel.png",
+      "method": "192 px JPEG web encoding via macOS sips; original framing and artwork preserved."
+    },
+    {
+      "path": "public/v24/people/maya.jpg",
+      "sha256": "d4ee59d726842907088504527083b020762495e84a88efa5cd699a4a25fac7c9",
+      "bytes": 13695,
+      "source": "public/v24/people/maya.png",
+      "method": "192 px JPEG web encoding via macOS sips; original framing and artwork preserved."
+    },
+    {
+      "path": "public/v24/people/alex.jpg",
+      "sha256": "2f46fc662e36d5d52cc5dc976b7ee786b50471828f6ec07970a0689582411619",
+      "bytes": 12204,
+      "source": "public/v24/people/alex.png",
+      "method": "192 px JPEG web encoding via macOS sips; original framing and artwork preserved."
+    },
+    {
+      "path": "public/v24/people/sam.jpg",
+      "sha256": "9483a3ff6e05ac336efcb2d98a29ab19283b29adf9df34b69f69a883625ac6d2",
+      "bytes": 12331,
+      "source": "public/v24/people/sam.png",
+      "method": "192 px JPEG web encoding via macOS sips; original framing and artwork preserved."
+    }
+  ],
+  "brandSourceTask": "01a054bf-ec0d-7353-b414-2bb64a264120",
+  "brandManifest": "/Users/jonas/.codex/worktrees/5915/Qorpera_Base-step2/assets/brand/qorpera/final/manifest.json",
+  "brandApproval": {
+    "date": "2026-08-31",
+    "identity": "Gold material crown on blue, charcoal eyes; approved final pack.",
+    "nativeMasterSha256": "2cb6eb29e9aad671631d7953f02ef769edd010d261ccd619fd90fb11c95e1908"
+  }
+}

@@ -1,24 +1,21 @@
-@import "@fontsource-variable/playfair-display";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
 
 :root {
   color: #0b0b0b;
   background: #ffffff;
-  /* A high-contrast serif against a technical sans: the company reads as an
-   * institution, the interface around it reads as a machine. Playfair rather
-   * than Instrument Serif because Instrument ships a single 400 weight, so
-   * there was no way to make the headline heavier without changing the face. */
-  --font-display: "Playfair Display Variable", "Times New Roman", Georgia, serif;
-  --font-text: "Geist Variable", "Helvetica Neue", Arial, sans-serif;
+  /* V24 type: the supplied Source Sans 3 face for marketing, native system
+   * type inside the product preview, and the existing mono face for data. */
+  --font-display: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-text: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
   --page-max: 1280px;
   font-family: var(--font-text);
   font-synthesis: none;
   --paper: #ffffff;
   --white: #ffffff;
-  --ink: #0b0b0b;
-  --slate: #545a69;
+  --ink: #161615;
+  --slate: #686866;
   --line: rgba(11, 11, 11, 0.11);
   --soft-line: rgba(11, 11, 11, 0.07);
   --lime: #c9fa2e;
@@ -30,7 +27,7 @@
   /* Marketing chrome radii. Two values, used everywhere outside the product
    * mockups: buttons are sharp, cards are calm. The product keeps its own. */
   --sky-art: url("/creatures/brain-hi.png");
-  --r-button: 5px;
+  --r-button: 8px;
   --r-card: 14px;
   --composer-bg: #ffffff;
   --composer-line: rgba(11, 11, 11, 0.09);
