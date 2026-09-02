@@ -1,5 +1,164 @@
 # Current approved direction — V24 (2026-08-31)
 
+## Design polish pass — 2026-09-02
+
+Jonas asked for a UI and design pass over the live V24 site, redesigned "as
+you would", with the Grok Bot page (x.ai/bot) as a reference. The work lives
+on the branch `design/polish-2026-09-02`, uncommitted and undeployed until he
+says so. The approved assets — avatars, wordmark, trailer, hero crown, the
+plans and their amounts — are untouched. This section supersedes the
+2026-08-31 friends composition and the older "header does not stick" rule;
+everything else above still holds.
+
+- **New file `src/polish.css`**, loaded last. It overrides by cascade order,
+  never `!important`. One rhythm for every section head (`.p-eyebrow`, then an
+  H2 at clamp(40px, 4.6vw, 64px), then a 19px lead), pills for every call to
+  action, and a sticky header that draws its hairline only once the page has
+  scrolled (`data-scrolled` on `.site-header`, set in App.jsx).
+- **New file `src/Sections.jsx`**: `HowItWorks` (#how), `Jobs` (#jobs), `Faq`
+  (#faq) and the `useReveal` hook. Reveal fires once per `[data-reveal]`
+  element via IntersectionObserver; reduced motion shows everything at once.
+- **Sådan virker det**: three scenes, one claim each — write to agents like
+  colleagues, several agents work at once, you approve before anything is
+  sent. Each scene is a warm grey panel with one product vignette and ONE
+  avatar at scale peeking in — the composed-scene direction from 2026-08-31,
+  never a row of every avatar. Vignettes are static; no bar advances.
+- **Giv hver agent et job**: the agents-with-example-jobs picker asked for on
+  2026-08-31. Six chips (the V24 roster), one panel: avatar at scale, a
+  summary and three example tasks. The copy stays in the register of drafts
+  and follow-ups; nothing claims a finished outcome.
+- **FAQ**: six questions. Every answer restates something the page already
+  claims (own computers, drafts and approval, machines in Denmark,
+  computer-hour pricing, free trial, Mac with Apple Silicon). Do not add an
+  answer that introduces a new promise.
+- **Byg med venner** is now copy on the left (eyebrow, heading, one lead line)
+  and the team in a warm panel on the right. The floating heading is gone.
+- **Agent computere** gained a lead paragraph and three facts lifted from the
+  pricing copy (works while your computer is off, computer and mobile,
+  machines in Denmark). The Region/Modeller rows stay removed.
+- The pricing head reads "Betal for computertimer." over "Ikke per agent…".
+  Plans, amounts and badges are unchanged.
+- Footer: lockup plus one line, a link for every section, Download and
+  "Se traileren", a © line with København. `/privacy` and `/terms` are NOT
+  linked: the SPA rewrite in the root `vercel.json` answers them with
+  `index.html`, so the legacy legal pages do not resolve on qorpera.com.
+- Fixed a dangling selector in `styles.css`: `.section-heading > p,
+  .compute-copy > p,` had merged into the `.product-section` rule and gave
+  every paragraph in the computer column that section's padding.
+- Nav: Produkt · Sådan virker det · Agenter · Priser · FAQ (the phone menu
+  adds Computere). Section ids in order: product, how, friends, compute,
+  jobs, company-file, priser, faq.
+- Verification note: headless Chrome's `--window-size` floors the viewport at
+  500px, so phone screenshots taken that way are cropped, not overflowing.
+  Use DevTools-protocol device emulation (or the browser pane) below 500px.
+  At a true 390px the page has no horizontal overflow.
+
+### The cast — vector characters (2026-09-02, later the same day)
+
+Jonas liked the polish pass but wanted the agent cards "animated much better",
+admired the Grok Bot avatar animations, and asked for our own animated vector
+characters that fit a gamified company-builder — not copies. The answer lives
+in `src/characters/Character.jsx` + `characters.css`:
+
+- **Same cast, new medium.** The seven V24 identities (crown, rocket, flame,
+  acorn, planet, heart, ghost) are redrawn as flat vector bodies with soft
+  radial shading, in the colours sampled from the approved renders. Bodies are
+  drawn upright in a 100-unit frame and tilted by the exact angle the
+  product's eye rig measured for that figure, so the product's eye coordinates
+  land on the face unchanged.
+- **Driven by the product's own motion model**, not a new one. The body
+  rhythm, entry spring, working-gaze saccades, blinks, hover reaction and the
+  writing form (body gathers into one dot, splits into three) all come from
+  `public/avatars/motion-model.js` / `motion-visuals.js`. A vector character
+  on the site therefore moves exactly like the same character in the app.
+- **Stage extras, marketing only:** eyes follow the pointer on interactive
+  instances; `enter` drops the figure in from above with a landing squash and
+  three dust puffs; a click makes it hop; each figure has one signature prop
+  (rocket exhaust, flame flicker, an orbiting moon, a heartbeat ring, crown
+  sparkle, a tipping acorn cap, ghost wisps). Still figures (the chips) hold
+  every prop; offscreen, hidden-tab and reduced-motion stop everything.
+- **Where it is used:** the "Giv hver agent et job" card (interactive, drops in
+  on every selection), its chips at 26px, and the three "Sådan virker det"
+  scenes; the approval scene cycles its copywriter through working → writing.
+  Product-UI mock-ups (the shell, the roster row, the vault tile, the computer
+  scene) keep the V24 PNG renders on purpose: they depict the product.
+- **Doctrine kept:** nothing animates work completing; the characters breathe,
+  look, react and wait. The V24 PNGs, wordmark, trailer and hero crown are
+  untouched.
+- Verification: fresh-load CDP check shows no console errors; the pane's
+  console can show stale hot-reload errors after a ref is added — reload.
+
+
+### The cast, second pass — traced vectors from the visual workspace (2026-09-02, night)
+
+Jonas rejected the hand-drawn vector characters ("the heart is fine, the rest
+suck"). The cast is now the Vector design section of the avatar visual
+workspace (`Qorpera_Base-step2/.artifacts/qorpera-avatar-assets`, README →
+"Vector design"), which he approved figure by figure after several rounds:
+
+- **Same scripts, not a port.** `public/avatars/vector-figures.js` and
+  `vector-rig.js` are copies of the workspace files (source of truth is the
+  workspace; copy after every change and note the cache revision at the top of
+  `vector-baked.js`). `public/avatars/vector-baked.js` holds the outlines
+  traced from the approved 512 px renders — path, points, smoothing — so the
+  site never traces. `src/characters/Character.jsx` is a thin React wrapper:
+  it builds the figure from the baked trace in the site's V24 colours, mounts
+  the rig, and adds only the drop-in landing and the click hop.
+- **Rendering rules learned the hard way.** Jonas's browser drops SVG `mask`
+  and ignores a `clip-path` nested inside another clipped group; Chrome hides
+  both. The build uses single-level clips only, no masks, no transforms inside
+  clipPath children, and blur filters with an absolute `userSpaceOnUse`
+  region. A Chrome screenshot is not proof for this work.
+- **Structure measured, not guessed.** The planet's ring was fitted to
+  brightness profiles down the render (band 57–70 units left and centre, 52–65
+  right; a −4.8° ellipse centred at 52.3, ry 11.5, 12.5-unit tube); its front
+  half is an open arc so the back can never mark the sphere. The acorn's rim
+  crease is an ARCH (37 units at the centre, 47 at the sides), subtle: cap and
+  nut one brown, a narrow crease, a short shadow.
+- **The agents have Danish job titles** (2026-09-02, Jonas): Projektleder,
+  Markedsanalytiker, Bogholder, Marketingansvarlig, Kundeansvarlig,
+  Webudvikler. The acorn changed job as well as language (Jonas, 2026-09-02):
+  it was the Copywriter and is now the bookkeeper, so its summary, its three
+  example tasks and its line in the product shell are about bilag, fakturaer
+  and moms rather than writing. Changed in both places the six appear — the agents section in
+  `src/Sections.jsx` and the product shell in `src/ProductPreview.jsx`,
+  plus the computer owner label in `src/App.jsx` — so the page speaks one
+  language. English left in their copy went too ("shortlist" → "en kort
+  liste", "et brief" → "en stor opgave" / "en kort beskrivelse"). The
+  department layer of the shell (Product / Business and their "Product Lead"
+  and "Business Lead") is still English and still to be decided.
+- **"Sådan virker det" is removed** (2026-09-02, Jonas). The three scenes
+  and their vignettes are gone from `src/Sections.jsx`, with their styles,
+  and the agents section ("Giv hver agent et job.") takes their place in the
+  page order: product shell → agents → friends → computers → the company
+  file → pricing → FAQ. The nav is Produkt · Agenter · Priser · FAQ.
+- **The outline quality is the thing to check first.** The figures are baked
+  traces (`public/avatars/vector-baked.js`, regenerated in the workspace).
+  A coarse trace with a two-segment corner test drew the crown's rounded
+  tips as hard corners with overshoot — spikes along every edge at hero
+  size, reported many times before it was found. Measure with
+  `getPointAtLength` at a 0.35-unit step and look at the turn angle per
+  sample, never by eye: the crown peaks at 12.3° with fit 99.4%.
+- **Motion: still bodies, living eyes, no gestures.** `vector-rig.js` drives
+  the vectors. A figure stands still and the life is in its eyes: a look is
+  chosen, reached with a 50–90 ms flick, held for a length of its own
+  (~0.4–3.5 s, sometimes much longer), with a slow drift underneath and
+  blinks on a separate irregular clock that sometimes doubles. Nothing here
+  repeats a fixed loop, and **no figure follows the pointer** — Jonas ruled
+  both out. Soft figures keep shape-preserving continuous motion (flame lean
+  and breath, ghost hem ripple, ring precession); rigid ones never deform.
+- **No turns, spins or other gestures.** A 360° turn drawn from real
+  geometry (`vector-solids.js`) was built, skinned with the approved
+  artwork, and then withdrawn on 2026-09-02 as overambitious. The file is
+  parked in the workspace under `.withdrawn/` and is not shipped. Earlier a
+  scale-X "turn" was rejected as 2D pretending to be 3D. Do not bring back
+  any of it.
+- **The hero crown is the vector crown** (`VectorCrown` in `src/Motion.jsx`):
+  built from the baked trace, mounted on the shared rig with `gaze: "screen"`
+  so the eyes look down at the product as before, cycling working → writing
+  on the approved 23-second clock. The PNG hero
+  artwork and `crown-hero-contour.svg` are no longer used by the hero.
+
 ## Remove the hero pause control — 2026-08-31
 
 The user rejected the visible pause button on the official website and asked

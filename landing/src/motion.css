@@ -234,3 +234,7 @@ html[data-motion-paused="true"] .v24-site *::after {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* The vector Co-Founder keeps the crown's frame; the built figure fills it. */
+.hero-crown--vector { aspect-ratio: 1; }
+.hero-crown--vector .vf { width: 100%; height: 100%; }

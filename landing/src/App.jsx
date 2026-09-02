@@ -15,6 +15,7 @@ import { ProductPreview } from "./ProductPreview.jsx";
 import { ProductFilm } from "./ProductFilm.jsx";
 import { PersonAvatar } from "./PersonAvatar.jsx";
 import { MotionHero, MotionProvider, useMotion } from "./Motion.jsx";
+import { Faq, Jobs, useReveal } from "./Sections.jsx";
 
 /* People and agent identities from the approved V24 product demo. */
 const friends = [
@@ -449,7 +450,7 @@ function CompanyComputer() {
 
       <div className="cloud-computer">
         <div className="cloud-computer__frame">
-          <div className="computer-owner"><AgentAvatar name="flame" size={37} /><span className="computer-owner__identity"><strong>Research Analyst</strong><small>Computer</small></span><span className="computer-owner__live">Produktvisning</span></div>
+          <div className="computer-owner"><AgentAvatar name="flame" size={37} /><span className="computer-owner__identity"><strong>Markedsanalytiker</strong><small>Computer</small></span><span className="computer-owner__live">Produktvisning</span></div>
           {/* The display. The wallpaper is the surface; the window sits inset on
               it, so this reads as a machine with a desktop rather than as a
               screenshot cropped to its own content. */}
@@ -589,6 +590,16 @@ function App() {
   }
   const [platform, setPlatform] = useState(null);
   useEffect(() => { setPlatform(detectPlatform()); }, []);
+  /* The header stays. It draws its hairline only once the page has moved, so
+   * the opening reads as one white sheet and the bar appears when it is needed. */
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useReveal();
   function navigateToProduct(event) {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     setMobileNavOpen(false);
@@ -607,15 +618,15 @@ function App() {
     <MotionProvider>
     <div className="site v24-site">
       <a className="skip-link" href="#product" onClick={navigateToProduct}>Spring til produktet</a>
-      <header className="site-header" id="top">
+      <header className="site-header" id="top" data-scrolled={scrolled ? "true" : "false"}>
         <div className="site-header__inner">
         <BrandLockup label={`${NAME} home`} wordmarkOnly />
-        <nav className="desktop-nav" aria-label="Primær navigation"><a href="#product" onClick={navigateToProduct}>Produkt</a><a href="#compute">Computere</a><a href="#company-file">Virksomhedsfilen</a><a href="#priser">Priser</a></nav>
+        <nav className="desktop-nav" aria-label="Primær navigation"><a href="#product" onClick={navigateToProduct}>Produkt</a><a href="#jobs">Agenter</a><a href="#priser">Priser</a><a href="#faq">FAQ</a></nav>
         <a className="download-link" href={APP_DOWNLOAD_URL} download title={`Download ${NAME}`}>Download</a>
         <button className="mobile-nav-button" type="button" aria-label={mobileNavOpen ? "Luk navigation" : "Åbn navigation"} title={mobileNavOpen ? "Luk navigation" : "Åbn navigation"} aria-expanded={mobileNavOpen} aria-controls="mobile-navigation" onClick={() => setMobileNavOpen((open) => !open)}>{mobileNavOpen ? <X size={24} /> : <List size={24} />}</button>
         {mobileNavOpen ? (
           <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobil navigation">
-            <a href="#product" onClick={navigateToProduct}>Produkt</a><a href="#compute" onClick={() => setMobileNavOpen(false)}>Computere</a><a href="#company-file" onClick={() => setMobileNavOpen(false)}>Virksomhedsfilen</a><a href="#priser" onClick={() => setMobileNavOpen(false)}>Priser</a>
+            <a href="#product" onClick={navigateToProduct}>Produkt</a><a href="#jobs" onClick={() => setMobileNavOpen(false)}>Agenter</a><a href="#compute" onClick={() => setMobileNavOpen(false)}>Computere</a><a href="#priser" onClick={() => setMobileNavOpen(false)}>Priser</a><a href="#faq" onClick={() => setMobileNavOpen(false)}>FAQ</a>
             <a href={APP_DOWNLOAD_URL} download onClick={() => setMobileNavOpen(false)}>Download</a>
           </nav>
         ) : null}
@@ -626,6 +637,7 @@ function App() {
         <MotionHero>
           <DownloadButton platform={platform} className="hero-cta__primary" />
           <button className="hero-cta__film" type="button" onClick={showFilm}><Play size={15} weight="fill" aria-hidden="true" />Se traileren<span>60 sek</span></button>
+          <p className="hero-meta">Prøv gratis · Ingen binding · Maskiner i Danmark</p>
         </MotionHero>
         <section className="product-section motion-product" id="product" tabIndex={-1} aria-label="Virksomhedens arbejdsrum">
           <div className="section-inner">
@@ -635,11 +647,15 @@ function App() {
           </div>
         </section>
 
+        <Jobs />
+
         <div className="feature-field">
         <section className="friends-section" id="friends" aria-labelledby="friends-title">
-          <div className="section-inner friends-layout">
+          <div className="section-inner friends-layout" data-reveal="">
             <div className="friends-copy">
+              <p className="p-eyebrow">Mennesker</p>
               <h2 id="friends-title">Byg<br />med venner</h2>
+              <p className="friends-lead">Inviter dem, du bygger med. Alle åbner det samme arbejdsrum og ser de samme agenter og det samme arbejde.</p>
             </div>
 
             <div className="friends-card">
@@ -673,9 +689,16 @@ function App() {
 
         <section className="compute-section" id="compute" aria-labelledby="compute-title">
           <div className="section-inner compute-layout">
-            <div className="compute-copy">
+            <div className="compute-copy" data-reveal="">
+              <p className="p-eyebrow">Computere</p>
               <h2 id="compute-title">Agent<br />computere</h2>
               <strong className="compute-copy__lead">Hver agent får sin egen.</strong>
+              <p className="compute-lead">Agenten logger ind i jeres programmer og arbejder, som en medarbejder ville — på en maskine i Danmark, der kører videre, når din egen er slukket.</p>
+              <ul className="compute-facts">
+                <li><Check size={15} weight="bold" aria-hidden="true" /><span>Arbejder i skyen, selvom din computer er slukket</span></li>
+                <li><Check size={15} weight="bold" aria-hidden="true" /><span>Følg med fra computer og mobil</span></li>
+                <li><Check size={15} weight="bold" aria-hidden="true" /><span>Maskiner i Danmark</span></li>
+              </ul>
               <a className="compute-cta" href={APP_DOWNLOAD_URL} download>Download</a>
             </div>
 
@@ -685,7 +708,8 @@ function App() {
 
         <section className="vault-section" id="company-file" aria-labelledby="vault-title">
           <div className="section-inner">
-            <div className="vault-heading">
+            <div className="vault-heading" data-reveal="">
+              <p className="p-eyebrow">Virksomhedsfilen</p>
               <h2 id="vault-title">Hele din virksomhed ét sted.</h2>
               <p>Én delt fil i skyen. Åbn den hvor som helst — alle, du har inviteret, åbner præcis den samme.</p>
             </div>
@@ -747,9 +771,10 @@ function App() {
           * discount on the monthly subscription that also includes storage. */}
         <section className="price-section" id="priser" aria-labelledby="price-title">
           <div className="section-inner">
-            <div className="price-head">
-              <h2 id="price-title">Priser</h2>
-              <p>Du betaler for computertimer — ikke per agent.</p>
+            <div className="price-head" data-reveal="">
+              <p className="p-eyebrow">Priser</p>
+              <h2 id="price-title">Betal for computertimer.</h2>
+              <p>Ikke per agent. Vælg den plan, der passer til, hvor meget dine agenter skal arbejde.</p>
               <p className="price-trial"><span>Prøv gratis</span> på alle planer — intet betalingskort</p>
             </div>
             <div className="price-grid">
@@ -779,11 +804,13 @@ function App() {
           </div>
         </section>
 
+        <Faq />
+
         {/* The close. The only place the page allows itself to encourage: a
           * short promise, the same button as the hero, and the three things a
           * Dane actually wants to hear before downloading anything. */}
         <section className="close-section" aria-labelledby="close-title">
-          <div className="close-inner">
+          <div className="close-inner" data-reveal="">
             <h2 id="close-title">Byg med AI idag</h2>
             <p className="close-lead">
               Hent {NAME}, beskriv forretningen med én sætning, og se dit hold gå i gang.
@@ -807,9 +834,16 @@ function App() {
         <div className="section-inner footer-layout">
           <div className="footer-brand">
             <BrandLockup label={`${NAME} home`} surface="dark" className="brand-mark--footer" />
+            <p>AI-agenter, der bygger og driver din virksomhed. Maskiner i Danmark.</p>
           </div>
-          <div><a href="#product" onClick={navigateToProduct}>Produkt</a><a href="#compute">Computere</a><a href="#company-file">Virksomhedsfilen</a><a href="#priser">Priser</a></div>
-          <span>© {YEAR} {NAME}</span>
+          <nav className="footer-nav" aria-label="Sidefod">
+            <a href="#product" onClick={navigateToProduct}>Produkt</a><a href="#jobs">Agenter</a><a href="#compute">Computere</a><a href="#company-file">Virksomhedsfilen</a><a href="#priser">Priser</a><a href="#faq">FAQ</a>
+          </nav>
+          <div className="footer-get">
+            <a className="footer-download" href={APP_DOWNLOAD_URL} download>Download</a>
+            <button type="button" className="footer-film" onClick={showFilm}><Play size={13} weight="fill" aria-hidden="true" />Se traileren</button>
+          </div>
+          <span>© {YEAR} {NAME} · København</span>
         </div>
       </footer>
       {filmOpen ? <ProductFilm onClose={() => setFilmOpen(false)} returnFocusTo={filmTrigger.current} /> : null}
