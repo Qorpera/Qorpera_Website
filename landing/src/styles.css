@@ -669,7 +669,6 @@ button:focus-visible, a:focus-visible, textarea:focus-visible, input:focus-visib
 .eyebrow::before { content: ""; width: 15px; height: 4px; background: var(--lime); }
 .compute-copy .eyebrow::before { background: var(--lime); }
 .section-heading h2, .compute-copy h2 { margin: 0; font-family: var(--font-display); font-size: clamp(44px, 5.4vw, 78px); line-height: 1.0; letter-spacing: -0.03em; font-weight: 600; }
-.section-heading > p, .compute-copy > p, 
 
 /* The same soft field as the hero, quieter, so the shell rises out of colour
  * the way the composer does. The old treatment was a black slab with a hard

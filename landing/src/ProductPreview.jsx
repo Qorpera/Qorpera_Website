@@ -7,40 +7,40 @@ import { NAME } from "./brand.js";
 const AGENTS = [
   {
     id: "rocket",
-    name: "Project Lead",
+    name: "Projektleder",
     activity: "Planlægger næste skridt",
     message:
       "Jeg samler research, produkt og udvikling i Første lancering, så vi kan følge arbejdet ét sted.",
   },
   {
     id: "flame",
-    name: "Research Analyst",
+    name: "Markedsanalytiker",
     activity: "Skriver signalrapport",
-    message: "Jeg sammenligner signalerne og samler en shortlist. I kan følge med på min computer.",
+    message: "Jeg sammenligner signalerne og samler en kort liste. I kan følge med på min computer.",
   },
   {
     id: "acorn",
-    name: "Copywriter",
-    activity: "Arbejder med produktets sprog",
-    message: "Jeg bruger de samme indsigter til at gøre produktets budskab præcist og forståeligt.",
+    name: "Bogholder",
+    activity: "Bogfører dagens bilag",
+    message: "Jeg bogfører løbende, så I kan se, hvad lanceringen koster, mens den står på.",
   },
   {
     id: "planet",
-    name: "Marketing Lead",
+    name: "Marketingansvarlig",
     activity: "Forbereder lanceringen",
     message: "Jeg holder lanceringen klar, mens Product finder det første bevis på, at idéen virker.",
   },
   {
     id: "heart",
-    name: "Customer Success",
+    name: "Kundeansvarlig",
     activity: "Kortlægger kundernes behov",
     message: "Jeg samler det, vi lærer af kunderne, og gør det til næste skridt for teamet.",
   },
   {
     id: "ghost",
-    name: "Web Developer",
+    name: "Webudvikler",
     activity: "Bygger prototypen",
-    message: "Jeg arbejder videre fra produktbriefet og holder prototypen klar til gennemgang.",
+    message: "Jeg arbejder videre fra produktbeskrivelsen og holder prototypen klar til gennemgang.",
   },
 ];
 
@@ -337,8 +337,8 @@ function ProductPreview({ selectedWorker, onSelectWorker, onPlayFilm }) {
               <Message person="alex" name="Alex Morgan">
                 Enig. Lad os holde den første pilot lille nok til at lære noget i denne uge.
               </Message>
-              <Message agent="flame" name="Research Analyst">
-                Jeg sammenligner signalerne og samler en shortlist. I kan følge med, mens jeg arbejder.
+              <Message agent="flame" name="Markedsanalytiker">
+                Jeg sammenligner signalerne og samler en kort liste. I kan følge med, mens jeg arbejder.
               </Message>
               <button
                 type="button"

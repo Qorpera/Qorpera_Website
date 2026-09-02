@@ -1,9 +1,8 @@
-import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 const MotionContext = createContext(null);
 const HERO_DURATION = 23000;
 const HERO_TYPING_TRANSITION = 620;
-const HERO_ARTWORK = { src: "/avatars/crown-hero-hires.png", eyeFree: true };
 
 export function useMotion() {
   const motion = useContext(MotionContext);
@@ -71,20 +70,26 @@ function useSceneClock(host, duration) {
   return elapsed;
 }
 
-function NativeAvatar({ state }) {
+/* The Co-Founder in the hero: the vector crown from the visual workspace,
+ * built from its traced outline and driven by the shared rig with the
+ * resting gaze (eyes on the workspace below it) and the writing form. */
+function VectorCrown({ state }) {
   const host = useRef(null);
-  const key = useId();
+  const rig = useRef(null);
   useEffect(() => {
+    const figures = window.QORPERA_VECTOR_FIGURES;
+    const rigs = window.QORPERA_VECTOR_RIG;
+    const baked = window.QORPERA_VECTOR_BAKED?.figures?.crown;
     const element = host.current;
-    const api = window.QORPERA_AVATARS;
-    api.mount(element, { key, figure: "crown", color: "#fcb51b", name: "Co-Founder" }, {
-      hover: false, bodyMotion: false, surface: "light", artwork: HERO_ARTWORK,
-      gaze: "screen", typingDuration: HERO_TYPING_TRANSITION,
-    });
-    return () => api.dispose(element);
-  }, [key]);
-  useEffect(() => { window.QORPERA_AVATARS.update(key, { requestedState: state }); }, [key, state]);
-  return <span ref={host} className="native-avatar hero-crown" aria-hidden="true" />;
+    if (!figures || !rigs || !baked || !element) return undefined;
+    const built = figures.build("crown", baked, { color: "#fcb51b" });
+    element.replaceChildren(built);
+    rig.current = rigs.mount(built, { state, size: 620, interactive: false, gaze: "screen" });
+    return () => { rig.current?.dispose(); rig.current = null; element.replaceChildren(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => { rig.current?.update({ state }); }, [state]);
+  return <span ref={host} className="native-avatar hero-crown hero-crown--vector" aria-hidden="true" />;
 }
 
 export function MotionHero({ children }) {
@@ -105,7 +110,7 @@ export function MotionHero({ children }) {
         <div className="motion-hero__character">
           <p className="motion-sr-only">Co-Founder ser ned på arbejdsrummet, skriver og vender tilbage til arbejdet.</p>
           <div className="motion-hero__artwork">
-            <NativeAvatar state={phase === "writing" ? "writing" : "working"} />
+            <VectorCrown state={phase === "writing" ? "writing" : "working"} />
           </div>
         </div>
       </div>
