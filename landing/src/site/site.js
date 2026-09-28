@@ -36,12 +36,11 @@
   }
 
   /* a tiny clip engine: each scene has a reset and timed steps */
-  const tweens = new Set();
   function tween(ms, fn, ease = E.inOut, owner) {
     if (quiet) { fn(1); return; }
     const t0 = performance.now(); const job = { dead: false };
-    tweens.add(job); if (owner) SCENES[owner].jobs.push(job);
-    const step = (now) => { if (job.dead) return; const p = clamp((now - t0) / ms); fn(ease(p)); if (p < 1) requestAnimationFrame(step); else tweens.delete(job); };
+    if (owner) SCENES[owner].jobs.push(job);
+    const step = (now) => { if (job.dead) return; const p = clamp((now - t0) / ms); fn(ease(p)); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
     return job;
   }
@@ -182,7 +181,7 @@
     dagny: ["Priser og moms", `<div class="body"><table><tr class="hd"><td>Vare</td><td>kr</td><td>moms</td></tr>${[["Skål", 249], ["Vase", 499], ["Kop", 149], ["Tallerken", 299], ["Kande", 899]].map(([n, p]) => `<tr class="row"><td>${n}</td><td>${p}</td><td>25 %</td></tr>`).join("")}</table></div>`],
     clara: ["Lanceringsmail", `<div class="body"><div class="mailh">Håndlavet keramik, nu online</div><div class="mailart">${pot("#fff", 1)}${pot("#fff", 0)}${pot("#fff", 3)}</div><div class="ln" data-w="92%"></div><div class="ln" data-w="70%"></div><span class="buy">Køb nu</span></div>`],
     astrid: ["Support-indbakke", `<div class="body inbox">${[["A", "Anna", "Sender I til Norge?"], ["M", "Mads", "Er glasuren fødevaregodkendt?"], ["S", "Sara", "Kan I gavepakke?"]].map(([i, n, q]) => `<div><em>${i}</em><div><b>${n}</b><span>${q}</span></div><span class="ck">✓</span></div>`).join("")}</div>`],
-    erik: ["Handelsbetingelser", `<div class="body terms"><h5>Handelsbetingelser</h5>${[96, 88, 74, 92, 60, 84].map((w) => `<div class="ln" data-w="${w}%"></div>`).join("")}</div>`],
+    erik: ["Handelsbetingelser", `<div class="body terms"><div class="h5">Handelsbetingelser</div>${[96, 88, 74, 92, 60, 84].map((w) => `<div class="ln" data-w="${w}%"></div>`).join("")}</div>`],
   };
   const tiles = ["bo", "freja", "dagny", "clara", "astrid", "erik"].map((k) => {
     const m = by[k]; const [title, body, cls] = SCREENS[k];
@@ -222,7 +221,7 @@
 
   /* ------------------------------------------------ 6 · the night, then delivery */
   const nightSec = $("natten"), nViz = $("n-viz"), nView = $("n-view");
-  const nHires = TEAM.map((m, i) => { const r = hireRow(m); r.dataset.role = m.role; r.classList.add("on"); setStatus(r, "Arbejder"); r.querySelector(".fig img").style.animation = "breathe 3.2s ease-in-out infinite"; r.querySelector(".burst").remove(); $("n-hires").append(r); return r; });
+  const nHires = TEAM.map((m, i) => { const r = hireRow(m); r.dataset.role = m.role; r.classList.add("on"); setStatus(r, "Arbejder"); r.classList.add("breathing"); r.querySelector(".burst").remove(); $("n-hires").append(r); return r; });
   const nWriting = writers(nHires.map((row) => ({ row, fig: row.querySelector(".fig") })), railWriter);
   nWriting.watch($("natten")); nWriting.start();
   const NIGHT = [["bo", "Freja, jeg skal bruge billederne i 2x.", 23 * 60 + 14], ["freja", "Uploadet. 48 filer.", 23 * 60 + 20], ["dagny", "Fragt koster 39 kr. Gratis over 500 kr.", 24 * 60 + 40], ["clara", "Lanceringsmailen er skrevet. Erik, kan du tjekke den?", 26 * 60 + 5], ["erik", "Tjekket. Det holder.", 26 * 60 + 11], ["astrid", "FAQ'en er skrevet ud fra produktnoterne.", 28 * 60 + 48]];
@@ -257,7 +256,7 @@
   const shop = $("shop");
   shop.innerHTML = `<div class="chrome"><i></i><i></i><i></i><div class="url"><svg width="13" height="13" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="2" fill="#8e8e93"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#8e8e93" stroke-width="1.8"/></svg>lerhave.dk</div></div>
     <div class="page"><div class="nav part"><b>LERHAVE</b><span>Butik</span><span>Historier</span><span>Om os</span></div>
-    <div class="hero2 part"><div><h1>Håndlavet i Danmark.</h1><p>Stentøj til hverdagens borde.</p><span class="sbtn">Se kollektionen</span></div><div class="art">${pot("#E9CFB6", 0)}${pot("#C6DDD7", 1)}${pot("#F1C7BD", 2)}</div></div>
+    <div class="hero2 part"><div><div class="h1">Håndlavet i Danmark.</div><p>Stentøj til hverdagens borde.</p><span class="sbtn">Se kollektionen</span></div><div class="art">${pot("#E9CFB6", 0)}${pot("#C6DDD7", 1)}${pot("#F1C7BD", 2)}</div></div>
     <div class="grid4">${[["Skål", "249 kr"], ["Vase", "499 kr"], ["Kop", "149 kr"], ["Kande", "899 kr"]].map(([n, p], i) => `<div class="item part"><div class="img">${pot(POTS[i], i)}</div><b>${n}</b><span>${p}</span></div>`).join("")}</div></div>`;
   const parts = shop.querySelectorAll(".part");
   $("rq-shop").innerHTML = shop.innerHTML;
@@ -272,19 +271,29 @@
   const CARD_INFO = $("card-ico").innerHTML;
   let approved = false;
   const CARD_OK = '<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const row = card.querySelector(".row");
+  function decided() {
+    const sc = SCENES.decide; sc.timers.forEach(clearTimeout); sc.timers = [];
+    dCur.style.opacity = 0; yes.classList.remove("hint", "press");
+    row.inert = true; row.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+  }
   function approve() {
     if (approved) return; approved = true;
-    const sc = SCENES.decide; sc.timers.forEach(clearTimeout); sc.timers = [];
-    dCur.style.opacity = 0;
+    decided();
+    const sc = SCENES.decide;
     card.classList.add("approving"); yes.classList.remove("hint");
     sc.timers.push(setTimeout(() => { card.classList.add("ok"); badge.textContent = "Godkendt"; $("card-ico").innerHTML = CARD_OK; $("rq-live").textContent = "Åbner kl. 10.00"; }, quiet ? 0 : 900));
   }
   yes.addEventListener("click", approve);
-  $("no").addEventListener("click", () => { badge.textContent = "Sendt tilbage til Co-Founder"; });
+  $("no").addEventListener("click", () => {
+    if (approved) return; approved = true;
+    decided();
+    card.classList.add("no"); badge.textContent = "Afvist";
+  });
   const curTo = (x, y, ms) => { dCur.style.transition = `transform ${ms}ms cubic-bezier(.5,0,.2,1), opacity .3s`; dCur.style.transform = `translate(${x}px, ${y}px)`; };
   const btnPos = () => { const inner = card.closest(".inner"), k = parseFloat(inner.parentElement.style.getPropertyValue("--k")) || 1; const r = yes.getBoundingClientRect(), b = inner.getBoundingClientRect(); return [(r.left - b.left) / k + (r.width / k) * .45, (r.top - b.top) / k + (r.height / k) * .55]; };
   scene("decide", {
-    reset() { approved = false; card.classList.remove("ok", "approving"); badge.textContent = "Afventer beslutning"; $("rq-live").textContent = "Går live kl. 10.00"; $("card-ico").innerHTML = CARD_INFO; yes.classList.remove("press"); yes.classList.add("hint"); dCur.style.transition = "none"; dCur.style.opacity = 0; const [x, y] = btnPos(); dCur.style.transform = `translate(${x + 150}px, ${y + 110}px)`; },
+    reset() { approved = false; row.inert = false; row.querySelectorAll("button").forEach((b) => { b.disabled = false; }); card.classList.remove("ok", "approving", "no"); badge.textContent = "Afventer beslutning"; $("rq-live").textContent = "Går live kl. 10.00"; $("card-ico").innerHTML = CARD_INFO; yes.classList.remove("press"); yes.classList.add("hint"); dCur.style.transition = "none"; dCur.style.opacity = 0; const [x, y] = btnPos(); dCur.style.transform = `translate(${x + 150}px, ${y + 110}px)`; },
     steps: [
       [4200, () => { dCur.style.opacity = 1; const [x, y] = btnPos(); curTo(x, y, 900); }],
       [5200, () => yes.classList.add("press")], [5350, () => { yes.classList.remove("press"); approve(); }],
@@ -331,9 +340,9 @@
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       const r = e.target;
-      if (e.isIntersecting && e.intersectionRatio >= .2 && !r._playing) { r._playing = true; kick(r); }
+      if (e.isIntersecting && (e.intersectionRatio >= .2 || e.intersectionRect.height >= innerHeight * .45) && !r._playing) { r._playing = true; kick(r); }
       else if (!e.isIntersecting && r._playing) { r._playing = false; rest(r); }
-    }), { threshold: [0, .2] });
+    }), { threshold: [0, .02, .05, .1, .15, .2] });
     roots.forEach((r) => io.observe(r));
   } else roots.forEach(kick);
   /* the hero plays at once, whatever the observer does */
@@ -346,19 +355,21 @@
   castWriting.watch(end);
   let endT = 0;
   if ("IntersectionObserver" in window) new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting && e.intersectionRatio >= .3 && !end.classList.contains("on")) { end.classList.add("on"); clearTimeout(endT); endT = setTimeout(() => castWriting.start(), 2200); }
+    if (e.isIntersecting && e.intersectionRatio >= .3 && !end.classList.contains("on")) { end.classList.add("on"); clearTimeout(endT); endT = setTimeout(() => castWriting.start(), 2200); startTyping(); }
     else if (!e.isIntersecting && end.classList.contains("on")) { end.classList.remove("on"); clearTimeout(endT); castWriting.stop(); }
   }), { threshold: [0, .3] }).observe(end);
   else end.classList.add("on");
   const IDEAS = ["Et nordisk keramikmærke, der sælger online", "Et cykelværksted med online booking", "Et nyhedsbrev om dansk design", "En app til lokale madmarkeder"];
   let ii = 0, ci = 0, del = false;
+  let typingOn = false;
+  function startTyping() { if (quiet || typingOn) return; typingOn = true; setTimeout(cycle, 600); }
   function cycle() {
+    if (!end.classList.contains("on")) { typingOn = false; return; }
     if (document.activeElement === idea || idea.value) return setTimeout(cycle, 1200);
     const s = IDEAS[ii];
     if (!del) { ci++; idea.placeholder = s.slice(0, ci); if (ci >= s.length) { del = true; return setTimeout(cycle, 1800); } }
     else { ci -= 2; idea.placeholder = s.slice(0, Math.max(0, ci)); if (ci <= 0) { del = false; ii = (ii + 1) % IDEAS.length; } }
     setTimeout(cycle, del ? 18 : 45);
   }
-  if (!quiet) setTimeout(cycle, 1500);
   idea.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); go.click(); } });
 })();
