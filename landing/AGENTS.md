@@ -1,4 +1,45 @@
-# Current approved direction — V24 (2026-08-31)
+# Current approved direction — "Start med en idé" (2026-09-28)
+
+Jonas asked for three new designs "however you would sell the site the best"
+(2026-09-26), picked the third ("Én sætning") and refined it over many rounds
+before saying "let's update our website to this" (2026-09-28). It replaces the
+V24 React page as the live site. Everything below this section is history.
+
+- **Entry:** `index.html` (markup), `src/site/site.css`, `src/site/site.js`.
+  No framework. The V24 React sources in `src/*.jsx` are no longer loaded; they
+  stay in the repo for reference and rollback. `vite.config.mjs` still fills
+  the title and og: tags from `src/brand.js`.
+- **The page is the ad's story as a normal page.** Each section plays one short
+  clip of the real web client when it scrolls into view, and resets when it
+  leaves, so it plays again on every visit. No scroll-driven animation, no
+  replay buttons, no confetti.
+- **Order:** Start med en idé (hero, buttons under the headline) · Qorpera
+  bygger teamet · De taler sammen · Byg med venner · Agenterne arbejder
+  parallelt / Én computer hver · De arbejder hele natten / Og om morgenen er
+  det leveret · Ved solopgang er arbejdet klar · Du træffer de store valg ·
+  Kl. 10.00 Butikken er åben · the cast, lockup, "Virksomheden, der bygger sig
+  selv.", the "Hvad skal I bygge?" box and the three plans.
+- **Show, don't tell.** Headlines only; no explanatory paragraphs under them.
+  A card shows what it asks for (the approval card shows the shop preview and
+  the 5.000 kr campaign), never a message describing it.
+- **The replica follows the web client's own measurements** (rail #E9E7E6,
+  header #FBF7F4 48dp, bubbles #EDEDF0 / #0A84FF 16/21, composer "Besked…",
+  approval pills amber/green, computer panel "{navn} · Computer"). Rail
+  subtitles "Arbejder"/"Skriver" with the ink wave; now and then an agent
+  turns into its writing dots. People's messages sit right in blue, agents'
+  left in grey. The member is Daniel Mayers; Maya and Alex join as friends.
+- **Cast:** `public/cast/*.png` are the V24 figures recoloured with the
+  product's own `avatar-appearance.js` to the app-ad colours (green acorn, blue
+  rocket, coral flame, charcoal planet, grey ghost, teal heart); the crown is
+  the untouched `/avatars/crown.png`. The planet's eyes were re-composited from
+  the original, because the recolour greyed them. The immutable V24 assets in
+  `public/avatars`, `public/v24` and `public/brand` are untouched.
+- **Plans and amounts are unchanged** (185 / 630 / 1.592 kr/md, 74 / 286
+  computer hours / whole month). No download button: the desktop app is gone;
+  every call to action goes to app.qorpera.com.
+- **System fonts only** (no third-party font host). Danish copy throughout.
+
+# Previous direction — V24 (2026-08-31)
 
 ## Design polish pass — 2026-09-02
 
