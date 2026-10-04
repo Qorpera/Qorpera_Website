@@ -1,30 +1,33 @@
 /* Screen one: the composer and the kinds of business.
    The composer grows like the web client's (conversation.ts #autosize): a
    one-line pill until the text wraps or a file is attached, then a taller box
-   with the buttons underneath, up to five lines. Type an idea, attach images
-   or files (button, drag and drop or paste), pick a kind of business. The app
-   link carries the idea and the kind; the app does not read them yet, and
-   attachments would need an upload hand-off in the web client. */
+   with the buttons underneath, up to five lines. The app link carries the idea
+   and the kind; the app does not read them yet.
+   Attachments (button, drag and drop, paste) are built but switched off with
+   data-attach="off" on the box until the web client can take an upload hand-off:
+   until then they would be dropped silently (Jonas, 2026-10-04). */
 (() => {
   const $ = (id) => document.getElementById(id);
   const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const comp = $("comp"), idea = $("idea"), go = $("go"), fileIn = $("file"), files = $("files"), types = $("types");
+  const attachOn = comp.dataset.attach === "on";
 
-  /* the kinds of business, each with an example said the way anyone would say it */
+  /* the kinds of business, each with a short example said the way anyone would say it */
   const TYPES = [
     { id: "webshop", name: "Webshop", ex: "En webshop med min keramik", icon: '<path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>' },
-    { id: "marketing", name: "Marketingbureau", ex: "Et marketingbureau for lokale restauranter", icon: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/>' },
-    { id: "cafe", name: "Café og restaurant", ex: "En café, hvor man kan bestille online", icon: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5v2M12 3.5v2"/>' },
-    { id: "radgivning", name: "Rådgivning", ex: "Rådgivning om bæredygtighed for små virksomheder", icon: '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M4 13h16"/>' },
-    { id: "handvaerk", name: "Håndværk", ex: "Et malerfirma med tilbud online", icon: '<path d="M14.5 5.5l4 4-2 2-4-4z"/><path d="M12.5 7.5L5 15l4 4 7.5-7.5"/>' },
-    { id: "app", name: "App eller software", ex: "En app, der finder hundepassere i nærheden", icon: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>' },
+    { id: "marketing", name: "Marketingbureau", ex: "Et marketingbureau i Odense", icon: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/>' },
+    { id: "cafe", name: "Café og restaurant", ex: "En café med bestilling online", icon: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5v2M12 3.5v2"/>' },
+    { id: "radgivning", name: "Rådgivning", ex: "Rådgivning om bæredygtighed", icon: '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M4 13h16"/>' },
+    { id: "handvaerk", name: "Håndværk", ex: "Et malerfirma i Aarhus", icon: '<path d="M14.5 5.5l4 4-2 2-4-4z"/><path d="M12.5 7.5L5 15l4 4 7.5-7.5"/>' },
+    { id: "app", name: "App eller software", ex: "En app til hundepassere", icon: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>' },
   ];
   let picked = null;
 
+  /* "kind", not "type": the web client strips a type parameter after a sign-in callback (auth.ts) */
   const sync = () => {
     const q = new URLSearchParams();
     if (idea.value.trim()) q.set("ide", idea.value.trim());
-    if (picked) q.set("type", picked.id);
+    if (picked) q.set("kind", picked.id);
     go.href = "https://app.qorpera.com/" + (q.toString() ? "?" + q : "");
   };
   /* measure in the compact layout first, as the app does: expanding widens the field */
@@ -36,28 +39,31 @@
     const oneLine = Math.ceil(Number.parseFloat(field.minHeight) || 0);
     const tallest = Number.parseFloat(field.maxHeight) || Number.POSITIVE_INFINITY;
     comp.classList.toggle("is-expanded", hasFiles || (idea.value.length > 0 && idea.scrollHeight > oneLine));
-    idea.style.height = idea.value ? `${Math.min(idea.scrollHeight, tallest)}px` : "";
+    idea.style.height = `${Math.min(idea.scrollHeight, tallest)}px`;
     idea.style.overflowY = idea.scrollHeight > tallest ? "auto" : "hidden";
   };
   idea.addEventListener("input", () => { autosize(); sync(); });
   addEventListener("resize", autosize);
-  /* Enter starts, Shift+Enter makes a new line (as in the app) */
-  idea.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); go.click(); } });
+  /* Enter starts, Shift+Enter makes a new line (as in the app); never while an input method is composing */
+  idea.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); go.click(); }
+  });
 
-  /* the placeholder writes out example ideas until someone picks a kind or types */
+  /* the placeholder writes out example ideas until someone picks a kind or types; one timer only */
   const IDEAS = TYPES.map((t) => t.ex);
-  let ii = 0, ci = IDEAS[0].length, del = true;
-  const cycle = () => {
+  let ii = 0, ci = IDEAS[0].length, del = true, timer = 0;
+  const later = (ms) => { clearTimeout(timer); timer = setTimeout(cycle, ms); };
+  function cycle() {
     if (picked) return;
-    if (document.activeElement === idea || idea.value) return setTimeout(cycle, 1200);
+    if (document.hidden || document.activeElement === idea || idea.value) return later(1200);
     const s = IDEAS[ii];
-    if (!del) { ci++; idea.placeholder = s.slice(0, ci); if (ci >= s.length) { del = true; return setTimeout(cycle, 2200); } }
+    if (!del) { ci++; idea.placeholder = s.slice(0, ci); if (ci >= s.length) { del = true; return later(2200); } }
     else { ci -= 2; idea.placeholder = s.slice(0, Math.max(0, ci)); if (ci <= 0) { del = false; ii = (ii + 1) % IDEAS.length; } }
-    setTimeout(cycle, del ? 16 : 44);
-  };
-  if (!quiet) setTimeout(cycle, 3000);
+    later(del ? 16 : 44);
+  }
+  if (!quiet) later(3000);
 
-  /* ------------------------------------------------ business types */
+  /* ------------------------------------------------ kinds of business */
   TYPES.forEach((t) => {
     const b = document.createElement("button");
     b.type = "button"; b.setAttribute("aria-pressed", "false");
@@ -67,14 +73,16 @@
       const on = picked !== t;
       picked = on ? t : null;
       types.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b && on)));
+      clearTimeout(timer);
       idea.placeholder = on ? t.ex : IDEAS[0];
-      if (!on && !quiet) { ii = 0; ci = IDEAS[0].length; del = true; setTimeout(cycle, 1500); }
+      if (!on && !quiet) { ii = 0; ci = IDEAS[0].length; del = true; later(1500); }
       sync(); idea.focus();
     });
     types.append(b);
   });
 
-  /* ------------------------------------------------ attachments */
+  /* ------------------------------------------------ attachments (off until the app takes them) */
+  if (!attachOn) return;
   const ICON_DOC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>';
   const size = (n) => (n > 1e6 ? `${(n / 1e6).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(n / 1e3))} kB`);
   const list = [];
@@ -98,10 +106,13 @@
     autosize();
   };
   const addFiles = (fl) => { [...fl].slice(0, 10 - list.length).forEach((f) => list.push(f)); render(); idea.focus(); };
+  const carriesFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
   fileIn.addEventListener("change", () => { addFiles(fileIn.files); fileIn.value = ""; });
-  ["dragenter", "dragover"].forEach((ev) => comp.addEventListener(ev, (e) => { e.preventDefault(); comp.classList.add("drop"); }));
-  ["dragleave", "drop"].forEach((ev) => comp.addEventListener(ev, (e) => { e.preventDefault(); comp.classList.remove("drop"); }));
-  comp.addEventListener("drop", (e) => { if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files); });
+  ["dragenter", "dragover"].forEach((ev) => comp.addEventListener(ev, (e) => { if (carriesFiles(e)) { e.preventDefault(); comp.classList.add("drop"); } }));
+  comp.addEventListener("dragleave", () => comp.classList.remove("drop"));
+  comp.addEventListener("drop", (e) => { comp.classList.remove("drop"); if (e.dataTransfer?.files?.length) { e.preventDefault(); addFiles(e.dataTransfer.files); } });
+  /* a file dropped just outside the box must not replace the page */
+  ["dragover", "drop"].forEach((ev) => addEventListener(ev, (e) => { if (carriesFiles(e) && !comp.contains(e.target)) e.preventDefault(); }));
   idea.addEventListener("paste", (e) => { const fl = e.clipboardData?.files; if (fl && fl.length) { e.preventDefault(); addFiles(fl); } });
 })();
 
@@ -110,7 +121,6 @@
    view, loops while it is on screen and resets when it leaves; the three beat
    labels under it replay it from their beat. Reduced motion shows the last frame. */
 (() => {
-  const P = "";
   const $ = (id) => document.getElementById(id);
   const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -143,7 +153,7 @@
   const hire = {};
   TEAM.forEach((a) => {
     const r = el("div", "hire");
-    r.innerHTML = `<span class="ava"><img src="${P}/${a.img}" alt=""></span><div><b>${a.n}</b><small><span class="wave"><i></i><i></i><i></i></span><span class="st">Arbejder</span><span class="dots"><i></i><i></i><i></i></span></small></div>`;
+    r.innerHTML = `<span class="ava"><img src="/${a.img}" alt=""></span><div><b>${a.n}</b><small><span class="wave"><i></i><i></i><i></i></span><span class="st">Arbejder</span><span class="dots"><i></i><i></i><i></i></span></small></div>`;
     hires.append(r); hire[a.id] = r;
   });
 
@@ -198,6 +208,7 @@
   const setBeat = (i, dur, fast) => lis.forEach((li, j) => {
     const bar = li.querySelector("i");
     li.classList.toggle("on", j === i);
+    if (j === i) li.querySelector("button").setAttribute("aria-current", "step"); else li.querySelector("button").removeAttribute("aria-current");
     bar.style.setProperty("--d", "0s");
     bar.style.setProperty("--p", j < i || (j === i && fast) ? 1 : 0);
     if (j === i && !fast) { void bar.offsetWidth; bar.style.setProperty("--d", `${dur}ms`); bar.style.setProperty("--p", 1); }
@@ -206,8 +217,8 @@
     const ico = $("tb-ico");
     ico.className = which === "room" ? "ico grp" : "ico";
     ico.innerHTML = which === "room"
-      ? ["avatars/crown.png", ...TEAM.map((a) => a.img)].map((s) => `<img src="${P}/${s}" alt="">`).join("")
-      : `<img src="${P}/avatars/crown.png" alt="">`;
+      ? ["avatars/crown.png", ...TEAM.map((a) => a.img)].map((s) => `<img src="/${s}" alt="">`).join("")
+      : `<img src="/avatars/crown.png" alt="">`;
     $("tb-name").textContent = which === "room" ? "Shop-lancering" : "Co-Founder";
   };
   const add = (node, fast) => { if (!fast) node.classList.add("pop"); msgs.append(node); while (msgs.children.length > 9) msgs.firstChild.remove(); };
@@ -215,7 +226,7 @@
   const when = (text) => el("span", "when", text);
   const typing = () => { const t = el("div", "typing"); t.innerHTML = `<span class="dots"><i></i><i></i><i></i></span>`; return t; };
   const say = (id, text, fast) => {
-    const g = el("div", "gm"); const im = el("img"); im.src = `${P}/${BY[id].img}`; im.alt = "";
+    const g = el("div", "gm"); const im = el("img"); im.src = `/${BY[id].img}`; im.alt = "";
     const col = el("div"); col.append(el("small", null, BY[id].n), bubble("ag", text));
     g.append(im, col); add(g, fast);
     if (!fast) { hire[id].classList.add("writing"); later(1100, () => hire[id].classList.remove("writing")); }
@@ -228,7 +239,7 @@
   const openPc = (open) => { pc.classList.toggle("open", open); work.classList.toggle("pc-open", open); };
   const showScreen = (id) => {
     Object.entries(scr).forEach(([k, s]) => s.classList.toggle("on", k === id));
-    $("pc-ava").src = `${P}/${BY[id].img}`;
+    $("pc-ava").src = `/${BY[id].img}`;
     $("pc-name").textContent = `${BY[id].n} · Computer`;
   };
   const reveal = (id, fast) => {
@@ -272,7 +283,7 @@
     ...TEAM.map((a, i) => [4300 + i * 260, () => hire[a.id].classList.add("in")]),
     [5400, (f) => { setSky("night"); setIcon(true); setBeat(1, 7200, f); tween(6800, (p) => setClock(lerp(NIGHT_FROM, NIGHT_TO, p)), f); }],
     [5500, () => room.classList.add("in")],
-    [5900, () => { cf.classList.remove("sel"); room.classList.add("sel"); setHeader("room"); msgs.replaceChildren(when("I dag 22.10")); openPc(true); showScreen("bo"); }],
+    [5900, () => { cf.classList.remove("sel"); room.classList.add("sel"); setHeader("room"); msgs.replaceChildren(when("I aften")); openPc(true); showScreen("bo"); }],
     [6250, (f) => reveal("bo", f)],
     [6600, (f) => say("bo", "MobilePay-checkout er klar til test.", f)],
     [7900, (f) => { showScreen("freja"); reveal("freja", f); }],
@@ -297,7 +308,6 @@
 
   const reset = () => {
     stop();
-    film.classList.remove("fade");
     setSky("eve"); setIcon(false); setClock(19 * 60 + 40); setBeat(-1, 0, true);
     cf.classList.add("sel"); room.classList.remove("in", "sel");
     Object.values(hire).forEach((h) => h.classList.remove("in", "writing"));
@@ -308,19 +318,21 @@
     Object.values(scr).forEach((s) => { s.classList.remove("on"); s.querySelectorAll(".in, .ok").forEach((n) => n.classList.remove("in", "ok")); });
     card = null; cur.style.transition = "none"; cur.style.opacity = 0;
   };
-  /* loops while on screen: hold the approved frame, fade, start the evening again.
+  /* Loops while on screen: hold the approved frame, fade, start the evening again.
      playFrom(T) sets everything before T at once, then plays on from T, so a
-     beat label can rewind or skip ahead to its own start. */
+     beat label can rewind or skip ahead to its own start. The new state is set
+     with transitions off while the window is still faded out, and only then
+     fades in, so nothing visibly undoes itself at a restart. */
   const HOLD = 2800, FADE = 450;
   const playFrom = (T) => {
+    film.classList.add("instant");
     reset();
-    if (T > 0) {
-      film.classList.add("instant");
-      STEPS.filter(([t]) => t < T).forEach(([, fn]) => fn(true));
-      void film.offsetWidth;
-    }
-    later(T > 0 ? 40 : 0, () => {
+    STEPS.filter(([t]) => t < T).forEach(([, fn]) => fn(true));
+    void film.offsetWidth;
+    later(40, () => {
       film.classList.remove("instant");
+      void film.offsetWidth;
+      film.classList.remove("fade");
       STEPS.filter(([t]) => t >= T).forEach(([t, fn]) => later(t - T, () => fn(false)));
       later(END + HOLD - T, () => { film.classList.add("fade"); later(FADE, () => playFrom(0)); });
     });
@@ -328,14 +340,17 @@
   const play = () => playFrom(0);
   const BEATS = [0, 5400, 12600], BEAT_ENDS = [5300, 12500, END];
   const jump = (T) => {
-    reset();
     film.classList.add("instant");
+    reset();
+    film.classList.remove("fade");
     STEPS.filter(([t]) => t <= T).forEach(([, fn]) => fn(true));
     void film.offsetWidth;
     requestAnimationFrame(() => requestAnimationFrame(() => film.classList.remove("instant")));
   };
 
   let on = false;
+  const start = () => { on = true; if (quiet) jump(END); else play(); };
+  const halt = () => { on = false; film.classList.add("instant"); reset(); film.classList.remove("fade"); void film.offsetWidth; film.classList.remove("instant"); };
   /* the three labels under the film: click one to replay from it (reduced motion shows where it ends) */
   lis.forEach((li, i) => li.querySelector("button").addEventListener("click", () => {
     on = true;
@@ -345,8 +360,14 @@
   reset();
   if ("IntersectionObserver" in window) {
     new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting && e.intersectionRatio >= .45 && !on) { on = true; quiet ? jump(END) : play(); }
-      else if (!e.isIntersecting && on) { on = false; reset(); }
+      if (e.isIntersecting && e.intersectionRatio >= .45 && !on && !document.hidden) start();
+      else if (!e.isIntersecting && on) halt();
     }), { threshold: [0, .45] }).observe(fit);
+    /* a hidden tab stops the film; coming back plays it again if it is on screen */
+    document.addEventListener("visibilitychange", () => {
+      const r = fit.getBoundingClientRect();
+      if (document.hidden) { if (on) halt(); }
+      else if (!on && r.top < innerHeight && r.bottom > 0) start();
+    });
   } else jump(END);
 })();

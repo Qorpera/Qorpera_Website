@@ -25,17 +25,22 @@ untracked) before saying "update the website to this one". It replaces
   `conversation.ts` `#autosize` and `.composer-shell.is-expanded`): a one-line
   pill until the text wraps or a file is attached, then the field takes the
   full width with + and send in a row underneath, up to five lines (132px), then
-  it scrolls. Enter starts, Shift+Enter makes a new line. + attaches images and
-  files; drag and drop and paste work too; attachments show as thumbnails or
-  name + size with an ×. The placeholder writes out company ideas
-  until someone types or picks a kind.
+  it scrolls. Enter starts, Shift+Enter makes a new line (never while an input
+  method is composing). The placeholder writes out short company ideas until
+  someone types or picks a kind.
+- **Attachments are built but switched off** (`data-attach="off"` on the box;
+  Jonas, 2026-10-04): + for images and files, drag and drop and paste, thumbnails
+  or name + size with an ×. The app cannot receive files yet, so they would be
+  dropped silently. Switch them on (`data-attach="on"`) together with the web
+  client's upload hand-off.
 - **Kinds of business** under the composer: Webshop, Marketingbureau, Café og
   restaurant, Rådgivning, Håndværk, App eller software. Picking one sets a
   matching example; picking it again clears it.
 - **The app hand-off is not built yet.** The composer links to
-  `app.qorpera.com/?ide=…&type=…` and the price buttons to `?plan=…`; the web
-  client reads none of these, and attachments need an upload hand-off. Until
-  the client takes them, what people type or attach does not arrive.
+  `app.qorpera.com/?ide=…&kind=…` and the price buttons to `?plan=…`; the web
+  client reads none of these yet. Until it does, what people type does not
+  arrive. The kind is `kind`, not `type`: the client's `auth.ts` strips a
+  `type` parameter after a sign-in callback.
 - **The film** is one replica of the web client (same measurements as before)
   playing one evening, night and morning: the idea is sent, the Co-Founder
   hires four agents, the group chat fills while each agent's computer opens
@@ -49,7 +54,9 @@ untracked) before saying "update the website to this one". It replaces
 - **Prices:** three big cards, each with who it is for ("Til den første idé",
   "Til en virksomhed i gang", "Til en virksomhed døgnet rundt"), the price, a
   "Vælg …" button and plain features from the approved plan list. **No
-  computer-hour lines** (Jonas). Amounts unchanged (185 / 630 / 1.592 kr/md).
+  computer-hour lines** (Jonas); Standard keeps the approved relative line as
+  "Over 3,5 gange så meget computertid". Amounts unchanged (185 / 630 /
+  1.592 kr/md).
 - **Footer:** wordmark, one line, ©. No legal links until `/privacy` and
   `/terms` resolve on qorpera.com.
 - **System fonts only.** Danish copy throughout ("i gang" in two words).
