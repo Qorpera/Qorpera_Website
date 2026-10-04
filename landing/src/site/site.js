@@ -14,10 +14,10 @@
 
   /* the kinds of business, each with a short example said the way anyone would say it */
   const TYPES = [
-    { id: "webshop", name: "Webshop", ex: "En webshop med min keramik", icon: '<path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>' },
-    { id: "marketing", name: "Marketingbureau", ex: "Et marketingbureau i Odense", icon: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/>' },
-    { id: "cafe", name: "Café og restaurant", ex: "En café med bestilling online", icon: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5v2M12 3.5v2"/>' },
-    { id: "radgivning", name: "Rådgivning", ex: "Rådgivning om bæredygtighed", icon: '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M4 13h16"/>' },
+    { id: "webshop", name: "Webshop", ex: "En webshop med keramik", icon: '<path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>' },
+    { id: "marketing", name: "Marketingbureau", ex: "Et marketingbureau", icon: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/>' },
+    { id: "cafe", name: "Café og restaurant", ex: "En café med takeaway", icon: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5v2M12 3.5v2"/>' },
+    { id: "radgivning", name: "Rådgivning", ex: "Bæredygtig rådgivning", icon: '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M4 13h16"/>' },
     { id: "handvaerk", name: "Håndværk", ex: "Et malerfirma i Aarhus", icon: '<path d="M14.5 5.5l4 4-2 2-4-4z"/><path d="M12.5 7.5L5 15l4 4 7.5-7.5"/>' },
     { id: "app", name: "App eller software", ex: "En app til hundepassere", icon: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>' },
   ];
@@ -82,6 +82,11 @@
   });
 
   /* ------------------------------------------------ attachments (off until the app takes them) */
+  /* a dropped file must never replace the page: everywhere while attachments are off, outside the box while on */
+  const carriesFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
+  ["dragover", "drop"].forEach((ev) => addEventListener(ev, (e) => {
+    if (carriesFiles(e) && (!attachOn || !comp.contains(e.target))) { e.preventDefault(); e.dataTransfer.dropEffect = "none"; }
+  }));
   if (!attachOn) return;
   const ICON_DOC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>';
   const size = (n) => (n > 1e6 ? `${(n / 1e6).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(n / 1e3))} kB`);
@@ -106,13 +111,10 @@
     autosize();
   };
   const addFiles = (fl) => { [...fl].slice(0, 10 - list.length).forEach((f) => list.push(f)); render(); idea.focus(); };
-  const carriesFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
   fileIn.addEventListener("change", () => { addFiles(fileIn.files); fileIn.value = ""; });
   ["dragenter", "dragover"].forEach((ev) => comp.addEventListener(ev, (e) => { if (carriesFiles(e)) { e.preventDefault(); comp.classList.add("drop"); } }));
   comp.addEventListener("dragleave", () => comp.classList.remove("drop"));
   comp.addEventListener("drop", (e) => { comp.classList.remove("drop"); if (e.dataTransfer?.files?.length) { e.preventDefault(); addFiles(e.dataTransfer.files); } });
-  /* a file dropped just outside the box must not replace the page */
-  ["dragover", "drop"].forEach((ev) => addEventListener(ev, (e) => { if (carriesFiles(e) && !comp.contains(e.target)) e.preventDefault(); }));
   idea.addEventListener("paste", (e) => { const fl = e.clipboardData?.files; if (fl && fl.length) { e.preventDefault(); addFiles(fl); } });
 })();
 
