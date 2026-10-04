@@ -1,9 +1,66 @@
-# Current approved direction — "Start med en idé" (2026-09-28)
+# Current approved direction — "Fra idé til virksomhed" (2026-10-04)
+
+Jonas asked for a review of the live page and simpler ways to sell the
+platform (2026-10-04). Out of three directions he took the prompt-first one and
+refined it over five rounds (mockups A2–A6 in `../.artifacts/2026-10-04-simpler-site/`,
+untracked) before saying "update the website to this one". It replaces
+"Start med en idé". Everything below this section is history.
+
+- **Entry:** `index.html` (markup), `src/site/site.css`, `src/site/site.js`.
+  No framework, as before. `vite.config.mjs` still fills the title and og:
+  tags from `src/brand.js`.
+- **Three parts, in this order:** (1) one destination line, "Fra idé til
+  virksomhed.", with "Byg din virksomhed med AI. Gratis at komme i gang." under
+  it, then the composer, then the kinds of business; (2) the product film;
+  (3) the prices. Nothing else. Jonas's rules from the rounds:
+  - **Sell the destination, not the workforce.** The company we build, never
+    "a team that works for you". The film, its step labels ("Din idé · Vi
+    bygger · Din virksomhed") and the prices ("Én pris for hele
+    virksomheden.") follow this.
+  - **Minimal, for ordinary people.** No lead paragraphs, no coloured
+    headline words (the blue second line was removed on request), plain
+    everyday Danish. Let the product speak for itself.
+  - The composer stays in section 1, directly under the headline.
+- **The composer grows like the web client's** (`platform/packages/web`,
+  `conversation.ts` `#autosize` and `.composer-shell.is-expanded`): a one-line
+  pill until the text wraps or a file is attached, then the field takes the
+  full width with + and send in a row underneath, up to five lines (132px), then
+  it scrolls. Enter starts, Shift+Enter makes a new line. + attaches images and
+  files; drag and drop and paste work too; attachments show as thumbnails or
+  name + size with an ×. The placeholder writes out company ideas
+  until someone types or picks a kind.
+- **Kinds of business** under the composer: Webshop, Marketingbureau, Café og
+  restaurant, Rådgivning, Håndværk, App eller software. Picking one sets a
+  matching example; picking it again clears it.
+- **The app hand-off is not built yet.** The composer links to
+  `app.qorpera.com/?ide=…&type=…` and the price buttons to `?plan=…`; the web
+  client reads none of these, and attachments need an upload hand-off. Until
+  the client takes them, what people type or attach does not arrive.
+- **The film** is one replica of the web client (same measurements as before)
+  playing one evening, night and morning: the idea is sent, the Co-Founder
+  hires four agents, the group chat fills while each agent's computer opens
+  beside it, and in the morning "Godmorgen! Din virksomhed er klar til at åbne."
+  with the approval card, approved by a cursor. The sky behind the window
+  carries the time of day. It **loops while on screen** (holds the approved
+  frame, fades, starts the evening again) and resets when it leaves. The three
+  step labels under it are **buttons that replay from their beat**. Reduced
+  motion shows the last frame (or the end of the clicked beat). Phones get a
+  single column without the rail; the computer slides up over the thread.
+- **Prices:** three big cards, each with who it is for ("Til den første idé",
+  "Til en virksomhed i gang", "Til en virksomhed døgnet rundt"), the price, a
+  "Vælg …" button and plain features from the approved plan list. **No
+  computer-hour lines** (Jonas). Amounts unchanged (185 / 630 / 1.592 kr/md).
+- **Footer:** wordmark, one line, ©. No legal links until `/privacy` and
+  `/terms` resolve on qorpera.com.
+- **System fonts only.** Danish copy throughout ("i gang" in two words).
+
+# Previous direction — "Start med en idé" (2026-09-28)
 
 Jonas asked for three new designs "however you would sell the site the best"
 (2026-09-26), picked the third ("Én sætning") and refined it over many rounds
-before saying "let's update our website to this" (2026-09-28). It replaces the
-V24 React page as the live site. Everything below this section is history.
+before saying "let's update our website to this" (2026-09-28). It replaced the
+V24 React page as the live site; "Fra idé til virksomhed" replaced it on
+2026-10-04.
 
 - **Entry:** `index.html` (markup), `src/site/site.css`, `src/site/site.js`.
   No framework. The V24 React sources in `src/*.jsx` are no longer loaded; they

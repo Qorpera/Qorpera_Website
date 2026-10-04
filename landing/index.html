@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="da" class="no-js">
+<html lang="da">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>%BRAND_NAME% — %BRAND_TAGLINE%</title>
-    <meta name="description" content="Start med en idé. Qorpera bygger teamet: AI-agenter, der arbejder sammen på hver sin computer. Maskiner i Danmark." />
+    <meta name="description" content="Fra idé til virksomhed. Byg din virksomhed med AI. Gratis at komme i gang." />
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="/brand/final/favicon.ico" sizes="any" />
     <link rel="icon" href="/brand/final/favicon.svg" type="image/svg+xml" />
@@ -12,227 +12,109 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="%BRAND_NAME%" />
     <meta property="og:title" content="%BRAND_NAME% — %BRAND_TAGLINE%" />
-    <meta property="og:description" content="Start med en idé. Qorpera bygger teamet: AI-agenter, der arbejder sammen på hver sin computer." />
+    <meta property="og:description" content="Fra idé til virksomhed. Byg din virksomhed med AI. Gratis at komme i gang." />
     <meta name="twitter:card" content="summary_large_image" />
-    <script>document.documentElement.classList.remove("no-js");</script>
     <link rel="stylesheet" href="/src/site/site.css" />
   </head>
   <body>
     <header class="bar">
       <div class="bar__in">
         <a href="#top" aria-label="Qorpera, til toppen"><img class="bar__logo" src="/brand/final/qorpera-wordmark.svg" alt="Qorpera" width="79" height="21"></a>
-        <nav aria-label="Primær"><a href="#holdet">Sådan virker det</a><a href="#venner">Byg sammen</a><a href="#priser">Priser</a><a href="https://app.qorpera.com">Log ind</a></nav>
+        <nav aria-label="Primær"><a href="#film">Sådan virker det</a><a href="#priser">Priser</a><a href="https://app.qorpera.com">Log ind</a></nav>
         <a class="pill" href="https://app.qorpera.com">Prøv gratis</a>
       </div>
     </header>
 
     <main id="top">
-      <!-- 1 · the vision -->
-      <section class="hero" data-scene="hero">
+      <!-- screen one: where you are going, and the box to start -->
+      <section class="hero" id="start">
         <div class="wrap">
-          <div class="hero-top">
-            <h1 class="kt hero-h"><span class="line head">Start med en <span class="blue">idé.</span></span></h1>
-            <div class="hero-act"><div class="cta"><a class="pill big" href="https://app.qorpera.com">Prøv gratis</a><a class="pill big ghost" href="#skriv">Skriv din idé</a></div></div>
-          </div>
-          <div class="viz hero-viz">
-            <div class="fit app-fit tilt" id="hero-fit"><div class="inner">
-              <div class="app sel" aria-hidden="true">
-                <aside class="rail"><div class="top"><div class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#85857F" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="#85857F" stroke-width="2" stroke-linecap="round"/></svg>Søg</div><div class="plus">+</div></div><div class="cfw"><div class="cf"><img src="/avatars/crown.png" alt=""><span>Co-Founder</span></div></div><div class="me"><img class="pic" src="/v24/people/daniel.jpg" alt=""><span>Daniel Mayers</span></div></aside>
-                <section class="thread">
-                  <div class="tbar"><img src="/avatars/crown.png" alt="">Co-Founder <span class="chev">›</span><span class="tag">Eksempel</span><span class="pcb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
-                  <div class="view">
-                    <span class="when">I dag 19.38</span>
-                    <div class="b ag">Hej! Jeg er din Co-Founder. Hvad skal vi bygge?</div>
-                    <div class="msg mine" id="h-me"><div class="b me-b">Et nordisk keramikmærke, der sælger online.</div></div>
-                    <div class="typing" id="h-typing"><i></i><i></i><i></i></div>
-                    <div class="msg" id="h-plan"><div class="b ag">Godt. Jeg bygger virksomheden: hold, shop og lancering.</div></div>
+          <h1>Fra idé til virksomhed.</h1>
+          <p class="sub">Byg din virksomhed med AI. Gratis at komme i gang.</p>
+          <form class="ask" action="#" onsubmit="return false">
+            <img class="crown" src="/avatars/crown.png" alt="">
+            <div class="askbox" id="comp">
+              <div class="files" id="files" aria-live="polite"></div>
+              <div class="row">
+                <label class="attach" title="Tilføj billeder eller filer"><input type="file" id="file" multiple accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.ppt,.pptx,.key,.pages,.numbers" aria-label="Tilføj billeder eller filer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></label>
+                <label for="idea" class="visually-hidden">Hvad er din idé?</label>
+                <textarea id="idea" rows="1" maxlength="280" placeholder="En webshop med min keramik"></textarea>
+                <a class="go" id="go" href="https://app.qorpera.com" aria-label="Start"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </form>
+          <div class="types" id="types" role="group" aria-label="Hvilken slags virksomhed?"></div>
+        </div>
+      </section>
+
+      <!-- the product, on a loop -->
+      <section class="film" id="film" data-sky="eve" aria-label="Eksempel: fra idé til virksomhed">
+        <div class="sky" aria-hidden="true"><i class="eve"></i><i class="night"></i><i class="dawn"></i></div>
+        <div class="wrap">
+          <div class="clock" aria-hidden="true"><span class="ic" id="clk-ic"></span><span id="clk-day">Fredag</span><b id="clk">19.40</b></div>
+          <div class="fit" id="fit" aria-hidden="true">
+            <div class="stage" id="stage">
+              <div class="app">
+                <aside class="rail">
+                  <div class="search"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#85857F" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="#85857F" stroke-width="2" stroke-linecap="round"/></svg>Søg</div>
+                  <div class="cf sel" id="cf"><img src="/avatars/crown.png" alt=""><span>Co-Founder</span></div>
+                  <div class="hires" id="hires"></div>
+                  <div class="room" id="room"><span class="grp"><img src="/avatars/crown.png" alt=""><img src="/cast/rocket.png" alt=""><img src="/cast/heart.png" alt=""></span><div><b>Shop-lancering</b><small>Gruppechat</small></div></div>
+                  <div class="me"><img src="/v24/people/daniel.jpg" alt="">Daniel Mayers</div>
+                </aside>
+                <section class="main">
+                  <div class="tbar"><span class="ico" id="tb-ico"></span><b id="tb-name">Co-Founder</b><span class="tag">Eksempel</span></div>
+                  <div class="work" id="work">
+                    <div class="thread">
+                      <div class="msgs" id="msgs"></div>
+                      <div class="composer"><span class="txt" id="cmp">Besked…</span><span class="send" id="send"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                    </div>
+                    <div class="pc" id="pc">
+                      <div class="pcin">
+                        <div class="ph"><img id="pc-ava" src="/cast/rocket.png" alt=""><span id="pc-name">Bo · Computer</span><i></i></div>
+                        <div class="screen" id="screen"></div>
+                      </div>
+                    </div>
                   </div>
-                  <div class="cwrap"><div class="composer" id="h-comp"><span class="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></span><span class="txt" id="h-text">Besked…</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
                 </section>
               </div>
-            </div></div>
-        
-          </div>
-        </div>
-      </section>
-
-      <!-- 2 · it builds the company -->
-      <section class="sec" id="holdet" data-scene="build">
-        <div class="wrap duo">
-          <div class="copy">
-            <h2 class="kt"><span class="line eyebrow">Qorpera bygger</span><span class="line head"><span class="blue">teamet.</span></span></h2>
-          </div>
-          <div class="viz build-viz">
-            <div class="callout" id="b-say1"><img src="/avatars/crown.png" alt=""><div class="b ag">Jeg ansætter et hold på seks.</div></div>
-            <div class="fit rail-fit"><div class="inner">
-              <div class="win solo-rail sel" aria-hidden="true">
-                <div class="cfw"><div class="cf"><img src="/avatars/crown.png" alt=""><span>Co-Founder</span></div></div>
-                <div class="hires" id="b-hires"></div>
-                <div class="room-row" id="b-room"><span class="gic"><img src="/avatars/crown.png" alt=""><img src="/cast/flame.png" alt=""><img src="/cast/rocket.png" alt=""><img src="/cast/heart.png" alt=""></span><div><b>Shop-lancering</b><span class="sub">Gruppechat</span></div></div>
-              </div>
-            </div></div>
-            <div class="callout low" id="b-say2"><img src="/avatars/crown.png" alt=""><div class="b ag">Holdet mødes i Shop-lancering.</div></div>
-        
-          </div>
-        </div>
-      </section>
-
-      <!-- 3 · they talk -->
-      <section class="sec" style="background:var(--paper)" data-scene="talk">
-        <div class="wrap duo flip">
-          <div class="copy">
-            <h2 class="kt"><span class="line eyebrow">De taler</span><span class="line head"><span class="coral">sammen.</span></span></h2>
-          </div>
-          <div class="viz">
-            <div class="fit chat-fit" style="max-width:600px;margin-inline:auto"><div class="inner">
-              <div class="win" aria-hidden="true">
-                <div class="tbar"><span class="gic sm"><img src="/avatars/crown.png" alt=""><img src="/cast/flame.png" alt=""><img src="/cast/rocket.png" alt=""><img src="/cast/heart.png" alt=""></span>Shop-lancering <span class="chev">›</span><span class="tag">Eksempel</span><span class="pcb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
-                <div class="view" id="t-view"><span class="when">I dag 19.52</span></div>
-                <div class="cwrap"><div class="composer"><span class="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></span><span class="txt">Besked…</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
-              </div>
-            </div></div>
-        
-          </div>
-        </div>
-      </section>
-
-      <!-- 4 · multiplayer -->
-      <section class="sec" id="venner" data-scene="friends">
-        <div class="wrap duo">
-          <div class="copy">
-            <h2 class="kt"><span class="line eyebrow">Byg med</span><span class="line head"><span class="blue">venner.</span></span></h2>
-          </div>
-          <div class="viz">
-            <div class="fit chat-fit" style="max-width:600px;margin-inline:auto"><div class="inner">
-              <div class="win mp" aria-hidden="true">
-                <div class="tbar"><span class="gic sm"><img src="/avatars/crown.png" alt=""><img src="/cast/flame.png" alt=""><img src="/cast/rocket.png" alt=""><img src="/cast/heart.png" alt=""></span>Shop-lancering <span class="chev">›</span><span class="pcb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
-                <div class="members"><img class="p" src="/v24/people/daniel.jpg" alt=""><img class="p new" id="f-maya" src="/v24/people/maya.jpg" alt=""><img class="p new" id="f-alex" src="/v24/people/alex.jpg" alt=""><span class="sep"></span><img class="a" src="/avatars/crown.png" alt=""><img class="a" src="/cast/flame.png" alt=""><img class="a" src="/cast/rocket.png" alt=""><img class="a" src="/cast/heart.png" alt=""><img class="a" src="/cast/planet.png" alt=""><span class="inv" id="f-inv">＋ Inviter</span></div>
-                <div class="toast" id="f-toast"><img id="f-toast-img" src="/v24/people/maya.jpg" alt=""><span id="f-toast-txt">Maya er med</span></div>
-                <div class="view" id="f-view"><span class="when">I dag 20.14</span></div>
-                <div class="cwrap"><div class="composer"><span class="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></span><span class="txt">Besked…</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
-              </div>
-            </div></div>
-        
-          </div>
-        </div>
-      </section>
-
-      <!-- 5 · six computers -->
-      <section class="sec wall-sec" data-scene="wall">
-        <div class="wrap">
-          <div class="center-head">
-            <h2 class="kt"><span class="line eyebrow">Agenterne arbejder parallelt.</span><span class="line head">Én <span class="blue">computer</span> hver.</span></h2>
-          </div>
-          <div class="viz"><div class="wall" id="wall" aria-hidden="true"></div></div>
-        </div>
-      </section>
-
-      <!-- 6 · the night, then delivery at dawn -->
-      <section class="sec dark-sec" id="natten" data-scene="night">
-        <div class="dawn" aria-hidden="true"></div>
-        <div class="wrap duo">
-          <div class="copy">
-            <div class="clock"><div class="day"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="#FFD36B"/></svg><span id="n-day">FREDAG</span></div><div class="digits" id="n-digits">22:14</div></div>
-            <div class="swap">
-              <h2 class="kt" id="k-night"><span class="line eyebrow">De arbejder</span><span class="line head">hele natten.</span></h2>
-              <h2 class="kt" id="k-ship"><span class="line eyebrow">Og om morgenen</span><span class="line head">er det leveret.</span></h2>
+              <svg class="cursor" id="cur" viewBox="0 0 16 20" width="20" height="25"><path d="M1 1 L1 16 L5 12 L8 19 L11 18 L8 11 L14 11 Z" fill="#111214" stroke="#fff" stroke-width="1.4"/></svg>
             </div>
           </div>
-          <div class="viz nightviz" id="n-viz">
-            <div class="fit app-fit tilt"><div class="inner">
-              <div class="app dark" aria-hidden="true">
-                <aside class="rail"><div class="top"><div class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#85857F" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="#85857F" stroke-width="2" stroke-linecap="round"/></svg>Søg</div><div class="plus">+</div></div><div class="cfw"><div class="cf"><img src="/avatars/crown.png" alt=""><span>Co-Founder</span></div></div><div class="hires" id="n-hires"></div><div class="room-row on" style="animation:none"><span class="gic"><img src="/avatars/crown.png" alt=""><img src="/cast/flame.png" alt=""><img src="/cast/rocket.png" alt=""><img src="/cast/heart.png" alt=""></span><div><b>Shop-lancering</b><span class="sub">Gruppechat</span></div></div><div class="me"><img class="pic" src="/v24/people/daniel.jpg" alt=""><span>Daniel Mayers</span></div></aside>
-                <section class="thread">
-                  <div class="tbar"><span class="gic sm"><img src="/avatars/crown.png" alt=""><img src="/cast/flame.png" alt=""><img src="/cast/rocket.png" alt=""><img src="/cast/heart.png" alt=""></span>Shop-lancering <span class="chev">›</span><span class="pcb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
-                  <div class="view" id="n-view"></div>
-                  <div class="cwrap"><div class="composer"><span class="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></span><span class="txt">Besked…</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
-                </section>
-              </div>
-            </div></div>
-            <div class="ships" id="ships" aria-hidden="true"></div>
-        
-          </div>
+          <ol class="beats" aria-label="Afspil fra"><li><button type="button"><span>Din idé</span><i></i></button></li><li><button type="button"><span>Vi bygger</span><i></i></button></li><li><button type="button"><span>Din virksomhed</span><i></i></button></li></ol>
         </div>
       </section>
 
-      <!-- 7 · the shop by sunrise -->
-      <section class="sec shop-sec" data-scene="shop">
-        <div class="wrap duo">
-          <div class="copy">
-            <h2 class="kt"><span class="line eyebrow">Ved solopgang</span><span class="line head">er arbejdet</span><span class="line head"><span class="clay">klar.</span></span></h2>
+      <section class="sec price paper" id="priser">
+        <div class="wrap">
+          <h2>Én pris for hele virksomheden.</h2>
+          <div class="plans">
+            <div class="plan">
+              <span class="nm">Basis</span><span class="for">Til den første idé</span>
+              <span class="amt">185<small>kr/md</small></span>
+              <a class="get" href="https://app.qorpera.com/?plan=basis">Vælg Basis</a>
+              <ul><li>Din virksomhed i skyen, også når din computer er slukket</li><li>Følg med fra computer og mobil</li><li>100 GB lagerplads</li></ul>
+            </div>
+            <div class="plan pick">
+              <span class="nm">Standard</span><span class="for">Til en virksomhed i gang</span>
+              <span class="amt">630<small>kr/md</small></span>
+              <a class="get" href="https://app.qorpera.com/?plan=standard">Vælg Standard</a>
+              <ul><li class="all">Alt i Basis, plus</li><li>Over 3,5 gange så meget arbejde</li><li>Forrang, når der er travlt</li><li>250 GB lagerplads</li></ul>
+            </div>
+            <div class="plan">
+              <span class="nm">Dedikeret computer</span><span class="for">Til en virksomhed døgnet rundt</span>
+              <span class="amt">1.592<small>kr/md</small></span>
+              <a class="get" href="https://app.qorpera.com/?plan=dedikeret">Vælg Dedikeret</a>
+              <ul><li class="all">Alt i Standard, plus</li><li>Din egen computer hele måneden</li><li>Nye funktioner før alle andre</li><li>500 GB lagerplads</li></ul>
+            </div>
           </div>
-          <div class="viz">
-            <div class="builtby" id="s-by" aria-hidden="true"><span>Bygget i nat af</span><img src="/cast/rocket.png" alt=""><img src="/cast/heart.png" alt=""><img src="/cast/flame.png" alt=""></div>
-            <div class="fit shop-fit" aria-hidden="true"><div class="inner"><div class="shopwin" id="shop"></div></div></div>
-        
-          </div>
+          <p class="fine">Priser pr. måned ekskl. moms · Prøv gratis uden betalingskort</p>
         </div>
-      </section>
-
-      <!-- 8 · you decide -->
-      <section class="sec" data-scene="decide">
-        <div class="wrap duo flip">
-          <div class="copy">
-            <h2 class="kt"><span class="line eyebrow">Du træffer</span><span class="line head">de store <span class="green">valg.</span></span></h2>
-          </div>
-          <div class="viz">
-            <div class="fit decide-fit" style="max-width:600px;margin-inline:auto"><div class="inner">
-              <div class="win">
-                <div class="tbar"><img src="/avatars/crown.png" alt="">Co-Founder <span class="chev">›</span><span class="tag">Eksempel</span><span class="pcb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
-                <div class="inner2">
-                  <span class="when">I dag 7.50</span>
-                  <div class="b ag">Godmorgen! Klar til at åbne?</div>
-                  <div class="card" id="card">
-                    <div class="top"><span id="card-ico"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="8" cy="5" r=".9" fill="currentColor"/></svg></span>Godkendelse<span class="badge" id="card-badge">Afventer beslutning</span></div>
-                    <h4>Åbn webshoppen</h4>
-                    <div class="fit rq-fit" aria-hidden="true"><div class="inner"><div class="shopwin flat on" id="rq-shop"></div></div><span class="rq-live" id="rq-live">Går live kl. 10.00</span></div>
-                    <div class="spend"><div class="ad-thumb"><div class="potshape s1" style="--pot:#fff"><i></i></div><div class="potshape s0" style="--pot:#fff"><i></i></div></div><div class="spend-t"><b>Lanceringskampagne</b><span>Annoncer i 7 dage</span></div><strong>5.000 kr</strong></div>
-                    <div class="row"><button type="button" id="no">Afvis</button><button type="button" class="yes" id="yes"><span class="lbl">Godkend</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.8 8.4l2.8 2.8 5.6-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-                  </div>
-                </div>
-                <div class="cwrap"><div class="composer"><span class="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg></span><span class="txt">Besked…</span><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
-                <svg class="cursor" id="d-cur" viewBox="0 0 16 20" style="width:20px;height:25px;opacity:0" aria-hidden="true"><path d="M1 1 L1 16 L5 12 L8 19 L11 18 L8 11 L14 11 Z" fill="#111214" stroke="#fff" stroke-width="1.4"/></svg>
-              </div>
-            </div></div>
-        
-          </div>
-        </div>
-      </section>
-
-      <!-- 9 · open for business -->
-      <section class="sec open-sec" data-scene="open">
-        <div class="wrap duo even">
-          <div class="copy money">
-            <h2 class="kt"><span class="line eyebrow">Kl. 10.00</span><span class="line head">Butikken er åben.</span></h2>
-            <div><div class="num" id="o-num">0 kr</div><div class="label">i salg på første dag</div>
-            <svg viewBox="0 0 470 130" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1FB85F" stop-opacity=".28"/><stop offset="1" stop-color="#1FB85F" stop-opacity="0"/></linearGradient></defs><path id="o-area" fill="url(#mfill)"/><path id="o-line" fill="none" stroke="#1FB85F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div>
-          </div>
-          <div class="viz"><div class="orders" id="orders" aria-hidden="true"></div></div>
-        </div>
-      </section>
-
-      <!-- 10 · write your own -->
-      <section class="end" id="skriv" aria-labelledby="end-title">
-        <div class="cast" id="cast" aria-hidden="true">
-          <span class="slot" style="--c:#1FCB7E"><span class="body"><img src="/cast/acorn.png" alt="" style="--i:0"></span><span class="wd"><i></i><i></i><i></i></span></span><span class="slot" style="--c:#3D6BE0"><span class="body"><img src="/cast/rocket.png" alt="" style="--i:1"></span><span class="wd"><i></i><i></i><i></i></span></span><span class="slot" style="--c:#FF365E"><span class="body"><img src="/cast/flame.png" alt="" style="--i:2"></span><span class="wd"><i></i><i></i><i></i></span></span><span class="slot crown" style="--c:#FCB51B"><span class="body"><img src="/avatars/crown.png" alt="" style="--i:3"></span><span class="wd"><i></i><i></i><i></i></span></span><span class="slot" style="--c:#4A4744"><span class="body"><img src="/cast/planet.png" alt="" style="--i:4"></span><span class="wd"><i></i><i></i><i></i></span></span><span class="slot" style="--c:#9A9A98"><span class="body"><img src="/cast/ghost.png" alt="" style="--i:5"></span><span class="wd"><i></i><i></i><i></i></span></span><span class="slot" style="--c:#18C9BC"><span class="body"><img src="/cast/heart.png" alt="" style="--i:6"></span><span class="wd"><i></i><i></i><i></i></span></span>
-        </div>
-        <div class="lock"><img class="icon" src="/brand/final/apple-touch-icon.png" alt="" width="180" height="180"><img class="mark" src="/brand/final/qorpera-wordmark.svg" alt="Qorpera" width="252" height="67"></div>
-        <h2 id="end-title">Virksomheden, der bygger sig selv.</h2>
-        <div class="ask">
-          <label for="idea">Hvad skal I bygge?</label>
-          <div class="askbox"><input id="idea" type="text" maxlength="140" autocomplete="off" placeholder="Et nordisk keramikmærke, der sælger online"><a id="go" href="https://app.qorpera.com">Byg den</a></div>
-          <p>Gratis · Uden betalingskort</p>
-        </div>
-        <div class="plans" id="priser">
-          <div class="plan"><b>Basis</b><strong>185<small>kr/md</small></strong><span>74 computertimer</span></div>
-          <div class="plan pick"><b>Standard</b><strong>630<small>kr/md</small></strong><span>286 computertimer</span></div>
-          <div class="plan"><b>Dedikeret computer</b><strong>1.592<small>kr/md</small></strong><span>Hele måneden</span></div>
-        </div>
-        <p class="fine">Betal for computertimer, ikke per agent · Ekskl. moms</p>
       </section>
     </main>
 
-    <footer><div class="in"><img src="/brand/final/qorpera-wordmark.svg" alt="Qorpera" width="64" height="17"><span>AI-agenter, der bygger og driver din virksomhed. Maskiner i Danmark.</span><span>© 2026 Qorpera</span></div></footer>
+    <footer><div class="in"><img src="/brand/final/qorpera-wordmark.svg" alt="Qorpera" width="64" height="17"><span>Vi bygger din virksomhed med AI. Maskiner i Danmark.</span><span>© 2026 Qorpera</span></div></footer>
+
     <script type="module" src="/src/site/site.js"></script>
   </body>
 </html>
