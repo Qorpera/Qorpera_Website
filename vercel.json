@@ -4,5 +4,23 @@
   "installCommand": "cd landing && npm install",
   "buildCommand": "cd landing && npx vite build",
   "outputDirectory": "landing/dist/client",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/privacy",
+      "destination": "/privatliv",
+      "permanent": true
+    },
+    {
+      "source": "/terms",
+      "destination": "/vilkaar",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }
