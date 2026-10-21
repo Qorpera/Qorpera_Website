@@ -1,3 +1,13 @@
+# Privacy policy and terms (2026-10-21)
+
+Enable Banking's production app form needs a privacy policy and terms link, and the
+old Next.js /privacy and /terms pages stopped resolving with the redesign (their
+April text described the old AI-Check product). Jonas: "write them". Two static
+Danish pages in `public/`: `privatliv.html` and `vilkaar.html` with `legal.css`.
+`vercel.json` gets `cleanUrls` (so /privatliv and /vilkaar serve the files ahead of
+the SPA rewrite) and permanent redirects /privacy → /privatliv, /terms → /vilkaar.
+Plain everyday Danish, no framework, light and dark. Content changes need Jonas.
+
 # Current approved direction — "Fra idé til virksomhed" (2026-10-04)
 
 Jonas asked for a review of the live page and simpler ways to sell the
