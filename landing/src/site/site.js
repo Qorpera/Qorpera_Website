@@ -382,3 +382,12 @@
     });
   } else jump(END);
 })();
+
+/* The falling steps of the price grow once when they come into view. */
+(() => {
+  const steps = document.getElementById("steps");
+  if (!steps) return;
+  if (!("IntersectionObserver" in window)) { steps.classList.add("on"); return; }
+  const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { steps.classList.add("on"); seen.disconnect(); } }, { threshold: .35 });
+  seen.observe(steps);
+})();
