@@ -1,3 +1,13 @@
+# Prices are the good will plan (2026-11-06)
+
+Jonas replaced the three plans: the section now says "Vi investerer i din idé.", that you borrow
+our servers and computer power free, and shows the five falling steps of monthly sales (10 %, 5 %,
+2 %, 1 %, 0,2 %), drawn to scale, then the deal drawn at the bottom. Jonas's words: "just say how
+they get to lend our servers and compute for free as investment in some great way, and add a
+visual component at the bottom". The steps must match Settings → Company in the app. The Danish
+name of the plan is not chosen yet, so it stays off the page. /vilkaar still mentions paid plans:
+its wording needs Jonas.
+
 # Review loop on the landing page (2026-11-06)
 
 Jonas asked for the review loop from the app's wall on this page too, and said "ship it" after
@@ -6,7 +16,7 @@ The direction below stands. What changed: the film ends on the open shop with or
 the code screen is a customer's checkout, "Du sover" shows by the clock late at night, the headline
 is larger and the film starts in the first view. The line under the headline is now "AI bygger og
 driver den sammen med dig. Gratis at komme i gang." Kept on purpose, though both reviewers pushed
-against it: that line stays between the headline and the box, and "Én pris for hele virksomheden."
+against it: that line stays between the headline and the box.
 
 # Privacy policy and terms (2026-10-21)
 
@@ -35,8 +45,7 @@ untracked) before saying "update the website to this one". It replaces
   (3) the prices. Nothing else. Jonas's rules from the rounds:
   - **Sell the destination, not the workforce.** The company we build, never
     "a team that works for you". The film, its step labels ("Din idé · Vi
-    bygger · Din virksomhed") and the prices ("Én pris for hele
-    virksomheden.") follow this.
+    bygger · Din virksomhed") and the prices follow this.
   - **Minimal, for ordinary people.** No lead paragraphs, no coloured
     headline words (the blue second line was removed on request), plain
     everyday Danish. Let the product speak for itself.

@@ -20,7 +20,7 @@
     <header class="bar">
       <div class="bar__in">
         <a href="#top" aria-label="Qorpera, til toppen"><img class="bar__logo" src="/brand/final/qorpera-wordmark.svg" alt="Qorpera" width="79" height="21"></a>
-        <nav aria-label="Primær"><a href="#film">Sådan virker det</a><a href="#priser">Priser</a><a href="https://app.qorpera.com">Log ind</a></nav>
+        <nav aria-label="Primær"><a href="#film">Sådan virker det</a><a href="#priser">Pris</a><a href="https://app.qorpera.com">Log ind</a></nav>
         <a class="pill" href="https://app.qorpera.com">Prøv gratis</a>
       </div>
     </header>
@@ -88,29 +88,33 @@
 
       <section class="sec price paper" id="priser">
         <div class="wrap">
-          <h2>Én pris for hele virksomheden.</h2>
-          <p class="try">Prøv gratis uden betalingskort</p>
-          <div class="plans">
-            <div class="plan">
-              <span class="nm">Basis</span><span class="for">Til den første idé</span>
-              <span class="amt">185<small>kr/md</small></span>
-              <a class="get" href="https://app.qorpera.com/?plan=basis">Vælg Basis</a>
-              <ul><li>Din virksomhed i skyen, også når din computer er slukket</li><li>Følg med fra computer og mobil</li><li>100 GB lagerplads</li></ul>
+          <h2>Vi investerer i din idé.</h2>
+          <p class="try">Du låner vores servere og computerkraft gratis. Først når du sælger, får vi en lille del. Jo mere du sælger, jo mindre del.</p>
+          <ol class="steps" id="steps" role="list" aria-label="Andel af dit salg hver måned">
+            <li style="--h:1"><i></i><b>10 %</b><span>de første 100.000 kr</span></li>
+            <li style="--h:.5"><i></i><b>5 %</b><span>op til 250.000 kr</span></li>
+            <li style="--h:.2"><i></i><b>2 %</b><span>op til 500.000 kr</span></li>
+            <li style="--h:.1"><i></i><b>1 %</b><span>op til 1 mio. kr</span></li>
+            <li style="--h:.02"><i></i><b>0,2 %</b><span>over 1 mio. kr</span></li>
+          </ol>
+          <p class="sum">Sælger du for 50.000 kr på en måned, betaler du 5.000 kr. Sælger du ingenting, betaler du 0 kr.</p>
+          <a class="get" href="https://app.qorpera.com">Prøv gratis</a>
+          <p class="fine">Af dit salg hver måned, ekskl. moms · Du bruger din egen ChatGPT-konto</p>
+          <figure class="deal" id="deal" aria-label="Vi låner dig vores servere gratis. Når du sælger, får vi en lille del.">
+            <div class="deal-side">
+              <div class="crew" aria-hidden="true"><img src="/cast/rocket.png" alt=""><img src="/cast/heart.png" alt=""><img src="/cast/flame.png" alt=""><img src="/cast/acorn.png" alt=""></div>
+              <div class="rack" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <figcaption>Vores servere</figcaption>
             </div>
-            <div class="plan pick">
-              <span class="nm">Standard</span><span class="for">Til en virksomhed i gang</span>
-              <span class="amt">630<small>kr/md</small></span>
-              <a class="get" href="https://app.qorpera.com/?plan=standard">Vælg Standard</a>
-              <ul><li class="all">Alt i Basis, plus</li><li>Kan arbejde over 3,5 gange så længe som i Basis</li><li>Forrang, når der er travlt</li><li>250 GB lagerplads</li></ul>
+            <div class="deal-flow" aria-hidden="true">
+              <div class="lane out"><b>Gratis</b><span class="line"></span></div>
+              <div class="lane back"><span class="line"><em>kr</em></span><small>En lille del, når du sælger</small></div>
             </div>
-            <div class="plan">
-              <span class="nm">Dedikeret computer</span><span class="for">En computer kun til din virksomhed</span>
-              <span class="amt">1.592<small>kr/md</small></span>
-              <a class="get" href="https://app.qorpera.com/?plan=dedikeret">Vælg Dedikeret</a>
-              <ul><li class="all">Alt i Standard, plus</li><li>Din egen computer hele måneden</li><li>Nye funktioner før alle andre</li><li>500 GB lagerplads</li></ul>
+            <div class="deal-side">
+              <div class="shopbox" aria-hidden="true"><span class="ping">Ny ordre</span><div class="minishop"><div class="bar2">lerhave.dk</div><div class="wares"><i class="pot bowl" style="--pc:#C8745A"></i><i class="pot vase" style="--pc:#7E9C8F"></i><i class="pot cup" style="--pc:#5B6B9A"></i></div></div></div>
+              <figcaption>Din virksomhed</figcaption>
             </div>
-          </div>
-          <p class="fine">Priser pr. måned ekskl. moms</p>
+          </figure>
         </div>
       </section>
     </main>
