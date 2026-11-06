@@ -5,8 +5,8 @@ our servers and computer power free, and shows the five falling steps of monthly
 2 %, 1 %, 0,2 %), drawn to scale, then the deal drawn at the bottom. Jonas's words: "just say how
 they get to lend our servers and compute for free as investment in some great way, and add a
 visual component at the bottom". The steps must match Settings → Company in the app. The Danish
-name of the plan is not chosen yet, so it stays off the page. /vilkaar still mentions paid plans:
-its wording needs Jonas.
+name of the plan is not chosen yet, so it stays off the page. /vilkaar states the same steps in the
+wording Jonas approved; change the two together.
 
 # Review loop on the landing page (2026-11-06)
 
