@@ -25,7 +25,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------------------------------------------------------------- header */
-.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border-bottom: 1px solid var(--line); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
 .bar__in { max-width: 1080px; margin: 0 auto; padding-inline: max(clamp(16px, 4vw, 32px), env(safe-area-inset-left, 0px)); height: 56px; display: flex; align-items: center; gap: 22px; }
 .bar__logo { height: 21px; width: auto; }
 .bar nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; font-weight: 500; }
@@ -55,12 +55,13 @@ footer .in { max-width: 1080px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 3
 footer img { height: 17px; width: auto; }
 
 /* ---------------------------------------------------------------- screen one: the destination, the composer, the kinds of business */
-.hero { min-height: min(calc(100svh - 57px), 900px); display: flex; align-items: center; text-align: center; padding: 72px 0 96px; }
+/* The first screen ends early, so the night sky of the film shows below it. */
+.hero { min-height: min(calc(100svh - 57px - 200px), 800px); display: flex; align-items: center; text-align: center; padding: 40px 0 24px; }
 .hero .wrap { width: 100%; }
-.hero h1 { font-size: clamp(34px, 4.6vw, 58px); }
+.hero h1 { font-size: clamp(44px, 6.6vw, 84px); }
 .hero .sub { margin: 18px auto 0; max-width: 34em; font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); text-wrap: balance; }
-.ask { position: relative; max-width: 680px; margin: 72px auto 0; }
-.ask .crown { position: absolute; left: 22px; top: -46px; width: 64px; height: 64px; z-index: 2; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(39, 16, 41, .18)); }
+.ask { position: relative; max-width: 680px; margin: 76px auto 0; }
+.ask .crown { position: absolute; left: 20px; top: -62px; width: 84px; height: 84px; z-index: 2; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(39, 16, 41, .18)); }
 .askbox { position: relative; border-radius: 33px; background: #fff; padding: 9px; text-align: left; box-shadow: 0 0 0 1px rgba(17, 18, 20, .12), 0 24px 48px -28px rgba(10, 30, 80, .35); transition: box-shadow .2s, border-radius .2s, background .2s; }
 .askbox:focus-within { box-shadow: 0 0 0 2px var(--ink), 0 24px 48px -28px rgba(10, 30, 80, .45); }
 .askbox.drop { background: #F4F8FF; box-shadow: 0 0 0 2px var(--blue), 0 24px 48px -28px rgba(10, 60, 160, .45); }
@@ -106,7 +107,8 @@ footer img { height: 17px; width: auto; }
 
 /* ---------------------------------------------------------------- prices: big cards, plain features, a button each */
 .price { text-align: center; }
-.price h2 { margin-bottom: 40px; }
+.price h2 { margin-bottom: 12px; }
+.price .try { margin: 0 0 40px; font-size: 18px; font-weight: 500; color: var(--ink); }
 .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1080px; margin: 0 auto; text-align: left; }
 .plan { display: flex; flex-direction: column; border-radius: 28px; background: #fff; padding: 32px 30px 30px; min-height: 470px; box-shadow: 0 0 0 1px var(--line); }
 .plan.pick { background: var(--ink); color: #fff; box-shadow: none; }
@@ -136,7 +138,7 @@ footer img { height: 17px; width: auto; }
    "{navn} · Computer"), drawn at a fixed design size and scaled to its column.
    The sky behind it carries the time of day; the window never changes colour. */
 
-.film { position: relative; padding: 36px 0 clamp(72px, 9vw, 112px); overflow: hidden; }
+.film { position: relative; padding: 24px 0 clamp(72px, 9vw, 112px); overflow: hidden; }
 .film .wrap { position: relative; z-index: 1; }
 .sky { position: absolute; inset: 0; background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%); }
 .sky i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
@@ -152,7 +154,7 @@ footer img { height: 17px; width: auto; }
 
 /* clock and beats: the only words outside the window */
 .clock { display: flex; align-items: center; justify-content: center; gap: 10px; height: 40px; font-size: 15px; font-weight: 600; color: var(--ink-2); transition: color 1.2s, opacity .45s ease; }
-.clock b { font-size: 22px; letter-spacing: -.01em; color: var(--ink); font-variant-numeric: tabular-nums; transition: color 1.2s; }
+.clock b { font-size: 30px; letter-spacing: -.01em; color: var(--ink); font-variant-numeric: tabular-nums; transition: color 1.2s; }
 .clock .ic { width: 20px; height: 20px; display: grid; place-items: center; }
 .clock .ic svg { width: 20px; height: 20px; }
 .film[data-sky="night"] .clock, .film[data-sky="dawn"] .clock { color: rgba(255, 255, 255, .7); }
@@ -162,13 +164,13 @@ footer img { height: 17px; width: auto; }
 .beats li i { display: block; height: 3px; margin-top: 8px; border-radius: 2px; background: rgba(17, 18, 20, .1); overflow: hidden; position: relative; transition: background 1.2s; }
 .beats li i::after { content: ""; position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: var(--blue); transition: transform var(--d, 0s) linear; }
 .beats li.on { color: var(--ink); }
-.film[data-sky="night"] .beats li, .film[data-sky="dawn"] .beats li { color: rgba(255, 255, 255, .55); }
-.film[data-sky="night"] .beats li.on, .film[data-sky="dawn"] .beats li.on { color: #fff; }
-.film[data-sky="night"] .beats li i, .film[data-sky="dawn"] .beats li i { background: rgba(255, 255, 255, .18); }
-.film[data-sky="night"] .beats li i::after, .film[data-sky="dawn"] .beats li i::after { background: #fff; }
+.film[data-sky="night"] .beats li { color: rgba(255, 255, 255, .55); }
+.film[data-sky="night"] .beats li.on { color: #fff; }
+.film[data-sky="night"] .beats li i { background: rgba(255, 255, 255, .18); }
+.film[data-sky="night"] .beats li i::after { background: #fff; }
 
 /* the scaled stage */
-.fit { position: relative; max-width: 900px; margin: 20px auto 0; transition: opacity .45s ease; }
+.fit { position: relative; max-width: 960px; margin: 20px auto 0; transition: opacity .45s ease; }
 .stage { position: absolute; left: 0; top: 0; width: 1000px; height: 600px; transform-origin: 0 0; font: 400 15px/1.35 var(--sans); color: #111; }
 .fit.compact .stage { width: 440px; height: 640px; }
 .instant, .instant * { transition: none !important; animation: none !important; }
@@ -261,10 +263,6 @@ footer img { height: 17px; width: auto; }
 .item.in { opacity: 1; transform: none; }
 
 /* Bo: code */
-.scr.code { background: #14161F; }
-.scr.code .chrome { background: #1B1E29; border-color: rgba(255, 255, 255, .06); color: #8A93B2; }
-.scr.code .chrome i { background: #343849; }
-.scr.code .body { font: 12px/1.75 ui-monospace, "SF Mono", Menlo, monospace; color: #D6DEEB; }
 .ln { white-space: pre; clip-path: inset(0 100% 0 0); transition: clip-path .45s steps(18); }
 .ln.in { clip-path: inset(0 0 0 0); }
 .k { color: #C792EA; } .f { color: #82AAFF; } .s { color: #C3E88D; }
@@ -331,5 +329,73 @@ footer img { height: 17px; width: auto; }
 /* the beat labels replay the film from their beat */
 .beats button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 6px 4px 4px; border-radius: 10px; cursor: pointer; text-align: center; }
 .beats button:hover span { color: var(--ink); }
-.film[data-sky="night"] .beats button:hover span, .film[data-sky="dawn"] .beats button:hover span { color: #fff; }
+.film[data-sky="night"] .beats button:hover span { color: #fff; }
 .beats button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+/* A customer's checkout on an agent's computer, and the open shop at the end. */
+.cart { display: grid; align-content: start; gap: 10px; font-size: 14px; }
+.cart .line { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; min-height: 58px; padding: 0 12px; border-radius: 10px; background: #FAF7F3; }
+.cart .line .pot { justify-self: center; }
+.cart .sum { display: flex; justify-content: space-between; padding: 4px 12px; font-weight: 650; }
+.cart .pay { height: 44px; display: grid; place-items: center; border-radius: 10px; background: #5A78FF; color: #fff; font-weight: 650; }
+.cart .pass { color: #0F7A5A; font-weight: 600; text-align: center; }
+.work.pc-open .ok-card { width: 100%; }
+.live { position: relative; padding: 20px; background: #FBF8F4; }
+.live h5 { margin: 4px 0 18px; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; font-weight: 700; color: #171716; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grid3 .prod { height: 196px; background: #fff; color: #171716; font-size: 12px; }
+.grid3 .prod small { margin-top: auto; color: #6E6E73; }
+.grid3 .prod .pot { margin-top: auto; }
+.orders { position: absolute; left: 16px; right: 16px; bottom: 16px; display: grid; gap: 8px; }
+.order { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 12px; background: #171716; color: #fff; font-size: 13px; opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .5s cubic-bezier(.2, .8, .2, 1); }
+.order span { color: #68E09A; font-weight: 600; }
+.order.in { opacity: 1; transform: none; }
+/* The end: the shop is the biggest thing on screen. */
+.rail { transition: width .7s cubic-bezier(.4, 0, .2, 1), padding .7s cubic-bezier(.4, 0, .2, 1); overflow: hidden; }
+.open-shop .rail { width: 0; padding-inline: 0; }
+.pc.shop.open, .pc.shop .pcin { width: 620px; }
+.clock .sleep { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .8s ease, opacity .8s ease; }
+.film.asleep[data-sky="night"] .clock .sleep { max-width: 120px; opacity: 1; }
+.hello { align-self: center; width: 110px; height: 110px; margin: auto 0; object-fit: contain; }
+.fit.compact .open-shop .ok-card { opacity: 0; transition: opacity .3s; }
+.fit.compact .open-shop .msgs .b { opacity: 0; }
+.fit.compact .cursor { display: none; }
+.fit.compact .pc.open { height: 370px; }
+.fit.compact .work.pc-open .msgs { padding-bottom: 386px; }
+.fit.compact .pc.shop.open { width: auto; height: 500px; }
+.fit.compact .pc.shop .pcin { width: auto; }
+.fit.compact .live { padding: 14px; }
+.fit.compact .live h5 { margin-bottom: 12px; font-size: 22px; }
+.fit.compact .grid3 .prod { height: 150px; }
+@media (max-width: 640px) { .beats { gap: 10px; } .beats li { font-size: 13px; } .beats li span { white-space: nowrap; } }
+
+/* Ceramics with some body: glaze light from the top left, a darker foot, a shadow on the table. */
+.pot { position: relative; background: radial-gradient(90% 70% at 30% 18%, rgba(255, 255, 255, .5), transparent 55%), linear-gradient(180deg, transparent 58%, rgba(50, 30, 20, .24)), var(--pc, #C9D8D3); box-shadow: 0 7px 8px -5px rgba(50, 30, 20, .4); }
+.pot.bowl::before, .pot.cup::before { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 7px; border-radius: 50%; background: linear-gradient(180deg, rgba(40, 25, 15, .35), rgba(40, 25, 15, .12)), var(--pc, #C9D8D3); }
+.live .prod .pot { zoom: 1.9; margin-top: auto; }
+.live .prod small { margin-top: auto; }
+.shopnav { display: flex; align-items: center; gap: 16px; margin: -4px 0 18px; font-size: 13px; color: #6E6E73; }
+.shopnav b { margin-right: auto; font-size: 16px; letter-spacing: -.01em; color: #171716; }
+.shopnav .n { color: #171716; font-weight: 600; }
+.live h5 { font-size: 30px; }
+/* Messages leave under the header softly, never cut in half. */
+.msgs { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24px); mask-image: linear-gradient(180deg, transparent 0, #000 24px); }
+.fit.compact .pc:not(.shop) .cart { gap: 6px; padding: 8px; }
+.fit.compact .cart .line { min-height: 44px; }
+.fit.compact .cart .pay { height: 38px; }
+.fit.compact .live .prod .pot { zoom: 1.4; }
+@media (max-width: 640px) {
+  /* A phone keeps the product close: a shorter first screen, four kinds of business. */
+  .hero { min-height: 0; padding: 40px 0 20px; }
+  .types button:nth-child(n+5) { display: none; }
+  .types button { height: 44px; }
+  .bar .pill { min-height: 44px; }
+  .plan { padding: 24px; }
+  .plan .amt, .plan .get { margin-top: 20px; }
+  .plan ul { margin-top: 20px; padding-top: 18px; }
+  .clock .sleep { font-size: 14px; }
+  .clock b { font-size: 26px; }
+}
+
+/* A phone shows only the newest whole message above an open computer. */
+.fit.compact .work.pc-open .msgs > :not(:last-child) { display: none; }
