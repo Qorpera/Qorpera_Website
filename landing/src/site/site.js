@@ -391,3 +391,11 @@
   const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { steps.classList.add("on"); seen.disconnect(); } }, { threshold: .35 });
   seen.observe(steps);
 })();
+
+/* The deal plays while it is on screen. */
+(() => {
+  const deal = document.getElementById("deal");
+  if (!deal) return;
+  if (!("IntersectionObserver" in window)) { deal.classList.add("on"); return; }
+  new IntersectionObserver((es) => es.forEach((e) => deal.classList.toggle("on", e.isIntersecting)), { threshold: .2 }).observe(deal);
+})();
