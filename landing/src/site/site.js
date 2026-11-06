@@ -162,14 +162,12 @@
   /* each agent's computer, as the live wall drew them */
   const pot = (kind, c) => `<i class="pot ${kind}" style="--pc:${c}"></i>`;
   const SCREENS = {
-    bo: `<div class="chrome"><i></i><i></i><i></i><span>checkout.ts</span></div><div class="body">
-      <div class="ln"><span class="k">export async function</span> <span class="f">checkout</span>(kurv) {</div>
-      <div class="ln">  <span class="k">const</span> total = <span class="f">sum</span>(kurv.varer);</div>
-      <div class="ln">  <span class="k">const</span> betaling = <span class="k">await</span> <span class="f">mobilePay</span>(total);</div>
-      <div class="ln">  <span class="k">if</span> (!betaling.ok) <span class="k">throw</span> <span class="s">"afvist"</span>;</div>
-      <div class="ln">  <span class="k">return</span> <span class="f">kvittering</span>(betaling);</div>
-      <div class="ln">}</div>
-      <div class="pass item">✓ 38 tests bestået</div></div>`,
+    bo: `<div class="chrome"><i></i><i></i><i></i><span>lerhave.dk/kurv</span></div><div class="body cart">
+      <div class="line item">${pot("bowl", "#E8C9B5")}<span>Skål</span><b>249 kr</b></div>
+      <div class="line item">${pot("cup", "#D8D2E8")}<span>Kop</span><b>149 kr</b></div>
+      <div class="sum item"><span>I alt</span><b>398 kr</b></div>
+      <div class="pay item">Betal med MobilePay</div>
+      <div class="pass item">✓ Betalingen virker</div></div>`,
     freja: `<div class="chrome"><i></i><i></i><i></i><span>lerhave.dk/butik</span></div><div class="body"><div class="grid6">
       ${[["bowl", "#E8C9B5"], ["vase", "#C9D8D3"], ["cup", "#D8D2E8"], ["vase", "#EAD9B8"], ["bowl", "#BFD3E0"], ["cup", "#E6C3C3"]].map(([k, c]) => `<div class="prod item">${pot(k, c)}<span class="lbl"></span></div>`).join("")}
       </div></div>`,
@@ -180,8 +178,13 @@
       ${[["A", "Anna", "Sender I til Norge?"], ["M", "Mads", "Er glasuren fødevaregodkendt?"], ["S", "Sara", "Kan I gavepakke?"], ["J", "Jonas", "Hvornår er kanderne på lager?"]].map(([i, n, q]) => `<div class="mail item"><span class="av2">${i}</span><div><b>${n}</b><span>${q}</span></div><span class="chk"><svg width="11" height="11" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>`).join("")}
       </div>`,
   };
+  SCREENS.shop = `<div class="chrome"><i></i><i></i><i></i><span>lerhave.dk</span></div><div class="body live">
+      <div class="shopnav item"><b>Lerhave</b><span>Butik</span><span>Om os</span><span class="n">Kurv · 2</span></div>
+      <h5 class="item">Håndlavet i Danmark.</h5>
+      <div class="grid3">${[["bowl", "#C8745A", "Skål", 249], ["vase", "#7E9C8F", "Vase", 499], ["cup", "#5B6B9A", "Kop", 149]].map(([k, c, n, kr]) => `<div class="prod item">${pot(k, c)}<small>${n}</small><b>${kr} kr</b></div>`).join("")}</div>
+      <div class="orders"><div class="order" id="order2"><span>Ny ordre</span><b>Vase · 499 kr</b></div><div class="order" id="order1"><span>Ny ordre</span><b>Skål · 249 kr</b></div></div></div>`;
   const scr = {};
-  Object.entries(SCREENS).forEach(([id, html]) => { const s = el("div", `scr ${id === "bo" ? "code" : ""}`); s.innerHTML = html; screen.append(s); scr[id] = s; });
+  Object.entries(SCREENS).forEach(([id, html]) => { const s = el("div", "scr"); s.innerHTML = html; screen.append(s); scr[id] = s; });
 
   /* ------------------------------------------------ timeline machinery */
   let timers = [], jobs = [];
@@ -206,6 +209,7 @@
     const mm = Math.round(m) % 1440;
     $("clk").textContent = `${String(Math.floor(mm / 60)).padStart(2, "0")}.${String(mm % 60).padStart(2, "0")}`;
     $("clk-day").textContent = m >= 1440 ? "Lørdag" : "Fredag";
+    film.classList.toggle("asleep", m >= 23 * 60);
   };
   const setBeat = (i, dur, fast) => lis.forEach((li, j) => {
     const bar = li.querySelector("i");
@@ -241,8 +245,8 @@
   const openPc = (open) => { pc.classList.toggle("open", open); work.classList.toggle("pc-open", open); };
   const showScreen = (id) => {
     Object.entries(scr).forEach(([k, s]) => s.classList.toggle("on", k === id));
-    $("pc-ava").src = `/${BY[id].img}`;
-    $("pc-name").textContent = `${BY[id].n} · Computer`;
+    $("pc-ava").src = id === "shop" ? "/avatars/crown.png" : `/${BY[id].img}`;
+    $("pc-name").textContent = id === "shop" ? "Din webshop er åben" : `${BY[id].n} · Computer`;
   };
   const reveal = (id, fast) => {
     const items = [...scr[id].querySelectorAll(".ln, .item")];
@@ -287,26 +291,30 @@
     [5500, () => room.classList.add("in")],
     [5900, () => { cf.classList.remove("sel"); room.classList.add("sel"); setHeader("room"); msgs.replaceChildren(when("I aften")); openPc(true); showScreen("bo"); }],
     [6250, (f) => reveal("bo", f)],
-    [6600, (f) => say("bo", "MobilePay-checkout er klar til test.", f)],
+    [6600, (f) => say("bo", "MobilePay virker nu.", f)],
     [7900, (f) => { showScreen("freja"); reveal("freja", f); }],
-    [8200, (f) => say("freja", "24 produktsider ligger i Drev.", f)],
+    [8200, (f) => say("freja", "24 produktsider er klar.", f)],
     [9500, (f) => { showScreen("dagny"); reveal("dagny", f); }],
     [9800, (f) => say("dagny", "Priser og moms er sat op.", f)],
     [11100, (f) => { showScreen("astrid"); reveal("astrid", f); }],
-    [11400, (f) => say("astrid", "FAQ'en er skrevet ud fra produktnoterne.", f)],
-    [12600, (f) => {
-      setSky("dawn"); setIcon(false); setBeat(2, 3900, f); tween(1500, (p) => setClock(lerp(NIGHT_TO, MORNING, p)), f);
-      openPc(false); room.classList.remove("sel"); cf.classList.add("sel"); setHeader("cf"); msgs.replaceChildren(when("I dag 7.50"));
+    [11400, (f) => say("astrid", "Kundeservice er klar.", f)],
+    [12600, (f) => { setSky("dawn"); setIcon(false); setBeat(2, 6800, f); tween(1000, (p) => setClock(lerp(NIGHT_TO, MORNING, p)), f); }],
+    [13600, (f) => {
+      openPc(false); room.classList.remove("sel"); cf.classList.add("sel"); setHeader("cf");
+      msgs.replaceChildren(when("I dag 7.50")); add(bubble("ag", "Godmorgen! Din virksomhed er klar til at åbne."), f);
     }],
-    [13100, (f) => add(bubble("ag", "Godmorgen! Din virksomhed er klar til at åbne."), f)],
-    [13500, () => setSky("day")],
-    [13600, (f) => add(approval(), f)],
-    [14300, (f) => { if (!f) cursorTo(false); }],
-    [15300, (f) => { if (!f) card.querySelector(".yes").classList.add("press"); }],
-    [15450, () => { card.querySelector(".yes").classList.remove("press"); approve(); }],
-    [16300, () => { cur.style.opacity = 0; }],
+    [13900, (f) => add(approval(), f)],
+    [14800, (f) => { if (!f) cursorTo(false); }],
+    [15750, (f) => { if (!f) card.querySelector(".yes").classList.add("press"); }],
+    [15900, () => { card.querySelector(".yes").classList.remove("press"); approve(); }],
+    [16400, (f) => {
+      cur.style.opacity = 0; stage.classList.add("open-shop"); pc.classList.add("shop"); openPc(true); showScreen("shop"); reveal("shop", f);
+      tween(3600, (p) => setClock(lerp(MORNING, MORNING + 82, p)), f);
+    }],
+    [17500, () => $("order1").classList.add("in")],
+    [18400, () => $("order2").classList.add("in")],
   ];
-  const END = 16400;
+  const END = 19400;
 
   const reset = () => {
     stop();
@@ -314,9 +322,10 @@
     cf.classList.add("sel"); room.classList.remove("in", "sel");
     Object.values(hire).forEach((h) => h.classList.remove("in", "writing"));
     setHeader("cf");
-    msgs.replaceChildren(when("I dag 19.40"), bubble("ag", "Hej! Jeg er din Co-Founder. Hvad skal vi bygge?"));
+    const hello = el("img", "hello"); hello.src = "/avatars/crown.png"; hello.alt = "";
+    msgs.replaceChildren(hello, when("I dag 19.40"), bubble("ag", "Hej! Jeg er din Co-Founder. Hvad skal vi bygge?"));
     cmp.classList.remove("typed"); cmp.textContent = "Besked…"; send.classList.remove("on", "press");
-    openPc(false);
+    openPc(false); pc.classList.remove("shop"); stage.classList.remove("open-shop");
     Object.values(scr).forEach((s) => { s.classList.remove("on"); s.querySelectorAll(".in, .ok").forEach((n) => n.classList.remove("in", "ok")); });
     card = null; cur.style.transition = "none"; cur.style.opacity = 0;
   };
@@ -325,7 +334,7 @@
      beat label can rewind or skip ahead to its own start. The new state is set
      with transitions off while the window is still faded out, and only then
      fades in, so nothing visibly undoes itself at a restart. */
-  const HOLD = 2800, FADE = 450;
+  const HOLD = 4500, FADE = 450;
   const playFrom = (T) => {
     film.classList.add("instant");
     reset();
