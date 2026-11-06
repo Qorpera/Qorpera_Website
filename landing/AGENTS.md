@@ -1,3 +1,13 @@
+# Review loop on the landing page (2026-11-06)
+
+Jonas asked for the review loop from the app's wall on this page too, and said "ship it" after
+four rounds (Opus and Codex scoring real screenshots beside Durable, Polsia, Sintra and Linear).
+The direction below stands. What changed: the film ends on the open shop with orders coming in,
+the code screen is a customer's checkout, "Du sover" shows by the clock late at night, the headline
+is larger and the film starts in the first view. The line under the headline is now "AI bygger og
+driver den sammen med dig. Gratis at komme i gang." Kept on purpose, though both reviewers pushed
+against it: that line stays between the headline and the box, and "Én pris for hele virksomheden."
+
 # Privacy policy and terms (2026-10-21)
 
 Enable Banking's production app form needs a privacy policy and terms link, and the
