@@ -1,3 +1,10 @@
+# Hashed files are kept for good (2026-11-07, perf sprint)
+
+Vite's `/assets/` files carry a content hash, so `vercel.json` now serves them `immutable` for a year. A repeat visit no
+longer asks Vercel about the stylesheet and script before it can draw. A missing `/assets/` file is a 404, never `index.html`
+kept for a year under that name. Do not put a file without a hash under `public/assets/`. Images under `public/` keep
+revalidating, so a replaced picture shows at once.
+
 # Prices are the good will plan (2026-11-06)
 
 Jonas replaced the three plans: the section now says "Vi investerer i din idé.", that you borrow
