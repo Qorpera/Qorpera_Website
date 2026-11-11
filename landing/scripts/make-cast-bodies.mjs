@@ -27,7 +27,9 @@ for (let i = 0; i < 60 && !ws; i++) {
   if (!ws) await sleep(200);
 }
 if (!ws) { chrome.kill(); fs.rmSync(dir, { recursive: true, force: true }); throw new Error("Chrome did not start"); }
-await new Promise((r) => ws.addEventListener("open", r));
+try {
+  await new Promise((ok, fail) => { ws.addEventListener("open", ok); ws.addEventListener("error", () => fail(new Error("Chrome's debugging socket did not open"))); });
+} catch (e) { chrome.kill(); fs.rmSync(dir, { recursive: true, force: true }); throw e; }
 let id = 0; const pending = new Map();
 ws.addEventListener("message", (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } });
 const send = (method, params = {}) => new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });

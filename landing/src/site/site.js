@@ -57,8 +57,9 @@ const FIGS = (() => {
     const img = new Image(); img.alt = ""; img.draggable = false;
     /* a figure shows once its body is there, so the eyes never stand alone */
     img.addEventListener("load", () => node.classList.add("ready"));
-    /* no body (an old browser without WebP, a lost file): the whole figure as one picture, with its own eyes */
-    img.addEventListener("error", () => { if (!node.classList.contains("flat")) { node.classList.add("flat"); img.src = `/cast/${id}.png`; } });
+    /* no body (an old browser without WebP, a lost file): the whole figure as one picture, with its own
+       eyes. The Co-Founder's whole picture is the film's. */
+    img.addEventListener("error", () => { if (!node.classList.contains("flat")) { node.classList.add("flat"); img.src = id === "crown" ? "/avatars/crown.png" : `/cast/${id}.png`; } });
     img.src = `/cast/${id}-body.webp`;
     const eyes = document.createElement("span"); eyes.className = "fig-eyes";
     FACES[id].forEach(([x, y, w, h, r]) => {
@@ -584,12 +585,13 @@ composer(document.querySelector(".close .ask"), null, [-.6, 4.6], 2);
      browser then takes the touch for a scroll, nothing was chosen: it goes back to where it was. */
   let before = null;
   input.addEventListener("pointerdown", (e) => {
-    if (e.pointerType === "touch") before = { auto, rest, p: last, hint: slide.classList.contains("hint"), moved: false };
-    else own();
+    if (e.pointerType !== "touch") { before = null; own(); }
+    else if (e.isPrimary) before = { auto, rest, p: last, hint: slide.classList.contains("hint"), moved: false };
   });
   input.addEventListener("input", () => { if (before) before.moved = true; own(); render(input.value / 1000); });
-  input.addEventListener("pointerup", () => { before = null; });
-  input.addEventListener("pointercancel", () => {
+  input.addEventListener("pointerup", (e) => { if (e.isPrimary) before = null; });
+  input.addEventListener("pointercancel", (e) => {
+    if (!e.isPrimary) return;
     const b = before; before = null;
     if (!b || !b.moved) return;
     stop();
@@ -608,15 +610,20 @@ composer(document.querySelector(".close .ask"), null, [-.6, 4.6], 2);
   });
   /* an arrow key goes to the next amount the sentence can show (the slider's own steps are finer than that) */
   input.addEventListener("keydown", (e) => {
+    /* with Alt, Ctrl or Cmd the key is the browser's (back, forward) */
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
     const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
     if (!dir && !["Home", "End", "PageUp", "PageDown"].includes(e.key)) return;
     own();
     if (!dir) return;
     e.preventDefault();
-    let n = Math.round(last * 1000);
-    const from = toSales(n / 1000);
+    /* from the amount on screen (after a glide the handle can stand between two of the slider's positions) */
+    const from = toSales(last);
+    let n = dir > 0 ? Math.floor(last * 1000) : Math.ceil(last * 1000);
     do n += dir; while (n > 0 && n < 1000 && toSales(n / 1000) === from);
-    set(Math.max(0, Math.min(1000, n)) / 1000);
+    n = Math.max(0, Math.min(1000, n));
+    /* at either end there is no further amount, so nothing moves */
+    if (toSales(n / 1000) !== from) set(n / 1000);
   });
   /* reached with the keyboard while the clip plays: it settles on the example, so nothing moves under the reader */
   input.addEventListener("focus", () => {
