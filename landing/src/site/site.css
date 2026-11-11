@@ -61,6 +61,8 @@ h2 { font-size: clamp(32px, 4vw, 52px); }
 .fig-eyes i { position: absolute; border-radius: 999px; background: #fff; transform: rotate(var(--r, 0deg)) scaleY(var(--open, 1)); transition: transform 120ms cubic-bezier(.3, .7, .3, 1); }
 .fig.blink .fig-eyes i { --open: .08; transition-duration: 70ms; }
 .fig:not(.ready) { visibility: hidden; }
+/* the body could not be had: the figure is one whole picture with its own eyes */
+.fig.flat .fig-eyes { display: none; }
 /* a figure lands: it falls, squashes on its feet and settles. An entrance only; after it the body is still. */
 @keyframes drop {
   0% { opacity: 1; transform: translateY(var(--from, -76px)) scale(.96, 1.05); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
@@ -147,8 +149,8 @@ footer nav a:hover { color: var(--ink); }
    first touch the slider is the visitor's. */
 .deal { text-align: center; }
 .deal h2 { margin-bottom: 14px; }
-.lead { margin: 0 auto; max-width: 34em; font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); text-wrap: balance; }
-@media (min-width: 761px) { .lead span { display: block; } }
+p.lead { margin: 0 auto; max-width: 34em; font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); text-wrap: balance; }
+@media (min-width: 761px) { p.lead span { display: block; } }
 .calc { --thumb: 76px; --rise: 56px; position: relative; max-width: 880px; margin: 56px auto 0; padding: 44px 48px 38px; border-radius: 32px; background: #fff; text-align: left; box-shadow: 0 0 0 1px rgba(17, 18, 20, .08), 0 1px 2px rgba(17, 18, 20, .04), 0 36px 64px -40px rgba(10, 20, 60, .3); }
 .calc-say { margin: 0; font-size: clamp(23px, 3.5vw, 40px); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; color: var(--mute); }
 .calc-say span { display: block; }
@@ -171,6 +173,13 @@ footer nav a:hover { color: var(--ink); }
 .calc-slide input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: calc(var(--rise) + var(--thumb) * .9); border: 0; background: transparent; }
 .calc-slide input::-moz-range-track { height: 100%; background: transparent; }
 .calc-slide input::-moz-range-thumb { width: var(--thumb); height: calc(var(--rise) + var(--thumb) * .9); border: 0; border-radius: 0; background: transparent; }
+/* on a touch screen only the handle takes a touch, so a finger scrolling the page across the steps moves
+   nothing (site.js takes a tap on the steps) */
+@media (hover: none) and (pointer: coarse) {
+  .calc-slide input { pointer-events: none; }
+  .calc-slide input::-webkit-slider-thumb { pointer-events: auto; }
+  .calc-slide input::-moz-range-thumb { pointer-events: auto; }
+}
 .calc-rider { --shade: drop-shadow(0 3px 4px rgba(39, 16, 41, .18)); position: absolute; left: 0; bottom: 0; width: var(--thumb); pointer-events: none; }
 /* it stands on the step under it; from one step to the next it takes a small hop */
 .calc-rider .fig { transform: translateY(calc(var(--thumb) * .086 - var(--up, 0px))); transition: transform .24s cubic-bezier(.3, 1.5, .5, 1); }
@@ -185,7 +194,7 @@ footer nav a:hover { color: var(--ink); }
 .calc-slide.hint .calc-rider::before, .calc-slide.hint .calc-rider::after { opacity: 1; }
 .calc-steps li { cursor: pointer; }
 /* the film's cursor shows that the handle is to be dragged; it leaves when the clip ends or at the first touch */
-.calc-cur { z-index: 3; transition: opacity .3s; }
+.calc-cur { transition: opacity .3s; }
 @media (hover: none) { .calc-cur { display: none; } }
 @media (prefers-reduced-motion: reduce) { .calc-rider .fig, .calc-rider .fig img { transition: none; } }
 .calc-steps { list-style: none; position: relative; margin: 12px 0 0; padding: 0; }
@@ -200,14 +209,23 @@ footer nav a:hover { color: var(--ink); }
   /* five rates in a row; only the step in play says its range, on one line under them */
   .calc-steps { padding-bottom: 28px; }
   .calc-steps b { white-space: nowrap; }
-  .calc-steps span { position: absolute; left: 0; right: 0; bottom: 0; font-size: 14px; text-align: center; opacity: 0; transition: opacity .2s; }
+  /* (they lie on top of each other, so none of them takes a tap: the rates do) */
+  .calc-steps span { position: absolute; left: 0; right: 0; bottom: 0; font-size: 14px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
   .calc-steps li.now span { opacity: 1; }
-  .calc-steps li.now span::before { content: attr(data-rate) " "; }
+  /* the rate is repeated for the eye only; a screen reader has just read it */
+  .calc-steps li.now span::before { content: attr(data-rate) " "; content: attr(data-rate) " " / ""; }
 }
 @media (max-width: 760px) {
   .calc { --thumb: 60px; --rise: 46px; margin-top: 40px; padding: 30px 22px 24px; border-radius: 26px; }
   .calc-slide { margin-top: 4px; }
-  .calc-steps b { font-size: clamp(14px, 4.4vw, 22px); }
+  /* at this size the light grey is too faint to read, so a rate not yet reached takes the darker one */
+  .calc-steps b { font-size: clamp(14px, 4.4vw, 22px); color: var(--ink-3); }
+}
+@media (max-width: 520px) {
+  /* a narrow card always breaks before "på en måned" and keeps each part on one line, so the sentence
+     has the same four lines whatever the amount, and the slider never moves under the finger */
+  .calc-say { font-size: min(23px, 6.2vw); }
+  .calc-say i { display: block; }
 }
 
 /* ---------------------------------------------------------------- the close: the team on the box
@@ -240,7 +258,7 @@ footer nav a:hover { color: var(--ink); }
 
 /* The sky is a rounded panel on the white page, like the card and the box under it, so the night never
    ends on a full-width line. */
-.film { position: relative; margin-inline: clamp(8px, 1.8vw, 24px); padding: 24px 0 clamp(40px, 5vw, 64px); border-radius: clamp(24px, 3vw, 40px); overflow: hidden; }
+.film { position: relative; margin-inline: clamp(8px, 1.8vw, 24px); padding: 24px 0 clamp(40px, 5vw, 64px); border-radius: clamp(24px, 3vw, 40px); overflow: hidden; isolation: isolate; }
 .film .wrap { position: relative; z-index: 1; }
 .sky { position: absolute; inset: 0; background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%); }
 .sky i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }

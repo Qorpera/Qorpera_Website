@@ -35,13 +35,25 @@ figures on the page now have living eyes, as in the app. The 2026-10-04 rules be
     1 mio. kr.
   - A clip plays **once** when the slider comes into view: the film's cursor takes the
     Co-Founder at 0 kr, walks it to 50.000 kr and then 150.000 kr (one step down), lets go and
-    leaves. It plays again on a later visit, and **stops for good at the visitor's first touch**.
+    leaves. It plays again on a later visit, and **stops for good when the visitor takes the
+    slider** (see "Who holds the slider").
     No loop here: numbers that keep changing are hard to read (the film is the part that loops).
     It rests on 150.000 kr → 12.500 kr, 8,3 %: an amount a new company can picture, and already
     past the first step. Reduced motion shows that frame.
   - At rest two small marks beside the Co-Founder say it can be moved; they go at the first
     touch. A rate under the steps is also a target: a click or tap takes the Co-Founder to the
     middle of that step.
+  - **Who holds the slider** (from the code review, each checked with real mouse, key
+    and touch input): a mouse press, a value key or a changed amount takes it, and whatever was
+    moving it stops at once (the clip, a glide to a rate). On a touch screen **only the handle
+    takes a touch**; the steps let a finger through, so scrolling the page across the card moves
+    nothing, and a tap on the steps walks the Co-Founder there. If a touch on the handle turns
+    into a page scroll, the amount goes back to what it was (a clip that was playing starts
+    again). An arrow key goes to the next amount the sentence can show (the slider's own 1000
+    positions are finer than that). Reached with Tab during the clip, it settles on the example.
+  - On a narrow screen (≤ 520 px) the sentence always has the same four lines, so the slider
+    never moves under the finger while the amount changes; rates not yet reached use the darker
+    grey there (the light one is too faint at that size).
   - The lead now ends "…får vi en lille del **af salget**": under "Vi investerer i din idé",
     "en lille del" alone could be heard as a part of the company. The steps and the maths must
     match Settings → Company in the app and `/vilkaar` (2 mio. kr in a month = 29.500 kr); change
@@ -64,10 +76,15 @@ figures on the page now have living eyes, as in the app. The 2026-10-04 rules be
 - Checked on real screenshots at 320, 390, 820, 1024 and 1440 px, with reduced motion, with a
   real mouse drag and the keyboard, and frame by frame for each clip; two independent design
   reviews on the screenshots in between (7/10 craft both times; what both disliked was fixed).
+  An independent code review before the merge found no blockers and a list of real defects,
+  most of them on phones (stacked captions took the taps for the rates, a scrolling finger froze
+  the clip, a glide could not be stopped, the no-script crown was hidden in the built page); all
+  fixed. If a body picture cannot be had, the figure falls back to its whole PNG.
 - **Left for Jonas, because it is approved wording about money:** both reviewers thought "op til
   250.000 kr" can be read as 5 % of everything up to 250.000 ("de næste 150.000 kr" says the
-  step), and one thought "ekskl. moms" can be read as "moms comes on top". The labels and the
-  fine line are unchanged. Safari was not looked at (no access): the eyes are plain CSS
+  step), and one thought "ekskl. moms" can be read as "moms comes on top" (it does: `/vilkaar`
+  says "plus moms", so the sentence's amount is before moms). The labels and the fine line are
+  unchanged. Safari was not looked at (no access): the eyes are plain CSS
   transforms, and the figures' shadows sit on the body image so a blink repaints nothing else.
 
 # Prices are the good will plan (2026-11-06)

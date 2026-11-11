@@ -56,7 +56,9 @@ const FIGS = (() => {
     const id = node.dataset.fig;
     const img = new Image(); img.alt = ""; img.draggable = false;
     /* a figure shows once its body is there, so the eyes never stand alone */
-    img.addEventListener("load", () => node.classList.add("ready"), { once: true });
+    img.addEventListener("load", () => node.classList.add("ready"));
+    /* no body (an old browser without WebP, a lost file): the whole figure as one picture, with its own eyes */
+    img.addEventListener("error", () => { if (!node.classList.contains("flat")) { node.classList.add("flat"); img.src = `/cast/${id}.png`; } });
     img.src = `/cast/${id}-body.webp`;
     const eyes = document.createElement("span"); eyes.className = "fig-eyes";
     FACES[id].forEach(([x, y, w, h, r]) => {
@@ -144,12 +146,13 @@ const composer = (form, types, look, first = 0) => {
 
   /* the placeholder writes out example ideas until someone picks a kind or types; one timer only */
   const IDEAS = TYPES.map((t) => t.ex);
-  let ii = first, ci = IDEAS[first].length, del = true, timer = 0;
+  let ii = first, ci = IDEAS[first].length, del = true, timer = 0, shown = true;
   idea.placeholder = IDEAS[first];
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting; }).observe(form);
   const later = (ms) => { clearTimeout(timer); timer = setTimeout(cycle, ms); };
   function cycle() {
     if (picked) return;
-    if (document.hidden || document.activeElement === idea || idea.value) return later(1200);
+    if (document.hidden || !shown || document.activeElement === idea || idea.value) return later(1200);
     const s = IDEAS[ii];
     if (!del) { ci++; idea.placeholder = s.slice(0, ci); if (ci >= s.length) { del = true; return later(2200); } }
     else { ci -= 2; idea.placeholder = s.slice(0, Math.max(0, ci)); if (ci <= 0) { del = false; ii = (ii + 1) % IDEAS.length; } }
@@ -510,22 +513,23 @@ composer(document.querySelector(".close .ask"), null, [-.6, 4.6], 2);
     const thumb = rider.offsetWidth;
     geo = { thumb, travel: slide.clientWidth - thumb, tall: slide.clientHeight, stairs: stairs.map((s) => [s.offsetLeft, s.offsetWidth, s.offsetHeight]) };
   };
-  let auto = !quiet && "IntersectionObserver" in window, last = 0;
+  /* auto: the clip still owns the slider; on: the clip has started on this visit to the card */
+  let auto = !quiet && "IntersectionObserver" in window, on = false, last = 0;
   const render = (p) => {
     if (!geo) measure();
     last = p;
-    const v = toSales(p), f = due(v), step = stepOf(v), on = Math.max(0, step);
+    const v = toSales(p), f = due(v), step = stepOf(v), at = Math.max(0, step);
     sales.textContent = kr(v); fee.textContent = kr(f);
     share.innerHTML = v > 0
       ? `Det er <b>${(f / v * 100).toLocaleString("da-DK", { maximumFractionDigits: 1 })} %</b> af dit salg.`
       : "<b>Gratis</b>, indtil du sælger.";
     /* the handle's middle, as the browser places its own thumb */
-    const x = geo.thumb / 2 + p * geo.travel, up = geo.stairs[on][2];
+    const x = geo.thumb / 2 + p * geo.travel, up = geo.stairs[at][2];
     rider.style.transform = `translateX(${(x - geo.thumb / 2).toFixed(1)}px)`;
     rider.style.setProperty("--up", `${up}px`);
     /* a step is inked up to the handle's middle; nothing is inked while nothing is sold */
     stairs.forEach((s, i) => s.style.setProperty("--f", (step < 0 ? 0 : Math.max(0, Math.min(1, (x - geo.stairs[i][0]) / geo.stairs[i][1]))).toFixed(4)));
-    steps.forEach((li, i) => { li.classList.toggle("on", i <= step); li.classList.toggle("now", i === on); });
+    steps.forEach((li, i) => { li.classList.toggle("on", i <= step); li.classList.toggle("now", i === at); });
     input.setAttribute("aria-valuetext", `Salg ${kr(v)}, du betaler ${kr(f)}`);
     /* in the clip the cursor's tip stays on the Co-Founder */
     /* (on its lower right side, so its face stays in view) */
@@ -539,9 +543,10 @@ composer(document.querySelector(".close .ask"), null, [-.6, 4.6], 2);
   const REST = toP(150000);
   const STOPS = [[toP(50000), 1200, 2200], [REST, 1300, 1400]];
   const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  let run = 0, timers = [];
+  /* rest: the clip has played to its end and the slider waits on the example */
+  let run = 0, timers = [], rest = false;
   const later = (ms, fn) => { const my = run; timers.push(setTimeout(() => { if (my === run) fn(); }, ms)); };
-  const stop = () => { run++; timers.forEach(clearTimeout); timers = []; };
+  const stop = () => { run++; rest = false; timers.forEach(clearTimeout); timers = []; };
   const letGo = () => { cur.style.opacity = 0; slide.classList.remove("held", "hint"); };
   const glide = (to, ms) => {
     const my = run, from = last, t0 = performance.now();
@@ -551,6 +556,7 @@ composer(document.querySelector(".close .ask"), null, [-.6, 4.6], 2);
   const play = (i) => {
     if (i >= STOPS.length) {
       /* done: the cursor lets go and leaves; the slider waits for the visitor */
+      rest = true;
       slide.classList.remove("held");
       cur.style.transition = "transform .9s cubic-bezier(.5, 0, .2, 1), opacity .5s .3s"; aim = [70, 64]; render(last); cur.style.opacity = 0;
       later(700, () => slide.classList.add("hint"));
@@ -571,11 +577,55 @@ composer(document.querySelector(".close .ask"), null, [-.6, 4.6], 2);
     later(900, () => { cur.style.transition = "opacity .3s"; slide.classList.add("held"); });
     later(1250, () => play(0));
   };
-  const own = () => { if (!auto) return; auto = false; stop(); letGo(); };
-  ["pointerdown", "keydown", "touchstart"].forEach((ev) => input.addEventListener(ev, own, { passive: true }));
-  input.addEventListener("input", () => { own(); render(input.value / 1000); });
+  /* the visitor takes the slider: whatever was moving it stops, and the marks go */
+  const own = () => { auto = false; stop(); letGo(); };
+  /* A finger on the handle may only be scrolling the page (on a touch screen the steps themselves let a
+     touch through, see the styles). So a touch takes the slider when the amount changes, and if the
+     browser then takes the touch for a scroll, nothing was chosen: it goes back to where it was. */
+  let before = null;
+  input.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch") before = { auto, rest, p: last, hint: slide.classList.contains("hint"), moved: false };
+    else own();
+  });
+  input.addEventListener("input", () => { if (before) before.moved = true; own(); render(input.value / 1000); });
+  input.addEventListener("pointerup", () => { before = null; });
+  input.addEventListener("pointercancel", () => {
+    const b = before; before = null;
+    if (!b || !b.moved) return;
+    stop();
+    auto = b.auto;
+    /* the clip was still playing (or yet to play): it plays from its start; otherwise the amount comes back */
+    if (b.auto && !b.rest) { if (on) start(); else set(0); return; }
+    rest = b.rest; set(b.p);
+    if (b.hint || b.rest) slide.classList.add("hint");
+  });
+  /* a tap on the steps (not on the handle) walks the Co-Founder there */
+  slide.addEventListener("click", (e) => {
+    if (e.target === input) return;
+    if (!geo) measure();
+    const p = Math.max(0, Math.min(1, (e.clientX - slide.getBoundingClientRect().left - geo.thumb / 2) / geo.travel));
+    own(); if (quiet) set(p); else glide(p, 320);
+  });
+  /* an arrow key goes to the next amount the sentence can show (the slider's own steps are finer than that) */
+  input.addEventListener("keydown", (e) => {
+    const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!dir && !["Home", "End", "PageUp", "PageDown"].includes(e.key)) return;
+    own();
+    if (!dir) return;
+    e.preventDefault();
+    let n = Math.round(last * 1000);
+    const from = toSales(n / 1000);
+    do n += dir; while (n > 0 && n < 1000 && toSales(n / 1000) === from);
+    set(Math.max(0, Math.min(1000, n)) / 1000);
+  });
+  /* reached with the keyboard while the clip plays: it settles on the example, so nothing moves under the reader */
+  input.addEventListener("focus", () => {
+    let keyed = false;
+    try { keyed = input.matches(":focus-visible"); } catch { /* an old browser: leave the clip alone */ }
+    if (auto && keyed) { own(); set(REST); }
+  });
   /* a rate under the steps takes the Co-Founder to the middle of its step */
-  steps.forEach((li, i) => li.addEventListener("click", () => { own(); glide((i + .5) / 5, 520); }));
+  steps.forEach((li, i) => li.addEventListener("click", () => { own(); if (quiet) set((i + .5) / 5); else glide((i + .5) / 5, 520); }));
 
   /* at rest it shows the example the clip ends on; where the clip will play, it waits on its first frame */
   set(auto ? 0 : REST);
@@ -585,10 +635,9 @@ composer(document.querySelector(".close .ask"), null, [-.6, 4.6], 2);
   if (auto) {
     /* it starts when the slider itself is in view (a ratio of the whole card can be out of reach on a
        short screen) and resets when the card has left */
-    let on = false;
     new IntersectionObserver((es) => es.forEach((e) => {
-      if (auto && e.intersectionRatio >= .99 && !on && !document.hidden) { on = true; start(); }
-    }), { threshold: 1, rootMargin: "0px 0px -6% 0px" }).observe(input);
+      if (auto && e.intersectionRatio >= .98 && !on && !document.hidden) { on = true; start(); }
+    }), { threshold: [.98, 1], rootMargin: "0px 0px -6% 0px" }).observe(input);
     new IntersectionObserver((es) => es.forEach((e) => {
       if (auto && !e.isIntersecting && on) { on = false; stop(); letGo(); set(0); }
     })).observe(calc);

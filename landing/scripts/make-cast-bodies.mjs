@@ -12,11 +12,12 @@
 //   node scripts/make-cast-bodies.mjs http://localhost:5173 public/cast
 import { spawn } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 const [origin, outDir] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
 const port = 9400 + Math.floor(Math.random() * 400);
-const dir = fs.mkdtempSync(path.join(outDir, ".chrome-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cast-bodies-"));
 const chrome = spawn("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, "--no-first-run", "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -25,6 +26,7 @@ for (let i = 0; i < 60 && !ws; i++) {
   try { const t = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); const p = t.find((x) => x.type === "page"); if (p) ws = new WebSocket(p.webSocketDebuggerUrl); } catch {}
   if (!ws) await sleep(200);
 }
+if (!ws) { chrome.kill(); fs.rmSync(dir, { recursive: true, force: true }); throw new Error("Chrome did not start"); }
 await new Promise((r) => ws.addEventListener("open", r));
 let id = 0; const pending = new Map();
 ws.addEventListener("message", (m) => { const d = JSON.parse(m.data); if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id); } });
