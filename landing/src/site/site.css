@@ -1,7 +1,8 @@
-/* "Fra idé til virksomhed" (2026-10-04). Three parts: the destination line
-   with the composer, the product film on a loop, and the prices. The film
-   is a replica of the web client drawn at a fixed size and scaled to its
-   column; the composer grows like the client's own. */
+/* "Fra idé til virksomhed" (2026-10-04; lower half redrawn 2026-11-11).
+   The destination line with the composer, the product film on a loop, the
+   deal as one live card, and the close: the whole team on the box the page
+   began with. The film is a replica of the web client drawn at a fixed size
+   and scaled to its column; the composer grows like the client's own. */
 :root {
   color-scheme: light;
   --ink: #111214;
@@ -11,6 +12,7 @@
   --blue: #0A84FF;
   --green: #1FB85F;
   --paper: #F5F5F7;
+  --mute: #8E8E93; /* large bold numbers that are not in play: 3.3:1 on white */
   --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -39,7 +41,6 @@ button, input, textarea { font: inherit; color: inherit; }
 h1, h2 { margin: 0; letter-spacing: -.035em; line-height: 1.02; font-weight: 750; text-wrap: balance; }
 h2 { font-size: clamp(32px, 4vw, 52px); }
 .sec { padding-block: clamp(72px, 10vw, 128px); }
-.sec.paper { background: var(--paper); }
 .fine { margin: 14px 0 0; font-size: 13px; color: var(--ink-3); }
 
 /* the ink wave on an agent that is working (rail subtitles in the film) */
@@ -49,10 +50,42 @@ h2 { font-size: clamp(32px, 4vw, 52px); }
 @keyframes wave { 50% { transform: scaleY(.4); } }
 @media (prefers-reduced-motion: reduce) { .wave i { animation: none; } }
 
+/* ---------------------------------------------------------------- figures
+   The cast stands still; the life is in the eyes (site.js draws each look
+   fresh). A body is the product's own artwork without eyes; the eyes are the
+   roster's white capsules, placed in the figure's 100-unit frame. */
+.fig { position: relative; display: block; flex: none; aspect-ratio: 1; pointer-events: none; user-select: none; -webkit-user-select: none; }
+/* the shadow sits on the body alone, so a blink never repaints it (Safari paints filters on the CPU) */
+.fig img { width: 100%; height: 100%; filter: var(--shade, none); }
+.fig-eyes { position: absolute; inset: 0; transform: translate(calc(var(--gx, 0) * 1%), calc(var(--gy, 0) * 1%)); transition: transform var(--gt, 80ms) cubic-bezier(.3, .7, .2, 1); }
+.fig-eyes i { position: absolute; border-radius: 999px; background: #fff; transform: rotate(var(--r, 0deg)) scaleY(var(--open, 1)); transition: transform 120ms cubic-bezier(.3, .7, .3, 1); }
+.fig.blink .fig-eyes i { --open: .08; transition-duration: 70ms; }
+.fig:not(.ready) { visibility: hidden; }
+/* the body could not be had: the figure is one whole picture with its own eyes */
+.fig.flat .fig-eyes { display: none; }
+/* a figure lands: it falls, squashes on its feet and settles. An entrance only; after it the body is still. */
+@keyframes drop {
+  0% { opacity: 1; transform: translateY(var(--from, -76px)) scale(.96, 1.05); animation-timing-function: cubic-bezier(.5, 0, .9, .5); }
+  50% { transform: translateY(0) scale(1.1, .86); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  73% { transform: translateY(-8px) scale(.97, 1.04); animation-timing-function: cubic-bezier(.5, 0, .7, .6); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fig-eyes, .fig-eyes i { transition: none; } }
+
 /* ---------------------------------------------------------------- footer */
-footer { border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-3); }
-footer .in { max-width: 1080px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 32px) 36px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between; }
-footer img { height: 17px; width: auto; }
+footer { border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+footer .in { max-width: 1080px; margin: 0 auto; padding: 28px max(clamp(16px, 4vw, 32px), env(safe-area-inset-left, 0px)) calc(36px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px 28px; align-items: center; }
+footer img { height: 19px; width: auto; }
+footer nav { display: flex; gap: 22px; }
+footer a { text-decoration: none; }
+footer nav a { color: var(--ink-2); font-weight: 500; }
+footer nav a:hover { color: var(--ink); }
+@media (max-width: 760px) {
+  footer .in { grid-template-columns: 1fr auto; }
+  footer .say { grid-column: 1 / -1; order: 3; }
+  footer nav { order: 2; }
+  footer .c { grid-column: 1 / -1; order: 4; }
+}
 
 /* ---------------------------------------------------------------- screen one: the destination, the composer, the kinds of business */
 /* The first screen ends early, so the night sky of the film shows below it. */
@@ -61,7 +94,10 @@ footer img { height: 17px; width: auto; }
 .hero h1 { font-size: clamp(44px, 6.6vw, 84px); }
 .hero .sub { margin: 18px auto 0; max-width: 34em; font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); text-wrap: balance; }
 .ask { position: relative; max-width: 680px; margin: 76px auto 0; }
-.ask .crown { position: absolute; left: 20px; top: -62px; width: 84px; height: 84px; z-index: 2; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(39, 16, 41, .18)); }
+.ask .crown { --shade: drop-shadow(0 3px 4px rgba(39, 16, 41, .18)); position: absolute; left: 20px; top: -62px; width: 84px; z-index: 2; transform-origin: 50% calc(100% * var(--foot, 1)); }
+/* the Co-Founder lands on the box when the page opens */
+.ask .crown.ready { --from: -26px; animation: drop .6s backwards; }
+@media (prefers-reduced-motion: reduce) { .ask .crown.ready { animation: none; } }
 .askbox { position: relative; border-radius: 33px; background: #fff; padding: 9px; text-align: left; box-shadow: 0 0 0 1px rgba(17, 18, 20, .12), 0 24px 48px -28px rgba(10, 30, 80, .35); transition: box-shadow .2s, border-radius .2s, background .2s; }
 .askbox:focus-within { box-shadow: 0 0 0 2px var(--ink), 0 24px 48px -28px rgba(10, 30, 80, .45); }
 .askbox.drop { background: #F4F8FF; box-shadow: 0 0 0 2px var(--blue), 0 24px 48px -28px rgba(10, 60, 160, .45); }
@@ -105,31 +141,113 @@ footer img { height: 17px; width: auto; }
 .types button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .types button[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
 
-/* ---------------------------------------------------------------- prices: the falling steps, then the deal drawn */
-.price { text-align: center; }
-.price h2 { margin-bottom: 12px; }
-.price .try { margin: 0 auto 48px; max-width: 34em; font-size: 18px; color: var(--ink-2); text-wrap: balance; }
-/* Five falling steps, drawn to scale: the bars grow once when the section comes into view. */
-.steps { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; max-width: 900px; margin: 0 auto; padding: 0; align-items: end; }
-.steps li { position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
-.steps i { order: 1; display: block; height: calc(248px * var(--h)); min-height: 6px; border-radius: 14px 14px 4px 4px; background: var(--ink); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
-.steps li:nth-child(2) i { transition-delay: .08s; opacity: .84; } .steps li:nth-child(3) i { transition-delay: .16s; opacity: .68; } .steps li:nth-child(4) i { transition-delay: .24s; opacity: .52; } .steps li:nth-child(5) i { transition-delay: .32s; opacity: .36; }
-.steps.on i { transform: none; }
-.steps b { order: 0; margin-bottom: 8px; font-size: clamp(26px, 3.6vw, 44px); font-weight: 750; letter-spacing: -.03em; line-height: 1; }
-.steps span { order: 2; margin-top: 10px; font-size: 14px; color: var(--ink-2); }
-.price .sum { margin: 40px auto 0; max-width: 34em; font-size: 18px; color: var(--ink); text-wrap: balance; }
-.price .get { display: inline-flex; align-items: center; justify-content: center; height: 52px; margin-top: 24px; padding: 0 32px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 600; text-decoration: none; transition: transform .2s; }
-.price .get:hover { transform: scale(1.02); }
-@media (max-width: 760px) {
-  .steps { grid-template-columns: minmax(0, 1fr); gap: 14px; text-align: left; }
-  .steps li { display: grid; grid-template-columns: 68px minmax(0, 1fr); column-gap: 12px; align-items: center; }
-  .steps b { order: 0; margin: 0; font-size: 26px; }
-  .steps i { order: 1; width: calc(100% * var(--h)); min-width: 8px; height: 22px; min-height: 0; border-radius: 4px 11px 11px 4px; transform: scaleX(0); transform-origin: 0 50%; }
-  .steps.on i { transform: none; }
-  .steps span { order: 2; grid-column: 2; margin-top: 4px; }
+/* ---------------------------------------------------------------- the deal: one live sentence
+   "Sælger du for X på en måned, betaler du Y. Det er Z af dit salg." with one
+   slider under it. The slider's track is the five falling steps themselves,
+   near to scale, and its handle is the Co-Founder, who walks down them as the
+   sales grow. A short clip plays once when the card comes into view; from the
+   first touch the slider is the visitor's. */
+.deal { text-align: center; }
+.deal h2 { margin-bottom: 14px; }
+p.lead { margin: 0 auto; max-width: 34em; font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); text-wrap: balance; }
+@media (min-width: 761px) { p.lead span { display: block; } }
+.calc { --thumb: 76px; --rise: 56px; position: relative; max-width: 880px; margin: 56px auto 0; padding: 44px 48px 38px; border-radius: 32px; background: #fff; text-align: left; box-shadow: 0 0 0 1px rgba(17, 18, 20, .08), 0 1px 2px rgba(17, 18, 20, .04), 0 36px 64px -40px rgba(10, 20, 60, .3); }
+.calc-say { margin: 0; font-size: clamp(23px, 3.5vw, 40px); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; color: var(--mute); }
+.calc-say span { display: block; }
+.calc-say b { font-weight: 750; color: var(--ink); white-space: nowrap; }
+.calc-say i { font-style: normal; white-space: nowrap; }
+/* the steps and the rates under them share one set of columns: a fifth each of the handle's travel,
+   and half a handle more at each end, so the Co-Founder always has a whole step under it */
+.calc-stairs, .calc-steps { display: grid; grid-template-columns: calc(var(--thumb) / 2 + (100% - var(--thumb)) / 5) repeat(3, calc((100% - var(--thumb)) / 5)) minmax(0, 1fr); }
+.calc-slide { position: relative; height: calc(var(--rise) + var(--thumb) * .9); margin-top: 8px; }
+.calc-stairs { position: absolute; left: 0; right: 0; bottom: 0; height: var(--rise); align-items: end; }
+.calc-stairs i { --r: min(9px, var(--rise) * var(--h) / 2); height: max(2px, var(--rise) * var(--h)); margin-inline: 2px; border-radius: var(--r) var(--r) 2px 2px; background: linear-gradient(90deg, var(--ink) calc(var(--f, 0) * 100%), rgba(17, 18, 20, .1) 0); }
+.calc-stairs i:first-child { margin-left: 0; } .calc-stairs i:last-child { margin-right: 0; }
+/* to scale down to 2 %; the two smallest are drawn a little taller than they are, so they still read as steps */
+.calc-stairs i:nth-child(1) { --h: 1; } .calc-stairs i:nth-child(2) { --h: .5; } .calc-stairs i:nth-child(3) { --h: .2; } .calc-stairs i:nth-child(4) { --h: .12; } .calc-stairs i:nth-child(5) { --h: .05; }
+/* the real control lies over all of it, with a clear thumb where the Co-Founder stands */
+.calc-slide input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: grab; touch-action: pan-y; }
+.calc-slide input:active { cursor: grabbing; }
+.calc-slide input:focus-visible { outline: none; }
+.calc-slide input::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.calc-slide input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--thumb); height: calc(var(--rise) + var(--thumb) * .9); border: 0; background: transparent; }
+.calc-slide input::-moz-range-track { height: 100%; background: transparent; }
+.calc-slide input::-moz-range-thumb { width: var(--thumb); height: calc(var(--rise) + var(--thumb) * .9); border: 0; border-radius: 0; background: transparent; }
+/* on a touch screen only the handle takes a touch, so a finger scrolling the page across the steps moves
+   nothing (site.js takes a tap on the steps) */
+@media (hover: none) and (pointer: coarse) {
+  .calc-slide input { pointer-events: none; }
+  .calc-slide input::-webkit-slider-thumb { pointer-events: auto; }
+  .calc-slide input::-moz-range-thumb { pointer-events: auto; }
 }
-@media (prefers-reduced-motion: reduce) { .steps i { transform: none; transition: none; } }
-.price .fine { text-align: center; margin-top: 18px; }
+.calc-rider { --shade: drop-shadow(0 3px 4px rgba(39, 16, 41, .18)); position: absolute; left: 0; bottom: 0; width: var(--thumb); pointer-events: none; }
+/* it stands on the step under it; from one step to the next it takes a small hop */
+.calc-rider .fig { transform: translateY(calc(var(--thumb) * .086 - var(--up, 0px))); transition: transform .24s cubic-bezier(.3, 1.5, .5, 1); }
+.calc-rider .fig img { transition: transform .2s cubic-bezier(.2, .9, .3, 1.35); transform-origin: 50% 90%; }
+.calc-slide input:hover + .calc-rider .fig img { transform: scale(1.06); }
+.calc-slide input:active + .calc-rider .fig img, .calc-slide.held .calc-rider .fig img { transform: scale(.95); }
+.calc-slide input:focus-visible + .calc-rider .fig { outline: 3px solid var(--blue); outline-offset: 1px; border-radius: 18px; }
+/* at rest, two small marks say it can be moved; they go at the first touch */
+.calc-rider::before, .calc-rider::after { content: ""; position: absolute; bottom: calc(var(--thumb) * .44 + var(--up, 0px)); width: 7px; height: 7px; border: solid var(--mute); border-width: 0 0 2.5px 2.5px; border-radius: 1px; opacity: 0; transition: opacity .35s, bottom .24s cubic-bezier(.3, 1.5, .5, 1); }
+.calc-rider::before { left: -9px; transform: rotate(45deg); }
+.calc-rider::after { right: -9px; transform: rotate(-135deg); }
+.calc-slide.hint .calc-rider::before, .calc-slide.hint .calc-rider::after { opacity: 1; }
+.calc-steps li { cursor: pointer; }
+/* the film's cursor shows that the handle is to be dragged; it leaves when the clip ends or at the first touch */
+.calc-cur { transition: opacity .3s; }
+@media (hover: none) { .calc-cur { display: none; } }
+@media (prefers-reduced-motion: reduce) { .calc-rider .fig, .calc-rider .fig img { transition: none; } }
+.calc-steps { list-style: none; position: relative; margin: 12px 0 0; padding: 0; }
+.calc-steps li { display: grid; gap: 4px; align-content: start; min-width: 0; padding-left: 2px; }
+.calc-steps b { font-size: clamp(19px, 2.3vw, 26px); font-weight: 750; letter-spacing: -.025em; line-height: 1.1; color: var(--mute); transition: color .25s; }
+.calc-steps li.on b { color: var(--ink); }
+.calc-steps span { font-size: 13px; line-height: 1.3; color: var(--ink-3); }
+.deal .fine { margin-top: 26px; font-size: 14px; color: var(--ink-2); text-align: center; }
+.fine i { font-style: normal; }
+@media (max-width: 560px) { .deal .fine span { display: block; } .deal .fine i { display: none; } }
+@media (max-width: 900px) {
+  /* five rates in a row; only the step in play says its range, on one line under them */
+  .calc-steps { padding-bottom: 28px; }
+  .calc-steps b { white-space: nowrap; }
+  /* (they lie on top of each other, so none of them takes a tap: the rates do) */
+  .calc-steps span { position: absolute; left: 0; right: 0; bottom: 0; font-size: 14px; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .calc-steps li.now span { opacity: 1; }
+  /* the rate is repeated for the eye only; a screen reader has just read it */
+  .calc-steps li.now span::before { content: attr(data-rate) " "; content: attr(data-rate) " " / ""; }
+}
+@media (max-width: 760px) {
+  .calc { --thumb: 60px; --rise: 46px; margin-top: 40px; padding: 30px 22px 24px; border-radius: 26px; }
+  .calc-slide { margin-top: 4px; }
+  /* at this size the light grey is too faint to read, so a rate not yet reached takes the darker one */
+  .calc-steps b { font-size: clamp(14px, 4.4vw, 22px); color: var(--ink-3); }
+}
+@media (max-width: 520px) {
+  /* a narrow card always breaks before "på en måned" and keeps each part on one line, so the sentence
+     has the same four lines whatever the amount, and the slider never moves under the finger */
+  .calc-say { font-size: min(23px, 6.2vw); }
+  .calc-say i { display: block; }
+}
+
+/* ---------------------------------------------------------------- the close: the team on the box
+   The page ends where it began, with the box, and the whole team is on it now.
+   They drop in when the section arrives and then stand still. */
+.close { text-align: center; padding-top: clamp(24px, 4vw, 48px); }
+.ask--team { margin-top: 158px; }
+/* each figure is trimmed to its own body, so the bodies stand a fixed gap apart with their feet on one line */
+.team { --s: 100px; --gap: 5px; --shade: drop-shadow(0 3px 4px rgba(39, 16, 41, .16)); position: absolute; left: 0; right: 0; bottom: calc(100% - 15px); z-index: 2; display: flex; justify-content: center; align-items: flex-end; pointer-events: none; }
+.team .fig { width: var(--s); margin: 0 calc(var(--gap) - var(--s) * var(--r, 0)) calc(var(--s) * (var(--foot, 1) - 1)) calc(var(--gap) - var(--s) * var(--l, 0)); transform-origin: 50% calc(100% * var(--foot, 1)); opacity: 0; }
+.team .fig.lead { --s: 132px; }
+/* a figure is simply not there until its turn, then it falls: no fading in */
+.team.on .fig { opacity: 1; animation: drop .62s backwards, appear 1ms backwards; animation-delay: calc(var(--i, 0) * 95ms); }
+@keyframes appear { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .team .fig, .team.on .fig { opacity: 1; animation: none; } }
+.close .fine { margin-top: 20px; font-size: 15px; color: var(--ink-2); }
+@media (max-width: 760px) {
+  /* on a phone the team stands at the left, like the Co-Founder on the first box, clear of the send button */
+  .ask--team { margin-top: 104px; }
+  .team { --s: clamp(40px, 12.8vw, 60px); --gap: 3px; --from: -52px; bottom: calc(100% - 6px); justify-content: flex-start; padding-left: 18px; }
+  .team .fig.lead { --s: clamp(53px, 16.9vw, 80px); }
+}
 @media (max-width: 560px) { .askbox textarea { font-size: 17px; } .ask .crown { left: 14px; } .types button { height: 38px; font-size: 14px; } }
 
 /* ---------------------------------------------------------------- the product film
@@ -138,7 +256,9 @@ footer img { height: 17px; width: auto; }
    "{navn} · Computer"), drawn at a fixed design size and scaled to its column.
    The sky behind it carries the time of day; the window never changes colour. */
 
-.film { position: relative; padding: 24px 0 clamp(72px, 9vw, 112px); overflow: hidden; }
+/* The sky is a rounded panel on the white page, like the card and the box under it, so the night never
+   ends on a full-width line. */
+.film { position: relative; margin-inline: clamp(8px, 1.8vw, 24px); padding: 24px 0 clamp(40px, 5vw, 64px); border-radius: clamp(24px, 3vw, 40px); overflow: hidden; isolation: isolate; }
 .film .wrap { position: relative; z-index: 1; }
 .sky { position: absolute; inset: 0; background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%); }
 .sky i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; }
@@ -396,63 +516,3 @@ footer img { height: 17px; width: auto; }
 
 /* A phone shows only the newest whole message above an open computer. */
 .fit.compact .work.pc-open .msgs > :not(:last-child) { display: none; }
-
-/* The deal, drawn: our servers run your company for free, and a small part comes back when you sell.
-   It plays while it is on screen. */
-.deal { display: grid; grid-template-columns: 176px minmax(0, 1fr) 176px; align-items: end; gap: 24px; max-width: 1016px; margin: 56px auto 0; padding: 40px 44px 30px; border-radius: 28px; color: #fff; overflow: hidden;
-  background: radial-gradient(1px 1px at 14% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 38% 12%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 62% 26%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 88% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 52% 8%, #fff 50%, transparent 51%), radial-gradient(90% 90% at 70% 10%, #1A2350 0%, #0B1030 60%, #060920 100%); }
-.deal-side { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.deal figcaption { margin-top: 14px; font-size: 15px; font-weight: 600; white-space: nowrap; }
-.crew { display: flex; justify-content: center; margin-bottom: -7px; position: relative; z-index: 1; }
-.crew img { width: 40px; height: 40px; margin-inline: -1px; object-fit: contain; animation: crew-bob 2.4s ease-in-out infinite; }
-.crew img:nth-child(2) { animation-delay: .3s; } .crew img:nth-child(3) { animation-delay: .6s; } .crew img:nth-child(4) { animation-delay: .9s; }
-@keyframes crew-bob { 50% { transform: translateY(-4px); } }
-.rack { display: grid; gap: 6px; width: 100%; padding: 10px; border-radius: 12px; background: #20263F; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
-.rack i { position: relative; display: block; height: 24px; border-radius: 5px; background: linear-gradient(180deg, #333B5C, #2A3150); }
-.rack i::before, .rack i::after { content: ""; position: absolute; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: #68E09A; box-shadow: 0 0 8px #68E09A; animation: led 1.3s steps(2) infinite; }
-.rack i::before { left: 10px; } .rack i::after { left: 24px; background: #6DB2FF; box-shadow: 0 0 8px #6DB2FF; animation-duration: 1.9s; }
-.rack i:nth-child(2)::before { animation-delay: .35s; } .rack i:nth-child(3)::before { animation-delay: .7s; } .rack i:nth-child(4)::before { animation-delay: 1s; } .rack i:nth-child(3)::after { animation-delay: .5s; }
-@keyframes led { 50% { opacity: .25; } }
-.deal-flow { display: grid; gap: 34px; align-self: center; min-width: 0; padding-bottom: 28px; }
-.lane { display: grid; gap: 8px; justify-items: center; }
-.lane b { font-size: clamp(30px, 4.4vw, 52px); font-weight: 750; letter-spacing: -.03em; line-height: 1; }
-.lane small { font-size: 14px; color: rgba(255, 255, 255, .72); text-align: center; }
-.lane .line { position: relative; display: block; width: 100%; height: 6px; border-radius: 3px; }
-.lane.out .line::after { content: ""; position: absolute; top: -5px; right: -2px; border-block: 8px solid transparent; border-left: 12px solid #68E09A; }
-.lane.out .line { background: repeating-linear-gradient(90deg, #68E09A 0 14px, transparent 14px 26px); background-size: 26px 100%; animation: flow-out .7s linear infinite; }
-@keyframes flow-out { to { background-position: 26px 0; } }
-.lane.back .line { height: 2px; margin-block: 13px; background: rgba(255, 255, 255, .28); }
-.lane.back .line::before { content: ""; position: absolute; top: -5px; left: -1px; border-block: 6px solid transparent; border-right: 9px solid rgba(255, 255, 255, .45); }
-.lane.back em { position: absolute; top: -13px; right: 0; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #F5B83D; box-shadow: 0 0 14px rgba(245, 184, 61, .55); color: #3A2500; font-size: 11px; font-style: normal; font-weight: 750; opacity: 0; animation: coin 5.6s cubic-bezier(.4, 0, .2, 1) infinite; }
-@keyframes coin { 0%, 30% { right: 0; opacity: 0; } 34% { right: 0; opacity: 1; } 90% { right: calc(100% - 28px); opacity: 1; } 96%, 100% { right: calc(100% - 28px); opacity: 0; } }
-.shopbox { position: relative; width: 100%; }
-.ping { position: absolute; z-index: 1; top: -25px; left: 50%; padding: 5px 11px; border-radius: 999px; background: #68E09A; color: #06281A; font-size: 12px; font-weight: 700; white-space: nowrap; opacity: 0; transform: translate(-50%, 8px); animation: ping 5.6s ease-out infinite; }
-@keyframes ping { 0%, 8% { opacity: 0; transform: translate(-50%, 8px); } 14%, 42% { opacity: 1; transform: translate(-50%, 0); } 50%, 100% { opacity: 0; transform: translate(-50%, 0); } }
-.minishop { width: 100%; border-radius: 12px; overflow: hidden; background: #FBF8F4; color: #171716; animation: shop-glow 5.6s ease-in-out infinite; }
-@keyframes shop-glow { 0%, 8%, 46%, 100% { box-shadow: 0 0 0 0 rgba(104, 224, 154, 0); } 16%, 36% { box-shadow: 0 0 0 5px rgba(104, 224, 154, .45); } }
-.minishop .bar2 { height: 22px; display: flex; align-items: center; justify-content: center; background: #EFEDEA; font-size: 11px; color: #6E6E73; }
-.minishop .wares { display: flex; align-items: flex-end; justify-content: center; gap: 9px; height: 118px; padding: 0 8px 18px; }
-.deal:not(.on) *, .deal:not(.on) *::before, .deal:not(.on) *::after { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .deal *, .deal *::before, .deal *::after { animation: none !important; } .lane.back em { right: 45%; opacity: 1; } }
-@media (max-width: 760px) {
-  .deal { grid-template-columns: minmax(0, 1fr) minmax(84px, .95fr) minmax(0, 1fr); gap: 10px; padding: 24px 14px 18px; border-radius: 22px; }
-  .deal-flow { gap: 14px; padding-bottom: 30px; }
-  .lane { gap: 6px; }
-  .lane b { font-size: 25px; }
-  .lane small { font-size: 12px; line-height: 1.25; }
-  .lane.out .line { height: 4px; background-image: repeating-linear-gradient(90deg, #68E09A 0 9px, transparent 9px 16px); background-size: 16px 100%; animation-name: flow-out-small; }
-  .lane.out .line::after { top: -5px; border-block-width: 7px; border-left-width: 10px; }
-  .lane.back em { top: -11px; width: 24px; height: 24px; font-size: 10px; }
-  .crew img { width: 25px; height: 25px; margin-inline: -1.5px; }
-  .rack { gap: 4px; padding: 6px; border-radius: 9px; }
-  .rack i { height: 15px; border-radius: 4px; }
-  .rack i::before, .rack i::after { top: 5px; width: 5px; height: 5px; }
-  .rack i::before { left: 6px; } .rack i::after { left: 15px; }
-  .minishop { border-radius: 9px; }
-  .minishop .bar2 { height: 17px; font-size: 10px; }
-  .minishop .wares { height: 71px; gap: 5px; padding: 0 2px 8px; }
-  .minishop .wares .pot { zoom: .62; }
-  .ping { top: -20px; padding: 3px 8px; font-size: 11px; }
-  .deal figcaption { margin-top: 10px; font-size: 13px; line-height: 1.25; white-space: normal; text-align: center; }
-}
-@keyframes flow-out-small { to { background-position: 16px 0; } }

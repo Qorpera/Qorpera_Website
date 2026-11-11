@@ -1,26 +1,120 @@
-/* Screen one: the composer and the kinds of business.
-   The composer grows like the web client's (conversation.ts #autosize): a
-   one-line pill until the text wraps or a file is attached, then a taller box
-   with the buttons underneath, up to five lines. The app link carries the idea
-   and the kind; the app does not read them yet.
+/* The cast: still bodies, living eyes. A figure never nods, hovers or follows
+   the pointer. It looks somewhere with a quick flick, holds the look for a
+   length of its own, and blinks on a separate, irregular clock, so nothing
+   repeats as a loop. A body is the product's artwork without eyes
+   (public/cast/*-body.webp, made with the product's own avatar-appearance.js);
+   the eyes are the roster's capsules from its motion-model.js. Figures rest
+   while they are off screen, in a hidden tab, and under reduced motion. */
+const FIGS = (() => {
+  const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* per eye: x, y, width, height, rotation, in the figure's 100-unit frame */
+  const FACES = {
+    crown: [[56.74, 55.25, 5.96, 14.79, -10.81], [69.44, 53.79, 5.92, 14.59, -10.85]],
+    rocket: [[50.03, 44.68, 5.61, 13.64, -11], [61.96, 43.1, 5.6, 13.56, -11.11]],
+    flame: [[53.94, 64.09, 5.81, 14.6, -14.82], [66.32, 62.78, 5.81, 14.52, -15.25]],
+    acorn: [[54.32, 58.08, 6.21, 15.35, -16.36], [67.32, 56.55, 6.12, 15.29, -16.61]],
+    planet: [[56.5, 39.7, 6.25, 14.75, -17], [69.2, 38.1, 6.25, 14.75, -17]],
+    heart: [[65.35, 45.45, 6.56, 16.86, -9.49], [78.89, 45.43, 6.41, 16.86, -9.99]],
+  };
+  /* where each body's own edges are (left, right, foot), so figures can stand on a line, evenly apart */
+  const EDGE = { crown: [6.3, 93.5, 91.4], rocket: [14.3, 85.7, 97.1], flame: [17.4, 82.6, 97.1], acorn: [10.4, 89.6, 93.8], planet: [2.9, 96.6, 88], heart: [4.9, 94.8, 94.8] };
+  /* places to look; the eyes sit to the right of every body, so there is more room to the left */
+  const LOOKS = [[0, 0], [0, 0], [-5.4, .4], [-3.2, -2.2], [2.6, -.4], [-1.6, 3.2], [2.2, 2], [-4.4, 2.4]];
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const rigs = new Map();
+
+  const gaze = (rig, x, y) => {
+    rig.eyes.style.setProperty("--gt", `${Math.round(rand(55, 90))}ms`);
+    rig.eyes.style.setProperty("--gx", x.toFixed(2));
+    rig.eyes.style.setProperty("--gy", y.toFixed(2));
+  };
+  const blink = (rig) => { rig.node.classList.add("blink"); setTimeout(() => rig.node.classList.remove("blink"), rand(80, 120)); };
+  const nextLook = (rig) => {
+    clearTimeout(rig.look);
+    if (!rig.awake) return;
+    rig.look = setTimeout(() => {
+      if (performance.now() > rig.held) { const [x, y] = LOOKS[Math.floor(Math.random() * LOOKS.length)]; gaze(rig, x + rand(-.6, .6), y + rand(-.5, .5)); }
+      nextLook(rig);
+    }, Math.random() < .12 ? rand(3600, 6500) : rand(450, 3400));
+  };
+  const nextBlink = (rig) => {
+    clearTimeout(rig.blink);
+    if (!rig.awake) return;
+    rig.blink = setTimeout(() => { blink(rig); if (Math.random() < .2) setTimeout(() => blink(rig), 260); nextBlink(rig); }, rand(2100, 5600));
+  };
+  const wake = (rig, on) => {
+    if (quiet || rig.awake === on) return;
+    rig.awake = on;
+    if (on) { nextLook(rig); nextBlink(rig); } else { clearTimeout(rig.look); clearTimeout(rig.blink); }
+  };
+  const seen = "IntersectionObserver" in window
+    ? new IntersectionObserver((es) => es.forEach((e) => { const rig = rigs.get(e.target); rig.inView = e.isIntersecting; wake(rig, e.isIntersecting && !document.hidden); }))
+    : null;
+  document.addEventListener("visibilitychange", () => rigs.forEach((rig) => wake(rig, rig.inView && !document.hidden)));
+
+  document.querySelectorAll(".fig[data-fig]").forEach((node) => {
+    const id = node.dataset.fig;
+    const img = new Image(); img.alt = ""; img.draggable = false;
+    /* a figure shows once its body is there, so the eyes never stand alone */
+    img.addEventListener("load", () => node.classList.add("ready"));
+    /* no body (an old browser without WebP, a lost file): the whole figure as one picture, with its own
+       eyes. The Co-Founder's whole picture is the film's. */
+    img.addEventListener("error", () => { if (!node.classList.contains("flat")) { node.classList.add("flat"); img.src = id === "crown" ? "/avatars/crown.png" : `/cast/${id}.png`; } });
+    img.src = `/cast/${id}-body.webp`;
+    const eyes = document.createElement("span"); eyes.className = "fig-eyes";
+    FACES[id].forEach(([x, y, w, h, r]) => {
+      const eye = document.createElement("i");
+      eye.style.cssText = `left:${(x - w / 2).toFixed(2)}%;top:${(y - h / 2).toFixed(2)}%;width:${w}%;height:${h}%;--r:${r}deg`;
+      eyes.append(eye);
+    });
+    const [left, right, foot] = EDGE[id];
+    node.style.setProperty("--l", (left / 100).toFixed(3));
+    node.style.setProperty("--r", ((100 - right) / 100).toFixed(3));
+    node.style.setProperty("--foot", (foot / 100).toFixed(3));
+    node.replaceChildren(img, eyes);
+    const rig = { node, eyes, awake: false, inView: !seen, held: 0, look: 0, blink: 0 };
+    rigs.set(node, rig);
+    if (seen) seen.observe(node); else wake(rig, true);
+  });
+
+  /* a look with a reason (the box takes focus, a number lands): held for a while, then the eyes are their own again */
+  const lookAt = (nodes, x, y, hold = 1400) => [...nodes].forEach((node, i) => {
+    const rig = rigs.get(node);
+    if (!rig || quiet) return;
+    setTimeout(() => { gaze(rig, x + rand(-.5, .5), y + rand(-.4, .4)); rig.held = performance.now() + hold + rand(0, 500); }, i * rand(30, 90));
+  });
+  return { lookAt };
+})();
+
+/* The composer and the kinds of business. The page has the box twice: under
+   the headline, and at the end with the whole team on it.
+   It grows like the web client's (conversation.ts #autosize): a one-line pill
+   until the text wraps or a file is attached, then a taller box with the
+   buttons underneath, up to five lines. The app link carries the idea and the
+   kind; the app does not read them yet.
    Attachments (button, drag and drop, paste) are built but switched off with
    data-attach="off" on the box until the web client can take an upload hand-off:
    until then they would be dropped silently (Jonas, 2026-10-04). */
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const comp = $("comp"), idea = $("idea"), go = $("go"), fileIn = $("file"), files = $("files"), types = $("types");
-  const attachOn = comp.dataset.attach === "on";
+/* the kinds of business, each with a short example said the way anyone would say it */
+const TYPES = [
+  { id: "webshop", name: "Webshop", ex: "En webshop med keramik", icon: '<path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>' },
+  { id: "marketing", name: "Marketingbureau", ex: "Et marketingbureau", icon: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/>' },
+  { id: "cafe", name: "Café og restaurant", ex: "En café med takeaway", icon: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5v2M12 3.5v2"/>' },
+  { id: "radgivning", name: "Rådgivning", ex: "Bæredygtig rådgivning", icon: '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M4 13h16"/>' },
+  { id: "handvaerk", name: "Håndværk", ex: "Et malerfirma i Aarhus", icon: '<path d="M14.5 5.5l4 4-2 2-4-4z"/><path d="M12.5 7.5L5 15l4 4 7.5-7.5"/>' },
+  { id: "app", name: "App eller software", ex: "En app til hundepassere", icon: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>' },
+];
+const carriesFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
+/* a dropped file must never replace the page: only a box that takes attachments lets one in */
+["dragover", "drop"].forEach((ev) => addEventListener(ev, (e) => {
+  if (carriesFiles(e) && !e.target.closest?.('.askbox[data-attach="on"]')) { e.preventDefault(); e.dataTransfer.dropEffect = "none"; }
+}));
 
-  /* the kinds of business, each with a short example said the way anyone would say it */
-  const TYPES = [
-    { id: "webshop", name: "Webshop", ex: "En webshop med keramik", icon: '<path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>' },
-    { id: "marketing", name: "Marketingbureau", ex: "Et marketingbureau", icon: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9.5a3.5 3.5 0 0 1 0 5"/>' },
-    { id: "cafe", name: "Café og restaurant", ex: "En café med takeaway", icon: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3.5v2M12 3.5v2"/>' },
-    { id: "radgivning", name: "Rådgivning", ex: "Bæredygtig rådgivning", icon: '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M4 13h16"/>' },
-    { id: "handvaerk", name: "Håndværk", ex: "Et malerfirma i Aarhus", icon: '<path d="M14.5 5.5l4 4-2 2-4-4z"/><path d="M12.5 7.5L5 15l4 4 7.5-7.5"/>' },
-    { id: "app", name: "App eller software", ex: "En app til hundepassere", icon: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>' },
-  ];
+const composer = (form, types, look, first = 0) => {
+  const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const comp = form.querySelector(".askbox"), idea = form.querySelector("textarea"), go = form.querySelector(".go");
+  const fileIn = form.querySelector('input[type="file"]'), files = form.querySelector(".files");
+  const attachOn = comp.dataset.attach === "on";
   let picked = null;
 
   /* "kind", not "type": the web client strips a type parameter after a sign-in callback (auth.ts) */
@@ -48,14 +142,18 @@
   idea.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); go.click(); }
   });
+  /* whoever stands on the box looks down into it when someone starts to write */
+  idea.addEventListener("focus", () => FIGS.lookAt(form.querySelectorAll(".fig"), look[0], look[1], 1800));
 
   /* the placeholder writes out example ideas until someone picks a kind or types; one timer only */
   const IDEAS = TYPES.map((t) => t.ex);
-  let ii = 0, ci = IDEAS[0].length, del = true, timer = 0;
+  let ii = first, ci = IDEAS[first].length, del = true, timer = 0, shown = true;
+  idea.placeholder = IDEAS[first];
+  if ("IntersectionObserver" in window) new IntersectionObserver((es) => { shown = es[es.length - 1].isIntersecting; }).observe(form);
   const later = (ms) => { clearTimeout(timer); timer = setTimeout(cycle, ms); };
   function cycle() {
     if (picked) return;
-    if (document.hidden || document.activeElement === idea || idea.value) return later(1200);
+    if (document.hidden || !shown || document.activeElement === idea || idea.value) return later(1200);
     const s = IDEAS[ii];
     if (!del) { ci++; idea.placeholder = s.slice(0, ci); if (ci >= s.length) { del = true; return later(2200); } }
     else { ci -= 2; idea.placeholder = s.slice(0, Math.max(0, ci)); if (ci <= 0) { del = false; ii = (ii + 1) % IDEAS.length; } }
@@ -64,7 +162,7 @@
   if (!quiet) later(3000);
 
   /* ------------------------------------------------ kinds of business */
-  TYPES.forEach((t) => {
+  if (types) TYPES.forEach((t) => {
     const b = document.createElement("button");
     b.type = "button"; b.setAttribute("aria-pressed", "false");
     b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${t.icon}</svg>`;
@@ -82,11 +180,6 @@
   });
 
   /* ------------------------------------------------ attachments (off until the app takes them) */
-  /* a dropped file must never replace the page: everywhere while attachments are off, outside the box while on */
-  const carriesFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files");
-  ["dragover", "drop"].forEach((ev) => addEventListener(ev, (e) => {
-    if (carriesFiles(e) && (!attachOn || !comp.contains(e.target))) { e.preventDefault(); e.dataTransfer.dropEffect = "none"; }
-  }));
   if (!attachOn) return;
   const ICON_DOC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>';
   const size = (n) => (n > 1e6 ? `${(n / 1e6).toFixed(1).replace(".", ",")} MB` : `${Math.max(1, Math.round(n / 1e3))} kB`);
@@ -116,7 +209,11 @@
   comp.addEventListener("dragleave", () => comp.classList.remove("drop"));
   comp.addEventListener("drop", (e) => { comp.classList.remove("drop"); if (e.dataTransfer?.files?.length) { e.preventDefault(); addFiles(e.dataTransfer.files); } });
   idea.addEventListener("paste", (e) => { const fl = e.clipboardData?.files; if (fl && fl.length) { e.preventDefault(); addFiles(fl); } });
-})();
+};
+/* the Co-Founder sits at the left end of the first box; the team stands along the last one */
+composer(document.querySelector(".hero .ask"), document.getElementById("types"), [2.4, 4]);
+/* the last box starts on another idea than the first one */
+composer(document.querySelector(".close .ask"), null, [-.6, 4.6], 2);
 
 /* The product film: one evening, one night, one morning in a replica of the
    web client, told as a company being built. It plays when it scrolls into
@@ -383,19 +480,199 @@
   } else jump(END);
 })();
 
-/* The falling steps of the price grow once when they come into view. */
+/* The deal, as one live sentence: "Sælger du for X på en måned, betaler du Y.
+   Det er Z af dit salg." One slider under it. Its track is the five steps of
+   monthly sales drawn as falling stairs, and its handle is the Co-Founder, who
+   stands on the step the month has reached. A short clip plays once when the
+   card comes into view (nothing sold, 50.000 kr, 150.000 kr) and plays again
+   on a later visit; the first touch hands the slider to the visitor for good.
+   The steps must match Settings → Company in the app and /vilkaar. */
 (() => {
-  const steps = document.getElementById("steps");
-  if (!steps) return;
-  if (!("IntersectionObserver" in window)) { steps.classList.add("on"); return; }
-  const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { steps.classList.add("on"); seen.disconnect(); } }, { threshold: .35 });
-  seen.observe(steps);
+  const calc = document.getElementById("calc");
+  if (!calc) return;
+  const $ = (id) => document.getElementById(id);
+  const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const slide = $("calc-slide"), input = $("calc-in"), rider = $("calc-rider"), cur = $("calc-cur");
+  const sales = $("calc-sales"), fee = $("calc-fee"), share = $("calc-share");
+  const stairs = [...calc.querySelectorAll(".calc-stairs i")], steps = [...calc.querySelectorAll(".calc-steps li")];
+  const fig = rider.querySelectorAll(".fig");
+  const EDGE = [0, 100000, 250000, 500000, 1000000, 2000000], RATE = [.1, .05, .02, .01, .002];
+  steps.forEach((li) => { li.querySelector("span").dataset.rate = `${li.querySelector("b").textContent} ·`; });
+
+  const kr = (n) => `${Math.round(n).toLocaleString("da-DK")} kr`;
+  const round = (v) => { const u = v < 100000 ? 1000 : v < 500000 ? 5000 : v < 1000000 ? 10000 : 50000; return Math.round(v / u) * u; };
+  const toSales = (p) => { const x = Math.min(4.9999, Math.max(0, p) * 5), k = Math.floor(x); return round(EDGE[k] + (x - k) * (EDGE[k + 1] - EDGE[k])); };
+  const toP = (v) => { const i = EDGE.findIndex((e) => v < e), k = i < 0 ? 4 : Math.max(0, i - 1); return (k + (v - EDGE[k]) / (EDGE[k + 1] - EDGE[k])) / 5; };
+  /* which step the month's sales have reached (none while nothing is sold) */
+  const stepOf = (v) => { if (v <= 0) return -1; const i = EDGE.slice(1, 5).findIndex((e) => v <= e); return i < 0 ? 4 : i; };
+  /* each step's share is taken of the part of the month's sales that falls inside it */
+  const due = (v) => RATE.reduce((sum, r, k) => sum + r * Math.max(0, Math.min(v, k === 4 ? Infinity : EDGE[k + 1]) - EDGE[k]), 0);
+
+  /* where things are: read once, and again when the card changes width */
+  let geo = null;
+  const measure = () => {
+    const thumb = rider.offsetWidth;
+    geo = { thumb, travel: slide.clientWidth - thumb, tall: slide.clientHeight, stairs: stairs.map((s) => [s.offsetLeft, s.offsetWidth, s.offsetHeight]) };
+  };
+  /* auto: the clip still owns the slider; on: the clip has started on this visit to the card */
+  let auto = !quiet && "IntersectionObserver" in window, on = false, last = 0;
+  const render = (p) => {
+    if (!geo) measure();
+    last = p;
+    const v = toSales(p), f = due(v), step = stepOf(v), at = Math.max(0, step);
+    sales.textContent = kr(v); fee.textContent = kr(f);
+    share.innerHTML = v > 0
+      ? `Det er <b>${(f / v * 100).toLocaleString("da-DK", { maximumFractionDigits: 1 })} %</b> af dit salg.`
+      : "<b>Gratis</b>, indtil du sælger.";
+    /* the handle's middle, as the browser places its own thumb */
+    const x = geo.thumb / 2 + p * geo.travel, up = geo.stairs[at][2];
+    rider.style.transform = `translateX(${(x - geo.thumb / 2).toFixed(1)}px)`;
+    rider.style.setProperty("--up", `${up}px`);
+    /* a step is inked up to the handle's middle; nothing is inked while nothing is sold */
+    stairs.forEach((s, i) => s.style.setProperty("--f", (step < 0 ? 0 : Math.max(0, Math.min(1, (x - geo.stairs[i][0]) / geo.stairs[i][1]))).toFixed(4)));
+    steps.forEach((li, i) => { li.classList.toggle("on", i <= step); li.classList.toggle("now", i === at); });
+    input.setAttribute("aria-valuetext", `Salg ${kr(v)}, du betaler ${kr(f)}`);
+    /* in the clip the cursor's tip stays on the Co-Founder */
+    /* (on its lower right side, so its face stays in view) */
+    if (auto) cur.style.transform = `translate(${(x + geo.thumb * .2 + aim[0]).toFixed(1)}px, ${(geo.tall - up - geo.thumb * .24 + aim[1]).toFixed(1)}px)`;
+  };
+  let aim = [0, 0];
+  const set = (p) => { input.value = Math.round(p * 1000); render(p); };
+  addEventListener("resize", () => { geo = null; render(last); });
+
+  /* the clip: nothing sold, then 50.000 kr, then 150.000 kr (one step down), where it rests */
+  const REST = toP(150000);
+  const STOPS = [[toP(50000), 1200, 2200], [REST, 1300, 1400]];
+  const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  /* rest: the clip has played to its end and the slider waits on the example */
+  let run = 0, timers = [], rest = false;
+  const later = (ms, fn) => { const my = run; timers.push(setTimeout(() => { if (my === run) fn(); }, ms)); };
+  const stop = () => { run++; rest = false; timers.forEach(clearTimeout); timers = []; };
+  const letGo = () => { cur.style.opacity = 0; slide.classList.remove("held", "hint"); };
+  const glide = (to, ms) => {
+    const my = run, from = last, t0 = performance.now();
+    const tick = (now) => { if (my !== run) return; const t = Math.min(1, (now - t0) / ms); set(from + (to - from) * ease(t)); if (t < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const play = (i) => {
+    if (i >= STOPS.length) {
+      /* done: the cursor lets go and leaves; the slider waits for the visitor */
+      rest = true;
+      slide.classList.remove("held");
+      cur.style.transition = "transform .9s cubic-bezier(.5, 0, .2, 1), opacity .5s .3s"; aim = [70, 64]; render(last); cur.style.opacity = 0;
+      later(700, () => slide.classList.add("hint"));
+      return;
+    }
+    const [to, ms, hold] = STOPS[i];
+    glide(to, ms);
+    /* the Co-Founder looks up at the sentence as the number lands */
+    later(ms - 200, () => FIGS.lookAt(fig, -3.4, -2.6, 1300));
+    later(ms + hold, () => play(i + 1));
+  };
+  const start = () => {
+    stop(); letGo();
+    /* the cursor comes in from below, takes the Co-Founder, and walks it along the steps */
+    cur.style.transition = "none"; aim = [96, 78]; set(0);
+    void cur.offsetWidth;
+    cur.style.transition = "transform .8s cubic-bezier(.5, 0, .2, 1), opacity .3s"; cur.style.opacity = 1; aim = [0, 0]; render(0);
+    later(900, () => { cur.style.transition = "opacity .3s"; slide.classList.add("held"); });
+    later(1250, () => play(0));
+  };
+  /* the visitor takes the slider: whatever was moving it stops, and the marks go */
+  const own = () => { auto = false; stop(); letGo(); };
+  /* A finger on the handle may only be scrolling the page (on a touch screen the steps themselves let a
+     touch through, see the styles). So a touch takes the slider when the amount changes, and if the
+     browser then takes the touch for a scroll, nothing was chosen: it goes back to where it was. */
+  let before = null;
+  input.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch") { before = null; own(); }
+    else if (e.isPrimary) before = { auto, rest, p: last, hint: slide.classList.contains("hint"), moved: false };
+  });
+  input.addEventListener("input", () => { if (before) before.moved = true; own(); render(input.value / 1000); });
+  input.addEventListener("pointerup", (e) => { if (e.isPrimary) before = null; });
+  input.addEventListener("pointercancel", (e) => {
+    if (!e.isPrimary) return;
+    const b = before; before = null;
+    if (!b || !b.moved) return;
+    stop();
+    auto = b.auto;
+    /* the clip was still playing (or yet to play): it plays from its start; otherwise the amount comes back */
+    if (b.auto && !b.rest) { if (on) start(); else set(0); return; }
+    rest = b.rest; set(b.p);
+    if (b.hint || b.rest) slide.classList.add("hint");
+  });
+  /* a tap on the steps (not on the handle) walks the Co-Founder there */
+  slide.addEventListener("click", (e) => {
+    if (e.target === input) return;
+    if (!geo) measure();
+    const p = Math.max(0, Math.min(1, (e.clientX - slide.getBoundingClientRect().left - geo.thumb / 2) / geo.travel));
+    own(); if (quiet) set(p); else glide(p, 320);
+  });
+  /* an arrow key goes to the next amount the sentence can show (the slider's own steps are finer than that) */
+  input.addEventListener("keydown", (e) => {
+    /* with Alt, Ctrl or Cmd the key is the browser's (back, forward) */
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+    if (!dir && !["Home", "End", "PageUp", "PageDown"].includes(e.key)) return;
+    own();
+    if (!dir) return;
+    e.preventDefault();
+    /* from the amount on screen (after a glide the handle can stand between two of the slider's positions) */
+    const from = toSales(last);
+    let n = dir > 0 ? Math.floor(last * 1000) : Math.ceil(last * 1000);
+    do n += dir; while (n > 0 && n < 1000 && toSales(n / 1000) === from);
+    n = Math.max(0, Math.min(1000, n));
+    /* at either end there is no further amount, so nothing moves */
+    if (toSales(n / 1000) !== from) set(n / 1000);
+  });
+  /* reached with the keyboard while the clip plays: it settles on the example, so nothing moves under the reader */
+  input.addEventListener("focus", () => {
+    let keyed = false;
+    try { keyed = input.matches(":focus-visible"); } catch { /* an old browser: leave the clip alone */ }
+    if (auto && keyed) { own(); set(REST); }
+  });
+  /* a rate under the steps takes the Co-Founder to the middle of its step */
+  steps.forEach((li, i) => li.addEventListener("click", () => { own(); if (quiet) set((i + .5) / 5); else glide((i + .5) / 5, 520); }));
+
+  /* at rest it shows the example the clip ends on; where the clip will play, it waits on its first frame */
+  set(auto ? 0 : REST);
+  if (!auto) slide.classList.add("hint");
+  /* the handle's place depends on its own size, which is only known once its picture and the styles are in */
+  addEventListener("load", () => { geo = null; render(last); });
+  if (auto) {
+    /* it starts when the slider itself is in view (a ratio of the whole card can be out of reach on a
+       short screen) and resets when the card has left */
+    new IntersectionObserver((es) => es.forEach((e) => {
+      if (auto && e.intersectionRatio >= .98 && !on && !document.hidden) { on = true; start(); }
+    }), { threshold: [.98, 1], rootMargin: "0px 0px -6% 0px" }).observe(input);
+    new IntersectionObserver((es) => es.forEach((e) => {
+      if (auto && !e.isIntersecting && on) { on = false; stop(); letGo(); set(0); }
+    })).observe(calc);
+    document.addEventListener("visibilitychange", () => {
+      if (!auto) return;
+      const r = input.getBoundingClientRect();
+      if (document.hidden) { on = false; stop(); letGo(); }
+      else if (!on && r.top > 0 && r.bottom < innerHeight) { on = true; start(); }
+    });
+  }
 })();
 
-/* The deal plays while it is on screen. */
+/* The close: the film's team drops onto the box when the section arrives, the
+   Co-Founder first and then the others from the middle out. They stand still
+   after that. It resets when the section leaves, so it plays on every visit. */
 (() => {
-  const deal = document.getElementById("deal");
-  if (!deal) return;
-  if (!("IntersectionObserver" in window)) { deal.classList.add("on"); return; }
-  new IntersectionObserver((es) => es.forEach((e) => deal.classList.toggle("on", e.isIntersecting)), { threshold: .2 }).observe(deal);
+  const team = document.getElementById("team");
+  if (!team) return;
+  const figs = [...team.querySelectorAll(".fig")];
+  const mid = figs.findIndex((f) => f.classList.contains("lead"));
+  figs.map((f, i) => [f, Math.abs(i - mid) * 2 - (i < mid ? 1 : 0)]).sort((a, b) => a[1] - b[1]).forEach(([f], n) => f.style.setProperty("--i", n));
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { team.classList.add("on"); return; }
+  let timer = 0;
+  new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting && e.intersectionRatio >= .6 && !team.classList.contains("on")) {
+      team.classList.add("on");
+      /* landed: everyone looks down at the box for a moment */
+      timer = setTimeout(() => FIGS.lookAt(figs, -.6, 4.6, 1500), 1500);
+    } else if (!e.isIntersecting) { clearTimeout(timer); team.classList.remove("on"); }
+  }), { threshold: [0, .6] }).observe(team.parentElement);
 })();
