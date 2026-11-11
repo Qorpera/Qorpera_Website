@@ -1,3 +1,75 @@
+# The lower half, redrawn (2026-11-11)
+
+Jonas: "redo the marketing website, especially the bottom half. You can do a lot better designs
+than that. I still prefer minimalistic designs, but show some of the Qorpera identity." The
+headline, the box and the film stand as they were. Everything under the film is new, and the
+figures on the page now have living eyes, as in the app. The 2026-10-04 rules below still hold
+(minimal, plain Danish, no coloured headline words, sell the destination).
+
+- **Figures (`.fig[data-fig]`).** A still body with living eyes. The body is the product's own
+  artwork without eyes (`public/cast/<id>-body.webp`, made by `scripts/make-cast-bodies.mjs` with
+  the product's `avatar-appearance.js` and the blank face plates). The eyes are the roster's white
+  capsules, placed with the geometry from `motion-model.js`, and `site.js` moves them: a quick
+  flick to a look, a hold of its own length, blinks on a separate irregular clock. **Bodies never
+  nod, hover or breathe, and eyes never follow the pointer** (Jonas, 2026-09-02). A figure may
+  look somewhere for a reason (the box takes focus, a number lands). A figure may *land* (fall,
+  squash, settle) as an entrance; after that it is still. The film keeps the plain PNGs: it
+  depicts the product.
+- **The Co-Founder lands on the first box** when the page opens, a short fall so it never
+  crosses the line above it.
+- **The film's sky is a rounded panel** on the white page (a small margin each side), like the
+  card and the box under it, so the night no longer ends on a full-width line. A fade into the
+  page was tried first; two reviewers both read its night version as a muddy band.
+- **The deal is one live sentence and one slider** (`#calc`), in place of the five black bars and
+  the dark drawing. The sentence is the copy Jonas approved, made live: "Sælger du for **X** på en
+  måned, betaler du **Y**. Det er **Z %** af dit salg." (words grey, amounts ink; at nothing sold
+  the last line is "**Gratis**, indtil du sælger."). The share of the whole month is said as
+  loudly as the amount, because that is the part that falls.
+  - The slider's track is **the five steps drawn as falling stairs**, near to scale (the 0,2 %
+    step is 2 px so it can be seen), and **its handle is the Co-Founder**, standing on the step the
+    month has reached; it takes a small hop from one step to the next. Steps reached are ink, the
+    rest grey, and the rates under them follow. A real `<input type="range">` lies over it all
+    (keyboard, touch, screen readers), with a clear thumb where the figure stands.
+  - The first and last step are half a handle wider than the others, so the figure always has a
+    whole step under it and the step edges still fall on exactly 100.000, 250.000, 500.000 and
+    1 mio. kr.
+  - A clip plays **once** when the slider comes into view: the film's cursor takes the
+    Co-Founder at 0 kr, walks it to 50.000 kr and then 150.000 kr (one step down), lets go and
+    leaves. It plays again on a later visit, and **stops for good at the visitor's first touch**.
+    No loop here: numbers that keep changing are hard to read (the film is the part that loops).
+    It rests on 150.000 kr → 12.500 kr, 8,3 %: an amount a new company can picture, and already
+    past the first step. Reduced motion shows that frame.
+  - At rest two small marks beside the Co-Founder say it can be moved; they go at the first
+    touch. A rate under the steps is also a target: a click or tap takes the Co-Founder to the
+    middle of that step.
+  - The lead now ends "…får vi en lille del **af salget**": under "Vi investerer i din idé",
+    "en lille del" alone could be heard as a part of the company. The steps and the maths must
+    match Settings → Company in the app and `/vilkaar` (2 mio. kr in a month = 29.500 kr); change
+    all three together. The fine line stays. No button in this section: the box follows directly.
+  - Tried first and dropped after an independent review: two big numbers side by side with a
+    round thumb. It read as a stock calculator, showed the cost as loudly as the sales, and had
+    lost the falling picture.
+- **The close** (`#byg`): "Hvad skal vi bygge?" (the Co-Founder's own first line in the film) and
+  the box again, with the film's team standing on it: Bo, Freja, the Co-Founder in the middle,
+  Dagny and Astrid. They drop in when the section arrives, the Co-Founder first (no fading in: a
+  half-seen charcoal planet read as a grey ghost), and it plays again on every visit. The page
+  ends where it began. Both boxes run the same `composer()`.
+- **Footer:** wordmark, the line, Privatliv · Vilkår · Log ind, ©. The legal pages resolve since
+  2026-10-21, so they are linked now.
+- **Phones:** the sentence wraps by clause, the rates stand in one row and only the step in play
+  says its range; the team stands at the left of the box, like the Co-Founder on the first one,
+  clear of the send button.
+- **Not done:** the cast keeps the site's colours. The app's new colours and its six new figures
+  (10 Nov) are not on the site; changing them means new art for the film too.
+- Checked on real screenshots at 320, 390, 820, 1024 and 1440 px, with reduced motion, with a
+  real mouse drag and the keyboard, and frame by frame for each clip; two independent design
+  reviews on the screenshots in between (7/10 craft both times; what both disliked was fixed).
+- **Left for Jonas, because it is approved wording about money:** both reviewers thought "op til
+  250.000 kr" can be read as 5 % of everything up to 250.000 ("de næste 150.000 kr" says the
+  step), and one thought "ekskl. moms" can be read as "moms comes on top". The labels and the
+  fine line are unchanged. Safari was not looked at (no access): the eyes are plain CSS
+  transforms, and the figures' shadows sit on the body image so a blink repaints nothing else.
+
 # Prices are the good will plan (2026-11-06)
 
 Jonas replaced the three plans: the section now says "Vi investerer i din idé.", that you borrow
