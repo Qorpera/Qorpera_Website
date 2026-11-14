@@ -111,6 +111,8 @@ const carriesFiles = (e) => [...(e.dataTransfer?.types || [])].includes("Files")
 }));
 
 const composer = (form, types, look, first = 0) => {
+  /* a page without the box (the company's home, the calm product pages) has nothing to set up */
+  if (!form) return;
   const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const comp = form.querySelector(".askbox"), idea = form.querySelector("textarea"), go = form.querySelector(".go");
   const fileIn = form.querySelector('input[type="file"]'), files = form.querySelector(".files");
@@ -162,7 +164,8 @@ const composer = (form, types, look, first = 0) => {
   if (!quiet) later(3000);
 
   /* ------------------------------------------------ kinds of business */
-  if (types) TYPES.forEach((t) => {
+  /* a page may show only some of them: data-only on the group names their ids */
+  if (types) TYPES.filter((t) => !types.dataset.only || types.dataset.only.split(" ").includes(t.id)).forEach((t) => {
     const b = document.createElement("button");
     b.type = "button"; b.setAttribute("aria-pressed", "false");
     b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${t.icon}</svg>`;
@@ -226,6 +229,7 @@ composer(document.querySelector(".close .ask"), null, [-.6, 4.6], 2);
 
   /* ------------------------------------------------ stage: fixed design, scaled to the column */
   const film = $("film"), fit = $("fit"), stage = $("stage");
+  if (!film) return;
   const SIZE = { full: [1000, 600], compact: [440, 640] };
   const layout = () => {
     const w = fit.clientWidth, mode = w < 700 ? "compact" : "full";

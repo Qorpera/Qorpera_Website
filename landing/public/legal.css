@@ -24,6 +24,9 @@ body {
 }
 main { max-width: 680px; margin: 0 auto; padding: 40px 16px 96px; }
 .home { display: inline-block; margin-bottom: 40px; color: var(--ink); font-weight: 700; font-size: 18px; text-decoration: none; }
+/* the mark: its gaps are painted in the page's own colour, so it also holds on the dark page */
+.home { --cut: var(--paper); }
+.home svg { display: block; height: 34px; width: auto; overflow: visible; }
 h1 { margin: 0 0 4px; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; }
 .updated { margin: 0 0 32px; color: var(--muted); font-size: 15px; }
 h2 { margin: 40px 0 8px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 20px; line-height: 1.3; }

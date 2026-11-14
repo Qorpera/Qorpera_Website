@@ -1,3 +1,271 @@
+# The family: a home for the company, a page per product (2026-11-14)
+
+**Status: five passes on branch `design/brand-family-2026-11-14` (14 Nov 2026), each on Jonas's words, the
+later ones written under their own headings below. Built by Vercel as a preview three times. Read once
+by an independent reviewer (see "What the code review found"), not deployed live. The words on the two new product pages are
+placeholders until Jonas gives his own.**
+
+Jonas: "let's move our focus to building the new website for qorpera with its new brand identity.
+we will need to host more pages for the different products too, so we can have variance, with the
+blue sky for the platform's page with the simpler minimalistic design for the agent boxes."
+The new identity (decided the same day): the company's mark is the word with the square Q, plugged
+into a black box with two lights; the box with two lights alone is the Agentbox's mark; the
+platform keeps its crown on the blue tile as it is, and its page carries the crown sitting on the
+box. Ink and paper are for the company and the things you buy and sign; colour and play belong to
+the agents. The 2026-10-04 and 2026-11-11 rules below still hold on the platform page.
+
+- **Four pages, plain HTML at the root of `landing/`** (Vite takes each as an entry, see
+  `vite.config.mjs`; `cleanUrls` gives `/platform`, `/agentbox`, `/forsikring`):
+  - `index.html` is now **the company's home**: the mark puts itself together (the box slides in,
+    the word lands on it, the two lights come on), one line, and a door to each product. Each door
+    is a rounded panel in that product's own mood and plays a short clip when it arrives.
+  - `platform.html` is **the page that was the home page until today**, word for word. Only three
+    things changed: the shared header and footer, a class on `<body>`, and the first screen, which
+    is now a blue sky panel (rounded, like the film's sky under it, so the page reads as one day:
+    noon, evening, night, dawn) with three flat clouds in the cast's own cloud shape.
+  - `agentbox.html`: white, quiet, almost no words. The box with two lights wakes; under it the
+    box is shown open, four sandboxes, and an agent drops into each.
+  - `forsikring.html`: paper and ink. A policy with the company's mark rises and the seal (the
+    box with two lights, in a ring) lands on it.
+- **The header and footer are repeated in each page** (no include step, so the unbuilt pages can
+  be previewed as they are). They were written by a small script kept outside the repo
+  (`~/work/lanes/site-family-20261114/make-pages.mjs`); edit the HTML by hand from here on, or
+  run the script again and check the diff.
+- **`src/site/family.css` and `family.js`** load after `site.css` and `site.js` on every page.
+  `site.js` brings the cast (still bodies, living eyes) to any page with `.fig[data-fig]`; it got
+  two early returns so it does nothing on a page without the box or the film.
+- **The marks are drawn without masks.** A gap (the Q's door, the notch where the p goes into the
+  box, the two lights) is painted in the colour behind it, `--cut`. Set `--cut` wherever a mark
+  stands on something that is not white. `--light` colours the two lights, `--agent` the capsule in
+  the Q. This holds in older browsers and lets the parts move one by one.
+- **Motion** follows the rule from 2026-09-26: the page scrolls the normal way; a section with
+  `data-clip` plays when it arrives and resets when it has left; reduced motion rests on the last
+  frame. Figures still only land and then stand still. Clouds drift slowly; they are scenery, not
+  figures, and they are hidden on a phone, where the words fill the sky.
+- **Class names:** `site.css` already uses short names inside the film (`.ln`, `.txt`, `.in`).
+  A new class named `.ln` was clipped away by the film's rule. Check a new name against `site.css`
+  before using it.
+
+## Second pass, the same day: the brand in everything
+
+Jonas after the first preview: "theres a LOTTTT of polish still needed ... the homepage is lacking,
+the platform page needs work too"; "the sky shouldn't just be a card. it should stretch and cover
+the header, and go to the edge of the page. the logo should be much bigger in the header too, and
+the bottom visual/section should be replaced by an FAQ"; "sell the product better too instead of
+the video/carousel with more sections highlighting what we've made"; then "move the crown so it's
+not inside the composer, and make the composer look like a box when you haven't typed. let's think
+about the brand and how we can bring it into everything".
+
+**The rules the site now follows** (apply them to anything new):
+1. **What you act on is a box.** Black, with the corner of the box in the mark (13 px on a button,
+   22 px on the idea field), never a full pill. Buttons, chips, the idea field.
+2. **A box that is ready shows two lights** at its right end: the idea field while nothing is
+   typed (they turn into the send button once something is), the frames around the product
+   screens, the machines on the company's home.
+3. **Figures stand on a box**, feet on its edge, never inside it and never floating.
+4. **Colour and play belong to the agents and the sky.** Everything else is ink and paper.
+5. **What we show of the product stands in the box**: a black frame with two lights in its chin.
+
+**The platform page now:**
+- The sky is the page up there: edge to edge and under the header, ending in a bank of clouds that
+  is already the white of the page. The top 150 px of it is one flat blue so the mark in the header
+  can paint its gaps in that colour (`--sky-top`).
+- The header rides on the sky, clear and white, with the mark at 58 px (40 px on a phone). Once the
+  sky has scrolled away, `family.js` sets `.past-sky` on `<body>` and it becomes the white bar.
+- The idea field is the box (rule 1 and 2); the Co-Founder stands on its top edge.
+- **The film is gone from this page** (its code stays in `site.js`/`site.css` and returns early).
+  In its place four sections, one thing each, in the app's own Danish words: the team hired by the
+  Co-Founder and named by its work; an agent's own computer, live, with "Gå ind"; a tool an agent
+  built, with a price you can move; a question with pictures to choose from. Each was checked
+  against the released app (origin/master ca95bfd99, 14 Nov) before it was drawn.
+  **Not shown, because it is not live:** company databases, a site's own address, Claude
+  subscriptions, agents making pictures, Gmail/Drive/GitHub connections, payments. Check again
+  before adding a section.
+- The closing box with the team is gone; **questions and answers** stand there, all open, two
+  columns. Every answer comes from `/vilkaar` and `/privatliv` or from what is live: change them
+  together.
+- The screens are drawn in em and the em follows the frame's width (`cqw`), so one drawing serves
+  every width; a narrow frame keeps only the part the screen is about.
+- **Every class in those sections starts with `x-`.** The first try used short names (`.bar`,
+  `.scr`, `.app`) that `site.css` already owns; `.bar` broke the header.
+
+**The company's home now** also has a second line under the headline, a section on our own machines
+in Denmark (a rack of the box with its lights) and three short promises, each already in the terms.
+
+**Decided by Jonas, 2026-11-14: qorpera.com opens on the company's home, and the platform is one
+click in** ("Yes, company home"). Ads and links that should land on the idea box must point to
+`/platform` from now on.
+
+## Third pass, the same day: the screens are the real app
+
+Jonas on the second pass: "dont like the investing sections visual at all. and a lot of the UI boxes are
+outdated and have poor animation"; then, on the first redraw: "the hire animation is dead wrong, and the
+flow is inaccurate to how it feels to start a company. look at how the actual platform works. the
+'værktøjer' lies in interfaces too, and you can make better examples. same with what the agent is using
+its computer for.. be more ambitious in the visuals"; "add more width to these sections, and mimic the
+ratio of the photo here. the sidepanel should have the whiter color, and the divider (we can keep the
+interfaces closed though)"; "when scrolling down, let's keep the sky look".
+
+**Rule from this pass: a screen on this site is drawn from the released client, never from memory.** Read
+`packages/web` (and the runtime's prompts) at `origin/master` and look at real screenshots before drawing;
+what follows was read at ca95bfd99 on 14 Nov 2026 and from Jonas's own screenshot of the app.
+
+- **Shape.** The frame is up to 1280 px wide (the sections' `.wrap` is wider than the page's text column)
+  and the window is 1377 : 731. The side panel takes two fifths of the width, in the light grey the app has
+  in Safari (#f6f6f7) with a line at its edge; 66 px figures to 16 px names; the Co-Founder stands on its
+  card, which is blue when its thread is open. One em is 1/86 of the frame's width.
+- **1 · How a company starts** (`#hold`). The company's name and "Starter Lerhave", then the Co-Founder's
+  thread. The Co-Founder writes first: one sentence on what it understood and one question. While it works
+  its own small figure stands in the thread (never a bubble). It hires the first four in the same breath
+  (customers, market, strategy, look), **named by their work**. A hire is laid into the side panel like a
+  card: in from the panel's right edge, a white light across it, the name written in, "Ansat i dag", and a
+  moment later "Arbejder" with the green mark and three juggled stars. There is no hire card in the thread:
+  the Co-Founder says in a few lines who it hired. Then the talk goes on, one question at a time. (The
+  earlier clip had the member write first, a "Good idea, I hire a team" reply and figures dropping in with
+  a coloured burst. None of that is the product.)
+- **2 · The agent's computer** (`#computer`). A small dark window over the thread, top right, "Live"; over
+  it "Gå ind"; then it fills the thread: "{navn} · Computer", "Live", "Skriv privat", the line that both can
+  click and type, and the desktop 8 : 5 in the middle. The desktop is the real one: a light wallpaper with
+  the agent's own figure as a faint shape, one dark dock (date, browser, files, terminal, clock). On it the
+  agent runs Blender from the terminal and puts the pictures into the shop it is building in its browser.
+  Both are true of the machines today (Blender 4.3 without a window, Chromium). **The computer has one
+  pointer**: the agent moves it, and when the visitor comes in, the visitor's cursor is that pointer.
+- **3 · Apps** (`#apps`), in place of "tools". Apps sit in the drawer under the company's name (four to a
+  row: Postkasse, Medlemmer, Bank, then the agents' own) and **an app is a page of its own: the whole main
+  area, no header bar**. Three of the platform's forms are shown: the thing on a turntable with its parts
+  named (drag to turn, glaze chips, big facts, a hatched "?" for what is not known), three directions to
+  choose between (full-height panels in their own colours, a poster, a palette strip), and the numbers
+  (things to move, what one cup leaves, a waterfall, the month). The drawer is closed on the other screens.
+- **4 · A question** (`#valg`). The agent's figure turns into a question mark in its own colour and its line
+  reads "Venter på dig: …"; the question is a card in the thread ("{navn} spørger dig", "Spring over",
+  pictures to answer by, "Noget andet…"). One click folds it into an exchange and the work goes on.
+- **The cup is a real 3D picture**, not a drawn shape: `public/made/kop-*.webp` (a 36-frame turntable sheet
+  and four glazes), made with three.js in headless Chrome by the lane's `render/` (`cup.js`, `render.mjs`;
+  `kop-tracks.json` says where the handle is in each frame). 256 KB in all.
+- **The deal** is now a black box with the same live sentence, a bar that shows what stays with you and
+  the part that is ours, five amounts to try, and the five steps. The stairs with the Co-Founder as a
+  handle are gone. The maths is unchanged and must still match the app and `/vilkaar`.
+- **The header keeps the sky, and nothing switches.** The sky does not scroll: it is a fixed layer, shown
+  only where the first screen and the cloud line are (`clip-path: inset(0)` on them, a fixed `::before`
+  inside), deep blue at the top. The header is that same flat blue, so at the top of the page it cannot be
+  told from the sky and what scrolls up goes in behind it. The line of cloud that ends the first screen
+  (`.skyline`, the next element after it) is `position: sticky`: it comes up with the page, meets the
+  header and stays under it for the rest of the page. Under it `.skyblur` softens what scrolls in behind (a
+  3 px blur that fades out). No script, no class on `<body>`, so nothing can jump. Two tries before this
+  were wrong and Jonas said so: a header that turned white, then a second cloud edge fixed under the header
+  that cut across the sky ("the header transition as you scroll down is obviously broken"). He also asked
+  for the line to be very thin ("the clouds are really thick, let's make them super thin, and probably add
+  a very slight blur as you scroll"). (This replaces "it becomes the white bar" above.)
+- **The figures are the app's, not drawings of them** (Jonas, holding the page beside the app: "the working
+  animations are wrong too ... the active badge and some of the colors are too"). The first try used flat
+  pictures and a made-up loop of stars. Now:
+  - the bodies are the app's artwork painted by the app's own painter in each figure's own shade
+    (`public/cast/v3/*.webp`, made by the lane's `figures/paint.mjs` from the client's `motion-model.js`,
+    `light-field.js`, `avatar-appearance.js` and `status-2d-v1`), with the eyes left off;
+  - `src/site/vendor/figure-acts.js` and `at-computer-motion.js` are the client's own files with the types
+    stripped (esbuild; the header of each says where it came from). They say what a figure does: an idle
+    figure's eyes, the three stars it juggles while it works (from shoulder to shoulder, a trick every eight
+    beats), its eyes on a screen while it uses its computer, the "?" it becomes in its own colour, the
+    cheer. **Never edit them here; take them again from the client.**
+  - `src/site/figures.js` is the small part the client keeps in `figure-motion.ts`: it puts each frame's
+    pose on the page (the body's transform about the feet, the drawn eyes, the stars, the small effects),
+    at the client's own pace (0.85) and with its star colours;
+  - the side panel is measured from the client's styles, one em to 12 px there: the green mark is 15 px with
+    a 2 px ring at the figure's lower right (22 px with a 3 px ring on the Co-Founder), a live line has a
+    wave of dark ink through its letters, the name sits at the top of its row.
+  The cast is the kind a real company gets: heart, planet, star, acorn and cloud, each in its own shade.
+- **The platform's first screen** (Jonas, 2026-11-14: "'Fra idé til virksomhed.' to 'Se din ide flyve'.
+  remove the crown completely from the hero section, it doesn't fit. then move the box up slightly. let's
+  also cut down on the number of examples, and pack them as clouds"; then, the same day, "'Se din idé
+  flyve.' to 'Start din virksomhed'"). The headline is now **"Start din virksomhed."**, on this screen and
+  on the platform's door on the home. No figure stands on the box there any more, so rule 3 is
+  not shown on that screen. Four kinds of business stay (Webshop, Café og restaurant, Håndværk, App eller
+  software: `data-only` on `#types`, read by `site.js`), each drawn as a small white cloud that drifts a
+  little. Each cloud has its own puffs (`--x`, `--r`, `--y` per puff in `family.css`): a wide cloud needs
+  three, with a tall one in the middle, or it reads as a pill with a bump (Jonas: "while the webshops cloud
+  looks good, the others need work"). A new or longer word needs its own puffs. They are the one control on the site that is not a box. The page's description in `<head>`
+  still says "Fra idé til virksomhed" (it comes from `src/brand.js`); ask before changing the brand line.
+- **A phone** shows the first screen as two halves, one over the other (hires above, the Co-Founder's
+  words under them); the other screens keep only the main area.
+- `platform.html` is still written by the lane's `make-pages.mjs`: the side panel, the composer and the
+  cursor are written there once (`<!--RAIL …-->` in `features.html`).
+
+Checked in Chrome on 2026-11-14 at 1440 and on a 390 phone, frame by frame for each clip, with reduced
+motion (every screen rests on its last frame; a working figure rests looking up at its three stars, as in
+the app), no console errors. **Not checked:** Safari, Firefox, a screen reader, a real `vite build` of this
+pass (it now has three more modules under `src/site`), and the page with scripts off.
+
+## Fourth pass, the same day: the company's home is the brand as a thing
+
+Jonas had called the home "lacking" and asked to "go much deeper into how to best brand and present the
+company"; after the platform page he said "Yes, the home". It was a large still mark, a headline and three
+stacked cards, with the old cast on the platform's card.
+
+**The idea.** In the mark the word stands on a long black box with two lights. On the home that box is a
+real object and **the agents stand on it, where the word stands in the mark**. Ink, paper and the box are
+the company; colour and play are the agents. So the first screen is the whole brand in one picture.
+
+- **The box is a 3D picture**, made by the lane's `render/box.js` (three.js in headless Chrome, like the cup):
+  `public/made/boks-lang*.webp` (the signature's long box), `boks*.webp` and `boks-dag*.webp` (the Agentbox's
+  box, on dark and on white), `reol*.webp` (five long boxes stacked: our own machines). Each has a lit and an
+  unlit picture (`-slukket`): the lit one lies over the unlit one (`.lit3d`), so the lights can come on and
+  blink like the figures' eyes without drawing anything in CSS. 122 KB in all.
+- **First screen** (`.hm-hero`): the headline and line as before, one button to the platform, and the long box
+  with six of the app's figures on its top (`figures.js`; two of them juggle). The box rises, its lights come
+  on, the figures land one after another from the middle out. The feet line is taken from the render (it runs
+  from 25 % down the picture at the left to 21 % at the right): render again and those numbers move.
+- **Doors.** The live product is wide: its sky, a thin line of cloud at its foot, the headline of its own
+  page ("Start din virksomhed.") and **the app's side panel in the box**, with the team at work (the same markup
+  as the platform page's first screen; `.x-mini` gives it its own em). The two products that are on their
+  way are half as wide, side by side: the Agentbox's real box on dark, the policy and seal on paper. Both
+  still say "På vej" and nothing more.
+- **Our own machines** is the stack of long boxes; the lights come on one box at a time (the lit picture is
+  uncovered in five steps; the steps are the lights' places in the render).
+- **The close** is the signature, large, putting itself together when it arrives (it used to open the page).
+- The Agentbox page got the same real box, and the app's figures in its four sandboxes.
+- The old cast (`.fig`, `public/cast/*.png`) is on none of these pages any more; `site.js` still carries its
+  code for the film. Do not use it in new work: use the page maker's `figure()` (the app's figures).
+
+## What the code review found (14 Nov 2026)
+
+One independent reader went through the pull request's diff. No blockers; thirteen points, all fixed in
+the commit after it. The ones worth remembering for later work here:
+
+- **A clip that stops when the tab is hidden must start again when the tab comes back.** The observer only
+  fires when the screen crosses a threshold, and coming back to a tab crosses nothing. `family.js` keeps
+  whether the screen is in view and starts the clip again on `visibilitychange`.
+- **A drawn layer over a control takes taps.** The clouds' puffs are a pseudo-element that reaches 46 px above
+  the button; without `pointer-events: none` a tap in the sky above a cloud pressed it.
+- **A value for a phone must stand after the value it replaces.** `.platform { --bar-h: 73px }` in an early
+  media block lost to the later `.platform { --bar-h: 97px }`, so the platform's phone header was 24 px too
+  tall. And `scroll-padding-top` on `html` does not see a variable set on `<body>`: the platform sets its own
+  (`html:has(body.platform)`), so a jump to `#priser` stops under the header and its line of cloud.
+- **Measure, then write.** The figures' shared loop reads every figure's size first and poses them after, and
+  the turntable reads its label places before it moves a dot: one layout a frame. The figures on the home's
+  box carry no `filter` (it was re-drawn every frame).
+- **A live line's ink runs only while its screen is on** (`is-live` on the root, set by `runFigures`).
+- **Old Safari (15) has no container units.** The screens' em falls back to the window's width, and a narrow
+  window drops the side panel (`@supports not (container-type: inline-size)`): plainer, but nothing is cut off.
+- The fee sentence has a spoken twin (`#pay-live`, `aria-live`), written once for the amount that was picked.
+- Six figures fit the home's box down to 320 px (`--s` falls with the width). The header's focus ring is white
+  on the sky. The steps that are lit for the resting amount are lit in the HTML too. Rules and script for
+  elements that no longer exist (`.abox`, `.crew`, `.bay .fig`, the old cast's no-script lines) are gone.
+
+Not done, and to be decided by Jonas:
+- **The words for Agentbox and Forsikring.** Both products are ideas. The pages say only what
+  Jonas has said about them ("like a NAS, with sandboxes for agents instead of storage"; "insured
+  against agents' mistakes"), carry "På vej", promise no date, price or feature, and collect no
+  addresses.
+- The build has only been run by Vercel, for the previews (it passed). Safari, Firefox and a screen
+  reader have not been tried.
+
+Checked in Chrome on 2026-11-14, desktop (1240) and phone (390): no console errors on any page;
+reduced motion rests on the last frame; with scripts off every figure, light, policy and mark is
+there (`nojs.mjs` in the tools folder); Tab walks logo, products, log in, the three doors, footer,
+with a visible ring on each door. The privacy and terms pages got the mark in place of the plain
+name at their top (`public/legal.css`: its gaps take the page's own colour, so it holds on their
+dark version); their text is untouched.
+
 # The lower half, redrawn (2026-11-11)
 
 Jonas: "redo the marketing website, especially the bottom half. You can do a lot better designs
