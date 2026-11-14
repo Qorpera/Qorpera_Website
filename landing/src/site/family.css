@@ -20,11 +20,11 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 @media (max-width: 640px) {
   /* a phone keeps the way to each product in the bar; the button is in the page */
   .bar--family nav { display: flex; gap: 14px; font-size: 14px; }
+  .bar--family nav a { padding-block: 12px; }
   .bar--family .pill { display: none; }
   .bar--family .bar__in { gap: 14px; }
   .brandmark .sig { height: 34px; }
   :root { --bar-h: 67px; }
-  .platform { --bar-h: 73px; }
   .platform .bar .brandmark .sig { height: 40px; }
 }
 @media (max-width: 370px) { .bar--family nav { gap: 10px; font-size: 13px; } }
@@ -46,7 +46,7 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 .hm-hero .sub { margin: 20px auto 0; max-width: 30em; font-size: clamp(18px, 1.9vw, 23px); color: var(--ink-2); text-wrap: balance; }
 .hm-hero .pill { margin-top: 30px; height: 50px; padding: 0 26px; font-size: 17px; }
 /* the stage: the long box, and the team standing on its top */
-.hm-stage { --s: clamp(44px, 9vw, 104px); position: relative; width: min(1040px, 100%); margin: calc(var(--s) * 1.02 + clamp(16px, 2.4vw, 32px)) auto 0; }
+.hm-stage { --s: clamp(30px, 10.2vw, 104px); position: relative; width: min(1040px, 100%); margin: calc(var(--s) * 1.02 + clamp(16px, 2.4vw, 32px)) auto 0; }
 .lit3d { position: relative; }
 .lit3d img { display: block; width: 100%; height: auto; }
 .lit3d .lamp-on { position: absolute; inset: 0; opacity: 0; transition: opacity 70ms; }
@@ -59,7 +59,7 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 @keyframes hm-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 /* the feet stand on the box's top: a line from 25 % down the picture at the left to 21 % at the right */
 .hm-team { position: absolute; z-index: 1; left: 12.5%; right: 14%; bottom: 76.3%; display: flex; justify-content: space-between; align-items: flex-end; transform: rotate(-.69deg); transform-origin: 0 100%; }
-.hm-team .x-fg { width: var(--s); height: var(--s); margin-bottom: calc(var(--s) * -.055); opacity: 0; filter: drop-shadow(0 3px 3px rgba(17, 18, 20, .16)); }
+.hm-team .x-fg { width: var(--s); height: var(--s); margin-bottom: calc(var(--s) * -.055); opacity: 0; }
 .hm-team .x-fg.lead { width: calc(var(--s) * 1.2); height: calc(var(--s) * 1.2); margin-bottom: calc(var(--s) * -.066); }
 .hm-team .x-st { display: none !important; }
 .on .hm-team .x-fg { animation: hm-land .62s both; animation-delay: calc(1s + var(--i, 0) * 120ms); }
@@ -82,7 +82,8 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 .name { display: inline-flex; align-items: center; gap: 10px; margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
 .soon { font-style: normal; font-size: 12px; font-weight: 600; letter-spacing: 0; padding: 3px 9px; border-radius: 999px; box-shadow: inset 0 0 0 1px currentColor; opacity: .72; }
 .door h2 { font-size: clamp(30px, 3.4vw, 44px); }
-.door .more { margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
+.door .more { margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 13px; background: var(--box); color: #fff; font-size: 16px; font-weight: 600; }
+.door--platform .more, .door--box .more { background: #fff; color: var(--box); }
 .door .more::after { content: "\2192"; transition: transform .2s; }
 .door:hover .more::after { transform: translateX(4px); }
 .door .vis { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; }
@@ -91,7 +92,6 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 .door--platform h2 { font-size: clamp(36px, 4.6vw, 62px); }
 .door--platform::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; height: clamp(13px, 1.5vw, 20px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 20'%3E%3Cg fill='%23fff'%3E%3Crect y='17' width='240' height='3'/%3E%3Ccircle cx='-14' cy='44' r='38'/%3E%3Ccircle cx='38' cy='50' r='40'/%3E%3Ccircle cx='96' cy='42' r='38'/%3E%3Ccircle cx='150' cy='52' r='42'/%3E%3Ccircle cx='200' cy='46' r='38'/%3E%3Ccircle cx='226' cy='44' r='38'/%3E%3Ccircle cx='278' cy='50' r='40'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom center / auto 100%; }
 .door--platform :focus-visible, .platform .hero :focus-visible { outline-color: #fff; }
-.door--platform .more { height: 46px; padding: 0 20px; border-radius: 13px; background: #fff; color: var(--ink); }
 .cloud { position: absolute; z-index: 0; width: var(--w, 120px); aspect-ratio: 100 / 71; opacity: .92; pointer-events: none; animation: drift var(--t, 26s) ease-in-out infinite alternate; }
 .cloud svg { display: block; width: 100%; height: 100%; }
 @keyframes drift { to { transform: translateX(var(--dx, 36px)); } }
@@ -100,20 +100,12 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 .x-mini { width: min(100%, 404px); margin: 0; padding: 9px 9px 30px; border-radius: 24px; box-shadow: 0 40px 60px -34px rgba(3, 28, 90, .8); }
 .x-mini::before, .x-mini::after { bottom: 9px; right: 22px; width: 4px; height: 12px; }
 .x-mini::before { right: 32px; }
-.x-mini .x-app { font-size: calc(100cqw / 34.3); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; aspect-ratio: auto; border-radius: 15px; }
+.x-mini .x-app { font-size: 10px; font-size: calc(100cqw / 34.3); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; aspect-ratio: auto; border-radius: 15px; }
 .x-mini .x-app .x-rl { display: flex; box-shadow: none; padding-bottom: .6em; }
 .x-mini .x-rl-me { display: none; }
 /* the agentbox: a dark, quiet panel; the box, a real one, with its lights on */
 .door--box { background: radial-gradient(90% 70% at 50% 62%, #34363a 0%, #17181a 58%, #0d0e0f 100%); color: var(--cream); }
 .box3d { width: min(112%, 540px); margin: 0 -6% -7%; }
-.abox { position: relative; width: min(100%, 380px); aspect-ratio: 1.9 / 1; border-radius: 16% / 30%; background: linear-gradient(170deg, #464946, #1B1D1B); box-shadow: 0 30px 46px -18px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 255, 255, .16); }
-.abox i { position: absolute; top: 33%; right: 14%; height: 34%; width: 5.4%; border-radius: 99px; background: #3B3D3A; transform: rotate(-11deg) scaleY(var(--open, 1)); transition: background .3s, box-shadow .3s, transform 90ms cubic-bezier(.3, .7, .3, 1); }
-.abox i:first-child { right: 25%; }
-.on .abox i, .abox.on i { background: var(--gold); box-shadow: 0 0 14px rgba(252, 181, 27, .8); transition-delay: .45s, .45s, 0s; }
-.on .abox i + i, .abox.on i + i { transition-delay: .62s, .62s, 0s; }
-.abox.blink i { --open: .1; }
-.abox--day { box-shadow: 0 34px 50px -24px rgba(17, 18, 20, .5), inset 0 1px 0 rgba(255, 255, 255, .14); }
-@media (prefers-reduced-motion: reduce) { .abox i { transition: none; background: var(--gold); box-shadow: 0 0 14px rgba(252, 181, 27, .8); } }
 /* the insurance: paper, a policy, and the seal that lands on it */
 .door--cover { background: var(--paper); }
 .door--cover .vis { margin-bottom: calc(-1 * clamp(26px, 3.6vw, 48px)); }
@@ -184,21 +176,18 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 .pp-hero .name { margin-bottom: 20px; color: var(--ink-2); }
 .pp-hero h1 { font-size: clamp(40px, 6vw, 78px); }
 .pp-hero .sub { margin: 18px auto 0; max-width: 30em; font-size: clamp(17px, 1.6vw, 20px); color: var(--ink-2); text-wrap: balance; }
-.pp-hero .abox { width: min(100%, 520px); margin: clamp(56px, 8vw, 104px) auto 0; }
 .pp-hero .box3d--day { width: min(100%, 640px); margin: clamp(20px, 3vw, 40px) auto 0; }
 .pp-hero .policy { width: min(100%, 360px); margin: clamp(48px, 7vw, 88px) auto 0; padding: 38px 38px 0; gap: 32px; border-radius: 10px; aspect-ratio: 3 / 3.7; }
 .pp-in { text-align: center; padding: clamp(40px, 6vw, 88px) 0 clamp(64px, 9vw, 120px); }
 /* inside the box: four sandboxes, and an agent moves into each */
 .bays { width: min(100%, 720px); margin: clamp(40px, 6vw, 72px) auto 0; padding: 20px; border-radius: 36px; background: var(--box); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .bay { position: relative; aspect-ratio: 3 / 3.6; border-radius: 18px; background: #2A2C2B; box-shadow: inset 0 2px 10px rgba(0, 0, 0, .55); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
-.bay .fig { --from: -150px; width: 70%; margin-bottom: 5%; opacity: 0; transform-origin: 50% calc(100% * var(--foot, 1)); }
-.on .bay .fig { opacity: 1; animation: drop .62s backwards, appear 1ms backwards; animation-delay: calc(var(--i, 0) * 240ms + 200ms); }
 /* the app's own figures move in: one lands in each sandbox */
 .bay .x-fg { width: 60%; height: auto; aspect-ratio: 1; margin-bottom: 11%; opacity: 0; }
 .bay .x-st { display: none !important; }
 .on .bay .x-fg { animation: hm-land .62s both; animation-delay: calc(var(--i, 0) * 240ms + 200ms); }
 .bay { --i: 0; }
-@media (prefers-reduced-motion: reduce) { .bay .fig, .on .bay .fig, .bay .x-fg, .on .bay .x-fg { opacity: 1; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bay .x-fg, .on .bay .x-fg { opacity: 1; animation: none; } }
 @media (max-width: 560px) { .bays { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 340px); padding: 16px; border-radius: 30px; gap: 12px; } }
 .pp-next { text-align: center; padding: 0 0 clamp(72px, 10vw, 128px); }
 .pp-next p { margin: 0 0 18px; font-size: clamp(19px, 2vw, 24px); font-weight: 650; letter-spacing: -.02em; }
@@ -214,6 +203,11 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
    edge under the header and it cut across the sky). */
 .platform { --sky-top: #0171EC; --bar-h: 97px; --bank: clamp(13px, 1.5vw, 20px); --sky: linear-gradient(180deg, var(--sky-top) 0, var(--sky-top) calc(var(--bar-h) + 40px), #0A84FF 46%, #6AB6FF 82%, #A9D6FF 100%); }
 @media (min-width: 641px) { .platform .bar .brandmark .sig { height: 58px; } }
+/* on a phone the platform's bar is lower; this has to stand after the value above to win over it */
+@media (max-width: 640px) { .platform { --bar-h: 73px; } }
+/* a jump to a place on the page stops under the header and its line of cloud */
+html:has(body.platform) { scroll-padding-top: 124px; }
+@media (max-width: 640px) { html:has(body.platform) { scroll-padding-top: 94px; } }
 .platform .hero { position: relative; margin-top: calc(-1 * var(--bar-h)); padding: calc(var(--bar-h) + clamp(40px, 7vw, 96px)) 0 0; min-height: min(100svh, 900px); display: flex; flex-direction: column; justify-content: flex-start; color: #fff; overflow: hidden; isolation: isolate; clip-path: inset(0); }
 .platform .hero::before, .skyline::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--sky); }
 .platform .hero .wrap { position: relative; z-index: 2; margin-block: auto; padding-bottom: clamp(72px, 9vw, 120px); }
@@ -235,6 +229,7 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 .platform .bar nav a { color: #fff; opacity: .86; }
 .platform .bar nav a:hover, .platform .bar nav a[aria-current="page"] { opacity: 1; }
 .platform .bar .pill { background: #fff; color: var(--ink); }
+.platform .bar :focus-visible { outline-color: #fff; }
 @media (max-width: 640px) {
   /* the mark with its crown is wide: on a phone the bar keeps it and the button, and the footer has the ways to the other pages */
   .platform .bar--family nav { display: none; }
@@ -279,7 +274,7 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
   /* a puff: where its middle is across the cloud, how big it is, and how far under the body's top its middle sits (in its own radii; under 0 it stands above) */
   --x1: 30%; --r1: 17px; --y1: .28; --x2: 53%; --r2: 22px; --y2: .28; --x3: 53%; --r3: 0px; --y3: 0; }
 .platform .types button svg { display: none; }
-.platform .types button::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(-1 * var(--rise)); bottom: 0; background:
+.platform .types button::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(-1 * var(--rise)); bottom: 0; pointer-events: none; background:
   radial-gradient(circle at var(--x1) calc(var(--rise) + var(--r1) * var(--k) * var(--y1)), var(--cloud) 0 calc(var(--r1) * var(--k) - .5px), transparent calc(var(--r1) * var(--k))),
   radial-gradient(circle at var(--x2) calc(var(--rise) + var(--r2) * var(--k) * var(--y2)), var(--cloud) 0 calc(var(--r2) * var(--k) - .5px), transparent calc(var(--r2) * var(--k))),
   radial-gradient(circle at var(--x3) calc(var(--rise) + var(--r3) * var(--k) * var(--y3)), var(--cloud) 0 calc(var(--r3) * var(--k) - .5px), transparent calc(var(--r3) * var(--k))); }
@@ -294,9 +289,6 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 @keyframes cloud-bob { from { translate: 0 -2px; } to { translate: 0 3px; } }
 @media (prefers-reduced-motion: reduce) { .platform .types button { animation: none; } }
 @media (max-width: 560px) { .platform .types { gap: 50px 14px; margin-top: 60px; } .platform .types button { --k: .88; height: 40px; padding: 0 18px; font-size: 14px; } }
-/* the way into a product, on the company's home */
-.door .more { margin-top: 10px; height: 44px; padding: 0 18px; border-radius: 13px; background: var(--box); color: #fff; }
-.door--platform .more, .door--box .more { background: #fff; color: var(--box); }
 
 /* ---------------------------------------------------------------- what we have built
    One thing per section, shown in the app as it is today. Checked against the released app on
@@ -314,7 +306,7 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 .x-scr { position: relative; container-type: inline-size; margin: clamp(32px, 4.4vw, 56px) auto 0; max-width: 1280px; padding: 12px 12px 40px; border-radius: 30px; background: var(--box); box-shadow: 0 40px 60px -40px rgba(17, 18, 20, .5); text-align: left; }
 .x-scr::before, .x-scr::after { content: ""; position: absolute; bottom: 12px; right: 30px; width: 5px; height: 15px; border-radius: 99px; background: var(--cream); transform: rotate(-11deg); }
 .x-scr::before { right: 42px; }
-.x-app { position: relative; overflow: hidden; border-radius: 19px; background: #fff; color: #111; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: calc(100cqw / 86); line-height: 1.3; display: grid; grid-template-columns: 34.3em minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); aspect-ratio: 1377 / 731; min-height: 0; }
+.x-app { position: relative; overflow: hidden; border-radius: 19px; background: #fff; color: #111; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: calc((min(100vw, 1344px) - 88px) / 86); font-size: calc(100cqw / 86); line-height: 1.3; display: grid; grid-template-columns: 34.3em minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); aspect-ratio: 1377 / 731; min-height: 0; }
 .x-app b { font-weight: 650; }
 .x-app small { display: block; font-size: .875em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .x-app img { display: block; }
@@ -380,7 +372,8 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 .x-cf > .x-fg > .x-st { right: -.33em; bottom: -.5em; width: 1.83em; height: 1.83em; border-width: .25em; }
 @keyframes x-disc { from { opacity: 0; transform: scale(.4); } }
 /* a live line ("Arbejder"): a wave of ink runs through its letters (app.css `status-ink-wave`) */
-.x-wave i { display: inline-block; font-style: normal; white-space: pre; color: inherit; animation: x-ink-wave 1400ms ease-in-out infinite; animation-delay: var(--d, 0ms); }
+.x-wave i { display: inline-block; font-style: normal; white-space: pre; color: inherit; animation: x-ink-wave 1400ms ease-in-out infinite paused; animation-delay: var(--d, 0ms); }
+.is-live .x-wave i { animation-play-state: running; }
 @keyframes x-ink-wave { 0%, 10%, 50%, 100% { color: inherit; text-shadow: 0 0 0 transparent; } 30% { color: var(--crest, #161615); text-shadow: -.18px 0 0 currentColor, .18px 0 0 currentColor; } }
 /* a hire is laid down like a card (motion.css `hire-place`): in from the panel's right edge, a light across it,
    the name written in, then the line */
@@ -407,7 +400,7 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 @keyframes x-say { from { clip-path: circle(0 at 0 100%); transform: translateY(.3em); } to { clip-path: circle(150% at 0 100%); transform: none; } }
 .x-b.x-mine.is-in { animation: x-sent .42s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes x-sent { from { opacity: .4; transform: translateY(2.1em) scale(.86); } }
-.x-card.is-in, .x-q.is-in { animation: x-pop .34s cubic-bezier(.2, .9, .3, 1.25) both; }
+.x-q.is-in { animation: x-pop .34s cubic-bezier(.2, .9, .3, 1.25) both; }
 @keyframes x-pop { from { opacity: 0; transform: translateY(.6em) scale(.94); } }
 @keyframes x-fade { from { opacity: 0; } }
 /* while it works, the agent's own small figure stands in the thread: never a bubble */
@@ -556,7 +549,7 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 .x-dir { position: relative; display: flex; flex-direction: column; align-items: center; padding: 4.3em 1.3em 0; overflow: hidden; text-align: center; background: var(--bg); color: var(--ink); transition: filter .2s; }
 .x-dir + .x-dir { box-shadow: -1px 0 0 rgb(0 0 0 / 8%); }
 .x-d1 { --bg: #f1e6d6; --ink: #8a4226; } .x-d2 { --bg: #232a35; --ink: #ede7dc; } .x-d3 { --bg: #e3ebdc; --ink: #3f5a45; }
-.x-rec, .x-pick { position: absolute; left: 1.1em; top: 1.1em; display: flex; align-items: center; gap: .45em; padding: .3em .85em; border-radius: 99px; box-shadow: inset 0 0 0 1px currentColor; font-style: normal; font-size: .82em; font-weight: 600; }
+.x-rec { position: absolute; left: 1.1em; top: 1.1em; display: flex; align-items: center; gap: .45em; padding: .3em .85em; border-radius: 99px; box-shadow: inset 0 0 0 1px currentColor; font-style: normal; font-size: .82em; font-weight: 600; }
 .x-rec::before { content: ""; width: .45em; height: .45em; border-radius: 50%; background: currentColor; }
 .x-dir.is-pick .x-rec { background: var(--ink); color: var(--bg); box-shadow: none; }
 .x-mk { width: 5.2em; height: 5.2em; flex: none; }
@@ -633,6 +626,16 @@ footer nav { flex-wrap: wrap; row-gap: 8px; }
 
 @media (prefers-reduced-motion: reduce) { .x-app *, .x-app *::before, .x-app *::after { animation: none !important; transition: none !important; } }
 /* a narrow frame keeps only the part the screen is about: no side panel, and the em grows so it can be read */
+/* a browser without container queries (Safari 15) gets the narrow frame from the window's width instead: plainer than
+   the real thing (the fine adjustments below are not repeated), but nothing is cut off */
+@supports not (container-type: inline-size) {
+  @media (max-width: 760px) {
+    .x-app { font-size: calc((100vw - 56px) / 43); grid-template-columns: minmax(0, 1fr); aspect-ratio: 43 / 46; }
+    .x-app .x-rl, .x-cur { display: none; }
+    .x-mini .x-app { font-size: 10px; aspect-ratio: auto; }
+    .x-mini .x-app .x-rl { display: flex; }
+  }
+}
 @container (max-width: 640px) {
   .x-app { font-size: calc(100cqw / 43); grid-template-columns: minmax(0, 1fr); aspect-ratio: 43 / 46; }
   .x-cur { display: none; }

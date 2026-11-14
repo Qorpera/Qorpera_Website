@@ -110,10 +110,10 @@ function atComputer(figure, desk) {
 }
 
 /* One frame: the idle figure's own clock, then the pose on the page. */
-function frame(figure, now) {
+function frame(figure, now, measured = false) {
   const passed = Math.min(0.1, Math.max(0, (now - figure.last) / 1000));
   figure.last = now;
-  figure.side = figure.host.clientWidth;
+  if (!measured) figure.side = figure.host.clientWidth;
   if (!quiet && figure.activity === "Idle") {
     if (figure.idle) {
       figure.idle.t += passed;
@@ -256,7 +256,15 @@ const running = new Set();
 let ticking = 0;
 const loop = (now) => {
   ticking = 0;
-  for (const root of running) for (const host of root.querySelectorAll(".x-fg[data-fig]")) { const figure = figures.get(host); if (figure && host.offsetParent !== null) frame(figure, now); }
+  /* first every figure that shows is measured, then every one is posed: one layout a frame, however many figures */
+  const showing = [];
+  for (const root of running) for (const host of root.querySelectorAll(".x-fg[data-fig]")) {
+    const figure = figures.get(host);
+    if (!figure || host.offsetParent === null) continue;
+    figure.side = host.clientWidth;
+    showing.push(figure);
+  }
+  for (const figure of showing) frame(figure, now, true);
   if (running.size) ticking = requestAnimationFrame(loop);
 };
 
@@ -270,5 +278,6 @@ export const figureOf = (node) => (node ? figures.get(node.matches?.(".x-fg") ? 
 export function runFigures(root, on) {
   if (quiet) return;
   if (on) running.add(root); else running.delete(root);
+  root.classList.toggle("is-live", on);
   if (running.size && !ticking) ticking = requestAnimationFrame(loop);
 }

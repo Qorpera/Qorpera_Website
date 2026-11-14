@@ -13,14 +13,6 @@ import { figureOf, mountFigures, runFigures } from "./figures.js";
   const rand = (a, b) => a + Math.random() * (b - a);
   const ease = (p) => (p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2);
 
-  /* figures on a box land one after another: the lead first, then from the middle out */
-  document.querySelectorAll(".crew").forEach((crew) => {
-    const figs = [...crew.querySelectorAll(".fig")];
-    const mid = Math.max(0, figs.findIndex((f) => f.classList.contains("lead")));
-    figs.map((f, i) => [f, Math.abs(i - mid) * 2 - (i < mid ? 1 : 0)]).sort((a, b) => a[1] - b[1]).forEach(([f], n) => f.style.setProperty("--i", n));
-  });
-  document.querySelectorAll(".bays").forEach((bays) => [...bays.querySelectorAll(".fig")].forEach((f, n) => f.style.setProperty("--i", n)));
-
   const clips = [...document.querySelectorAll("[data-clip]")];
   if (quiet || !canWatch) clips.forEach((c) => c.classList.add("on"));
   else {
@@ -200,14 +192,15 @@ import { figureOf, mountFigures, runFigures } from "./figures.js";
         tt.style.backgroundPosition = tt.dataset.g ? "" : `${(i % 6) * 20}% ${Math.floor(i / 6) * 20}%`;
         const o = obj.getBoundingClientRect(), t = tt.getBoundingClientRect();
         if (!o.width) return;
-        for (const p of parts) {
+        const labels = parts.map((p) => p.label.getBoundingClientRect());
+        parts.forEach((p, n) => {
           const [x, y, seen] = p.track[tt.dataset.g || p.still ? 0 : i];
-          const px = t.left - o.left + x * t.width, py = t.top - o.top + y * t.height, l = p.label.getBoundingClientRect(), left = p.label.classList.contains("x-pl");
+          const px = t.left - o.left + x * t.width, py = t.top - o.top + y * t.height, l = labels[n], left = p.label.classList.contains("x-pl");
           p.dot.style.left = `${px.toFixed(1)}px`; p.dot.style.top = `${py.toFixed(1)}px`;
           p.line.setAttribute("x1", (left ? l.right - o.left + 7 : l.left - o.left - 7).toFixed(1)); p.line.setAttribute("y1", (l.top - o.top + l.height * .3).toFixed(1));
           p.line.setAttribute("x2", px.toFixed(1)); p.line.setAttribute("y2", py.toFixed(1));
           for (const el of [p.dot, p.line, p.label]) el.classList.toggle("is-hid", !seen);
-        }
+        });
       };
       const vars = Object.fromEntries([...root.querySelectorAll(".x-var span")].map((v) => [v.dataset.g, v]));
       const glaze = (g) => { for (const [id, el] of Object.entries(vars)) el.classList.toggle("is-on", id === g); if (g === "ler") delete tt.dataset.g; else tt.dataset.g = g; again(tt, "is-swap"); frame(0); };
@@ -241,6 +234,7 @@ import { figureOf, mountFigures, runFigures } from "./figures.js";
         open("kop"); glaze("ler"); tt.classList.remove("is-swap"); over(-1);
         dirs.forEach((d) => d.classList.remove("is-pick")); rec.textContent = "Anbefalet";
         md.price = 249; md.n = 80; model(); cur.home();
+        $("md-pk").classList.remove("is-held"); $("md-nk").classList.remove("is-held");
         api.at(150, () => tileList.forEach((t, i) => { t.style.animationDelay = `${80 + i * 40}ms`; again(t, "is-in"); }));
         /* the cup: take it and turn it, then see it in another glaze */
         api.at(1400, () => cur.to(tt, .4, .52, 800));
@@ -295,13 +289,16 @@ import { figureOf, mountFigures, runFigures } from "./figures.js";
     if (!make) return;
     const c = clip(make(root));
     if (quiet || !canWatch) return;
-    let playing = false;
+    let playing = false, inView = false;
+    const start = () => { playing = true; runFigures(root, true); c.play(); };
+    const halt = () => { playing = false; runFigures(root, false); c.stop(); };
     new IntersectionObserver((es) => es.forEach((e) => {
-      const go = e.isIntersecting && e.intersectionRatio >= .4;
-      if (go && !playing) { playing = true; runFigures(root, true); c.play(); }
-      else if (!e.isIntersecting && playing) { playing = false; runFigures(root, false); c.stop(); }
+      inView = e.isIntersecting && e.intersectionRatio >= .4;
+      if (inView && !playing && !document.hidden) start();
+      else if (!e.isIntersecting && playing) halt();
     }), { threshold: [0, .4] }).observe(root.querySelector(".x-scr"));
-    document.addEventListener("visibilitychange", () => { if (document.hidden && playing) { playing = false; runFigures(root, false); c.stop(); } });
+    /* a hidden tab stops the clip; coming back starts it again from its first frame, if the screen is still in view */
+    document.addEventListener("visibilitychange", () => { if (document.hidden) { if (playing) halt(); } else if (inView && !playing) start(); });
   });
 
   /* ---------------------------------------------------------------- the deal
@@ -338,7 +335,9 @@ import { figureOf, mountFigures, runFigures } from "./figures.js";
     };
     let auto = !quiet && canWatch, timers = [];
     const stopAuto = () => { auto = false; timers.forEach(clearTimeout); timers = []; };
-    picks.forEach((b) => b.addEventListener("click", () => { stopAuto(); go(Number(b.dataset.v)); }));
+    /* said aloud once, for the amount that was picked (the numbers in the sentence change many times on their way) */
+    const tell = (s) => { const live = $("pay-live"); if (live) live.textContent = s < 1 ? "Sælger du for 0 kr på en måned, betaler du 0 kr. Gratis, indtil du sælger." : `Sælger du for ${kr(s)} på en måned, betaler du ${kr(fee(s))}. Det er ${((fee(s) / s) * 100).toFixed(1).replace(".", ",")} % af dit salg.`; };
+    picks.forEach((b) => b.addEventListener("click", () => { stopAuto(); go(Number(b.dataset.v)); tell(Number(b.dataset.v)); }));
     draw(150000);
     /* when the section arrives it tries three amounts once, then rests on the example; the first click takes over */
     if (auto) new IntersectionObserver((es) => es.forEach((e) => {
@@ -351,7 +350,7 @@ import { figureOf, mountFigures, runFigures } from "./figures.js";
   }
 
   /* lights blink on their own irregular clock, like the figures' eyes; never while out of sight */
-  const blinkers = [...document.querySelectorAll(".abox, .sig[data-blink], .ask .askbox, .pay, .lit3d[data-blink]")];
+  const blinkers = [...document.querySelectorAll(".sig[data-blink], .ask .askbox, .pay, .lit3d[data-blink]")];
   if (!quiet) blinkers.forEach((node) => {
     const blink = () => { node.classList.add("blink"); setTimeout(() => node.classList.remove("blink"), rand(90, 130)); };
     const loop = () => setTimeout(() => {

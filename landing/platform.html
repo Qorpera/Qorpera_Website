@@ -16,7 +16,6 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="/src/site/site.css" />
     <link rel="stylesheet" href="/src/site/family.css" />
-    <noscript><style>.fig:not(.ready) { visibility: visible !important; }</style></noscript>
   </head>
   <body class="platform">
     <header class="bar bar--family">
@@ -301,6 +300,7 @@ Saved: img/kop-nat.png
               <span>betaler du <b id="pay-fee">12.500 kr</b>.</span>
               <span id="pay-share">Det er <b>8,3 %</b> af dit salg.</span>
             </p>
+            <p class="visually-hidden" id="pay-live" aria-live="polite"></p>
             <div class="pay-split" aria-hidden="true">
               <div class="pay-split-say"><span>Du beholder <b id="pay-keep">137.500 kr</b></span><span class="pay-ours">Qorpera <b id="pay-get">12.500 kr</b></span></div>
               <div class="pay-bar"><i id="pay-part" style="width:8.33%"></i></div>
@@ -309,8 +309,8 @@ Saved: img/kop-nat.png
               <button type="button" data-v="0" aria-pressed="false">0 kr</button><button type="button" data-v="50000" aria-pressed="false">50.000 kr</button><button type="button" data-v="150000" aria-pressed="true">150.000 kr</button><button type="button" data-v="500000" aria-pressed="false">500.000 kr</button><button type="button" data-v="2000000" aria-pressed="false">2 mio. kr</button>
             </div>
             <ol class="pay-steps" aria-label="Andel af dit salg hver måned">
-              <li><b>10 %</b><span>de første 100.000 kr</span></li>
-              <li><b>5 %</b><span>op til 250.000 kr</span></li>
+              <li class="is-on"><b>10 %</b><span>de første 100.000 kr</span></li>
+              <li class="is-on"><b>5 %</b><span>op til 250.000 kr</span></li>
               <li><b>2 %</b><span>op til 500.000 kr</span></li>
               <li><b>1 %</b><span>op til 1 mio. kr</span></li>
               <li><b>0,2 %</b><span>over 1 mio. kr</span></li>

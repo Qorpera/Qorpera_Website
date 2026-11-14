@@ -1,8 +1,8 @@
 # The family: a home for the company, a page per product (2026-11-14)
 
 **Status: five passes on branch `design/brand-family-2026-11-14` (14 Nov 2026), each on Jonas's words, the
-later ones written under their own headings below. Built by Vercel as a preview three times. Not yet
-reviewed by an independent reader, not deployed live. The words on the two new product pages are
+later ones written under their own headings below. Built by Vercel as a preview three times. Read once
+by an independent reviewer (see "What the code review found"), not deployed live. The words on the two new product pages are
 placeholders until Jonas gives his own.**
 
 Jonas: "let's move our focus to building the new website for qorpera with its new brand identity.
@@ -225,6 +225,31 @@ the company; colour and play are the agents. So the first screen is the whole br
 - The Agentbox page got the same real box, and the app's figures in its four sandboxes.
 - The old cast (`.fig`, `public/cast/*.png`) is on none of these pages any more; `site.js` still carries its
   code for the film. Do not use it in new work: use the page maker's `figure()` (the app's figures).
+
+## What the code review found (14 Nov 2026)
+
+One independent reader went through the pull request's diff. No blockers; thirteen points, all fixed in
+the commit after it. The ones worth remembering for later work here:
+
+- **A clip that stops when the tab is hidden must start again when the tab comes back.** The observer only
+  fires when the screen crosses a threshold, and coming back to a tab crosses nothing. `family.js` keeps
+  whether the screen is in view and starts the clip again on `visibilitychange`.
+- **A drawn layer over a control takes taps.** The clouds' puffs are a pseudo-element that reaches 46 px above
+  the button; without `pointer-events: none` a tap in the sky above a cloud pressed it.
+- **A value for a phone must stand after the value it replaces.** `.platform { --bar-h: 73px }` in an early
+  media block lost to the later `.platform { --bar-h: 97px }`, so the platform's phone header was 24 px too
+  tall. And `scroll-padding-top` on `html` does not see a variable set on `<body>`: the platform sets its own
+  (`html:has(body.platform)`), so a jump to `#priser` stops under the header and its line of cloud.
+- **Measure, then write.** The figures' shared loop reads every figure's size first and poses them after, and
+  the turntable reads its label places before it moves a dot: one layout a frame. The figures on the home's
+  box carry no `filter` (it was re-drawn every frame).
+- **A live line's ink runs only while its screen is on** (`is-live` on the root, set by `runFigures`).
+- **Old Safari (15) has no container units.** The screens' em falls back to the window's width, and a narrow
+  window drops the side panel (`@supports not (container-type: inline-size)`): plainer, but nothing is cut off.
+- The fee sentence has a spoken twin (`#pay-live`, `aria-live`), written once for the amount that was picked.
+- Six figures fit the home's box down to 320 px (`--s` falls with the width). The header's focus ring is white
+  on the sky. The steps that are lit for the resting amount are lit in the HTML too. Rules and script for
+  elements that no longer exist (`.abox`, `.crew`, `.bay .fig`, the old cast's no-script lines) are gone.
 
 Not done, and to be decided by Jonas:
 - **The words for Agentbox and Forsikring.** Both products are ideas. The pages say only what
