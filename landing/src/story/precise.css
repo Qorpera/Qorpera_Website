@@ -15,7 +15,6 @@
 .lv-head h2 { margin: 0; font-size: var(--pr-h2); line-height: 1.02; letter-spacing: -.012em; text-wrap: balance; }
 .lv-head p { margin: 22px 0 0; max-width: 36ch; font-size: 19px; line-height: 1.5; font-weight: 500; color: var(--pr-muted); text-wrap: pretty; }
 .lv-kick { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: 14px; line-height: 20px; font-weight: 700; letter-spacing: .01em; color: color-mix(in srgb, currentColor 60%, transparent); }
-.lv-kick::before { width: 8px; height: 8px; }
 .lv-head.split { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 0 64px; align-items: last baseline; max-width: none; }
 .lv-head.split .lv-kick { grid-column: 1 / -1; margin: 0 0 18px; }
 .lv-head.split h2 { font-size: var(--pr-h2); max-width: none; white-space: nowrap; }
@@ -166,3 +165,5 @@
 .frag-new { display: inline-flex; transform: scale(0); transition: transform .55s var(--ease-spring); }
 .frag-new.in { transform: none; }
 @media (prefers-reduced-motion: reduce) { .frag-chip, .frag-new { opacity: 1; transform: none; } }
+.person-avatar.has-photo { overflow: hidden; background: #e9e5df; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgb(15 20 40 / .14); }
+.person-avatar.has-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
