@@ -1,0 +1,46 @@
+@media (max-width: 900px) {
+  :root { --pr-h2: 40px; --pr-gap: 28px; --pr-pad: 56px; }
+  .lv, .lv.so, footer.close, .plat-hero.poster-full { min-height: 0; height: auto; }
+  .lv.so > .wrap { display: block; }
+  .lv-head, .lv-decide .lv-head, .lv-books .lv-head { max-width: none; }
+  .lv-head h2, .lv-head.split h2, .lv-head.wide h2 { white-space: normal; font-size: var(--pr-h2); line-height: 1.04; }
+  .lv-head.split { display: block; }
+  .lv-head p, .lv-head.split p { margin: 14px 0 0; font-size: 17px; max-width: none; }
+  .lv-kick { margin-bottom: 12px; }
+
+  .so-body { margin-top: 16px; display: flex; flex-direction: column; gap: 28px; }
+  .so-land { position: static; width: auto; }
+  .so-lead { max-width: none; font-size: 17px; }
+  .lv-macro .macro-bleed { position: relative; inset: auto; height: 460px; }
+  .lv-macro .macro-stage { border-radius: 18px; }
+  .lv-decide .decide-stage { position: relative; inset: auto; min-height: 420px; }
+  .lv-decide .decide-card { position: relative; inset: auto; width: 100%; }
+  .lv-decide .decide-fig { left: auto; right: 0; bottom: -10px; width: 150px; height: 150px; }
+  .lv-books .so-body { align-items: stretch; }
+  .lv-books .books-stage { width: 100%; }
+  .so-lift.is-card, .so-lift.is-num { display: none; }
+  .q .rail-row.is-slot > * { opacity: 1; }
+  .q .rail-row.is-slot::after, .bk-app > strong.is-slot::after { display: none; }
+  .bk-app > strong.is-slot { color: inherit; }
+  .bk-app.is-out > small { opacity: 1; }
+
+  .mail-pair, .pair-stage, .pf-grid, .faq-cols, .fam3, .macro-grid, .books-grid, .deal-grid { grid-template-columns: 1fr; gap: 28px; }
+  .mail-when b, .pair-who b { font-size: 28px; }
+  .lv-deal .deal-body { grid-template-columns: 1fr; gap: 24px; padding: 22px 20px; }
+  .lv-deal .deal-q .deal-say { font-size: 22px; }
+  .lv-deal .deal-q .steps-bk { height: 150px; }
+  .deal-keep > div { flex-basis: 0; min-width: 0; gap: 6px; padding: 0 10px; font-size: 12px; }
+  .deal-keep .us { min-width: 130px; }
+  .fam3 { margin-top: 32px; }
+  .lv-promises .lv-head { margin-bottom: 32px; }
+  .pf-frag { height: 240px; }
+
+  .hero:not(.plat-hero) h1 { font-size: 52px; }
+  .plat-hero .hero-grid { grid-template-columns: 1fr; gap: 24px; padding-bottom: 48px; }
+  .plat-hero .hero-txt h1 { font-size: 52px; }
+  .plat-hero .lead { font-size: 19px; }
+  .plat-hero .start-stage { padding-top: 70px; }
+  .hero.poster-full + .lv-rise.is-home .lv-head { padding-top: 32px; }
+  .close-start { margin-top: 90px; }
+  .close .close-start ~ .close-sig { margin-top: 80px; }
+}
