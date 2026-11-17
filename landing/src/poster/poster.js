@@ -417,7 +417,7 @@ function cast() {
           t += 0.8;
         }
         at(t, () => { el.classList.add("in"); at(0.32, () => snap(0.95 + (i % 4) * 0.08, 0.4)); });
-        t += p ? 0.1 : 0.17;
+        t += p ? 0.1 : 0;
       });
       if (ptrs.length) at(t + 0.6, home);
       const lead = $(".float.lead-fig .x-fg", root);

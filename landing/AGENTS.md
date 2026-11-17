@@ -1,3 +1,16 @@
+# Jonas's first feedback on the live site (2026-11-17)
+
+His five asks after "Præcision 2 · Produktet træder ud" went live, all built and live the same day:
+1. Hero figures fall in all at once (`cast()` in `src/poster/poster.js`).
+2. No dots before the section labels ("so obviously AI generated").
+3. "Hele virksomheden." is clickable after its arrival: every app, the Co-Founder, every agent and the question pill
+   open what the client shows (`wholeScene` in `src/story/story.js`, `src/story/whole.css`). Drawn from the client at
+   Qorpera_Base origin/master; "Nyt" is "Nyheder" there.
+4. The Lerhave site redone as a quiet ceramics shop with path-traced cup photos (`public/lerhave/*.webp`, 166 KB;
+   renderer kept in the lane at `variants/p3site/maker/lerhave-render/`).
+5. Maya and Daniel have real profile photos (`public/people/*.jpg`, Unsplash License; sources in the lane's
+   `people-credits.txt`).
+
 # "Præcision 2 · Produktet træder ud" goes live (2026-11-17)
 
 Jonas ran three rounds of competing designs (parallel designer agents, independent judges) in the lane

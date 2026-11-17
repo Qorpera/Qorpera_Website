@@ -63,21 +63,23 @@
 .so-lift.is-site .so-q { display: flex; transition: width 1.2s var(--pr-io), height 1.2s var(--pr-io); }
 .so-lift.is-site .lh-browser { flex: 1; transition: border-radius 1.2s var(--pr-io), box-shadow .6s ease; }
 .so-lift.is-site.is-out .lh-browser { border-radius: 18px; box-shadow: var(--so-lift); }
-.so-lift.is-site :is(.lh-site, .lh-bar, .lh-hero, .lh-copy h4, .lh-copy p, .lh-btn, .lh-pic, .lh-tile, .lh-nav, .lh-nav b, .lh-item b, .lh-item small, .lh-grid, .lh-url) { transition: all 1.2s var(--pr-io); }
+.so-lift.is-site :is(.lh-bar, .lh-url, .lh-nav, .lh-nav b, .lh-hero, .lh-copy, .lh-copy h4, .lh-copy p, .lh-btn, .lh-shelf, .lh-shelf h5, .lh-grid, .lh-tile, .lh-meta, .lh-item b, .lh-item small) { transition: all 1.2s var(--pr-io); }
 .so-lift.is-site.is-out .lh-bar { padding: 12px 22px; }
 .so-lift.is-site.is-out .lh-url { font-size: 13px; padding: 4px 14px; }
-.so-lift.is-site.is-out .lh-site { padding: 26px 64px 30px; gap: 26px; }
-.so-lift.is-site.is-out .lh-nav { font-size: 14px; gap: 28px; }
-.so-lift.is-site.is-out .lh-nav b { font-size: 26px; }
-.so-lift.is-site.is-out .lh-hero { gap: 56px; }
-.so-lift.is-site.is-out .lh-copy h4 { font-size: 56px; }
-.so-lift.is-site.is-out .lh-copy p { font-size: 16px; margin: 14px 0 22px; }
-.so-lift.is-site.is-out .lh-btn { padding: 10px 20px; font-size: 14px; }
-.so-lift.is-site.is-out .lh-pic { height: 230px; border-radius: 18px; }
-.so-lift.is-site.is-out .lh-grid { gap: 18px; }
-.so-lift.is-site.is-out .lh-tile { height: 96px; border-radius: 14px; }
-.so-lift.is-site.is-out .lh-item b { font-size: 17px; }
-.so-lift.is-site.is-out .lh-item small { font-size: 13px; }
+.so-lift.is-site.is-out .lh-nav { padding: 18px 48px 16px; gap: 30px; font-size: 13px; }
+.so-lift.is-site.is-out .lh-nav b { font-size: 25px; }
+.so-lift.is-site.is-out .lh-hero { height: 262px; }
+.so-lift.is-site.is-out .lh-copy { left: 48px; width: 40%; }
+.so-lift.is-site.is-out .lh-copy h4 { font-size: 44px; }
+.so-lift.is-site.is-out .lh-copy p { margin: 14px 0 20px; font-size: 14px; }
+.so-lift.is-site.is-out .lh-btn { font-size: 13px; }
+.so-lift.is-site.is-out .lh-shelf { padding: 22px 48px 12px; font-size: 12.5px; }
+.so-lift.is-site.is-out .lh-shelf h5 { font-size: 19px; }
+.so-lift.is-site.is-out .lh-grid { gap: 18px; padding: 0 48px 24px; }
+.so-lift.is-site.is-out .lh-tile { height: 118px; }
+.so-lift.is-site.is-out .lh-meta { padding-top: 9px; }
+.so-lift.is-site.is-out .lh-item b { font-size: 16px; }
+.so-lift.is-site.is-out .lh-item small { font-size: 12.5px; }
 .so-live { margin-left: 8px; padding: 2px 9px; border-radius: 999px; background: #00c887; color: #fff; font: 650 11px/1.5 var(--font-sans); animation: mx-in .5s var(--so-spring) both; }
 .so-lift.is-site.is-out .so-live { font-size: 12px; }
 
