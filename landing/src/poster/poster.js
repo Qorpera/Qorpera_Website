@@ -314,30 +314,76 @@ const fee = (sales) => { let left = sales, low = 0, sum = 0; for (const [high, r
 const fromSlider = (v) => { const seg = Math.min(3, Math.floor(v / 250)), f = (v - seg * 250) / 250; return Math.round((MARKS[seg] + f * (MARKS[seg + 1] - MARKS[seg])) / 1000) * 1000; };
 const toSlider = (s) => { for (let i = 0; i < 4; i++) if (s <= MARKS[i + 1]) return i * 250 + ((s - MARKS[i]) / (MARKS[i + 1] - MARKS[i])) * 250; return 1000; };
 const pct = (n) => `${(Math.round(n * 1000) / 10).toLocaleString("da-DK")} %`;
+const nbkr = (n) => kr(n).replace(" kr.", " kr.");
+const dots = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+function countUp(el, from, to, ms, fmt) {
+  if (quiet) { el.textContent = fmt(to); return; }
+  const t0 = performance.now();
+  const step = (now) => { const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+const TOTALS = [[1, 4, 90], [1, 5, 250], [2, 7, 510], [2, 7, 820]];
 function deal() {
-  for (const root of $$("[data-deal]")) {
-    const input = $("input", root), bks = $$(".steps-bk .bk", root);
+  for (const root of $$("[data-invest]")) {
+    const n = $$(".iv-mh", root).length, band = $(".iv-band", root), steps = $$(".iv-step i", root);
+    const tot = Object.fromEntries($$("[data-tot]", root).map((el) => [el.dataset.tot, el]));
+    const fillSteps = (sales) => { let low = 0; STEPS.forEach(([high], i) => { const top = Math.min(high, 2_000_000); steps[i].style.setProperty("--f", Math.max(0, Math.min(1, (sales - low) / (top - low))).toFixed(3)); low = high; }); };
+    const own = (m) => {
+      if (!m) { band.style.clipPath = "inset(0 100% 0 0 round 10px)"; return; }
+      const b = band.getBoundingClientRect(), right = m === n ? b.right : $(`.iv-mh[data-m="${m}"]`, root).getBoundingClientRect().right - 16;
+      band.style.clipPath = `inset(0 ${Math.max(0, b.right - right)}px 0 0 round 10px)`;
+    };
+    let shown = 0;
+    const showMonth = (m) => {
+      shown = m;
+      for (const el of $$(`[data-m="${m}"]`, root)) el.classList.add("on");
+      $$(`.iv-put[data-m="${m}"] .x-fg`, root).forEach((f) => f.style.setProperty("--k", String(f.classList.contains("is-new") ? 1 + [...f.parentElement.querySelectorAll(".is-new")].indexOf(f) : 0)));
+      const hrs = $(`.iv-put[data-m="${m}"] .iv-hrs`, root);
+      countUp(hrs, 0, Number(hrs.dataset.h), 800, (v) => `${Math.round(v)} timer`);
+      const [tm, tc, th] = TOTALS[m - 1];
+      tot.m.textContent = `${tm} ${tm === 1 ? "maskine" : "maskiner"}`; tot.c.textContent = `${tc} computere`;
+      countUp(tot.h, m > 1 ? TOTALS[m - 2][2] : 0, th, 800, dots);
+      own(m);
+      snap(1 + m * 0.06, 0.3);
+    };
+    const sheet = $("[data-calc]", root), open = $("[data-calc-open]", root), input = $("input", sheet);
+    const c = clip(root, () => {
+      root.classList.add("is-armed");
+      for (const el of $$(".on", root)) el.classList.remove("on");
+      tot.m.textContent = "0 maskiner"; tot.c.textContent = "0 computere"; tot.h.textContent = "0";
+      shown = 0;
+      band.style.transition = "none"; own(0); void band.offsetWidth; band.style.transition = "";
+      if (sheet.hidden) fillSteps(0);
+    }, (at) => {
+      for (let m = 1; m <= n; m++) at(0.35 + (m - 1) * 1.05, () => showMonth(m));
+      const ts = 0.35 + n * 1.05 + 0.15;
+      at(ts, () => { $("[data-sale]", root).classList.add("on"); countUp($("[data-keep]", root), 0, 11_160, 1100, nbkr); snap(1.25, 0.45); });
+      at(ts + 1.1, () => { if (sheet.hidden) fillSteps(12_400); });
+    });
+    watch(c);
+    addEventListener("resize", () => own(shown));
+
     const show = (sales) => {
-      const pay = fee(sales);
-      $("[data-sales]", root).textContent = kr(sales).replace(" kr.", "\u00a0kr");
-      $("[data-pay]", root).textContent = kr(pay).replace(" kr.", "\u00a0kr");
-      $("[data-pct]", root).textContent = (sales ? pct(pay / sales) : "0 %").replace(" ", "\u00a0");
-      $("[data-keep]", root).textContent = kr(sales - pay).replace(" kr.", "\u00a0kr");
-      $("[data-us]", root).textContent = kr(pay).replace(" kr.", "\u00a0kr");
-      $(".deal-keep .you", root).style.flexGrow = String(Math.max(1, sales - pay));
-      $(".deal-keep .us", root).style.flexGrow = String(Math.max(0.0001, pay));
-      let low = 0;
-      STEPS.forEach(([high, ], i) => { const top = Math.min(high, 2_000_000); const f = Math.max(0, Math.min(1, (sales - low) / (top - low))); bks[i].style.setProperty("--f", f.toFixed(3)); bks[i].classList.toggle("lit", f >= 1); low = high; });
+      const pay = fee(sales), bar = $(".iv-sbar", sheet);
+      $("[data-sales]", sheet).textContent = nbkr(sales);
+      $("[data-keep-c]", sheet).textContent = nbkr(sales - pay);
+      $("[data-us]", sheet).textContent = nbkr(pay);
+      $("[data-pct]", sheet).textContent = `${(sales ? pct(pay / sales) : "0 %").replace(" ", " ")} af dit salg`;
+      bar.style.setProperty("--you", String(Math.max(0.0001, sales - pay)));
+      bar.style.setProperty("--us", String(Math.max(0.0001, pay)));
+      fillSteps(sales);
       input.style.setProperty("--p", `${input.value / 10}%`);
       input.setAttribute("aria-valuetext", `${kr(sales)} om måneden`);
     };
     input.addEventListener("input", () => show(fromSlider(Number(input.value))));
-    const c = clip(root, () => { input.value = String(toSlider(150_000)); show(150_000); }, (at) => {
-      let k = 0;
-      const to = toSlider(150_000);
-      for (let i = 0; i <= 24; i++) at(0.3 + i * 0.05, () => { const v = (to * i) / 24; input.value = String(v); show(fromSlider(v)); if (i % 6 === 0) snap(1 + k++ * 0.05, 0.2); });
-    });
-    watch(c);
+    const toggle = (on) => {
+      sheet.hidden = !on; open.setAttribute("aria-expanded", String(on));
+      if (on) { input.value = String(toSlider(150_000)); show(150_000); input.focus({ preventScroll: true }); }
+      else { fillSteps(c.playing ? 12_400 : 0); open.focus({ preventScroll: true }); }
+    };
+    open.addEventListener("click", () => toggle(sheet.hidden));
+    $("[data-calc-close]", sheet).addEventListener("click", () => toggle(false));
+    sheet.addEventListener("keydown", (e) => { if (e.key === "Escape") toggle(false); });
   }
 }
 

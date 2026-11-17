@@ -1,3 +1,14 @@
+# The price section shows the investment (2026-11-17)
+
+Jonas: the calculator "will turn people away, as they don't see the investment in their company, but the fee they
+will pay if they achieve any revenue". Three versions were drawn (lane `variants/p4a-c`, brief `p4-brief.md`); he
+picked "Vi går først": Lerhave's first four months in the app's look, our machines, computers and computer hours
+growing while "Du har betalt" stays 0 kr., the first sale in June with "Du beholder" big and our share small, and
+"Du ejer 100 %" against an investor's typical 10–20 %. The five steps and the moms/ChatGPT line are unchanged (they
+must keep matching `/vilkaar`); the calculator sits behind "Regn på dit eget salg". Lerhave's months and hours are
+labelled as an example; no kroner value is shown for what we put in. Code: `invest()` in `src/poster/poster.js`,
+`src/story/invest.css`.
+
 # Jonas's first feedback on the live site (2026-11-17)
 
 His five asks after "Præcision 2 · Produktet træder ud" went live, all built and live the same day:
