@@ -9,6 +9,19 @@ lavender/kobolt pills, a sticky product nav, and a floating "0 kr." dock. The co
 from the live pages and `src/story/story.js`. It departs from the 15 Nov rules (dark, kobolt, Inter
 instead of Titan One). Clouds were left out on purpose. Waiting for Jonas's verdict.
 
+**Second pass, same day.** Jonas: "we do not need it to be that long. and the wallpaper style was not
+what i wanted to copy - the screens should still be showing off the platform, not artwork about
+agents". So:
+- The dot-engraved agent art is gone.
+- Every screen is now this site's own client replica. `story.js` and its CSS are imported unchanged
+  through the proposal's `vite.config.mjs`: `hire` in the hero laptop; `mail`, `site`, `books` and
+  `together2` as film cards; `decide` in a lavender panel; the clickable `whole` app in a second
+  laptop.
+- The roster marquee and the product rows are cut, which takes the page from ten sections to eight.
+
+**Lesson:** "in the style of" a reference means its layout and type. Keep showing the product's own
+screens; do not invent decorative art for it.
+
 # The price section shows the investment (2026-11-17)
 
 Jonas: the calculator "will turn people away, as they don't see the investment in their company, but the fee they
