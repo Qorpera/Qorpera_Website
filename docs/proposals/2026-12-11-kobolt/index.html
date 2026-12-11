@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qorpera — Byg en virksomhed (forslag: kobolt)</title>
-<meta name="claude:search" content="A proposed Danish homepage for Qorpera in the style of a polished Mac app launch site. Big headlines on a black stage, kobolt-blue panels and lavender pill buttons, and the Qorpera app itself on every screen: a laptop where the Co-Founder hires a team, a gallery of agents at work in the app, a question card to answer, and the whole app to click around in. Ends with a revenue-share slider, an FAQ and a white footer. Also: landing page, marketing site mock-up, product page.">
+<meta name="claude:search" content="A proposed Danish homepage for Qorpera in the style of a polished Mac app launch site. Big headlines on a black stage, kobolt-blue panels and lavender pill buttons, and the Qorpera app itself on every screen: a laptop where a new company is founded and builds its identity and website in the app's own interfaces, a gallery of agents at work, a question card to answer, and the whole app to click around in. Ends with an FAQ and a white footer. Also: landing page, marketing site mock-up, product page.">
 <meta name="description" content="Forslag til et nyt udtryk for qorpera.com: mørk scene, kobolt-felter og appen selv på hver skærm.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
@@ -28,7 +28,6 @@
       <a href="https://qorpera.com/platform">Platform</a>
       <a href="https://qorpera.com/agentbox">Agentbox</a>
       <a href="https://qorpera.com/forsikring">Forsikring</a>
-      <a href="#prisen">Prisen</a>
       <a href="#spoergsmaal">Spørgsmål</a>
     </nav>
     <a class="k-gnav__cta" href="https://app.qorpera.com">Log ind</a>
@@ -45,7 +44,7 @@
       <a class="k-hide-m" href="#holdet">Holdet</a>
       <a class="k-hide-m" href="#dine-valg">Dine valg</a>
       <a class="k-hide-m" href="#appen">Appen</a>
-      <a class="k-keep" href="#prisen">0 kr.</a>
+      <a class="k-keep" href="#spoergsmaal">Spørgsmål</a>
       <a class="k-pill" href="https://app.qorpera.com">Start</a>
     </div>
   </div>
@@ -56,7 +55,7 @@
 <section class="k-hero">
   <div class="k-wrap">
     <h1 class="k-h1 k-reveal">Byg en <span class="k-glow">virksomhed</span>.<br>Agenterne gør arbejdet.</h1>
-    <p class="k-lede k-reveal k-d1">Skriv din idé. Din Co-Founder ansætter holdet, og I bygger den sammen, på vores egne maskiner i Danmark.</p>
+    <p class="k-lede k-reveal k-d1">Skriv din idé, og se virksomheden tage form: identitet, hjemmeside og produkt. Din Co-Founder bygger den med dig, på vores egne maskiner i Danmark.</p>
     <div class="k-ctas k-reveal k-d2">
       <a class="k-btn k-btn--k" href="https://app.qorpera.com">Start din virksomhed</a>
       <a class="k-btn k-btn--l" href="https://qorpera.com/platform">Se platformen</a>
@@ -69,7 +68,10 @@
         <div class="k-mac__screen">
           <div class="k-browser">
             <div class="k-browser__bar"><i></i><i></i><i></i><span>app.qorpera.com</span></div>
-            <div class="k-browser__page" data-scene="hire"></div>
+            <div class="k-browser__page k-live" data-live>
+              <iframe src="./hero.html" title="Qorpera-appen" tabindex="-1" aria-hidden="true"></iframe>
+              <p class="k-vh">Sådan ser det ud i appen: Lerhave får navn og idé. Co-Founderen lægger logo, farver og skrift i Identitet. Hjemmesiden kommer med tre forslag til forsiden, og der vælges ét. Så kommer Produkt.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -180,65 +182,6 @@
 
 <div class="k-light" data-light>
 
-<section class="k-price" id="prisen">
-  <div class="k-wrap">
-    <div class="k-price__head">
-      <div>
-        <h2 class="k-h2 k-reveal">Vi investerer i din idé.</h2>
-        <p class="k-sub k-reveal k-d1">0 kr., indtil du sælger. Du ejer 100 %.</p>
-      </div>
-      <div class="k-chips k-reveal k-d2">
-        <span class="k-chip">Gratis at komme i gang.</span>
-        <span class="k-chip">Ingen ejerandel. Aldrig.</span>
-      </div>
-    </div>
-
-    <div class="k-price__grid">
-      <div class="k-lh k-reveal">
-        <p class="k-lh__cap"><b>Lerhave.</b> Eksempel: de første fire måneder.</p>
-        <div class="k-lh__put">
-          <small>Qorpera har sat ind</small>
-          <div><b>2</b><span>maskiner</span></div>
-          <div><b>7</b><span>computere</span></div>
-          <div><b>820</b><span>computertimer</span></div>
-        </div>
-        <div class="k-lh__months">
-          <div class="k-lh__m"><small>Måned 1</small><b>Marts</b><span>90 timer<br>4 computere · 1 maskine</span><em>Du har betalt<strong>0 kr.</strong></em></div>
-          <div class="k-lh__m"><small>Måned 2</small><b>April</b><span>160 timer<br>5 computere · 1 maskine</span><em>Du har betalt<strong>0 kr.</strong></em></div>
-          <div class="k-lh__m"><small>Måned 3</small><b>Maj</b><span>260 timer<br>7 computere · 2 maskiner</span><em>Du har betalt<strong>0 kr.</strong></em></div>
-          <div class="k-lh__m is-sale"><small>Måned 4 · Første salg</small><b>Juni</b><span>Salg i juni: 12.400 kr.<br>Qorpera: 1.240 kr.</span><em>Du beholder<strong>11.160 kr.</strong></em></div>
-        </div>
-        <div class="k-own"><b>Du ejer 100 %.</b><span>Vi tager ingen ejerandel. En investor tager typisk 10–20 %, for altid.</span></div>
-      </div>
-
-      <div class="k-cfg k-reveal k-d1">
-        <h3>Dit salg. <span>Hvor meget sælger du på en måned?</span></h3>
-        <div class="k-cfg__amount"><span>Sælger du for</span><b id="sales">150.000 kr.</b></div>
-        <input class="k-range" id="range" type="range" min="0" max="1000" step="1" value="500" aria-label="Salg på en måned" aria-valuetext="150.000 kr.">
-        <div class="k-ticks"><span>0</span><span>50.000</span><span>150.000</span><span>500.000</span><span>2 mio.</span></div>
-        <div class="k-cfg__total">
-          <div><small>Du beholder</small><b id="keep">137.500 kr.</b></div>
-          <div class="k-cfg__us">Qorpera<b id="share">12.500 kr.</b><span id="pct">8,3 % af dit salg</span></div>
-        </div>
-        <div class="k-steps" id="steps">
-          <div class="k-step"><b>10 %</b><small>de første 100.000 kr</small></div>
-          <div class="k-step"><b>5 %</b><small>op til 250.000 kr</small></div>
-          <div class="k-step"><b>2 %</b><small>op til 500.000 kr</small></div>
-          <div class="k-step"><b>1 %</b><small>op til 1 mio. kr</small></div>
-          <div class="k-step"><b>0,2 %</b><small>over 1 mio. kr</small></div>
-        </div>
-        <p class="k-cfg__fine">Først når du sælger, deler vi. Jo mere du sælger, jo mindre. Af dit salg hver måned, ekskl. moms.</p>
-        <ul class="k-checks">
-          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4Z"/></svg>Du låner vores maskiner uden beregning.</li>
-          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4Z"/></svg>Sælger du aldrig, betaler du intet.</li>
-          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4Z"/></svg>Du bruger din egen ChatGPT-konto.</li>
-          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4Z"/></svg>Du kan stoppe og slette det hele når som helst.</li>
-        </ul>
-        <a class="k-btn k-btn--k" href="https://app.qorpera.com">Start din virksomhed</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="k-faq" id="spoergsmaal">
   <div class="k-wrap">
@@ -258,10 +201,10 @@
   <div class="k-wrap">
     <img class="k-outro__icon k-reveal" src="./assets/app-icon.png" alt="Qorpera">
     <h2 class="k-h2 k-reveal k-d1">Hvad vil du bygge?</h2>
-    <p class="k-lede k-reveal k-d2">Skriv din idé. Din Co-Founder ansætter holdet, og I bygger videre derfra.</p>
+    <p class="k-lede k-reveal k-d2">Skriv din idé. Din Co-Founder lægger identiteten, og I bygger videre derfra.</p>
     <div class="k-ctas k-reveal k-d3">
       <a class="k-btn k-btn--k" href="https://app.qorpera.com">Start din virksomhed</a>
-      <a class="k-btn k-btn--l" href="#prisen">Se prisen</a>
+      <a class="k-btn k-btn--l" href="https://qorpera.com/platform">Se platformen</a>
     </div>
   </div>
 </section>
@@ -275,7 +218,7 @@
     <div class="k-foot__cols">
       <div><h4>Qorpera</h4><a href="https://qorpera.com/platform">Platform</a><a href="https://qorpera.com/agentbox">Agentbox</a><a href="https://qorpera.com/forsikring">Forsikring</a><a href="https://app.qorpera.com">Log ind</a></div>
       <div><h4>Platformen</h4><a href="#holdet">Holdet</a><a href="#dine-valg">Dine valg</a><a href="#appen">Appen</a></div>
-      <div><h4>Før du starter</h4><a href="#prisen">Prisen</a><a href="#spoergsmaal">Spørgsmål og svar</a></div>
+      <div><h4>Før du starter</h4><a href="#spoergsmaal">Spørgsmål og svar</a></div>
       <div><h4>Juridisk</h4><a href="https://qorpera.com/privatliv">Privatliv</a><a href="https://qorpera.com/vilkaar">Vilkår</a></div>
     </div>
     <div class="k-foot__base"><span>Agenterne gør arbejdet. Du bestemmer. Maskiner i Danmark.</span><span>© 2026 Qorpera</span></div>
@@ -287,7 +230,7 @@
   <div class="k-dock__copy">0 kr., indtil du sælger.<span>Vi tjener først, når du gør.</span></div>
   <div class="k-dock__btns">
     <a class="k-btn k-btn--k k-btn--sm" href="https://app.qorpera.com">Start</a>
-    <a class="k-btn k-btn--l k-btn--sm" href="#prisen">Se prisen</a>
+    <a class="k-btn k-btn--l k-btn--sm" href="#spoergsmaal">Spørgsmål</a>
   </div>
 </div>
 

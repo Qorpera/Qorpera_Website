@@ -42,40 +42,19 @@ track.addEventListener("scroll", filmState, { passive: true });
 addEventListener("resize", filmState);
 filmState();
 
-const STOPS = [0, 50000, 150000, 500000, 2000000];
-const TIERS = [[100000, 0.1], [250000, 0.05], [500000, 0.02], [1000000, 0.01], [Infinity, 0.002]];
-const kr = (n) => `${Math.round(n).toLocaleString("da-DK")} kr.`;
-function fromPos(p) {
-  const seg = Math.min(3, Math.floor(p / 250)), t = (p - seg * 250) / 250;
-  const v = STOPS[seg] + (STOPS[seg + 1] - STOPS[seg]) * t;
-  const q = v < 50000 ? 500 : v < 150000 ? 1000 : v < 500000 ? 5000 : 25000;
-  return Math.round(v / q) * q;
-}
-function shareOf(v) {
-  let left = v, prevCap = 0, sum = 0;
-  for (const [cap, rate] of TIERS) {
-    const part = Math.max(0, Math.min(left, cap - prevCap));
-    sum += part * rate;
-    left -= part;
-    prevCap = cap;
-    if (left <= 0) break;
-  }
-  return sum;
-}
-const range = $("#range"), stepEls = $$("#steps .k-step");
-function price() {
-  const p = Number(range.value), v = fromPos(p), s = shareOf(v);
-  $("#sales").textContent = kr(v);
-  $("#keep").textContent = kr(v - s);
-  $("#share").textContent = kr(s);
-  $("#pct").textContent = v ? `${(s / v * 100).toLocaleString("da-DK", { maximumFractionDigits: 1 })} % af dit salg` : "Intet salg, intet at dele";
-  range.style.setProperty("--fill", `${p / 10}%`);
-  range.setAttribute("aria-valuetext", kr(v));
-  const caps = [0, 100000, 250000, 500000, 1000000];
-  stepEls.forEach((el, i) => el.classList.toggle("is-hit", v > caps[i]));
-}
-range.addEventListener("input", price);
-price();
+const live = $("[data-live]"), frame = $("iframe", live);
+let liveMode = "";
+new ResizeObserver(() => {
+  const w = live.clientWidth, mode = w < 640 ? "phone" : "desk";
+  const [dw, dh] = mode === "phone" ? [390, 760] : [1440, 860];
+  const k = w / dw;
+  frame.style.width = `${dw}px`;
+  frame.style.height = `${dh}px`;
+  frame.style.transform = `scale(${k})`;
+  live.style.height = `${dh * k}px`;
+  if (liveMode && mode !== liveMode) frame.src = frame.src;
+  liveMode = mode;
+}).observe(live);
 
 const dock = $("#dock");
 let pastHero = false, atEnd = false;

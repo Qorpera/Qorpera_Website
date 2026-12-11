@@ -22,6 +22,23 @@ agents". So:
 **Lesson:** "in the style of" a reference means its layout and type. Keep showing the product's own
 screens; do not invent decorative art for it.
 
+**Third pass, same day.** Jonas: "remove that part about investing in the idea. the first screen uses
+an old setup with agents-first. we should use an interface first UX that shows the company get built,
+not agents get hired". So:
+- The price section ("Vi investerer i din idé") is cut from the proposal. Its links now go to the FAQ.
+- The hero laptop plays `hero.html` (in an iframe). It is drawn from today's client
+  (qorpera_base `packages/web` at 20d4ede): the new-company screen, then the founding screen, then the
+  surface-first rail. Identitet, Hjemmeside and Produkt appear one after another. Identitet fills in,
+  and Hjemmeside offers three front pages to pick from. The client's own CSS is trimmed by
+  `tools/prune-client-css.mjs`. On phones it uses the client's mobile drawer.
+- The `hire` replica and this site's other `story.js` scenes predate the surface-first client. They
+  are agents-first (the roster, "Ansat i dag").
+
+**Decision:** the product is shown interface-first. The company is built as interfaces (Identitet,
+Hjemmeside, Produkt…), and the agents work inside them. Do not lead with agents being hired.
+**Lesson:** a replica on this site can go stale while the client moves on. Before reusing a scene,
+check it against the client at `origin/master`, not against this site's own replicas.
+
 # The price section shows the investment (2026-11-17)
 
 Jonas: the calculator "will turn people away, as they don't see the investment in their company, but the fee they
