@@ -1,3 +1,14 @@
+# Proposal: Qorpera i kobolt, in the style of getdroppy.app (2026-12-11)
+
+Jonas: "I've fallen in love with this website, could you make a new proposed website for qorpera in
+this style?" (getdroppy.app, a Mac app site). The proposal is built as a standalone page in
+`docs/proposals/2026-12-11-kobolt/` (README there). **Not live; `landing/` is unchanged.** In short:
+it has a black Apple-like stage that turns white at the price, Inter 650 headlines with grey second
+lines, kobolt `#1420ea` fields with the agents engraved in white dots at runtime (eyes from `FACES`),
+lavender/kobolt pills, a sticky product nav, and a floating "0 kr." dock. The copy is word for word
+from the live pages and `src/story/story.js`. It departs from the 15 Nov rules (dark, kobolt, Inter
+instead of Titan One). Clouds were left out on purpose. Waiting for Jonas's verdict.
+
 # The price section shows the investment (2026-11-17)
 
 Jonas: the calculator "will turn people away, as they don't see the investment in their company, but the fee they

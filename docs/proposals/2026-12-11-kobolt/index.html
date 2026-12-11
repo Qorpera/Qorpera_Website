@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qorpera — Byg en virksomhed (forslag: kobolt)</title>
+<meta name="description" content="Forslag til et nyt udtryk for qorpera.com: mørk scene, kobolt-felter og agenterne som punktgravure.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="note" id="note" role="note">
+  <button type="button" aria-label="Luk" data-close>×</button>
+  <b>Forslag · ikke live</b>
+  Et nyt udtryk for qorpera.com. Al tekst er fra den nuværende side og appen.
+</aside>
+
+<header class="gnav">
+  <div class="wrap">
+    <a class="gnav__mark" href="#top" aria-label="Qorpera, forsiden"><img src="assets/app-icon.png" alt=""></a>
+    <nav class="gnav__links" aria-label="Produkter">
+      <a href="https://qorpera.com/platform">Platform</a>
+      <a href="https://qorpera.com/agentbox">Agentbox</a>
+      <a href="https://qorpera.com/forsikring">Forsikring</a>
+      <a href="#prisen">Prisen</a>
+      <a href="#spoergsmaal">Spørgsmål</a>
+    </nav>
+    <a class="gnav__cta" href="https://app.qorpera.com">Log ind</a>
+  </div>
+</header>
+
+<nav class="lnav" aria-label="Platformen">
+  <div class="wrap">
+    <a class="lnav__title" href="#top">
+      <b>Qorpera</b>
+      <span>Agenterne gør arbejdet. Du bestemmer.</span>
+    </a>
+    <div class="lnav__links">
+      <a class="hide-m" href="#holdet">Holdet</a>
+      <a class="hide-m" href="#dine-valg">Dine valg</a>
+      <a class="hide-m" href="#overblikket">Overblikket</a>
+      <a class="keep" href="#prisen">0 kr.</a>
+      <a class="pill-s" href="https://app.qorpera.com">Start</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <h1 class="h-hero reveal">Byg en <span class="glow">virksomhed</span>.<br>Agenterne gør arbejdet.</h1>
+    <p class="lede reveal d1">Skriv din idé. Din Co-Founder ansætter holdet, og I bygger den sammen, på vores egne maskiner i Danmark.</p>
+    <div class="hero__ctas reveal d2">
+      <a class="btn btn--k" href="https://app.qorpera.com">Start din virksomhed</a>
+      <a class="btn btn--l" href="https://qorpera.com/platform">Se platformen</a>
+    </div>
+    <p class="hero__fine reveal d3">Gratis, indtil du sælger · Du ejer 100 % · Maskiner i Danmark</p>
+  </div>
+
+  <div class="hero__stage reveal d2">
+    <div class="mac">
+      <div class="mac__lid">
+        <div class="mac__screen stip-host" data-sparks="7" data-seed="11">
+          <canvas class="stip" data-scene="hero" aria-hidden="true"></canvas>
+          <div class="island" id="island">
+            <button type="button" class="island__head" aria-expanded="false" aria-controls="island-card">
+              <span class="island__fig"><img src="assets/cast/moon-blue.webp" alt=""></span>
+              <span class="island__label">Marked spørger dig</span>
+              <span class="island__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+            <div class="island__card" id="island-card">
+              <div class="island__ask">
+                <h4>Hvem skal vi sælge til næste gang?</h4>
+                <p>Café Ler vil købe 40 kopper. Jeg har fundet 12 caféer som den i København.</p>
+                <div class="island__opts">
+                  <button type="button" data-answer="Caféer">Caféer</button>
+                  <button type="button" data-answer="Gavebutikker">Gavebutikker</button>
+                  <button type="button" data-answer="Begge dele">Begge dele</button>
+                </div>
+              </div>
+              <p class="island__reply" hidden></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mac__base"></div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="phone__screen">
+        <div class="phone__notch"></div>
+        <div class="phone__status"><span>9.41</span><span>●●●</span></div>
+        <div class="rail">
+          <div class="rail__top"><span>Lerhave</span><small>Eksempel</small></div>
+          <div class="rail__co"><img src="assets/cast/crown-gold.webp" alt="">Co-Founder</div>
+          <div class="rail__h">Kunder og forretning</div>
+          <div class="rail__row"><img src="assets/cast/heart-pink.webp" alt=""><div><b>Kundeservice</b><span class="is-work">Arbejder</span></div></div>
+          <div class="rail__row"><img src="assets/cast/moon-blue.webp" alt=""><div><b>Marked</b><span class="is-wait">Venter på dig</span></div></div>
+          <div class="rail__row"><img src="assets/cast/star-orange.webp" alt=""><div><b>Bogholder</b><span>Næste: Regnskab · 17.00</span></div></div>
+          <div class="rail__h">Produkt og brand</div>
+          <div class="rail__row"><img src="assets/cast/cloud-sky.webp" alt=""><div><b>Visuel identitet</b><span class="is-work">Arbejder</span></div></div>
+          <div class="rail__row"><img src="assets/cast/bolt-purple.webp" alt=""><div><b>Webdesign</b><span>Bruger sin computer</span></div></div>
+          <div class="rail__row"><img src="assets/cast/puzzle-green.webp" alt=""><div><b>Produkt</b><span>Ansat i dag</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof" aria-label="Vores løfter">
+  <div class="wrap">
+    <div class="quote" id="quote">
+      <figure class="is-on">
+        <blockquote>“Vi tjener først, når du gør.”</blockquote>
+        <figcaption><img src="assets/cast/crown-gold.webp" alt=""><b>Vores løfte</b>· Gratis, indtil du sælger.</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Vi træner ikke AI på det, og vi sælger det ikke.”</blockquote>
+        <figcaption><img src="assets/cast/heart-pink.webp" alt=""><b>Vores løfte</b>· Dit indhold er dit.</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Her kører agenterne, og her ligger din virksomheds mappe.”</blockquote>
+        <figcaption><img src="assets/cast/moon-blue.webp" alt=""><b>Vores løfte</b>· Vores egne maskiner. I Danmark.</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Du kan stoppe og slette det hele når som helst.”</blockquote>
+        <figcaption><img src="assets/cast/star-orange.webp" alt=""><b>Vores løfte</b>· Du bestemmer.</figcaption>
+      </figure>
+    </div>
+    <div class="dots" id="quote-dots" role="tablist" aria-label="Løfter">
+      <button type="button" class="is-on" aria-label="Løfte 1"></button>
+      <button type="button" aria-label="Løfte 2"></button>
+      <button type="button" aria-label="Løfte 3"></button>
+      <button type="button" aria-label="Løfte 4"></button>
+    </div>
+    <div class="facts">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/></svg><b>0 kr.</b> indtil du sælger</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></svg><b>100 %</b> din virksomhed</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><b>Egne maskiner</b> i Danmark</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg><b>Din egen</b> ChatGPT-konto</span>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="holdet">
+  <div class="wrap film__head">
+    <h2 class="h-chapter reveal">Én linje.<br><span class="dim">Et helt hold.</span></h2>
+    <p class="lede reveal d1">Din Co-Founder ansætter de første agenter og giver hver et navn efter sit arbejde. Eksemplet er Lerhave, håndlavet keramik.</p>
+  </div>
+  <div class="film__track" id="track">
+
+    <article class="gcard">
+      <div class="gcard__art stip-host" data-sparks="4" data-seed="21">
+        <canvas class="stip" data-scene="g-co" aria-hidden="true"></canvas>
+        <div class="ui thread" style="left:5%;top:12%;width:min(380px,58%);padding:16px 16px 18px">
+          <span class="bub bub--me">Håndlavet keramik fra vores eget værksted, solgt på nettet</span>
+          <div class="ui__who" style="margin-top:14px"><img src="assets/cast/crown-gold.webp" alt="">Co-Founder</div>
+          <span class="bub">Godt. Lerhave skal sælge håndlavet keramik på nettet.</span>
+          <span class="bub">Jeg ansætter et lille hold, så vi kan gå i gang med det samme.</span>
+        </div>
+      </div>
+      <p class="gcard__cap"><b>Idéen.</b> Én linje. Din Co-Founder svarer og ansætter.</p>
+    </article>
+
+    <article class="gcard">
+      <div class="gcard__art stip-host" data-sparks="4" data-seed="22">
+        <canvas class="stip" data-scene="g-cs" aria-hidden="true"></canvas>
+        <div class="ui" style="right:5%;top:14%;width:min(380px,58%);padding:16px 16px 18px">
+          <div class="ui__who"><img src="assets/cast/heart-pink.webp" alt="">Kundeservice<small>I dag 07.58</small></div>
+          <span class="bub">Anna K. spurgte efter sin ordre. Den blev sendt i går, så jeg har skrevet, at hun har den torsdag.</span>
+          <span class="bub">Café Ler vil købe 40 kopper i Sand. Jeg har skrevet et svar. Det ligger i Postkassen, til du siger god for det.</span>
+        </div>
+      </div>
+      <p class="gcard__cap"><b>Kundeservice.</b> Den har sin egen mail, og spørger dig, når valget er dit.</p>
+    </article>
+
+    <article class="gcard">
+      <div class="gcard__art stip-host" data-sparks="4" data-seed="23">
+        <canvas class="stip" data-scene="g-web" aria-hidden="true"></canvas>
+        <div class="ui" style="left:5%;top:10%;width:min(360px,56%);padding:16px 16px 18px">
+          <div class="ui__who"><img src="assets/cast/bolt-purple.webp" alt="">Webdesign spørger dig<small>Lerhave</small></div>
+          <img class="ui__photo" src="assets/photos/kop-nat.webp" alt="Lerhaves kop Nat i butikken">
+          <h4 style="margin:12px 0 0;font-size:17px;letter-spacing:-0.01em">Forsiden er klar. Skal den live?</h4>
+          <div class="ui__btns"><span class="is-p">Sæt live</span><span>Ikke endnu</span></div>
+        </div>
+      </div>
+      <p class="gcard__cap"><b>Webdesign.</b> Den bygger siden på sin egen computer. Du sætter den live.</p>
+    </article>
+
+    <article class="gcard">
+      <div class="gcard__art stip-host" data-sparks="4" data-seed="24">
+        <canvas class="stip" data-scene="g-books" aria-hidden="true"></canvas>
+        <div class="ui" style="right:5%;top:12%;width:min(360px,56%);padding:16px 16px 14px">
+          <div class="ui__who"><img src="assets/cast/star-orange.webp" alt="">Bogholder<small>I dag 08.45</small></div>
+          <span class="bub">Jeg har bogført november til og med i går. Salget er 29.930 kr. indtil nu.</span>
+          <div class="ui__ledger">
+            <div><span>Webshop</span><b>27.480 kr.</b></div>
+            <div><span>Markeder</span><b>2.450 kr.</b></div>
+            <div><span>Ler og glasur</span><b>−6.210 kr.</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="gcard__cap"><b>Bogholder.</b> Hver betaling bogført. Den læser banken, og den kan ikke flytte penge.</p>
+    </article>
+
+    <article class="gcard">
+      <div class="gcard__art stip-host" data-sparks="4" data-seed="25">
+        <canvas class="stip" data-scene="g-brand" aria-hidden="true"></canvas>
+        <div class="ui" style="left:5%;top:11%;width:min(350px,55%);padding:16px 16px 18px">
+          <div class="ui__who"><img src="assets/cast/cloud-sky.webp" alt="">Visuel identitet<small>I dag 10.05</small></div>
+          <span class="bub">Nat er klar: mørk og blank. Jeg har taget billeder af den til butikken.</span>
+          <img class="ui__photo" src="assets/photos/kop-sand.webp" alt="Lerhaves kop Sand">
+        </div>
+      </div>
+      <p class="gcard__cap"><b>Visuel identitet.</b> Den tegner Lerhaves udtryk, kop for kop.</p>
+    </article>
+
+    <article class="gcard">
+      <div class="gcard__art stip-host" data-sparks="4" data-seed="26">
+        <canvas class="stip" data-scene="g-market" aria-hidden="true"></canvas>
+        <div class="ui" style="right:5%;top:16%;width:min(370px,57%);padding:16px 16px 18px">
+          <div class="ui__who"><img src="assets/cast/moon-blue.webp" alt="">Marked<small>I dag 09.30</small></div>
+          <span class="bub">Jeg har set på 30 keramikbutikker i Danmark. De fleste tager 300 til 400 kr. for en kop, så Lerhave ligger rigtigt.</span>
+        </div>
+      </div>
+      <p class="gcard__cap"><b>Marked.</b> Den ser på andre butikker og spørger, hvem I skal sælge til.</p>
+    </article>
+
+    <article class="gcard">
+      <div class="gcard__art stip-host" data-sparks="4" data-seed="27">
+        <canvas class="stip" data-scene="g-together" aria-hidden="true"></canvas>
+        <div class="ui thread" style="left:5%;top:12%;width:min(380px,58%);padding:16px 16px 18px">
+          <div class="ui__who"><img class="ui__face" src="assets/photos/maya.jpg" alt="">Maya</div>
+          <span class="bub">Kan vi få en mørk glasur med i serien?</span>
+          <div class="ui__who" style="margin-top:14px"><img src="assets/cast/cloud-sky.webp" alt="">Visuel identitet</div>
+          <span class="bub">Ja. Jeg laver Nat: mørk og blank. Den ligger i butikken i morgen.</span>
+        </div>
+      </div>
+      <p class="gcard__cap"><b>Sammen.</b> Inviter venner ind. I skriver i de samme tråde, med de samme agenter.</p>
+    </article>
+
+  </div>
+  <div class="wrap film__ctl">
+    <button class="round" type="button" data-film="-1" aria-label="Forrige"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="round" type="button" data-film="1" aria-label="Næste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</section>
+
+<section class="stage" id="dine-valg">
+  <div class="wrap">
+    <h2 class="h-chapter reveal">Agenterne spørger.<br><span class="dim">Du har det sidste ord.</span></h2>
+    <p class="lede reveal d1">Når valget er dit, spørger de. Du svarer med ét tryk, og arbejdet går videre.</p>
+    <div class="seg reveal d2" role="tablist" aria-label="Dine valg">
+      <button type="button" role="tab" aria-selected="true" aria-controls="pane-ask" id="tab-ask">Spørgsmålet</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="pane-wait" id="tab-wait">Venter på dig</button>
+    </div>
+  </div>
+  <div class="stage__band stip-host reveal" data-sparks="9" data-seed="31">
+    <canvas class="stip" data-scene="stage" aria-hidden="true"></canvas>
+    <div class="pane is-on" id="pane-ask" role="tabpanel" aria-labelledby="tab-ask">
+      <article class="qcard" id="qcard">
+        <div class="qcard__call"><img src="assets/cast/moon-blue.webp" alt="">Marked spørger dig</div>
+        <h3>Hvem skal vi sælge til næste gang?</h3>
+        <p>Café Ler vil købe 40 kopper. Jeg har fundet 12 caféer som den i København.</p>
+        <div class="qcard__opts">
+          <button type="button" data-answer="Caféer">Caféer</button>
+          <button type="button" data-answer="Gavebutikker">Gavebutikker</button>
+          <button type="button" data-answer="Begge dele">Begge dele</button>
+        </div>
+        <div class="qcard__own"><span>Noget andet…</span><span>Spring over</span></div>
+        <div class="qcard__said thread">
+          <span class="bub bub--me" data-said></span>
+          <div class="ui__who" style="margin-top:12px"><img src="assets/cast/moon-blue.webp" alt="">Marked</div>
+          <span class="bub" data-reply></span>
+          <button type="button" class="qcard__again" data-again>Spørg igen</button>
+        </div>
+      </article>
+    </div>
+    <div class="pane" id="pane-wait" role="tabpanel" aria-labelledby="tab-wait">
+      <div class="waits">
+        <h3>Venter på dig</h3>
+        <div class="wait"><img src="assets/cast/moon-blue.webp" alt=""><div><b>Marked spørger dig</b><span>Hvem skal vi sælge til næste gang?</span></div><em>Venter på dig</em></div>
+        <div class="wait"><img src="assets/cast/heart-pink.webp" alt=""><div><b>Kundeservice</b><span>Svar til Café Ler ligger i Postkassen.</span></div><em>Venter på dig</em></div>
+        <div class="wait"><img src="assets/cast/bolt-purple.webp" alt=""><div><b>Webdesign</b><span>Nat ligger klar under Nyheder.</span></div><em>Klar til live</em></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap stage__more center">
+    <a class="more more--dark" href="https://qorpera.com/platform">Se, hvordan du bestemmer<i aria-hidden="true"></i></a>
+  </div>
+</section>
+
+<section class="band" id="overblikket">
+  <div class="wrap">
+    <h2 class="h-chapter reveal">Hele virksomheden.<br><span class="dim">Alt i én app.</span></h2>
+  </div>
+  <div class="band__field stip-host reveal" data-sparks="8" data-seed="41">
+    <canvas class="stip" data-scene="band" aria-hidden="true"></canvas>
+    <div class="band__fit">
+      <div class="mac">
+        <div class="mac__lid">
+          <div class="mac__screen">
+            <div class="app" aria-label="Lerhave i appen, eksempel">
+              <div class="app__rail">
+                <div class="rail__top"><span>Lerhave</span></div>
+                <div class="rail__co"><img src="assets/cast/crown-gold.webp" alt="">Co-Founder</div>
+                <div class="rail__h">Kunder og forretning</div>
+                <div class="rail__row"><img src="assets/cast/heart-pink.webp" alt=""><div><b>Kundeservice</b><span class="is-work">Arbejder</span></div></div>
+                <div class="rail__row"><img src="assets/cast/moon-blue.webp" alt=""><div><b>Marked</b><span class="is-wait">Venter på dig</span></div></div>
+                <div class="rail__row"><img src="assets/cast/star-orange.webp" alt=""><div><b>Bogholder</b><span>Næste: Regnskab · 17.00</span></div></div>
+                <div class="rail__h">Produkt og brand</div>
+                <div class="rail__row"><img src="assets/cast/cloud-sky.webp" alt=""><div><b>Visuel identitet</b><span class="is-work">Arbejder</span></div></div>
+                <div class="rail__row"><img src="assets/cast/bolt-purple.webp" alt=""><div><b>Webdesign</b><span>Bruger sin computer</span></div></div>
+                <div class="rail__row"><img src="assets/cast/puzzle-green.webp" alt=""><div><b>Produkt</b><span>Ansat i dag</span></div></div>
+              </div>
+              <div class="app__main">
+                <div class="app__title"><b>Bank</b><span>Eksempel · november</span></div>
+                <div class="app__kpis">
+                  <div class="kpi"><small>Saldo</small><b>84.200 kr.</b></div>
+                  <div class="kpi"><small>Salg i november</small><b>29.930 kr.</b></div>
+                </div>
+                <div class="chart" id="chart"></div>
+                <div class="flows">
+                  <div class="flow">
+                    <h5>Hvor de kommer fra <b>29.930 kr.</b></h5>
+                    <div class="flow__bar"><span style="flex:27480;background:#0fbd59"></span><span style="flex:2450;background:#7fd8a6"></span></div>
+                    <div class="flow__row"><span><i style="background:#0fbd59"></i>Webshop</span><span>27.480 kr.</span></div>
+                    <div class="flow__row"><span><i style="background:#7fd8a6"></i>Markeder</span><span>2.450 kr.</span></div>
+                  </div>
+                  <div class="flow">
+                    <h5>Hvor de går hen <b>12.170 kr.</b></h5>
+                    <div class="flow__bar"><span style="flex:6210;background:#f26b5e"></span><span style="flex:3140;background:#f59a8f"></span><span style="flex:1640;background:#f9c2bc"></span><span style="flex:1180;background:#fbe0dc"></span></div>
+                    <div class="flow__row"><span><i style="background:#f26b5e"></i>Ler og glasur</span><span>6.210 kr.</span></div>
+                    <div class="flow__row"><span><i style="background:#f59a8f"></i>Fragt</span><span>3.140 kr.</span></div>
+                    <div class="flow__row"><span><i style="background:#f9c2bc"></i>Ovnens strøm</span><span>1.640 kr.</span></div>
+                    <div class="flow__row"><span><i style="background:#fbe0dc"></i>Æsker</span><span>1.180 kr.</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="app__pill"><img src="assets/cast/moon-blue.webp" alt="">Marked spørger dig</div>
+            </div>
+          </div>
+        </div>
+        <div class="mac__base"></div>
+      </div>
+    </div>
+  </div>
+  <div class="band__after">
+    <div class="wrap">
+      <p class="say reveal"><b>Hvem der arbejder, hvad der venter på dig, og hvordan det går.</b> Bogholderen læser banken og holder regnskabet ajour, mens det sker. Den kan ikke flytte penge.</p>
+    </div>
+  </div>
+</section>
+
+<section class="roster">
+  <div class="wrap roster__head">
+    <h2 class="h-chapter roster__title reveal">Et hold til hvert job. <button type="button" class="toggle" role="switch" aria-checked="false" aria-label="Holdet arbejder" id="toggle"></button></h2>
+    <p class="lede reveal d1">Din Co-Founder ansætter dem og giver hver et navn efter sit arbejde. Så kan du se, hvem der laver hvad.</p>
+  </div>
+  <div class="lanes" id="lanes">
+    <div class="lane" style="--dur:70s" data-lane="agents"></div>
+    <div class="lane lane--r" style="--dur:80s" data-lane="apps"></div>
+    <div class="lane" style="--dur:90s" data-lane="agents2"></div>
+  </div>
+  <div class="roster__more">
+    <a class="more more--dark" href="https://qorpera.com/platform">Mød holdet på platformen<i aria-hidden="true"></i></a>
+  </div>
+</section>
+
+<section class="split" aria-label="Produkterne">
+  <div class="wrap center" style="padding-bottom:40px">
+    <h2 class="h-chapter reveal">Alt til dine agenter.</h2>
+    <p class="lede reveal d1">Et sted at bygge virksomheden. En boks at køre agenterne i. En forsikring, hvis de fejler.</p>
+  </div>
+  <div class="wrap">
+    <div class="split__row">
+      <div class="split__art stip-host reveal" data-sparks="5" data-seed="51"><canvas class="stip" data-scene="p-platform" aria-hidden="true"></canvas></div>
+      <div class="split__copy reveal d1">
+        <span class="tag tag--live">I dag</span>
+        <h3>Start din virksomhed.</h3>
+        <p>Agenterne gør arbejdet. Du bestemmer.</p>
+        <a class="more" href="https://qorpera.com/platform">Se platformen<i aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="split__row is-flip">
+      <div class="split__art stip-host reveal" data-sparks="5" data-seed="52"><canvas class="stip" data-scene="p-box" aria-hidden="true"></canvas></div>
+      <div class="split__copy reveal d1">
+        <span class="tag">På vej</span>
+        <h3>En boks til dine agenter.</h3>
+        <p>Som en NAS, med sandkasser til agenter. Lyset tænder, når den går i gang.</p>
+        <a class="more" href="https://qorpera.com/agentbox">Se boksen<i aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <div class="split__row">
+      <div class="split__art stip-host reveal" data-sparks="5" data-seed="53"><canvas class="stip" data-scene="p-cover" aria-hidden="true"></canvas></div>
+      <div class="split__copy reveal d1">
+        <span class="tag">På vej</span>
+        <h3>Dækket, hvis en agent fejler.</h3>
+        <p>Pladen under det hele. Falder noget, er du dækket.</p>
+        <a class="more" href="https://qorpera.com/forsikring">Se forsikringen<i aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+  <div style="height:110px"></div>
+</section>
+
+<div class="light" data-light>
+
+<section class="price" id="prisen">
+  <div class="wrap">
+    <div class="price__head">
+      <div>
+        <h2 class="h-chapter reveal">Vi investerer i din idé.</h2>
+        <p class="sub reveal d1">0 kr., indtil du sælger. Du ejer 100 %.</p>
+      </div>
+      <div class="chips reveal d2">
+        <span class="chip">Gratis at komme i gang.</span>
+        <span class="chip">Ingen ejerandel. Aldrig.</span>
+      </div>
+    </div>
+
+    <div class="price__grid">
+      <div class="price__art stip-host reveal" data-sparks="6" data-seed="61">
+        <canvas class="stip" data-scene="price" aria-hidden="true"></canvas>
+        <p class="lh__cap"><b>Lerhave.</b> Eksempel: de første fire måneder. Qorpera har sat ind: 2 maskiner · 7 computere · 820 computertimer.</p>
+        <div class="lh">
+          <div class="lh__m"><small>Måned 1</small><b>Marts</b><span>90 timer<br>4 computere · 1 maskine</span><em>Du har betalt<strong>0 kr.</strong></em></div>
+          <div class="lh__m"><small>Måned 2</small><b>April</b><span>160 timer<br>5 computere · 1 maskine</span><em>Du har betalt<strong>0 kr.</strong></em></div>
+          <div class="lh__m"><small>Måned 3</small><b>Maj</b><span>260 timer<br>7 computere · 2 maskiner</span><em>Du har betalt<strong>0 kr.</strong></em></div>
+          <div class="lh__m is-sale"><small>Måned 4 · Første salg</small><b>Juni</b><span>Salg i juni: 12.400 kr.<br>Qorpera: 1.240 kr.</span><em>Du beholder<strong>11.160 kr.</strong></em></div>
+        </div>
+        <div class="own"><b>Du ejer 100 %.</b><span>Vi tager ingen ejerandel. En investor tager typisk 10–20 %, for altid.</span></div>
+      </div>
+
+      <div class="cfg reveal d1">
+        <h3>Dit salg. <span>Hvor meget sælger du på en måned?</span></h3>
+        <div class="cfg__amount"><span>Sælger du for</span><b id="sales">150.000 kr.</b></div>
+        <input class="range" id="range" type="range" min="0" max="1000" step="1" value="500" aria-label="Salg på en måned" aria-valuetext="150.000 kr.">
+        <div class="ticks"><span>0</span><span>50.000</span><span>150.000</span><span>500.000</span><span>2 mio.</span></div>
+        <div class="cfg__total">
+          <div><small>Du beholder</small><b id="keep">137.500 kr.</b></div>
+          <div class="cfg__us">Qorpera<b id="share">12.500 kr.</b><span id="pct">8,3 % af dit salg</span></div>
+        </div>
+        <div class="steps" id="steps">
+          <div class="step"><b>10 %</b><small>de første 100.000 kr</small></div>
+          <div class="step"><b>5 %</b><small>op til 250.000 kr</small></div>
+          <div class="step"><b>2 %</b><small>op til 500.000 kr</small></div>
+          <div class="step"><b>1 %</b><small>op til 1 mio. kr</small></div>
+          <div class="step"><b>0,2 %</b><small>over 1 mio. kr</small></div>
+        </div>
+        <p class="cfg__fine">Først når du sælger, deler vi. Jo mere du sælger, jo mindre. Af dit salg hver måned, ekskl. moms.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4Z"/></svg>Du låner vores maskiner uden beregning.</li>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4Z"/></svg>Sælger du aldrig, betaler du intet.</li>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4Z"/></svg>Du bruger din egen ChatGPT-konto.</li>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4Z"/></svg>Du kan stoppe og slette det hele når som helst.</li>
+        </ul>
+        <a class="btn btn--k" href="https://app.qorpera.com">Start din virksomhed</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="spoergsmaal">
+  <div class="wrap">
+    <h2 class="h-chapter reveal">Spørgsmål og svar.</h2>
+    <details class="qa"><summary>Hvad koster det?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Det er gratis at komme i gang, og du låner vores maskiner uden beregning. Først når du sælger, betaler du en andel af salget hver måned: 10 % af de første 100.000 kr, og mindre, jo mere du sælger. Sælger du ingenting, koster det 0 kr.</p></details>
+    <details class="qa"><summary>Skal jeg selv have en AI-konto?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Du forbinder dit eget ChatGPT-abonnement og betaler selv for det. Rammer det sin grænse, venter arbejdet. Vi skifter aldrig selv til en anden betaler.</p></details>
+    <details class="qa"><summary>Hvad kan agenterne?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>De skriver, koder og bygger hjemmesider og små apps til din virksomhed, hver på sin egen computer. AI kan tage fejl, så tjek vigtigt arbejde, før det sendes til andre.</p></details>
+    <details class="qa"><summary>Kan agenterne flytte mine penge?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nej. Qorpera kan kun læse din bank. Vi kan ikke flytte penge.</p></details>
+    <details class="qa"><summary>Hvor ligger mine data?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Agenterne kører på Qorperas egne servere i Danmark, og her ligger virksomhedens mappe. Database og login ligger i Frankfurt.</p></details>
+    <details class="qa"><summary>Bruger I mit indhold til at træne AI?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nej. Vi træner ikke AI-modeller på virksomhedens indhold. Vi sælger ikke data, og vi bruger dem ikke til reklamer.</p></details>
+    <details class="qa"><summary>Kan jeg bygge sammen med andre?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Du bestemmer, hvem der er medlem. Alle medlemmer og agenter kan se virksomhedens indhold.</p></details>
+    <details class="qa"><summary>Kan jeg stoppe igen?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Du kan stoppe og slette virksomheden når som helst. Kopier forsvinder senest 30 dage efter.</p></details>
+  </div>
+</section>
+
+<section class="outro" id="slut">
+  <div class="wrap">
+    <img class="outro__icon reveal" src="assets/app-icon.png" alt="Qorpera">
+    <h2 class="h-chapter reveal d1">Hvad vil du bygge?</h2>
+    <p class="lede reveal d2">Skriv din idé. Din Co-Founder ansætter holdet, og I bygger videre derfra.</p>
+    <div class="outro__ctas reveal d3">
+      <a class="btn btn--k" href="https://app.qorpera.com">Start din virksomhed</a>
+      <a class="btn btn--l" href="#prisen">Se prisen</a>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="foot" data-light>
+  <div class="wrap">
+    <img class="foot__mark" src="assets/app-icon.png" alt="">
+    <div class="foot__cols">
+      <div><h4>Qorpera</h4><a href="https://qorpera.com/platform">Platform</a><a href="https://qorpera.com/agentbox">Agentbox</a><a href="https://qorpera.com/forsikring">Forsikring</a><a href="https://app.qorpera.com">Log ind</a></div>
+      <div><h4>Platformen</h4><a href="#holdet">Holdet</a><a href="#dine-valg">Dine valg</a><a href="#overblikket">Overblikket</a></div>
+      <div><h4>Før du starter</h4><a href="#prisen">Prisen</a><a href="#spoergsmaal">Spørgsmål og svar</a></div>
+      <div><h4>Juridisk</h4><a href="https://qorpera.com/privatliv">Privatliv</a><a href="https://qorpera.com/vilkaar">Vilkår</a></div>
+    </div>
+    <div class="foot__base"><span>Agenterne gør arbejdet. Du bestemmer. Maskiner i Danmark.</span><span>© 2026 Qorpera</span></div>
+    <div class="foot__word" aria-hidden="true"><span class="wm"></span></div>
+  </div>
+</footer>
+
+<div class="dock" id="dock" aria-label="Kom i gang">
+  <div class="dock__copy">0 kr., indtil du sælger.<span>Vi tjener først, når du gør.</span></div>
+  <div class="dock__btns">
+    <a class="btn btn--k btn--sm" href="https://app.qorpera.com">Start</a>
+    <a class="btn btn--l btn--sm" href="#prisen">Se prisen</a>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
