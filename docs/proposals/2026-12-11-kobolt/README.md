@@ -1,7 +1,30 @@
-# Forslag: Qorpera i kobolt (2026-12-11, fifth pass)
+# Forslag: Qorpera i kobolt (2026-12-11, sixth pass)
 
 A proposed new look for qorpera.com, in the style of the Droppy Mac app site (getdroppy.app). It is
 a proposal, not live. Nothing in `landing/` changed, and the live site is untouched.
+
+## Sixth pass (Jonas: "the laptops look shit now, and STILL sit inside these inline windows? and don't make the website into the phone view, looks bad")
+
+- **The laptops are rendered in 3D.** A generic silver laptop is modelled in three.js
+  (`render/laptop.html`): an aluminium body with rounded, bevelled edges, a black keyboard with a
+  real key layout, speaker grilles, a trackpad, a hinge, and a lid with a black bezel and a camera.
+  The client's screenshot is the screen itself, at its own colours, with a faint glare. The
+  laptops are rendered on a transparent ground and saved as WebP with alpha, so they sit directly
+  on the black stage. It is our own model, not Apple's.
+  - Hero: turned 12°, seen from 9° above.
+  - The carousel: all three turned 22°, seen from 15° above. They lean the same way, like a row of
+    machines on a table.
+  - "Hele virksomheden": straight on, from 8° above.
+- **No windows inside windows.** The browser bar ("app.qorpera.com") is gone from every screen, so
+  the app fills the display. The carousel lost its dark card boxes, and the app section lost its
+  kobolt field. The laptops stand on the page, with only the caption below.
+- **Hjemmeside is a desktop site again.** The card now shows the shop's product page for "Høj kop,
+  Rust", in the client's own website preview: a large photo, the price, the four glazes, "Læg i
+  kurv", and the cup's measures from `specs.json`. The app laptop further down shows the front
+  page, so the two do not repeat each other. The caption: "Butikken bygger på identiteten. Se hver
+  side, før den går live."
+- **Phones get the same laptops**, scaled down, instead of separate phone screenshots. The phone
+  stills, the hero's phone image and the deck SVG are deleted.
 
 ## Fifth pass (Jonas: "let the interface shine, toggle off the right sidepanel, and have the left one compacted. The identity visual does not translate ... it just seems texty and unintuitive. I would have each of the boxes in the carousel be a laptop instead too, and tilt it more, like in the reference website")
 
@@ -169,6 +192,16 @@ taken after the client's own "Skjul paneler"; the product page is scrolled past 
 cards: 1720×920 (Hjemmeside 1288×920), `main.main` only, cropped to 3:2. Phone cards: iPhone 13,
 cropped to 390×520. The app laptop: 1440×860 at 2×.
 
+Sixth pass: the Hjemmeside card loads a second site page, `kop.html` (the product page), in the
+preview's `srcdoc` instead of the front page. Each still (1440×860 at 2×) is then put on the
+laptop with `render/laptop.html`. Put three.js 0.170.0 beside it (`npm i three@0.170.0` in that
+folder, so `node_modules/three` resolves), put the stills in `render/scr/` as `hero.png`,
+`identitet.png`, `hjemmeside.png`, `produkt.png` and `app.png`, and serve the folder on port 5210.
+Then run `node render/shot.cjs out.png "shot=identitet&w=4000&h=2667&yaw=-22&pitch=15"` (hero:
+`yaw=-12&pitch=9`, app: `yaw=0&pitch=8`). Crop each PNG to its alpha bounds plus 20 px, then
+scale it to 2000 px wide for the carousel or 2600 px for the hero and the app, and save it as WebP
+with alpha at quality 86. Headless Chromium renders it with SwiftShader (software GL).
+
 Fifth pass: put `qorpera.web.rail-width.v6 = 80` in `localStorage` and mount the client's
 `RailLayout` on the frame for the compact rail. Close the Sessioner panel with
 `store.togglePreviewPanel`. For the phone preview, set the store's `device` to `mobile`. Identitet
@@ -189,8 +222,8 @@ sticky product nav that turns light, a floating buy bar, a rotating quote line w
 an FAQ accordion, the app icon at the close, and a pale footer with a large faint wordmark.
 
 Ours: the copy (Danish, from the live pages and the replicas), the kobolt `#1420ea`, and the
-platform itself on every screen. The browser bar around the app ("app.qorpera.com") is the only
-frame drawn here. It is a plain browser bar, because the client is a web app.
+platform itself on every screen. The laptop is our own 3D model of a generic laptop (sixth pass),
+with no logo on it. The reference's dark card boxes around its laptops were left out.
 
 ## Where it departs from earlier rules (for Jonas to decide)
 
@@ -198,6 +231,15 @@ frame drawn here. It is a plain browser bar, because the client is a web app.
 - Inter for the page's headlines instead of Titan One. The `08.00` / `Maya` labels over the
   replicas are restyled to match the page.
 - The replicas sit on kobolt fields and a lavender panel, not on cream.
+
+## Checked (sixth pass)
+
+- The page at 1440×900 and on an iPhone 13, from the dev server and from the built `dist/`. All
+  three laptops in the film, stepping through with the arrows. The hero and app laptops on black,
+  with no box or browser bar.
+- The built `dist/` served statically: no console errors, no failed requests. It requests the five
+  laptop renders, and none of the deleted images.
+- Not checked: Safari, Firefox, a screen reader.
 
 ## Checked (fifth pass)
 
@@ -247,11 +289,11 @@ frame drawn here. It is a plain browser bar, because the client is a web app.
 - `index.html`, `style.css`, `app.js`: the page. Every class is prefixed `k-` so it cannot collide
   with the landing CSS it loads. No comments in the code, per Jonas's rule.
 - `vite.config.mjs`: dev server and static build, as above.
-- `assets/hero-app.webp`, `assets/hero-app-phone.webp`: the hero's screenshots of the client, as
-  above.
-- `assets/lap-{identitet,hjemmeside,produkt}.webp`: the film's laptop screens.
-  `assets/card-*-phone.webp`: the same cards on a phone. `assets/app-hjemmeside.webp`: the "Hele
-  virksomheden" laptop. `assets/laptop-deck.svg`: the keyboard deck under every laptop.
+- `assets/hero-app.webp`: the hero laptop. `assets/lap-{identitet,hjemmeside,produkt}.webp`: the
+  film's laptops. `assets/app-hjemmeside.webp`: the "Hele virksomheden" laptop. All five are 3D
+  renders, with the client's screenshot on the screen and a transparent ground.
+- `render/laptop.html`, `render/shot.cjs`: the laptop model and the script that renders it, as
+  in "Redrawing the screenshots". They are not part of the built page.
 - `assets/app-icon.png`, `assets/favicon.svg`: copies from `landing/public`.
 - `assets/qorpera-wordmark.svg`: the locked wordmark with its fill set to `currentColor`.
 - `assets/fonts/inter-latin-wght.woff2`: Inter (SIL OFL 1.1, licence beside it), from

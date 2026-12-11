@@ -74,6 +74,19 @@ side panels. **Lesson:** a page that explains itself to members (labels, mission
 dark grounds) does not explain itself to a visitor. Show what the thing looks like, and let the
 caption say what it is for.
 
+**Sixth pass, same day.** Jonas: "the laptops look shit now, and STILL sit inside these inline
+windows? and don't make the website into the phone view, looks bad". So:
+- The laptops are 3D renders of our own generic laptop model (`render/laptop.html` in the
+  proposal, three.js). The client's still is the screen. They are saved with a transparent ground.
+- The carousel has no card boxes, and the screens have no browser bar.
+- Hjemmeside's card shows the shop's product page in the desktop preview.
+
+**Decision:** a device on the page is a real-looking render that stands on the stage, with the app
+edge to edge on its screen. Use no box around it and no browser frame inside it. Show the website
+on a computer unless a phone is the point. **Lesson:** a laptop drawn in CSS and SVG reads as a
+drawing, and a frame inside a frame reads as clutter. When the brief is "like the reference",
+match its craft, not only its layout.
+
 # The price section shows the investment (2026-11-17)
 
 Jonas: the calculator "will turn people away, as they don't see the investment in their company, but the fee they

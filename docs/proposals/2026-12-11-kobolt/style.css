@@ -16,11 +16,9 @@
   --k-lav: #e2e5ff;
   --k-lav-hover: #d4d8ff;
   --k-peri: #8a94ff;
-  --k-card: #141519;
   --k-paper-ink: #1d1d1f;
   --k-paper-ink-2: #55586e;
   --k-tint: #f4f5ff;
-  --k-field: linear-gradient(180deg, #0b12c4 0%, #1420ea 70%, #2a35f2 100%);
   --k-font: "Inter Q", -apple-system, BlinkMacSystemFont, "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
   --k-wrap: 1248px;
   --k-pad: 24px;
@@ -106,25 +104,7 @@ html.is-light-nav .k-pill { background: var(--k-kobolt); color: #fff; }
 .k-fine { margin: 22px 0 0; font-size: 14px; color: var(--k-ink-3); }
 .k-hero__stage { margin: 80px auto 0; width: min(1180px, 94vw); }
 
-.k-mac { position: relative; width: 100%; margin: 0 auto; }
-.k-mac__lid {
-  position: relative; z-index: 1; border-radius: 2.2% / 3.4%; padding: 1.5% 1.5% 2.2%; background: #0a0a0c;
-  box-shadow: 0 0 0 1.5px #1c1d21, 0 0 0 3px #8e9097, 0 40px 90px rgb(0 0 0 / 0.55);
-}
-.k-mac__screen { position: relative; border-radius: 0.8% / 1.3%; overflow: hidden; background: #fff; }
-.k-mac__screen .k-browser { width: 100%; border-radius: 0; box-shadow: none; }
-.k-mac__base {
-  position: relative; margin: 0 -7.9%; aspect-ratio: 1158 / 150;
-  background: url("./assets/laptop-deck.svg") center / 100% 100% no-repeat;
-}
-
-.k-browser { width: 94%; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgb(3 6 80 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.08); text-align: left; }
-.k-browser__bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #f1f0ef; border-bottom: 1px solid #e2e1df; }
-.k-browser__bar i { width: 11px; height: 11px; border-radius: 50%; background: #d4d3d1; }
-.k-browser__bar span { margin: 0 auto; transform: translateX(-26px); height: 22px; padding: 0 14px; border-radius: 7px; background: #fff; color: #6b6b70; font: 500 12px/22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 0; }
-.k-browser__page { position: relative; }
-.k-shot { background: #fff; }
-.k-shot img { display: block; width: 100%; height: auto; }
+.k-lap { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
 
 .k-proof { padding: 120px 0 30px; text-align: center; }
 .k-quote { position: relative; min-height: 190px; max-width: 900px; margin: 0 auto; }
@@ -144,21 +124,13 @@ html.is-light-nav .k-pill { background: var(--k-kobolt); color: #fff; }
 .k-film { padding: 120px 0 110px; }
 .k-film__head { text-align: center; margin-bottom: 56px; }
 .k-film__track {
-  display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  display: flex; gap: 56px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   padding: 0 max(var(--k-pad), (100vw - var(--k-wrap)) / 2) 8px;
   scroll-padding-inline: max(var(--k-pad), (100vw - var(--k-wrap)) / 2);
 }
 .k-film__track::-webkit-scrollbar { display: none; }
-.k-card { flex: none; width: min(900px, 84vw); scroll-snap-align: start; border-radius: 28px; background: var(--k-card); padding: 18px 18px 28px; }
-.k-card__art {
-  position: relative; height: clamp(380px, 36vw, 520px); border-radius: 22px; overflow: hidden;
-  background: var(--k-field); display: grid; place-items: center; padding: 28px 40px;
-}
-.k-card__art > * { min-width: 0; }
-.k-card__art.k-card__art--lap { display: block; height: auto; padding: 44px 9% 0; background: none; }
-.k-card__art--lap .k-mac__lid { box-shadow: 0 0 0 1.5px #1c1d21, 0 0 0 3px #8e9097, 0 30px 60px rgb(0 0 0 / 0.5); }
-.k-card__phone { display: none; }
-.k-card__cap { margin: 24px 12px 0; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; color: var(--k-ink-3); }
+.k-card { flex: none; width: min(800px, 84vw); scroll-snap-align: start; }
+.k-card__cap { max-width: 640px; margin: 18px 0 0 6%; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; color: var(--k-ink-3); }
 .k-card__cap b { color: var(--k-ink); font-weight: 650; }
 .k-film__ctl { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
 .k-round { width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / 0.12) !important; display: grid; place-items: center; transition: background 0.2s, opacity 0.2s; }
@@ -180,8 +152,7 @@ html.is-light-nav .k-pill { background: var(--k-kobolt); color: #fff; }
 .k-ask__panel .decide-q .interaction-card.is-asking { box-shadow: 0 0 0 1px rgb(13 17 120 / 0.06), 0 30px 60px -28px rgb(13 17 120 / 0.35); }
 
 .k-app { padding: 110px 0 120px; }
-.k-app__field { position: relative; margin: 60px auto 80px; width: min(1320px, 100% - var(--k-pad) * 2); padding: 70px 0 0; border-radius: 36px 36px 0 0; background: var(--k-field); overflow: hidden; }
-.k-app__fit { width: min(1100px, 88%); margin: 0 auto; }
+.k-app__field { margin: 64px auto 56px; width: min(1180px, 100% - var(--k-pad) * 2); }
 
 .k-light { background: #fff; color: var(--k-paper-ink); }
 .k-light .k-lede { color: var(--k-paper-ink-2); }
@@ -243,12 +214,6 @@ html.is-light-nav .k-dock__copy span { color: var(--k-paper-ink-2); }
 
 @media (max-width: 900px) {
   .k-hero__stage { width: calc(100% - var(--k-pad) * 2); }
-  .k-mac__lid { padding: 0; background: none; box-shadow: none; border-radius: 0; }
-  .k-mac__screen { background: none; border-radius: 0; overflow: visible; }
-  .k-mac__base { display: none; }
-  .k-browser, .k-mac__screen .k-browser { width: 100%; border-radius: 14px; box-shadow: 0 30px 70px rgb(3 6 80 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.08); }
-  .k-app__field { padding: 24px 0 24px; border-radius: 24px; margin-bottom: 56px; }
-  .k-app__fit { width: calc(100% - 32px); }
   .k-ask__panel { height: auto; padding: 32px 22px 190px; border-radius: 24px; }
   .k-ask__copy { position: static; width: auto; }
   .k-ask__panel .decide-stage { position: relative; inset: auto; margin-top: 26px; min-height: 300px; }
@@ -276,9 +241,8 @@ html.is-light-nav .k-dock__copy span { color: var(--k-paper-ink-2); }
   .k-dock__btns .k-btn--l { display: none; }
   .k-film { padding: 90px 0 80px; }
   .k-film__head { margin-bottom: 36px; }
-  .k-card { padding: 10px 10px 20px; border-radius: 22px; }
-  .k-card__art { height: 440px; padding: 18px 14px; border-radius: 16px; }
-  .k-card__cap { margin: 18px 8px 0; }
+  .k-film__track { gap: 28px; }
+  .k-card__cap { margin: 14px 0 0 4%; }
   .k-ask, .k-app { padding: 90px 0; }
   .k-faq { padding: 80px 0 90px; }
   .k-foot__cols { grid-template-columns: 1fr 1fr; }
@@ -289,8 +253,3 @@ html.is-light-nav .k-dock__copy span { color: var(--k-paper-ink-2); }
   .k-reveal { opacity: 1 !important; transform: none !important; }
 }
 
-@media (max-width: 640px) {
-  .k-card__art.k-card__art--lap { padding: 0; background: #fff; }
-  .k-mac--card { display: none; }
-  .k-card__phone { display: block; width: 100%; height: auto; }
-}
