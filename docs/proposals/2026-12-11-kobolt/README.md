@@ -9,29 +9,33 @@ a proposal, not live. Nothing in `landing/` changed, and the live site is untouc
   along with its CSS and the slider code. The links that pointed to it now go to the questions
   ("Spørgsmål" in the product nav and the dock) or to the platform page (the outro). "Hvad koster
   det?" in the FAQ still answers the price, word for word as before. The page turns white at the FAQ.
-- **The hero laptop now shows the company being built, in the interface-first client.** It is
-  `hero.html`, loaded in an iframe inside the laptop. It is drawn from today's released client
-  (Qorpera/qorpera_base `packages/web`, read at 20d4ede, 11 Dec), not from the old `hire` replica:
-  1. The new-company screen: the name "Lerhave", the idea, the start-surface pills (Hjemmeside and
-     Produkt get picked), the go arrow.
-  2. "Din Co-Founder gør sig klar", then the rail slides in and the crown settles into the
-     Co-Founder card.
-  3. Identitet appears in the rail and opens: logo, ordmærke, the name, Mission og ambition, the
-     palette and the type fill in while "Lerhaves udtryk" works and then replies.
-  4. Hjemmeside appears in the rail and opens: an exploration, "Forsidens udtryk", offers three
-     front pages (Værkstedet, Glasurerne, Om aftenen). The pointer flicks through them and picks one
-     with "Brug denne".
-  5. Produkt appears in the rail. The Agenter count rises 1, 2, 3 as the work runs. Then it loops.
+- **The hero laptop now shows the company's interfaces being built, starting in the Co-Founder
+  chat.** It is `hero.html`, loaded in an iframe inside the laptop, drawn from today's released client
+  (Qorpera/qorpera_base `packages/web`, read at 20d4ede, 11 Dec), not from the old `hire` replica.
+  (A first version opened on the new-company and founding screens; Jonas: "I would skip the page of
+  the creation of the company, and focus on showing the companies interfaces get built, starting on
+  the co-founder chat".)
+  1. The Co-Founder's chat, open from the Co-Founder card. Daniel writes Lerhave's idea and sends it.
+  2. The Co-Founder works ("Co-Founder arbejder" with its crown) and answers in three short steps.
+     With each step an interface appears in the sidebar with its agent at work: Identitet, then
+     Hjemmeside, then Produkt. The Agenter count goes 1, 2, 3. Its last message points to the
+     sidebar.
+  3. Identitet opens and fills in: logo, ordmærke, the name, Mission og ambition, the palette and the
+     type, while "Lerhaves udtryk" works and then replies.
+  4. Hjemmeside opens: an exploration, "Forsidens udtryk", offers three front pages (Værkstedet,
+     Glasurerne, Om aftenen). The pointer flicks through them and picks one with "Brug denne".
+     Then it loops.
   On a phone (the frame is narrower than 640 px) it plays at 390×760 in the client's own mobile
-  layout: the rail is a drawer that opens from the top bar, and the agents window is the collapsed
-  pill.
+  layout: the chat has its own header, the sidebar is a drawer that opens to show the new
+  interfaces, and the agents window is the collapsed pill.
 - **Where the hero comes from.** The markup mirrors the real views as rendered in jsdom (rail,
-  Identity overview, Website with its sessions drawer, the start and founding screens). The
+  the Co-Founder's conversation with a member message, progress and final replies and the working
+  row, Identity overview, Website with its sessions drawer). The
   styling is the client's own compiled CSS, trimmed by `tools/prune-client-css.mjs` to the rules the
-  hero uses (840 KB to 52 KB; the computed styles of every element match the full stylesheet at both
+  hero uses (840 KB to 56 KB; the computed styles of every element match the full stylesheet at both
   sizes). The interface figures are the client's own PNGs. The Danish words are from the client's
-  dictionary. Ours: Lerhave's logo, its palette and type picks, the mission lines, the three front
-  pages and their copy (built from the live site's Lerhave photos), and the pointer.
+  dictionary. Ours: the chat messages, Lerhave's logo, its palette and type picks, the mission lines, the
+  three front pages and their copy (built from the live site's Lerhave photos), and the pointer.
 - **Copy.** The hero lede and the outro no longer say the Co-Founder "ansætter holdet". They now say
   you watch the company take shape (identitet, hjemmeside og produkt) and that the Co-Founder lays
   the identity.
@@ -87,7 +91,7 @@ start the dev server, and run, from this folder:
 node tools/prune-client-css.mjs <joined.css> http://localhost:5190/hero.html hero/client.css
 ```
 
-It plays the hero for about 33 seconds at both sizes, with and without reduced motion, and keeps the
+It plays the hero for about 36 seconds at both sizes, with and without reduced motion, and keeps the
 rules that matched an element at some moment. The empty
 PostCSS setting in the config keeps Vite from loading the repo root's Tailwind config, which
 belongs to the old Next.js app.
@@ -113,11 +117,12 @@ frame drawn here. It is a plain browser bar, because the client is a web app.
 
 ## Checked (third pass)
 
-- The hero alone, at 1440×860 and 390×760, frame by frame in real time: the new-company screen,
-  the founding screen, the crown landing, Identitet filling in, the three front pages and "Brug
-  denne", Produkt appearing. The phone drawer flow opens and closes as the client does.
+- The hero alone, at 1440×860 and 390×760, frame by frame in real time: the message typed and sent,
+  the Co-Founder's replies with Identitet, Hjemmeside and Produkt appearing in the sidebar,
+  Identitet filling in, the three front pages and "Brug denne". The phone drawer opens and closes as
+  the client's does.
 - The trimmed CSS against the full client CSS: no differences in computed styles for any element at
-  either size.
+  either size, in the end state and mid-chat (one send button caught mid-transition aside).
 - The page at 1440×900, 820×1000 and an iPhone 13 (390×664): the hero scales into the laptop, the
   FAQ follows the app section, and there are no links left to `#prisen`.
 - The built `dist/` served statically: no console errors, no failed requests.

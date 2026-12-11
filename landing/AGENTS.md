@@ -27,9 +27,11 @@ an old setup with agents-first. we should use an interface first UX that shows t
 not agents get hired". So:
 - The price section ("Vi investerer i din idé") is cut from the proposal. Its links now go to the FAQ.
 - The hero laptop plays `hero.html` (in an iframe). It is drawn from today's client
-  (qorpera_base `packages/web` at 20d4ede): the new-company screen, then the founding screen, then the
-  surface-first rail. Identitet, Hjemmeside and Produkt appear one after another. Identitet fills in,
-  and Hjemmeside offers three front pages to pick from. The client's own CSS is trimmed by
+  (qorpera_base `packages/web` at 20d4ede). It opens in the Co-Founder's chat: the founder writes the
+  idea, and as the Co-Founder answers, Identitet, Hjemmeside and Produkt appear in the surface-first
+  rail. Then Identitet fills in, and Hjemmeside offers three front pages to pick from. A first cut
+  opened on the new-company and founding screens; Jonas: "skip the page of the creation of the
+  company, and focus on showing the companies interfaces get built, starting on the co-founder chat". The client's own CSS is trimmed by
   `tools/prune-client-css.mjs`. On phones it uses the client's mobile drawer.
 - The `hire` replica and this site's other `story.js` scenes predate the surface-first client. They
   are agents-first (the roster, "Ansat i dag").

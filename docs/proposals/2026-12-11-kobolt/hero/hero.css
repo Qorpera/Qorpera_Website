@@ -1,21 +1,10 @@
 html, body.hx { width: 100%; height: 100%; overflow: hidden; }
 body.hx { background: var(--bg); }
 .hx .app { position: relative; }
-.hx-scene[hidden], .hx-page[hidden] { display: none !important; }
+.hx-page[hidden] { display: none !important; }
 
 .hx .figure { display: block; }
 .hx .figure img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
-
-.hx-crown { position: absolute; z-index: 3; transform-origin: 0 0; transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.25s ease; }
-.hx-crown .figure { transform-origin: 50% 90%; }
-.hx-crown.is-cheering .figure { animation: hx-cheer 0.9s cubic-bezier(0.3, 1.4, 0.5, 1); }
-.hx-crown.is-landed { opacity: 0; transition: opacity 0.2s ease; }
-@keyframes hx-cheer {
-  0%, 100% { transform: none; }
-  25% { transform: scale(1.06, 0.9); }
-  55% { transform: translateY(-9%) scale(0.96, 1.06) rotate(-3deg); }
-  80% { transform: translateY(1%) scale(1.02, 0.98); }
-}
 
 .hx .rail-surface-item { overflow: clip; overflow-clip-margin: 6px; max-height: 120px; transition: max-height 0.6s cubic-bezier(0.3, 1, 0.4, 1), opacity 0.4s ease; }
 .hx .rail-surface-item.hx-unborn { max-height: 0; opacity: 0; }
@@ -24,6 +13,7 @@ body.hx { background: var(--bg); }
 .hx .rail-surface:not(.hx-busy) .rail-surface-crew, .hx .rail-surface.hx-busy .hx-quiet { display: none; }
 .hx .surface-crew .figure { width: var(--crew-size); height: var(--crew-size); }
 .hx .rail-agents-count { transition: transform 0.3s ease; }
+.hx .rail-agents-count[hidden] { display: none; }
 .hx .rail-agents-count.is-bump { transform: scale(1.35); }
 
 .hx .studio-mark-grounds.is-empty .hx-mark { opacity: 0; }
@@ -74,6 +64,10 @@ body.hx { background: var(--bg); }
 .hx .hx-v3-hero h4 { font-size: 42px; color: #efe6da; }
 .hx .hx-v3-hero p { color: #b9ada0; }
 .hx .hx-v3-hero .lh-btn { display: inline-block; color: #efe6da; }
+
+.hx .hx-msg[hidden], .hx .thread-activity[hidden] { display: none; }
+.hx .hx-arrive { animation: hx-arrive 0.45s cubic-bezier(0.3, 1.2, 0.5, 1) both; }
+@keyframes hx-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 .hx-cursor { position: absolute; z-index: 20; left: 0; top: 0; width: 26px; height: 26px; opacity: 0; pointer-events: none; transition: transform 0.7s cubic-bezier(0.45, 0, 0.25, 1), opacity 0.25s ease; filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.25)); }
 .hx-cursor svg { display: block; width: 100%; height: 100%; transition: transform 0.12s ease; }

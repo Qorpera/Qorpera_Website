@@ -39,7 +39,7 @@ async function sample(browser, viewport, reducedMotion) {
   await page.goto(url);
   const pending = [...selectors];
   const seen = new Set();
-  const end = Date.now() + 33000;
+  const end = Date.now() + 36000;
   while (Date.now() < end) {
     const hits = await page.evaluate(({ list, dyn }) => {
       const strip = (s) => s.replace(/:{1,2}[\w-]+(\([^()]*\))?/g, "");

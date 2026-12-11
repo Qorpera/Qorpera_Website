@@ -4,18 +4,21 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 for (const img of $$("img[data-src]")) img.src = `./${img.dataset.src}`;
 
 const NAME = "Lerhave";
-const IDEA = "Kopper og skåle i stentøj, drejet i hånden på Nørrebro og solgt på nettet.";
 
 const app = $("#app");
-const scenes = { start: $('[data-hx-scene="start"]'), starting: $('[data-hx-scene="starting"]'), company: $('[data-hx-scene="company"]') };
-const crown = $(".hx-crown");
+const frame = $("[data-hx-frame]");
 const cursor = $(".hx-cursor");
-const pages = { identity: $('[data-hx-page="identity"]'), website: $('[data-hx-page="website"]') };
+const pages = { cofounder: $('[data-hx-page="cofounder"]'), identity: $('[data-hx-page="identity"]'), website: $('[data-hx-page="website"]') };
 const rows = Object.fromEntries($$("[data-hx-row]").map((el) => [el.dataset.hxRow, el]));
 const link = (slug) => $(".rail-surface", rows[slug]);
-const cofounderFig = $(".hx-cofounder-figure");
 const count = $("[data-hx-count]");
 const site = $(".hx-site");
+const msgs = $$("[data-hx-msg]");
+const activity = $("[data-hx-activity]");
+const messages = $("[data-hx-messages]");
+const composer = $("[data-hx-composer]");
+const send = $("[data-hx-send]");
+const ASK = msgs[0].textContent;
 
 let run = 0;
 let timers = [];
@@ -29,14 +32,11 @@ const stop = () => {
   timers = [];
 };
 
-function show(name) {
-  for (const [k, el] of Object.entries(scenes)) el.hidden = k !== name;
-}
-
 function page(name) {
   for (const [k, el] of Object.entries(pages)) el.hidden = k !== name;
   for (const [k, el] of Object.entries(rows)) $(".rail-surface", el).classList.toggle("active", k === name);
-  $(".cofounder-home").classList.toggle("active", !name);
+  $(".cofounder-home").classList.toggle("active", name === "cofounder");
+  frame.classList.toggle("has-thread", name === "cofounder");
 }
 
 function type(el, text, t0, dur) {
@@ -62,37 +62,30 @@ function pointAt(el, t, press) {
   }
 }
 
-function placeCrown() {
-  const size = Math.min(630, innerHeight * 0.72, innerWidth * 0.5);
-  crown.style.width = crown.style.height = `${size}px`;
-  crown.style.left = `${size * -0.31}px`;
-  crown.style.top = `${innerHeight - size + size * 0.215}px`;
-  $(".figure", crown).style.width = $(".figure", crown).style.height = `${size}px`;
-  return size;
+function toEnd(smooth = true) {
+  messages.scrollTo({ top: messages.scrollHeight, behavior: smooth ? "smooth" : "instant" });
 }
 
-function landCrown() {
-  const size = placeCrown();
-  const from = { x: size * -0.31, y: innerHeight - size + size * 0.215 };
-  const to = rectIn(cofounderFig);
-  const k = to.w / size;
-  crown.style.transform = `translate(${to.x - from.x}px, ${to.y - from.y}px) scale(${k})`;
+function say(i) {
+  msgs[i].hidden = false;
+  msgs[i].classList.add("hx-arrive");
+  toEnd();
+}
+
+function working(on) {
+  activity.hidden = !on;
+  $(".cofounder-home").classList.toggle("is-working", on);
+  toEnd();
 }
 
 function reset() {
-  show("start");
-  app.classList.remove("start-arriving");
-  $(".hero", scenes.start).classList.remove("is-leaving");
-  $(".hero-name", scenes.start).value = "";
-  $(".hero-idea", scenes.start).value = "";
-  for (const p of $$("[data-hx-pill]")) { p.classList.remove("is-selected"); p.setAttribute("aria-pressed", "false"); }
-  crown.className = "start-crown hx-crown";
-  crown.style.transform = "";
-  placeCrown();
-  cofounderFig.classList.add("is-awaited");
   cursor.className = "hx-cursor";
+  for (const m of msgs) { m.hidden = true; m.classList.remove("hx-arrive"); }
+  activity.hidden = true;
+  composer.value = "";
+  send.disabled = true;
   for (const slug of ["identity", "website", "product"]) { rows[slug].classList.add("hx-unborn"); link(slug).classList.remove("hx-busy"); }
-  page("identity");
+  page("cofounder");
   for (const g of $$(".studio-mark-grounds")) g.classList.add("is-empty");
   for (const s of $$(".studio-mark")) s.classList.remove("is-changed");
   $("[data-hx-name]").textContent = "Identitet";
@@ -105,10 +98,11 @@ function reset() {
   $("[data-hx-explore]").classList.remove("hx-gone");
   $("[data-hx-done]").classList.add("hx-unborn");
   $("[data-hx-loading]").hidden = true;
-  count.textContent = "1";
+  setCount(0);
   nav(false);
   panel(true);
   scrollStudio(null);
+  toEnd(false);
 }
 
 function agents(state, small) {
@@ -134,7 +128,7 @@ function scrollStudio(to) {
 }
 
 function nav(open) {
-  scenes.company.classList.toggle("navigation-open", open);
+  frame.classList.toggle("navigation-open", open);
 }
 
 function panel(open) {
@@ -151,8 +145,13 @@ function pickOption(n) {
   site.dataset.hxVariant = String(n);
 }
 
-function bump(n) {
+function setCount(n) {
   count.textContent = String(n);
+  count.hidden = n === 0;
+}
+
+function bump(n) {
+  setCount(n);
   count.classList.add("is-bump");
   setTimeout(() => count.classList.remove("is-bump"), 300);
 }
@@ -165,91 +164,88 @@ function born(slug, busy = true) {
 function play() {
   stop();
   reset();
-  const name = $(".hero-name", scenes.start);
-  const idea = $(".hero-idea", scenes.start);
-  type(name, NAME, 0.5, 0.5);
-  type(idea, IDEA, 1.2, 1.9);
-  pointAt($('[data-hx-pill="website"]'), 3.0, () => {
-    const p = $('[data-hx-pill="website"]');
-    p.classList.add("is-selected"); p.setAttribute("aria-pressed", "true");
-  });
-  pointAt($('[data-hx-pill="product"]'), 4.0, () => {
-    const p = $('[data-hx-pill="product"]');
-    p.classList.add("is-selected"); p.setAttribute("aria-pressed", "true");
-  });
-  pointAt($(".hero-go"), 5.0, () => {
-    cursor.classList.remove("is-on");
-    crown.classList.add("is-cheering");
-    $(".hero", scenes.start).classList.add("is-leaving");
-  });
-  at(6.5, () => { crown.classList.remove("is-cheering"); show("starting"); });
-
   const narrow = innerWidth < 700;
-  const d = narrow ? 1.4 : 0;
-  at(9.0, () => {
-    show("company");
-    app.classList.add("start-arriving");
-    nav(narrow);
-    born("identity");
-    page("identity");
-  });
-  at(9.3, () => landCrown());
-  at(10.2, () => { crown.classList.add("is-landed"); cofounderFig.classList.remove("is-awaited"); });
-  if (narrow) pointAt(link("identity"), 10.5, () => { nav(false); cursor.classList.remove("is-on"); });
+  const d = narrow ? 1.2 : 0;
 
+  at(0.6, () => { send.disabled = false; });
+  type(composer, ASK, 0.6, 2.4);
+  pointAt(send, 2.6, () => {
+    composer.value = "";
+    send.disabled = true;
+    cursor.classList.remove("is-on");
+    say(0);
+  });
+  at(4.0, () => working(true));
+  at(5.0, () => say(1));
+  at(5.9, () => { born("identity"); bump(1); });
+  at(7.2, () => say(2));
+  at(8.1, () => { born("website"); bump(2); });
+  at(9.3, () => say(3));
+  at(10.2, () => { born("product"); bump(3); });
+  at(11.3, () => { working(false); say(4); });
+
+  if (narrow) at(12.4, () => nav(true));
+  pointAt(link("identity"), 12.4 + d * 0.5, () => {
+    nav(false);
+    page("identity");
+    cursor.classList.remove("is-on");
+  });
+
+  const T = 13.8 + d;
   const mark = (id) => {
     const s = $(`[data-block-id="${id}"]`);
     s.classList.add("is-changed");
     $(".studio-mark-grounds", s).classList.remove("is-empty");
   };
-  at(10.8 + d, () => mark("logo"));
-  at(11.3 + d, () => mark("wordmark"));
-  at(11.8 + d, () => { const h = $("[data-hx-name]"); h.textContent = NAME; h.classList.add("is-changed"); });
-  at(12.3 + d, () => $$("[data-hx-card]").forEach((c) => c.classList.remove("is-empty")));
-  at(12.6 + d, () => scrollStudio("mission"));
-  at(12.9 + d, () => $$(".studio-swatch.hx-in").forEach((el) => el.classList.add("hx-on")));
-  at(13.5 + d, () => scrollStudio("palette"));
-  at(13.8 + d, () => $$(".studio-type-row.hx-in").forEach((el) => el.classList.add("hx-on")));
-  at(14.3 + d, () => {
+  at(T, () => mark("logo"));
+  at(T + 0.5, () => mark("wordmark"));
+  at(T + 1.0, () => { const h = $("[data-hx-name]"); h.textContent = NAME; h.classList.add("is-changed"); });
+  at(T + 1.5, () => $$("[data-hx-card]").forEach((c) => c.classList.remove("is-empty")));
+  at(T + 1.8, () => scrollStudio("mission"));
+  at(T + 2.1, () => $$(".studio-swatch.hx-in").forEach((el) => el.classList.add("hx-on")));
+  at(T + 2.7, () => scrollStudio("palette"));
+  at(T + 3.0, () => $$(".studio-type-row.hx-in").forEach((el) => el.classList.add("hx-on")));
+  at(T + 3.5, () => {
     agents("replied", narrow);
     $("[data-hx-excerpt]").textContent = "Lerhaves logo, farver og skrift er klar. Hjemmeside og Produkt bygger videre på dem.";
     link("identity").classList.remove("hx-busy");
   });
 
-  at(15.0 + d, () => { nav(narrow); born("website"); bump(2); });
-  pointAt(link("website"), 15.6 + d, () => {
+  const W = T + 4.5;
+  if (narrow) at(W, () => nav(true));
+  pointAt(link("website"), W + d * 0.5, () => {
     nav(false);
     page("website");
     $("[data-hx-loading]").hidden = false;
   });
-  at(16.9 + d, () => { $("[data-hx-loading]").hidden = true; });
-  pointAt($('[data-hx-option="2"]'), 17.4 + d, () => pickOption(2));
-  pointAt($('[data-hx-option="3"]'), 18.7 + d, () => pickOption(3));
-  pointAt($('[data-hx-option="1"]'), 20.0 + d, () => pickOption(1));
-  pointAt($("[data-hx-use]"), 21.2 + d, () => {
+  const S = W + d * 0.5 + 0.9;
+  at(S + 1.3, () => { $("[data-hx-loading]").hidden = true; });
+  pointAt($('[data-hx-option="2"]'), S + 1.6, () => pickOption(2));
+  pointAt($('[data-hx-option="3"]'), S + 2.9, () => pickOption(3));
+  pointAt($('[data-hx-option="1"]'), S + 4.2, () => pickOption(1));
+  pointAt($("[data-hx-use]"), S + 5.4, () => {
     $("[data-hx-explore]").classList.add("hx-gone");
     $("[data-hx-done]").classList.remove("hx-unborn");
     link("website").classList.remove("hx-busy");
   });
-  if (narrow) at(22.4 + d, () => panel(false));
-  at(22.6 + d * 2, () => { cursor.classList.remove("is-on"); nav(narrow); born("product"); bump(3); });
-  at(27.5 + d * 2, () => play());
+  if (narrow) at(S + 6.8, () => panel(false));
+  at(S + 7.0, () => cursor.classList.remove("is-on"));
+  at(S + 9.5, () => play());
 }
 
 function still() {
   stop();
   reset();
-  show("company");
-  crown.classList.add("is-landed");
-  cofounderFig.classList.remove("is-awaited");
+  for (const m of msgs) m.hidden = false;
   for (const slug of ["identity", "website", "product"]) born(slug, slug === "product");
   for (const g of $$(".studio-mark-grounds")) g.classList.remove("is-empty");
   $("[data-hx-name]").textContent = NAME;
   for (const c of $$("[data-hx-card]")) c.classList.remove("is-empty");
   for (const el of $$(".hx-in")) el.classList.add("hx-on");
+  agents("replied", innerWidth < 700);
   $("[data-hx-explore]").classList.add("hx-gone");
   $("[data-hx-done]").classList.remove("hx-unborn");
-  count.textContent = "3";
+  setCount(3);
   page("website");
 }
 
@@ -265,6 +261,5 @@ new IntersectionObserver((entries) => {
   const v = entries.some((e) => e.intersectionRatio >= 0.35);
   if (v !== visible) { visible = v; decide(); }
 }, { threshold: [0, 0.35, 0.6] }).observe(document.body);
-addEventListener("resize", () => { if (!scenes.start.hidden) placeCrown(); });
 reset();
 if (calm.matches) still();
