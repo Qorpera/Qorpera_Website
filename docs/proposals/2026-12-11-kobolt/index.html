@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qorpera — Byg en virksomhed (forslag: kobolt)</title>
+<meta name="claude:search" content="A proposed Danish homepage for Qorpera in the style of a polished Mac app launch site. Big headlines on a black stage, kobolt-blue panels and lavender pill buttons, and the Qorpera app itself on every screen: a laptop showing the Co-Founder chat, where the founder's idea has become the company's interfaces (identity, website, product) in the sidebar, a carousel of rendered laptops on the black stage, one per interface the real client draws (Lerhave's identity, the shop's product page in the website preview, and a 3D cup on the product page), a question card to answer, and the whole app with a compact sidebar and the website filling the screen. Ends with an FAQ and a white footer. Also: landing page, marketing site mock-up, product page.">
+<meta name="description" content="Forslag til et nyt udtryk for qorpera.com: mørk scene, kobolt-felter og appen selv på hver skærm.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<script type="module" src="./app.js"></script>
+</head>
+<body class="k">
+
+<aside class="k-note" id="note" role="note">
+  <button type="button" aria-label="Luk" data-close>×</button>
+  <b>Forslag · ikke live</b>
+  Et nyt udtryk for qorpera.com. Skærmbillederne er fra den rigtige app, med Lerhave som eksempel.
+</aside>
+
+<header class="k-gnav">
+  <div class="k-wrap">
+    <a class="k-gnav__mark" href="#top" aria-label="Qorpera, forsiden"><img src="./assets/app-icon.png" alt=""></a>
+    <nav class="k-gnav__links" aria-label="Produkter">
+      <a href="https://qorpera.com/platform">Platform</a>
+      <a href="https://qorpera.com/agentbox">Agentbox</a>
+      <a href="https://qorpera.com/forsikring">Forsikring</a>
+      <a href="#spoergsmaal">Spørgsmål</a>
+    </nav>
+    <a class="k-gnav__cta" href="https://app.qorpera.com">Log ind</a>
+  </div>
+</header>
+
+<nav class="k-lnav" aria-label="Platformen">
+  <div class="k-wrap">
+    <a class="k-lnav__title" href="#top">
+      <b>Qorpera</b>
+      <span>Agenterne gør arbejdet. Du bestemmer.</span>
+    </a>
+    <div class="k-lnav__links">
+      <a class="k-hide-m" href="#interfaces">Interfaces</a>
+      <a class="k-hide-m" href="#dine-valg">Dine valg</a>
+      <a class="k-hide-m" href="#appen">Appen</a>
+      <a class="k-keep" href="#spoergsmaal">Spørgsmål</a>
+      <a class="k-pill" href="https://app.qorpera.com">Start</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<section class="k-hero">
+  <div class="k-wrap">
+    <h1 class="k-h1 k-reveal">Byg en <span class="k-glow">virksomhed</span>.<br>Agenterne gør arbejdet.</h1>
+    <p class="k-lede k-reveal k-d1">Skriv din idé, og se virksomheden tage form: identitet, hjemmeside og produkt. Din Co-Founder bygger den med dig, på vores egne maskiner i Danmark.</p>
+    <div class="k-ctas k-reveal k-d2">
+      <a class="k-btn k-btn--k" href="https://app.qorpera.com">Start din virksomhed</a>
+      <a class="k-btn k-btn--l" href="https://qorpera.com/platform">Se platformen</a>
+    </div>
+    <p class="k-fine k-reveal k-d3">Gratis, indtil du sælger · Du ejer 100 % · Maskiner i Danmark</p>
+  </div>
+  <div class="k-hero__stage k-reveal k-d2">
+    <img class="k-lap k-lap--hero" src="./assets/hero-app.webp" width="2600" height="2144" alt="En bærbar med Qorpera-appen hos Lerhave. Daniel har skrevet sin idé til Co-Founderen, som svarer, at Identitet, Hjemmeside og Produkt nu står i sidepanelet med en agent i arbejde i hver. I sidepanelet står Co-Founder øverst, derefter Indbakke, Identitet, Hjemmeside, Produkt, Økonomi og Filer.">
+  </div>
+</section>
+
+<section class="k-proof" aria-label="Vores løfter">
+  <div class="k-wrap">
+    <div class="k-quote" id="quote">
+      <figure class="is-on">
+        <blockquote>“Vi tjener først, når du gør.”</blockquote>
+        <figcaption><b>Vores løfte</b> · Gratis, indtil du sælger.</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Vi træner ikke AI på det, og vi sælger det ikke.”</blockquote>
+        <figcaption><b>Vores løfte</b> · Dit indhold er dit.</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Her kører agenterne, og her ligger din virksomheds mappe.”</blockquote>
+        <figcaption><b>Vores løfte</b> · Vores egne maskiner. I Danmark.</figcaption>
+      </figure>
+      <figure>
+        <blockquote>“Du kan stoppe og slette det hele når som helst.”</blockquote>
+        <figcaption><b>Vores løfte</b> · Du bestemmer.</figcaption>
+      </figure>
+    </div>
+    <div class="k-dots" id="quote-dots" role="tablist" aria-label="Løfter">
+      <button type="button" class="is-on" role="tab" aria-selected="true" aria-label="Løfte 1"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="Løfte 2"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="Løfte 3"></button>
+      <button type="button" role="tab" aria-selected="false" aria-label="Løfte 4"></button>
+    </div>
+    <div class="k-facts">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/></svg><b>0 kr.</b> indtil du sælger</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></svg><b>100 %</b> din virksomhed</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><b>Egne maskiner</b> i Danmark</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/></svg><b>Din egen</b> ChatGPT-konto</span>
+    </div>
+  </div>
+</section>
+
+<section class="k-film" id="interfaces">
+  <div class="k-wrap k-film__head">
+    <h2 class="k-h2 k-reveal">Identiteten først.<br><span class="k-dim">Resten bygger på den.</span></h2>
+  </div>
+  <div class="k-film__track" id="track">
+    <article class="k-card">
+      <img class="k-lap" src="./assets/lap-identitet.webp" width="2000" height="1650" loading="lazy" decoding="async" alt="En bærbar med Qorpera-appen hos Lerhave med Identitet åben: logoet, et L i en rustrød cirkel, ordmærket Lerhave, farverne Ler, Sand, Rust, Mos og Nat, og skriften Caladea og Inter.">
+      <p class="k-card__cap"><b>Identitet.</b> Logo, farver og skrift, samlet ét sted. Hjemmesiden bygger videre på dem.</p>
+    </article>
+    <article class="k-card">
+      <img class="k-lap" src="./assets/lap-hjemmeside.webp" width="2000" height="1650" loading="lazy" decoding="async" alt="En bærbar med Qorpera-appen hos Lerhave med Hjemmeside åben: forhåndsvisningen af produktsiden for Høj kop, Rust, med billede, pris 329 kr., de fire glasurer og knappen Læg i kurv.">
+      <p class="k-card__cap"><b>Hjemmeside.</b> Butikken bygger på identiteten. Se hver side, før den går live.</p>
+    </article>
+    <article class="k-card">
+      <img class="k-lap" src="./assets/lap-produkt.webp" width="2000" height="1650" loading="lazy" decoding="async" alt="En bærbar med Qorpera-appen hos Lerhave med Produkt åben: en 3D-model af koppen i glasuren Rust, knapperne Samlet og Adskilt, og navnet Produkt med linjen Høj kop i stentøj, drejet i hånden. Fire glasurer.">
+      <p class="k-card__cap"><b>Produkt.</b> Koppen som en model, du kan dreje, med mål, glasurer og pris.</p>
+    </article>
+  </div>
+  <div class="k-wrap k-film__ctl">
+    <button class="k-round" type="button" data-film="-1" aria-label="Forrige"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="k-round" type="button" data-film="1" aria-label="Næste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  </div>
+</section>
+
+<section class="k-ask" id="dine-valg">
+  <div class="k-wrap">
+    <div class="k-ask__panel k-reveal">
+      <div class="k-ask__copy">
+        <h2 class="k-h2">Agenterne spørger.<br><span>Du har det sidste ord.</span></h2>
+        <p>Når valget er dit, spørger de. Du svarer med ét tryk, og arbejdet går videre.</p>
+      </div>
+      <div class="decide-stage" data-scene="decide"></div>
+    </div>
+  </div>
+</section>
+
+<section class="k-app" id="appen">
+  <div class="k-wrap k-center">
+    <h2 class="k-h2 k-reveal">Hele virksomheden.<br><span class="k-dim">Alt i én app.</span></h2>
+    <p class="k-lede k-reveal k-d1">Virksomhedens interfaces i siden. Det, du arbejder på, fylder resten.</p>
+  </div>
+  <div class="k-app__field k-reveal">
+    <img class="k-lap k-lap--app" src="./assets/app-hjemmeside.webp" width="2600" height="2144" loading="lazy" decoding="async" alt="En bærbar med Qorpera-appen hos Lerhave med Hjemmeside åben. Sidepanelet er smalt og viser kun figurerne for Co-Founder, Indbakke, Identitet, Hjemmeside, Produkt, Økonomi og Filer. Resten af skærmen er forhåndsvisningen af Lerhaves forside: Kopper, drejet i hånden, og fire kopper i glasurerne Rust, Sand, Mos og Nat.">
+  </div>
+  <div class="k-wrap">
+    <p class="k-say k-reveal"><b>Beskriv en ændring, og den kører side om side med de andre.</b> Her laver en agent tre forslag til forsiden, mens du kigger på den, der er nu.</p>
+  </div>
+</section>
+
+<div class="k-light" data-light>
+
+
+<section class="k-faq" id="spoergsmaal">
+  <div class="k-wrap">
+    <h2 class="k-h2 k-reveal">Spørgsmål og svar.</h2>
+    <details class="k-qa"><summary>Hvad koster det?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Det er gratis at komme i gang, og du låner vores maskiner uden beregning. Først når du sælger, betaler du en andel af salget hver måned: 10 % af de første 100.000 kr, og mindre, jo mere du sælger. Sælger du ingenting, koster det 0 kr.</p></details>
+    <details class="k-qa"><summary>Skal jeg selv have en AI-konto?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Du forbinder dit eget ChatGPT-abonnement og betaler selv for det. Rammer det sin grænse, venter arbejdet. Vi skifter aldrig selv til en anden betaler.</p></details>
+    <details class="k-qa"><summary>Hvad kan agenterne?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>De skriver, koder og bygger hjemmesider og små apps til din virksomhed, hver på sin egen computer. AI kan tage fejl, så tjek vigtigt arbejde, før det sendes til andre.</p></details>
+    <details class="k-qa"><summary>Kan agenterne flytte mine penge?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nej. Qorpera kan kun læse din bank. Vi kan ikke flytte penge.</p></details>
+    <details class="k-qa"><summary>Hvor ligger mine data?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Agenterne kører på Qorperas egne servere i Danmark, og her ligger virksomhedens mappe. Database og login ligger i Frankfurt.</p></details>
+    <details class="k-qa"><summary>Bruger I mit indhold til at træne AI?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Nej. Vi træner ikke AI-modeller på virksomhedens indhold. Vi sælger ikke data, og vi bruger dem ikke til reklamer.</p></details>
+    <details class="k-qa"><summary>Kan jeg bygge sammen med andre?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Du bestemmer, hvem der er medlem. Alle medlemmer og agenter kan se virksomhedens indhold.</p></details>
+    <details class="k-qa"><summary>Kan jeg stoppe igen?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Ja. Du kan stoppe og slette virksomheden når som helst. Kopier forsvinder senest 30 dage efter.</p></details>
+  </div>
+</section>
+
+<section class="k-outro" id="slut">
+  <div class="k-wrap">
+    <img class="k-outro__icon k-reveal" src="./assets/app-icon.png" alt="Qorpera">
+    <h2 class="k-h2 k-reveal k-d1">Hvad vil du bygge?</h2>
+    <p class="k-lede k-reveal k-d2">Skriv din idé. Din Co-Founder lægger identiteten, og I bygger videre derfra.</p>
+    <div class="k-ctas k-reveal k-d3">
+      <a class="k-btn k-btn--k" href="https://app.qorpera.com">Start din virksomhed</a>
+      <a class="k-btn k-btn--l" href="https://qorpera.com/platform">Se platformen</a>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="k-foot" data-light>
+  <div class="k-wrap">
+    <img class="k-foot__mark" src="./assets/app-icon.png" alt="">
+    <div class="k-foot__cols">
+      <div><h4>Qorpera</h4><a href="https://qorpera.com/platform">Platform</a><a href="https://qorpera.com/agentbox">Agentbox</a><a href="https://qorpera.com/forsikring">Forsikring</a><a href="https://app.qorpera.com">Log ind</a></div>
+      <div><h4>Platformen</h4><a href="#interfaces">Interfaces</a><a href="#dine-valg">Dine valg</a><a href="#appen">Appen</a></div>
+      <div><h4>Før du starter</h4><a href="#spoergsmaal">Spørgsmål og svar</a></div>
+      <div><h4>Juridisk</h4><a href="https://qorpera.com/privatliv">Privatliv</a><a href="https://qorpera.com/vilkaar">Vilkår</a></div>
+    </div>
+    <div class="k-foot__base"><span>Agenterne gør arbejdet. Du bestemmer. Maskiner i Danmark.</span><span>© 2026 Qorpera</span></div>
+    <div class="k-foot__word" aria-hidden="true"><span></span></div>
+  </div>
+</footer>
+
+<div class="k-dock" id="dock" aria-label="Kom i gang">
+  <div class="k-dock__copy">0 kr., indtil du sælger.<span>Vi tjener først, når du gør.</span></div>
+  <div class="k-dock__btns">
+    <a class="k-btn k-btn--k k-btn--sm" href="https://app.qorpera.com">Start</a>
+    <a class="k-btn k-btn--l k-btn--sm" href="#spoergsmaal">Spørgsmål</a>
+  </div>
+</div>
+
+</body>
+</html>

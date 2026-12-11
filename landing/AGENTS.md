@@ -1,3 +1,104 @@
+# Proposal: Qorpera i kobolt, in the style of getdroppy.app (2026-12-11)
+
+Jonas: "I've fallen in love with this website, could you make a new proposed website for qorpera in
+this style?" (getdroppy.app, a Mac app site). The proposal is built as a standalone page in
+`docs/proposals/2026-12-11-kobolt/` (README there). **Not live; `landing/` is unchanged.** In short:
+it has a black Apple-like stage that turns white at the price, Inter 650 headlines with grey second
+lines, kobolt `#1420ea` fields with the agents engraved in white dots at runtime (eyes from `FACES`),
+lavender/kobolt pills, a sticky product nav, and a floating "0 kr." dock. The copy is word for word
+from the live pages and `src/story/story.js`. It departs from the 15 Nov rules (dark, kobolt, Inter
+instead of Titan One). Clouds were left out on purpose. Waiting for Jonas's verdict.
+
+**Second pass, same day.** Jonas: "we do not need it to be that long. and the wallpaper style was not
+what i wanted to copy - the screens should still be showing off the platform, not artwork about
+agents". So:
+- The dot-engraved agent art is gone.
+- Every screen is now this site's own client replica. `story.js` and its CSS are imported unchanged
+  through the proposal's `vite.config.mjs`: `hire` in the hero laptop; `mail`, `site`, `books` and
+  `together2` as film cards; `decide` in a lavender panel; the clickable `whole` app in a second
+  laptop.
+- The roster marquee and the product rows are cut, which takes the page from ten sections to eight.
+
+**Lesson:** "in the style of" a reference means its layout and type. Keep showing the product's own
+screens; do not invent decorative art for it.
+
+**Third pass, same day.** Jonas: "remove that part about investing in the idea. the first screen uses
+an old setup with agents-first. we should use an interface first UX that shows the company get built,
+not agents get hired". So:
+- The price section ("Vi investerer i din idé") is cut from the proposal. Its links now go to the FAQ.
+- The hero laptop is a still screenshot of the real client (qorpera_base `packages/web` at 20d4ede,
+  its own modules and CSS mounted in Chromium with the test fixtures): the Co-Founder chat, where the
+  founder's idea has become Identitet, Hjemmeside and Produkt in the sidebar. Two animated cuts came
+  first. Jonas on the second: "the co-founder is in the wrong position, without eyes? the interfaces
+  are buggy asf. it shouldn't be a video but a clean visual".
+- The `hire` replica and this site's other `story.js` scenes predate the surface-first client. They
+  are agents-first (the roster, "Ansat i dag").
+
+**Decision:** the product is shown interface-first. The company is built as interfaces (Identitet,
+Hjemmeside, Produkt…), and the agents work inside them. Do not lead with agents being hired.
+**Lesson:** a replica on this site can go stale while the client moves on. Before reusing a scene,
+check it against the client at `origin/master`, not against this site's own replicas.
+A hand-made copy of the client drifts too: the Co-Founder card belongs at the top of the rail, and
+agent figures get their faces from the client's figure code, which the cast art lacks. When a screen
+must be exact, render the client's own code and screenshot it. Prefer one clean still to an
+animation.
+
+**Fourth pass, same day.** Jonas: "yes, redo those two sections the same way". So:
+- The film cards are now three stills of the client, one per interface: Identitet, Hjemmeside
+  and Produkt.
+- "Hele virksomheden" is a still of the whole app with Hjemmeside and its Sessioner panel open.
+  The hero was re-rendered to match.
+- The content in these pictures is ours: Lerhave's identity files, a logo and wordmark, the cup's
+  specs, a `.glb` model marked "Illustrativ model", and the shop page. It is written into the local
+  store as the files an agent would write, and the client draws it.
+
+**Lesson:** an empty interface page sells nothing. Fill it with the example company's content in
+the platform's own file formats (`identity/*.json`, `specs.json`, `object.json`), and check each
+claim it implies against the client and the runtime kits. Agents do make `.glb` models: see
+`packages/runtime/kits/object/KIT.md`. Avoid client states that look broken, such as the panel
+button over the site on a phone.
+
+**Fifth pass, same day.** Jonas, on the stills: "let the interface shine, toggle off the right
+sidepanel, and have the left one compacted". On the identity card: "The identity visual does not
+translate ... it just seems texty and unintuitive". On the film: "I would have each of the boxes in
+the carousel be a laptop instead too, and tilt it more, like in the reference website". So:
+- Every laptop is a MacBook seen from above, with its keyboard deck in perspective
+  (`assets/laptop-deck.svg`).
+- Each still uses the client's compact rail, and the right panel is closed.
+- Identitet is a brand board (logo, wordmark, colours, type) set by Lerhave's own
+  `identity/layout.json`.
+- Hjemmeside's card is the client's phone preview.
+
+**Decision:** in product shots, the interface fills the screen. Use the compact rail and close the
+side panels. **Lesson:** a page that explains itself to members (labels, mission text, light and
+dark grounds) does not explain itself to a visitor. Show what the thing looks like, and let the
+caption say what it is for.
+
+**Sixth pass, same day.** Jonas: "the laptops look shit now, and STILL sit inside these inline
+windows? and don't make the website into the phone view, looks bad". So:
+- The laptops are 3D renders of our own generic laptop model (`render/laptop.html` in the
+  proposal, three.js). The client's still is the screen. They are saved with a transparent ground.
+- The carousel has no card boxes, and the screens have no browser bar.
+- Hjemmeside's card shows the shop's product page in the desktop preview.
+
+**Decision:** a device on the page is a real-looking render that stands on the stage, with the app
+edge to edge on its screen. Use no box around it and no browser frame inside it. Show the website
+on a computer unless a phone is the point. **Lesson:** a laptop drawn in CSS and SVG reads as a
+drawing, and a frame inside a frame reads as clutter. When the brief is "like the reference",
+match its craft, not only its layout.
+
+**Seventh pass, same day.** Jonas: "the laptops should just look like the one on the website -
+thinner, rounded screen, clean". The model now follows the reference's laptop:
+- straight on, from above, with the screen facing you
+- a thin base and lid
+- rounded corners on the lid, the bezel and the screen
+- a narrow black bezel with a thin silver rim
+- a flat, printed keyboard
+- no glare or notch
+
+**Decision:** one laptop and one view everywhere. **Lesson:** "tilt" in the reference meant the
+view from above, not a turned machine.
+
 # The price section shows the investment (2026-11-17)
 
 Jonas: the calculator "will turn people away, as they don't see the investment in their company, but the fee they
