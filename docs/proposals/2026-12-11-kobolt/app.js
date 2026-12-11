@@ -42,20 +42,6 @@ track.addEventListener("scroll", filmState, { passive: true });
 addEventListener("resize", filmState);
 filmState();
 
-const live = $("[data-live]"), frame = $("iframe", live);
-let liveMode = "";
-new ResizeObserver(() => {
-  const w = live.clientWidth, mode = w < 640 ? "phone" : "desk";
-  const [dw, dh] = mode === "phone" ? [390, 760] : [1440, 860];
-  const k = w / dw;
-  frame.style.width = `${dw}px`;
-  frame.style.height = `${dh}px`;
-  frame.style.transform = `scale(${k})`;
-  live.style.height = `${dh * k}px`;
-  if (liveMode && mode !== liveMode) frame.src = frame.src;
-  liveMode = mode;
-}).observe(live);
-
 const dock = $("#dock");
 let pastHero = false, atEnd = false;
 const sync = () => dock.classList.toggle("is-on", pastHero && !atEnd);

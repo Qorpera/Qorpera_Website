@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qorpera — Byg en virksomhed (forslag: kobolt)</title>
-<meta name="claude:search" content="A proposed Danish homepage for Qorpera in the style of a polished Mac app launch site. Big headlines on a black stage, kobolt-blue panels and lavender pill buttons, and the Qorpera app itself on every screen: a laptop where the founder writes to the Co-Founder and the company's interfaces (identity, website, product) appear in the sidebar and get built, a gallery of agents at work, a question card to answer, and the whole app to click around in. Ends with an FAQ and a white footer. Also: landing page, marketing site mock-up, product page.">
+<meta name="claude:search" content="A proposed Danish homepage for Qorpera in the style of a polished Mac app launch site. Big headlines on a black stage, kobolt-blue panels and lavender pill buttons, and the Qorpera app itself on every screen: a laptop showing the Co-Founder chat, where the founder's idea has become the company's interfaces (identity, website, product) in the sidebar, a gallery of agents at work, a question card to answer, and the whole app to click around in. Ends with an FAQ and a white footer. Also: landing page, marketing site mock-up, product page.">
 <meta name="description" content="Forslag til et nyt udtryk for qorpera.com: mørk scene, kobolt-felter og appen selv på hver skærm.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
@@ -68,9 +68,11 @@
         <div class="k-mac__screen">
           <div class="k-browser">
             <div class="k-browser__bar"><i></i><i></i><i></i><span>app.qorpera.com</span></div>
-            <div class="k-browser__page k-live" data-live>
-              <iframe src="./hero.html" title="Qorpera-appen" tabindex="-1" aria-hidden="true"></iframe>
-              <p class="k-vh">Sådan ser det ud i appen: Daniel skriver Lerhaves idé til Co-Founderen. Identitet, Hjemmeside og Produkt dukker op i sidepanelet. Identitet får logo, farver og skrift, og Hjemmeside kommer med tre forslag til forsiden, hvoraf ét vælges.</p>
+            <div class="k-browser__page k-shot">
+              <picture>
+                <source media="(max-width: 640px)" srcset="./assets/hero-app-phone.webp" width="656" height="1200">
+                <img src="./assets/hero-app.webp" width="2880" height="1720" alt="Qorpera-appen hos Lerhave. Daniel har skrevet sin idé til Co-Founderen, som svarer, at Identitet, Hjemmeside og Produkt nu står i sidepanelet med en agent i arbejde i hver. I sidepanelet står Co-Founder øverst, derefter Indbakke, Identitet, Hjemmeside, Produkt, Økonomi og Filer.">
+              </picture>
             </div>
           </div>
         </div>

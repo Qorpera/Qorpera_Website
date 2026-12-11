@@ -12,7 +12,7 @@ export default ({ command }) => ({
   css: { postcss: { plugins: [] } },
   resolve: { alias: { "@landing": `${LANDING}src` } },
   server: { port: 5190, strictPort: true, fs: { allow: [here("../../../")] } },
-  build: { outDir: here("./dist"), emptyOutDir: true, assetsInlineLimit: 0, rollupOptions: { input: { index: here("./index.html"), hero: here("./hero.html") } } },
+  build: { outDir: here("./dist"), emptyOutDir: true, assetsInlineLimit: 0 },
   plugins: [{
     name: "kobolt-shared-files",
     apply: "build",
@@ -21,7 +21,6 @@ export default ({ command }) => ({
     },
     closeBundle() {
       for (const p of SHARED) cpSync(`${LANDING}public/${p}`, here(`./dist/${p}`), { recursive: true });
-      for (const f of ["LICENSE-client.txt", "source-sans-3-OFL.txt"]) cpSync(here(`./hero/${f}`), here(`./dist/licenses/${f}`));
     },
   }],
 });

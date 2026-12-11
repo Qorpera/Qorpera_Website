@@ -26,13 +26,11 @@ screens; do not invent decorative art for it.
 an old setup with agents-first. we should use an interface first UX that shows the company get built,
 not agents get hired". So:
 - The price section ("Vi investerer i din idé") is cut from the proposal. Its links now go to the FAQ.
-- The hero laptop plays `hero.html` (in an iframe). It is drawn from today's client
-  (qorpera_base `packages/web` at 20d4ede). It opens in the Co-Founder's chat: the founder writes the
-  idea, and as the Co-Founder answers, Identitet, Hjemmeside and Produkt appear in the surface-first
-  rail. Then Identitet fills in, and Hjemmeside offers three front pages to pick from. A first cut
-  opened on the new-company and founding screens; Jonas: "skip the page of the creation of the
-  company, and focus on showing the companies interfaces get built, starting on the co-founder chat". The client's own CSS is trimmed by
-  `tools/prune-client-css.mjs`. On phones it uses the client's mobile drawer.
+- The hero laptop is a still screenshot of the real client (qorpera_base `packages/web` at 20d4ede,
+  its own modules and CSS mounted in Chromium with the test fixtures): the Co-Founder chat, where the
+  founder's idea has become Identitet, Hjemmeside and Produkt in the sidebar. Two animated cuts came
+  first. Jonas on the second: "the co-founder is in the wrong position, without eyes? the interfaces
+  are buggy asf. it shouldn't be a video but a clean visual".
 - The `hire` replica and this site's other `story.js` scenes predate the surface-first client. They
   are agents-first (the roster, "Ansat i dag").
 
@@ -40,6 +38,10 @@ not agents get hired". So:
 Hjemmeside, Produkt…), and the agents work inside them. Do not lead with agents being hired.
 **Lesson:** a replica on this site can go stale while the client moves on. Before reusing a scene,
 check it against the client at `origin/master`, not against this site's own replicas.
+A hand-made copy of the client drifts too: the Co-Founder card belongs at the top of the rail, and
+agent figures get their faces from the client's figure code, which the cast art lacks. When a screen
+must be exact, render the client's own code and screenshot it. Prefer one clean still to an
+animation.
 
 # The price section shows the investment (2026-11-17)
 

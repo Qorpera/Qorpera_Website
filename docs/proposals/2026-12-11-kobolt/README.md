@@ -9,33 +9,24 @@ a proposal, not live. Nothing in `landing/` changed, and the live site is untouc
   along with its CSS and the slider code. The links that pointed to it now go to the questions
   ("Spørgsmål" in the product nav and the dock) or to the platform page (the outro). "Hvad koster
   det?" in the FAQ still answers the price, word for word as before. The page turns white at the FAQ.
-- **The hero laptop now shows the company's interfaces being built, starting in the Co-Founder
-  chat.** It is `hero.html`, loaded in an iframe inside the laptop, drawn from today's released client
-  (Qorpera/qorpera_base `packages/web`, read at 20d4ede, 11 Dec), not from the old `hire` replica.
-  (A first version opened on the new-company and founding screens; Jonas: "I would skip the page of
-  the creation of the company, and focus on showing the companies interfaces get built, starting on
-  the co-founder chat".)
-  1. The Co-Founder's chat, open from the Co-Founder card. Daniel writes Lerhave's idea and sends it.
-  2. The Co-Founder works ("Co-Founder arbejder" with its crown) and answers in three short steps.
-     With each step an interface appears in the sidebar with its agent at work: Identitet, then
-     Hjemmeside, then Produkt. The Agenter count goes 1, 2, 3. Its last message points to the
-     sidebar.
-  3. Identitet opens and fills in: logo, ordmærke, the name, Mission og ambition, the palette and the
-     type, while "Lerhaves udtryk" works and then replies.
-  4. Hjemmeside opens: an exploration, "Forsidens udtryk", offers three front pages (Værkstedet,
-     Glasurerne, Om aftenen). The pointer flicks through them and picks one with "Brug denne".
-     Then it loops.
-  On a phone (the frame is narrower than 640 px) it plays at 390×760 in the client's own mobile
-  layout: the chat has its own header, the sidebar is a drawer that opens to show the new
-  interfaces, and the agents window is the collapsed pill.
-- **Where the hero comes from.** The markup mirrors the real views as rendered in jsdom (rail,
-  the Co-Founder's conversation with a member message, progress and final replies and the working
-  row, Identity overview, Website with its sessions drawer). The
-  styling is the client's own compiled CSS, trimmed by `tools/prune-client-css.mjs` to the rules the
-  hero uses (840 KB to 56 KB; the computed styles of every element match the full stylesheet at both
-  sizes). The interface figures are the client's own PNGs. The Danish words are from the client's
-  dictionary. Ours: the chat messages, Lerhave's logo, its palette and type picks, the mission lines, the
-  three front pages and their copy (built from the live site's Lerhave photos), and the pointer.
+- **The hero laptop is a still screenshot of the real client: the Co-Founder chat, with the
+  company's new interfaces in the sidebar.** Daniel has written Lerhave's idea to the Co-Founder. It
+  has answered in steps, and Identitet, Hjemmeside and Produkt now stand in the sidebar under the
+  Co-Founder card, each with an agent at work. On a phone (the frame narrower than 640 px) it is the
+  same moment in the client's mobile layout, with the sidebar open (cropped to the sidebar).
+  - History: a first cut animated the new-company and founding screens. A second animated the chat
+    and then the interfaces, in a hand-made copy of the client. Jonas: "the co-founder is in the
+    wrong position, without eyes? the interfaces are buggy asf. it shouldn't be a video but a clean
+    visual". The copy had put the Co-Founder card below the interfaces (the client puts it at the
+    top) and drew it from this site's cast art, which has no face (the client's figure code draws
+    one).
+  - How the images are made: the client's own modules (`renderRail`, `ConversationView`, the
+    surfaces store) from Qorpera/qorpera_base `packages/web` at 20d4ede (11 Dec) are bundled with the
+    client's own esbuild settings and mounted in Chromium with the client's compiled CSS, its avatar
+    scripts and the unit tests' fixture data, in Danish. The three interfaces are made with the
+    store's own `createSurface`, as the Co-Founder's tool does. The messages are ours. Rendered at
+    1440×860 and 390×760 at 2× with reduced motion, so the figures hold still with their eyes open.
+    See "Redrawing the hero" below.
 - **Copy.** The hero lede and the outro no longer say the Co-Founder "ansætter holdet". They now say
   you watch the company take shape (identitet, hjemmeside og produkt) and that the Co-Founder lays
   the identity.
@@ -78,21 +69,21 @@ That serves it at http://localhost:5190/. To build a static copy into `dist/` (g
 npx vite build --config ../docs/proposals/2026-12-11-kobolt/vite.config.mjs
 ```
 
-The build has two pages, `index.html` and `hero.html`. It copies only the shared files the replicas
-load (`cast/v4`, `people`, `lerhave` from `landing/public`) and the hero's license notices
-(`dist/licenses/`), and makes their paths relative, so the folder works under any path.
+The build copies only the shared files the replicas load (`cast/v4`, `people`, `lerhave` from
+`landing/public`) and makes their paths relative, so the folder works under any path.
 
-To refresh the hero's CSS after the client changes: build `packages/web` in qorpera_base
-(`node scripts/build.mjs`), join its `app-*.css` and `deferred-*.css` into one file, put that file in
-place as `hero/client.css` (with the font url pointing at `./source-sans-3-latin-normal.woff2`),
-start the dev server, and run, from this folder:
+### Redrawing the hero
 
-```
-node tools/prune-client-css.mjs <joined.css> http://localhost:5190/hero.html hero/client.css
-```
-
-It plays the hero for about 36 seconds at both sizes, with and without reduced motion, and keeps the
-rules that matched an element at some moment. The empty
+The harness is not kept in this repo. In a checkout of qorpera_base, build `packages/web`
+(`node scripts/build.mjs`). Write a small entry that imports `test/register-lazy.ts`,
+`test/fixtures.ts` and `test/surface-fixtures.ts`. In it, build a `CompanyController` with a
+Co-Founder (`templateId: "co-founder"`, no saved appearance) and its session, a local
+`SurfacesStore` with `createSurface` for each interface, and mount `renderRail` and
+`ConversationView` in `.frame > .body > aside.rail + main.main`. Set the store's `realtime` to
+`connected`, or the rail shows "forbinder". Bundle it with `bundleOptions` from `scripts/bundle.mjs`,
+aliasing `vitest` to a small `vi` stand-in (`fn`, `spyOn`, `stubGlobal`) and `node:fs`/`node:path`
+to stubs. Serve it beside the built `app` and `deferred` CSS and `assets/avatars/*.js`, and
+screenshot it with reduced motion. The empty
 PostCSS setting in the config keeps Vite from loading the repo root's Tailwind config, which
 belongs to the old Next.js app.
 
@@ -117,18 +108,13 @@ frame drawn here. It is a plain browser bar, because the client is a web app.
 
 ## Checked (third pass)
 
-- The hero alone, at 1440×860 and 390×760, frame by frame in real time: the message typed and sent,
-  the Co-Founder's replies with Identitet, Hjemmeside and Produkt appearing in the sidebar,
-  Identitet filling in, the three front pages and "Brug denne". The phone drawer opens and closes as
-  the client's does.
-- The trimmed CSS against the full client CSS: no differences in computed styles for any element at
-  either size, in the end state and mid-chat (one send button caught mid-transition aside).
-- The page at 1440×900, 820×1000 and an iPhone 13 (390×664): the hero scales into the laptop, the
-  FAQ follows the app section, and there are no links left to `#prisen`.
+- The hero images are the client's own rendering: its rail with the Co-Founder card on top and
+  figures with faces, its conversation view and its CSS. There were no console errors while
+  rendering.
+- The page at 1440×900 and on an iPhone 13 (390×664): the screenshot fills the laptop's browser, the
+  phone gets the sidebar image, the FAQ follows the app section, and no links point to `#prisen`.
 - The built `dist/` served statically: no console errors, no failed requests.
-- Not checked: Safari, Firefox, a screen reader. On a phone the hero frame (354×690) is a little
-  taller than the visible screen. A shorter frame squeezes the client's own rail so that the
-  Co-Founder card overlaps the Agenter row, so I kept the taller one.
+- Not checked: Safari, Firefox, a screen reader.
 
 ## Checked (second pass)
 
@@ -150,11 +136,8 @@ frame drawn here. It is a plain browser bar, because the client is a web app.
 - `index.html`, `style.css`, `app.js`: the page. Every class is prefixed `k-` so it cannot collide
   with the landing CSS it loads. No comments in the code, per Jonas's rule.
 - `vite.config.mjs`: dev server and static build, as above.
-- `hero.html`, `hero/hero.js`, `hero/hero.css`: the hero scene and its timeline.
-- `hero/client.css`: the client's compiled CSS, trimmed. `hero/figures/*.png` and
-  `hero/source-sans-3-latin-normal.woff2`: from the client. Their notices are
-  `hero/LICENSE-client.txt` (MIT) and `hero/source-sans-3-OFL.txt` (SIL OFL 1.1).
-- `tools/prune-client-css.mjs`: the trimming script, as above.
+- `assets/hero-app.webp`, `assets/hero-app-phone.webp`: the hero's screenshots of the client, as
+  above.
 - `assets/app-icon.png`, `assets/favicon.svg`: copies from `landing/public`.
 - `assets/qorpera-wordmark.svg`: the locked wordmark with its fill set to `currentColor`.
 - `assets/fonts/inter-latin-wght.woff2`: Inter (SIL OFL 1.1, licence beside it), from

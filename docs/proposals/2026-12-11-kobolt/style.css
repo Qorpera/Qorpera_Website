@@ -126,9 +126,8 @@ html.is-light-nav .k-pill { background: var(--k-kobolt); color: #fff; }
 .k-browser__bar i { width: 11px; height: 11px; border-radius: 50%; background: #d4d3d1; }
 .k-browser__bar span { margin: 0 auto; transform: translateX(-26px); height: 22px; padding: 0 14px; border-radius: 7px; background: #fff; color: #6b6b70; font: 500 12px/22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 0; }
 .k-browser__page { position: relative; }
-.k-live { overflow: hidden; background: #fff; }
-.k-live iframe { display: block; border: 0; transform-origin: 0 0; pointer-events: none; }
-.k-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.k-shot { background: #fff; }
+.k-shot img { display: block; width: 100%; height: auto; }
 .k-browser__page > .story-q { margin: 0; border-radius: 0; overflow: clip; background: #fff; box-shadow: none; }
 .k-browser__page.whole-stage, .k-browser__page.whole-stage.is-live { margin: 0; transform: none; transition: none; }
 .k-browser__page.whole-stage .story-q { box-shadow: none; }
