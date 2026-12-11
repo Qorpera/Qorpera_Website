@@ -1,7 +1,22 @@
-# Forslag: Qorpera i kobolt (2026-12-11, sixth pass)
+# Forslag: Qorpera i kobolt (2026-12-11, seventh pass)
 
 A proposed new look for qorpera.com, in the style of the Droppy Mac app site (getdroppy.app). It is
 a proposal, not live. Nothing in `landing/` changed, and the live site is untouched.
+
+## Seventh pass (Jonas: "the laptops should just look like the one on the website - thinner, rounded screen, clean")
+
+The laptop is remodelled after the reference's:
+- **Seen straight on from 22° above.** The lid leans back by the same angle, so the screen faces
+  you flat. The keyboard deck shows in perspective below it. Every laptop on the page uses the same
+  view.
+- **Thinner.** The base is 8 mm and the lid 3.4 mm, at the model's 312 mm width.
+- **A rounded screen.** The lid, the bezel and the screen have rounded corners all round. A thin
+  silver rim goes round a narrow black bezel (about 5 mm), with only a camera dot at the top.
+- **Clean.** There is no glare on the screen and no notch. The keyboard is one flat plate with
+  printed keys, and the speaker grilles are pale. The trackpad is large, with a fine edge, and the
+  front edge has a small opening scoop.
+- The images are taller now, so the hero and app laptops are 1060 px wide and the carousel
+  laptops 720 px.
 
 ## Sixth pass (Jonas: "the laptops look shit now, and STILL sit inside these inline windows? and don't make the website into the phone view, looks bad")
 
@@ -197,8 +212,8 @@ preview's `srcdoc` instead of the front page. Each still (1440×860 at 2×) is t
 laptop with `render/laptop.html`. Put three.js 0.170.0 beside it (`npm i three@0.170.0` in that
 folder, so `node_modules/three` resolves), put the stills in `render/scr/` as `hero.png`,
 `identitet.png`, `hjemmeside.png`, `produkt.png` and `app.png`, and serve the folder on port 5210.
-Then run `node render/shot.cjs out.png "shot=identitet&w=4000&h=2667&yaw=-22&pitch=15"` (hero:
-`yaw=-12&pitch=9`, app: `yaw=0&pitch=8`). Crop each PNG to its alpha bounds plus 20 px, then
+Then run `node render/shot.cjs out.png "shot=identitet&w=4000&h=2667"` for each still. The
+default view is straight on from 22° above. Crop each PNG to its alpha bounds plus 16 px, then
 scale it to 2000 px wide for the carousel or 2600 px for the hero and the app, and save it as WebP
 with alpha at quality 86. Headless Chromium renders it with SwiftShader (software GL).
 
@@ -231,6 +246,14 @@ with no logo on it. The reference's dark card boxes around its laptops were left
 - Inter for the page's headlines instead of Titan One. The `08.00` / `Maya` labels over the
   replicas are restyled to match the page.
 - The replicas sit on kobolt fields and a lavender panel, not on cream.
+
+## Checked (seventh pass)
+
+- The page at 1440×900 and on an iPhone 13, from the dev server and from the built `dist/`. All
+  three laptops in the film, stepping through with the arrows.
+- The built `dist/` served statically: no console errors, no failed requests, and all five laptop
+  renders requested.
+- Not checked: Safari, Firefox, a screen reader.
 
 ## Checked (sixth pass)
 

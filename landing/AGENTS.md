@@ -87,6 +87,18 @@ on a computer unless a phone is the point. **Lesson:** a laptop drawn in CSS and
 drawing, and a frame inside a frame reads as clutter. When the brief is "like the reference",
 match its craft, not only its layout.
 
+**Seventh pass, same day.** Jonas: "the laptops should just look like the one on the website -
+thinner, rounded screen, clean". The model now follows the reference's laptop:
+- straight on, from above, with the screen facing you
+- a thin base and lid
+- rounded corners on the lid, the bezel and the screen
+- a narrow black bezel with a thin silver rim
+- a flat, printed keyboard
+- no glare or notch
+
+**Decision:** one laptop and one view everywhere. **Lesson:** "tilt" in the reference meant the
+view from above, not a turned machine.
+
 # The price section shows the investment (2026-11-17)
 
 Jonas: the calculator "will turn people away, as they don't see the investment in their company, but the fee they
