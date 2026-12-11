@@ -43,6 +43,21 @@ agent figures get their faces from the client's figure code, which the cast art 
 must be exact, render the client's own code and screenshot it. Prefer one clean still to an
 animation.
 
+**Fourth pass, same day.** Jonas: "yes, redo those two sections the same way". So:
+- The film cards are now three stills of the client, one per interface: Identitet, Hjemmeside
+  and Produkt.
+- "Hele virksomheden" is a still of the whole app with Hjemmeside and its Sessioner panel open.
+  The hero was re-rendered to match.
+- The content in these pictures is ours: Lerhave's identity files, a logo and wordmark, the cup's
+  specs, a `.glb` model marked "Illustrativ model", and the shop page. It is written into the local
+  store as the files an agent would write, and the client draws it.
+
+**Lesson:** an empty interface page sells nothing. Fill it with the example company's content in
+the platform's own file formats (`identity/*.json`, `specs.json`, `object.json`), and check each
+claim it implies against the client and the runtime kits. Agents do make `.glb` models: see
+`packages/runtime/kits/object/KIT.md`. Avoid client states that look broken, such as the panel
+button over the site on a phone.
+
 # The price section shows the investment (2026-11-17)
 
 Jonas: the calculator "will turn people away, as they don't see the investment in their company, but the fee they

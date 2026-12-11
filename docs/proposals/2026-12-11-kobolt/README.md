@@ -1,7 +1,49 @@
-# Forslag: Qorpera i kobolt (2026-12-11, third pass)
+# Forslag: Qorpera i kobolt (2026-12-11, fourth pass)
 
 A proposed new look for qorpera.com, in the style of the Droppy Mac app site (getdroppy.app). It is
 a proposal, not live. Nothing in `landing/` changed, and the live site is untouched.
+
+## Fourth pass (Jonas: "yes, redo those two sections the same way")
+
+The two sections that still showed the old agents-first replicas are now stills of the real client,
+made the same way as the hero.
+
+- **"Et helt hold" is now "Identiteten først. Resten bygger på den."** It is the same horizontal film
+  with its arrows, now with three cards, one for each interface the Co-Founder made in the hero:
+  - **Identitet**: logo and wordmark on light and dark ground, the name and its line, Mission and
+    Ambition, the palette.
+  - **Hjemmeside**: Lerhave's front page in the preview, with the panels hidden.
+  - **Produkt**: a 3D model of the cup in the stage, Samlet/Adskilt, the name and its line.
+
+  On a phone each card gets the client's mobile layout of the same page, scrolled past the tabs.
+  The nav link and the footer link now say "Interfaces" (`#interfaces`).
+- **"Hele virksomheden" is now a still.** It shows the whole app with Hjemmeside open: the rail, the
+  preview of the front page, and the Sessioner panel with "Lav tre forslag til forsiden" running. It
+  is no longer clickable, so the lede and the line under it are rewritten. The line no longer
+  mentions the bookkeeper and money; "Kan agenterne flytte mine penge?" in the FAQ still answers
+  that. On a phone it is the same desktop image, scaled down. The client's own phone layout of this
+  page puts the panel button on top of the site's "Kurv (0)", so I did not use it.
+- **The hero is re-rendered** in the same state, so its rail matches: the company name in the rail
+  now takes Lerhave's identity (the serif, in rust), as the client does once there is an identity.
+- **The note in the corner** said the screens were the same renderings as today's site. It now says
+  they are screenshots of the real app, with Lerhave as the example.
+- **What is ours in these pictures, and what is the client's.** The client draws everything: the
+  rail, the interface pages, the 3D stage and its light, the preview frame, the Sessioner panel.
+  The content it draws is ours, made for Lerhave and written into the local store as the files an
+  agent would write:
+  - `identity/company.json`, `tokens.json`, `voice.md`, `logo.svg`, `wordmark.svg`. The logo and
+    wordmark are set in Caladea, as paths.
+  - The product's `specs.json` and `object.json`, with the line "Illustrativ model af koppen" as the
+    platform's object kit asks for a model you made yourself. Also `kop.glb`, a mug built as a lathe
+    in a small script.
+  - The website: the Lerhave shop from the live site's replica (its cup photos from
+    `landing/public/lerhave`), as a page in the preview frame.
+
+  The platform's object kit (`packages/runtime/kits/object/KIT.md`) tells agents to build such
+  models in Blender and export `.glb`, so showing one is not a promise the platform cannot keep.
+- **Removed:** the CSS for the old cards (`mail`, `site`, `books`, `together2`) and the `whole`
+  laptop. Also `lerhave` from the files the build copies, which nothing loads any more.
+  `story.js` and the landing CSS stay, for the question card (`decide`).
 
 ## Third pass (Jonas: "remove that part about investing in the idea. the first screen uses an old setup with agents-first. we should use an interface first UX that shows the company get built, not agents get hired")
 
@@ -26,13 +68,13 @@ a proposal, not live. Nothing in `landing/` changed, and the live site is untouc
     scripts and the unit tests' fixture data, in Danish. The three interfaces are made with the
     store's own `createSurface`, as the Co-Founder's tool does. The messages are ours. Rendered at
     1440×860 and 390×760 at 2× with reduced motion, so the figures hold still with their eyes open.
-    See "Redrawing the hero" below.
+    See "Redrawing the screenshots" below.
 - **Copy.** The hero lede and the outro no longer say the Co-Founder "ansætter holdet". They now say
   you watch the company take shape (identitet, hjemmeside og produkt) and that the Co-Founder lays
   the identity.
-- **Not changed, and still agents-first:** the "Et helt hold" film cards and the clickable "Hele
-  virksomheden" laptop still use the live site's older replicas (`mail`, `site`, `books`,
-  `together2`, `decide`, `whole`), which show the agent roster, not the interface rail.
+- **Not changed in this pass, and still agents-first:** the "Et helt hold" film cards and the
+  clickable "Hele virksomheden" laptop still used the live site's older replicas. Both were redone in
+  the fourth pass.
 
 ## Second pass (Jonas: "we do not need it to be that long. and the wallpaper style was not what i wanted to copy - the screens should still be showing off the platform, not artwork about agents")
 
@@ -44,10 +86,10 @@ a proposal, not live. Nothing in `landing/` changed, and the live site is untouc
   - hero laptop: the Co-Founder hires the team (`hire`), in a browser window at app.qorpera.com
     (replaced in the third pass, see above)
   - film of cards: Postkasse (`mail`), Webdesign building and going live (`site`), Bogholder in the
-    Bank (`books`), Maya and Daniel in the same thread (`together2`)
+    Bank (`books`), Maya and Daniel in the same thread (`together2`) (replaced in the fourth pass)
   - "Agenterne spørger": the question card (`decide`). Click a name, or wait for the pointer.
   - "Hele virksomheden": the whole app (`whole`), clickable. Open a thread, Postkassen, Medlemmer or
-    Koncepter, or answer Marked.
+    Koncepter, or answer Marked. (Replaced in the fourth pass.)
 - **Shorter.** The roster marquee, the three product rows and the made-up "Venter på dig" list are
   cut. The question section is a single panel with its heading inside it. The page went from ten
   sections to eight, and the desktop page is about 8,700 px tall.
@@ -69,10 +111,10 @@ That serves it at http://localhost:5190/. To build a static copy into `dist/` (g
 npx vite build --config ../docs/proposals/2026-12-11-kobolt/vite.config.mjs
 ```
 
-The build copies only the shared files the replicas load (`cast/v4`, `people`, `lerhave` from
+The build copies only the shared files the question card loads (`cast/v4` and `people` from
 `landing/public`) and makes their paths relative, so the folder works under any path.
 
-### Redrawing the hero
+### Redrawing the screenshots
 
 The harness is not kept in this repo. In a checkout of qorpera_base, build `packages/web`
 (`node scripts/build.mjs`). Write a small entry that imports `test/register-lazy.ts`,
@@ -80,10 +122,22 @@ The harness is not kept in this repo. In a checkout of qorpera_base, build `pack
 Co-Founder (`templateId: "co-founder"`, no saved appearance) and its session, a local
 `SurfacesStore` with `createSurface` for each interface, and mount `renderRail` and
 `ConversationView` in `.frame > .body > aside.rail + main.main`. Set the store's `realtime` to
-`connected`, or the rail shows "forbinder". Bundle it with `bundleOptions` from `scripts/bundle.mjs`,
+`connected`, or the rail shows "forbinder". Give the store a `migration` with no agents and no
+boards, or every page shows the "Saml ... i Surfaces" banner. Bundle it with `bundleOptions` from `scripts/bundle.mjs`,
 aliasing `vitest` to a small `vi` stand-in (`fn`, `spyOn`, `stubGlobal`) and `node:fs`/`node:path`
 to stubs. Serve it beside the built `app` and `deferred` CSS and `assets/avatars/*.js`, and
-screenshot it with reduced motion. The empty
+screenshot it with reduced motion.
+
+For the interface pages, mount `SurfaceView` for the slug after `store.openSurface(slug)`. Write
+the content into the store's `localStudioBase` (identity files under `identity/`, the product's
+under its `folderRoot`) and the model into `localStudioBinaries`, and let `readStudioBinary`
+return the `.glb`'s bytes. Set the preview iframe's `srcdoc` to the site page. Hjemmeside's card is
+taken after the client's own "Skjul paneler"; the product page is scrolled past its tabs. Desktop
+cards: 1720×920 (Hjemmeside 1288×920), `main.main` only, cropped to 3:2. Phone cards: iPhone 13,
+cropped to 390×520. The app laptop: 1440×860 at 2×. The bundle also needs `three-*.js` from the
+client's `dist/build` beside it.
+
+The empty
 PostCSS setting in the config keeps Vite from loading the repo root's Tailwind config, which
 belongs to the old Next.js app.
 
@@ -105,6 +159,16 @@ frame drawn here. It is a plain browser bar, because the client is a web app.
 - Inter for the page's headlines instead of Titan One. The `08.00` / `Maya` labels over the
   replicas are restyled to match the page.
 - The replicas sit on kobolt fields and a lavender panel, not on cream.
+
+## Checked (fourth pass)
+
+- Each interface page rendered by the client with no console errors (one WebGL performance warning
+  from headless Chromium's software GL).
+- The page at 1440×900 and on an iPhone 13: the cards and the laptop fill their frames, the phone
+  gets the phone cards, the film arrows still scroll.
+- The built `dist/` served statically: no console errors, no failed requests. All seven new images
+  and both hero images were requested.
+- Not checked: Safari, Firefox, a screen reader.
 
 ## Checked (third pass)
 
@@ -138,6 +202,8 @@ frame drawn here. It is a plain browser bar, because the client is a web app.
 - `vite.config.mjs`: dev server and static build, as above.
 - `assets/hero-app.webp`, `assets/hero-app-phone.webp`: the hero's screenshots of the client, as
   above.
+- `assets/card-{identitet,hjemmeside,produkt}.webp` and `-phone.webp`: the film's cards.
+  `assets/app-hjemmeside.webp`: the "Hele virksomheden" laptop.
 - `assets/app-icon.png`, `assets/favicon.svg`: copies from `landing/public`.
 - `assets/qorpera-wordmark.svg`: the locked wordmark with its fill set to `currentColor`.
 - `assets/fonts/inter-latin-wght.woff2`: Inter (SIL OFL 1.1, licence beside it), from

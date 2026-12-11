@@ -3,7 +3,7 @@ import { cpSync } from "node:fs";
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const LANDING = here("../../../landing/");
-const SHARED = ["cast/v4", "people", "lerhave"];
+const SHARED = ["cast/v4", "people"];
 
 export default ({ command }) => ({
   root: here("./"),

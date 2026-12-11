@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qorpera — Byg en virksomhed (forslag: kobolt)</title>
-<meta name="claude:search" content="A proposed Danish homepage for Qorpera in the style of a polished Mac app launch site. Big headlines on a black stage, kobolt-blue panels and lavender pill buttons, and the Qorpera app itself on every screen: a laptop showing the Co-Founder chat, where the founder's idea has become the company's interfaces (identity, website, product) in the sidebar, a gallery of agents at work, a question card to answer, and the whole app to click around in. Ends with an FAQ and a white footer. Also: landing page, marketing site mock-up, product page.">
+<meta name="claude:search" content="A proposed Danish homepage for Qorpera in the style of a polished Mac app launch site. Big headlines on a black stage, kobolt-blue panels and lavender pill buttons, and the Qorpera app itself on every screen: a laptop showing the Co-Founder chat, where the founder's idea has become the company's interfaces (identity, website, product) in the sidebar, cards for each interface the real client draws (Lerhave's identity, website and a 3D cup on the product page), a question card to answer, and the whole app with the website open and sessions running. Ends with an FAQ and a white footer. Also: landing page, marketing site mock-up, product page.">
 <meta name="description" content="Forslag til et nyt udtryk for qorpera.com: mørk scene, kobolt-felter og appen selv på hver skærm.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
@@ -18,7 +18,7 @@
 <aside class="k-note" id="note" role="note">
   <button type="button" aria-label="Luk" data-close>×</button>
   <b>Forslag · ikke live</b>
-  Et nyt udtryk for qorpera.com. Skærmene er de samme gengivelser af appen som på siden i dag.
+  Et nyt udtryk for qorpera.com. Skærmbillederne er fra den rigtige app, med Lerhave som eksempel.
 </aside>
 
 <header class="k-gnav">
@@ -41,7 +41,7 @@
       <span>Agenterne gør arbejdet. Du bestemmer.</span>
     </a>
     <div class="k-lnav__links">
-      <a class="k-hide-m" href="#holdet">Holdet</a>
+      <a class="k-hide-m" href="#interfaces">Interfaces</a>
       <a class="k-hide-m" href="#dine-valg">Dine valg</a>
       <a class="k-hide-m" href="#appen">Appen</a>
       <a class="k-keep" href="#spoergsmaal">Spørgsmål</a>
@@ -117,26 +117,37 @@
   </div>
 </section>
 
-<section class="k-film" id="holdet">
+<section class="k-film" id="interfaces">
   <div class="k-wrap k-film__head">
-    <h2 class="k-h2 k-reveal">Et helt hold.<br><span class="k-dim">Hver med sit arbejde.</span></h2>
+    <h2 class="k-h2 k-reveal">Identiteten først.<br><span class="k-dim">Resten bygger på den.</span></h2>
   </div>
   <div class="k-film__track" id="track">
     <article class="k-card">
-      <div class="k-card__art"><div class="mail-pair k-card__pair" data-scene="mail"></div></div>
-      <p class="k-card__cap"><b>Kundeservice.</b> Den svarer kunderne i Postkassen og spørger dig, når valget er dit.</p>
+      <div class="k-card__art k-card__art--shot">
+        <picture>
+          <source media="(max-width: 640px)" srcset="./assets/card-identitet-phone.webp" width="780" height="1040">
+          <img src="./assets/card-identitet.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Lerhaves Identitet i Qorpera-appen: fanerne Overblik, Strategi, Filosofi, Stemme, Designsystem og Gennemgange. Logoet og ordmærket på lys og mørk bund, navnet Lerhave med linjen Kopper og skåle i stentøj, drejet i hånden på Nørrebro, Mission og Ambition, og farvepaletten.">
+        </picture>
+      </div>
+      <p class="k-card__cap"><b>Identitet.</b> Logo, ordmærke, farver og skrift, og det, Lerhave står for. Det hele på én side.</p>
     </article>
     <article class="k-card">
-      <div class="k-card__art"><div class="k-card__win" data-scene="site"></div></div>
-      <p class="k-card__cap"><b>Webdesign.</b> Den bygger butikken på sin egen computer. Du sætter den live.</p>
+      <div class="k-card__art k-card__art--shot">
+        <picture>
+          <source media="(max-width: 640px)" srcset="./assets/card-hjemmeside-phone.webp" width="780" height="1040">
+          <img src="./assets/card-hjemmeside.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Lerhaves hjemmeside i Qorpera-appens forhåndsvisning: Kopper, drejet i hånden, et billede fra værkstedet og fire kopper i glasurerne Rust, Sand, Mos og Nat til 329 og 349 kr.">
+        </picture>
+      </div>
+      <p class="k-card__cap"><b>Hjemmeside.</b> Den bygges i identitetens farver og skrift, og du ser den, før den går live.</p>
     </article>
     <article class="k-card">
-      <div class="k-card__art"><div class="books-stage k-card__books" data-scene="books"></div></div>
-      <p class="k-card__cap"><b>Bogholder.</b> Den læser banken og bogfører hver betaling. Den kan ikke flytte penge.</p>
-    </article>
-    <article class="k-card">
-      <div class="k-card__art"><div class="pair-stage k-card__pair" data-scene="together2"></div></div>
-      <p class="k-card__cap"><b>Sammen.</b> Inviter andre ind. I skriver i de samme tråde, med de samme agenter.</p>
+      <div class="k-card__art k-card__art--shot">
+        <picture>
+          <source media="(max-width: 640px)" srcset="./assets/card-produkt-phone.webp" width="780" height="1040">
+          <img src="./assets/card-produkt.webp" width="1728" height="1152" loading="lazy" decoding="async" alt="Lerhaves Produkt i Qorpera-appen: en 3D-model af koppen i glasuren Rust med knapperne Samlet og Adskilt, navnet Produkt og linjen Høj kop i stentøj, drejet i hånden. Fire glasurer.">
+        </picture>
+      </div>
+      <p class="k-card__cap"><b>Produkt.</b> Koppen som en model, du kan dreje, med mål, glasurer og pris.</p>
     </article>
   </div>
   <div class="k-wrap k-film__ctl">
@@ -160,7 +171,7 @@
 <section class="k-app" id="appen">
   <div class="k-wrap k-center">
     <h2 class="k-h2 k-reveal">Hele virksomheden.<br><span class="k-dim">Alt i én app.</span></h2>
-    <p class="k-lede k-reveal k-d1">Klik på en agent, åbn Postkassen, eller svar Marked. Sådan ser appen ud.</p>
+    <p class="k-lede k-reveal k-d1">Interfaces i siden, arbejdet i midten, og det, der kører lige nu, til højre.</p>
   </div>
   <div class="k-app__field k-reveal">
     <div class="k-app__fit">
@@ -169,7 +180,9 @@
           <div class="k-mac__screen">
             <div class="k-browser">
               <div class="k-browser__bar"><i></i><i></i><i></i><span>app.qorpera.com</span></div>
-              <div class="k-browser__page whole-stage" data-scene="whole"></div>
+              <div class="k-browser__page k-shot">
+                <img src="./assets/app-hjemmeside.webp" width="2880" height="1720" loading="lazy" decoding="async" alt="Qorpera-appen hos Lerhave med Hjemmeside åben. I siden Co-Founder, Indbakke, Identitet, Hjemmeside, Produkt, Økonomi og Filer. I midten forhåndsvisningen af Lerhaves forside. Til højre Sessioner med Lav tre forslag til forsiden, og nederst 3 sessioner kører side om side.">
+              </div>
             </div>
           </div>
         </div>
@@ -178,7 +191,7 @@
     </div>
   </div>
   <div class="k-wrap">
-    <p class="k-say k-reveal"><b>Hvem der arbejder, hvad der venter på dig, og hvordan det går.</b> Bogholderen læser banken og holder regnskabet ajour, mens det sker. Den kan ikke flytte penge.</p>
+    <p class="k-say k-reveal"><b>Beskriv en ændring, og den kører side om side med de andre.</b> Her laver en agent tre forslag til forsiden, mens du kigger på den, der er nu.</p>
   </div>
 </section>
 
@@ -219,7 +232,7 @@
     <img class="k-foot__mark" src="./assets/app-icon.png" alt="">
     <div class="k-foot__cols">
       <div><h4>Qorpera</h4><a href="https://qorpera.com/platform">Platform</a><a href="https://qorpera.com/agentbox">Agentbox</a><a href="https://qorpera.com/forsikring">Forsikring</a><a href="https://app.qorpera.com">Log ind</a></div>
-      <div><h4>Platformen</h4><a href="#holdet">Holdet</a><a href="#dine-valg">Dine valg</a><a href="#appen">Appen</a></div>
+      <div><h4>Platformen</h4><a href="#interfaces">Interfaces</a><a href="#dine-valg">Dine valg</a><a href="#appen">Appen</a></div>
       <div><h4>Før du starter</h4><a href="#spoergsmaal">Spørgsmål og svar</a></div>
       <div><h4>Juridisk</h4><a href="https://qorpera.com/privatliv">Privatliv</a><a href="https://qorpera.com/vilkaar">Vilkår</a></div>
     </div>
