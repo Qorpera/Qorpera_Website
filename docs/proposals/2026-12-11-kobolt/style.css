@@ -108,18 +108,15 @@ html.is-light-nav .k-pill { background: var(--k-kobolt); color: #fff; }
 
 .k-mac { position: relative; width: 100%; margin: 0 auto; }
 .k-mac__lid {
-  position: relative; border-radius: 22px; padding: 1.2%; background: #0a0a0c;
-  box-shadow: 0 0 0 2px #2b2c31, 0 0 0 3px #5b5d64, 0 40px 90px rgb(0 0 0 / 0.65);
+  position: relative; z-index: 1; border-radius: 2.2% / 3.4%; padding: 1.5% 1.5% 2.2%; background: #0a0a0c;
+  box-shadow: 0 0 0 1.5px #1c1d21, 0 0 0 3px #8e9097, 0 40px 90px rgb(0 0 0 / 0.55);
 }
-.k-mac__screen {
-  position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 10;
-  background: var(--k-field); display: grid; place-items: center;
-}
+.k-mac__screen { position: relative; border-radius: 0.8% / 1.3%; overflow: hidden; background: #fff; }
+.k-mac__screen .k-browser { width: 100%; border-radius: 0; box-shadow: none; }
 .k-mac__base {
-  position: relative; height: 18px; margin: 0 -6.5%; border-radius: 0 0 26px 26px;
-  background: linear-gradient(180deg, #4b4d53 0%, #2a2b30 40%, #151518 100%);
+  position: relative; margin: 0 -7.9%; aspect-ratio: 1158 / 150;
+  background: url("./assets/laptop-deck.svg") center / 100% 100% no-repeat;
 }
-.k-mac__base::before { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 7px; transform: translateX(-50%); border-radius: 0 0 10px 10px; background: #0e0e11; }
 
 .k-browser { width: 94%; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgb(3 6 80 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.08); text-align: left; }
 .k-browser__bar { height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: #f1f0ef; border-bottom: 1px solid #e2e1df; }
@@ -158,8 +155,9 @@ html.is-light-nav .k-pill { background: var(--k-kobolt); color: #fff; }
   background: var(--k-field); display: grid; place-items: center; padding: 28px 40px;
 }
 .k-card__art > * { min-width: 0; }
-.k-card__art--shot, .k-card__art--shot picture { display: block; height: auto; padding: 0; background: #fff; }
-.k-card__art--shot img { display: block; width: 100%; height: auto; }
+.k-card__art.k-card__art--lap { display: block; height: auto; padding: 44px 9% 0; background: none; }
+.k-card__art--lap .k-mac__lid { box-shadow: 0 0 0 1.5px #1c1d21, 0 0 0 3px #8e9097, 0 30px 60px rgb(0 0 0 / 0.5); }
+.k-card__phone { display: none; }
 .k-card__cap { margin: 24px 12px 0; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; color: var(--k-ink-3); }
 .k-card__cap b { color: var(--k-ink); font-weight: 650; }
 .k-film__ctl { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
@@ -184,9 +182,6 @@ html.is-light-nav .k-pill { background: var(--k-kobolt); color: #fff; }
 .k-app { padding: 110px 0 120px; }
 .k-app__field { position: relative; margin: 60px auto 80px; width: min(1320px, 100% - var(--k-pad) * 2); padding: 70px 0 0; border-radius: 36px 36px 0 0; background: var(--k-field); overflow: hidden; }
 .k-app__fit { width: min(1100px, 88%); margin: 0 auto; }
-.k-mac--flat .k-mac__lid { box-shadow: 0 0 0 2px #2b2c31, 0 0 0 3px #5b5d64, 0 40px 90px rgb(3 6 80 / 0.55); }
-.k-mac--flat .k-mac__screen { background: linear-gradient(180deg, #dfe2ff, #c9ceff); }
-.k-mac--flat .k-browser { width: 96%; }
 
 .k-light { background: #fff; color: var(--k-paper-ink); }
 .k-light .k-lede { color: var(--k-paper-ink-2); }
@@ -249,11 +244,9 @@ html.is-light-nav .k-dock__copy span { color: var(--k-paper-ink-2); }
 @media (max-width: 900px) {
   .k-hero__stage { width: calc(100% - var(--k-pad) * 2); }
   .k-mac__lid { padding: 0; background: none; box-shadow: none; border-radius: 0; }
-  .k-mac__screen { aspect-ratio: auto; background: none; border-radius: 0; overflow: visible; }
+  .k-mac__screen { background: none; border-radius: 0; overflow: visible; }
   .k-mac__base { display: none; }
-  .k-browser, .k-mac--flat .k-browser { width: 100%; border-radius: 14px; }
-  .k-mac--flat .k-mac__lid { box-shadow: none; }
-  .k-mac--flat .k-mac__screen { background: none; }
+  .k-browser, .k-mac__screen .k-browser { width: 100%; border-radius: 14px; box-shadow: 0 30px 70px rgb(3 6 80 / 0.5), 0 0 0 1px rgb(0 0 0 / 0.08); }
   .k-app__field { padding: 24px 0 24px; border-radius: 24px; margin-bottom: 56px; }
   .k-app__fit { width: calc(100% - 32px); }
   .k-ask__panel { height: auto; padding: 32px 22px 190px; border-radius: 24px; }
@@ -285,7 +278,6 @@ html.is-light-nav .k-dock__copy span { color: var(--k-paper-ink-2); }
   .k-film__head { margin-bottom: 36px; }
   .k-card { padding: 10px 10px 20px; border-radius: 22px; }
   .k-card__art { height: 440px; padding: 18px 14px; border-radius: 16px; }
-  .k-card__art--shot { height: auto; padding: 0; }
   .k-card__cap { margin: 18px 8px 0; }
   .k-ask, .k-app { padding: 90px 0; }
   .k-faq { padding: 80px 0 90px; }
@@ -295,4 +287,10 @@ html.is-light-nav .k-dock__copy span { color: var(--k-paper-ink-2); }
 
 @media (prefers-reduced-motion: reduce) {
   .k-reveal { opacity: 1 !important; transform: none !important; }
+}
+
+@media (max-width: 640px) {
+  .k-card__art.k-card__art--lap { padding: 0; background: #fff; }
+  .k-mac--card { display: none; }
+  .k-card__phone { display: block; width: 100%; height: auto; }
 }

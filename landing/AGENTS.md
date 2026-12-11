@@ -58,6 +58,22 @@ claim it implies against the client and the runtime kits. Agents do make `.glb` 
 `packages/runtime/kits/object/KIT.md`. Avoid client states that look broken, such as the panel
 button over the site on a phone.
 
+**Fifth pass, same day.** Jonas, on the stills: "let the interface shine, toggle off the right
+sidepanel, and have the left one compacted". On the identity card: "The identity visual does not
+translate ... it just seems texty and unintuitive". On the film: "I would have each of the boxes in
+the carousel be a laptop instead too, and tilt it more, like in the reference website". So:
+- Every laptop is a MacBook seen from above, with its keyboard deck in perspective
+  (`assets/laptop-deck.svg`).
+- Each still uses the client's compact rail, and the right panel is closed.
+- Identitet is a brand board (logo, wordmark, colours, type) set by Lerhave's own
+  `identity/layout.json`.
+- Hjemmeside's card is the client's phone preview.
+
+**Decision:** in product shots, the interface fills the screen. Use the compact rail and close the
+side panels. **Lesson:** a page that explains itself to members (labels, mission text, light and
+dark grounds) does not explain itself to a visitor. Show what the thing looks like, and let the
+caption say what it is for.
+
 # The price section shows the investment (2026-11-17)
 
 Jonas: the calculator "will turn people away, as they don't see the investment in their company, but the fee they

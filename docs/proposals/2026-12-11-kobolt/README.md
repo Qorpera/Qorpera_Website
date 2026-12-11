@@ -1,7 +1,40 @@
-# Forslag: Qorpera i kobolt (2026-12-11, fourth pass)
+# Forslag: Qorpera i kobolt (2026-12-11, fifth pass)
 
 A proposed new look for qorpera.com, in the style of the Droppy Mac app site (getdroppy.app). It is
 a proposal, not live. Nothing in `landing/` changed, and the live site is untouched.
+
+## Fifth pass (Jonas: "let the interface shine, toggle off the right sidepanel, and have the left one compacted. The identity visual does not translate ... it just seems texty and unintuitive. I would have each of the boxes in the carousel be a laptop instead too, and tilt it more, like in the reference website")
+
+- **Every laptop is now a tilted MacBook**, as on getdroppy.app: you see the keyboard deck from
+  above, in perspective, under the screen. The browser fills the screen edge to edge, inside a
+  black bezel with a silver rim.
+  - The deck is one SVG (`assets/laptop-deck.svg`, 12 KB). Its keys and trackpad are drawn in
+    perspective, so no CSS 3D is needed.
+  - The hero, the three carousel cards and the "Hele virksomheden" laptop all use it.
+  - Below 900 px the frame falls away as before. Below 640 px the carousel shows the client's
+    phone layout of each page instead of a laptop, because a laptop that small can't be read.
+- **The sidebar is compact, and the right panel is closed.** The stills use the client's own
+  compact rail: `RailLayout` at its 80 px width, where only the figures show. Hjemmeside's
+  Sessioner panel is closed with the client's own toggle, so the interface fills the screen. Its
+  button keeps a "1" for the session still running. The shop's nav got more room on the right, so
+  the button no longer covers "Kurv (0)".
+- **Identitet is visual now.** Lerhave's `identity/layout.json` lays the page out as a brand board:
+  - the logo and the wordmark, large, on light ground
+  - the colours, named after the glazes on the cups (Ler, Sand, Rust, Mos, Nat)
+  - the type
+
+  The name, its line, the mission and ambition cards, and the dark grounds are gone from it. A
+  layout file is something an agent writes, so this is still the platform's own page. The
+  headings are written in Danish, because the client does not translate a custom layout's own
+  titles. The caption says what it is for: "Logo, farver og skrift, samlet ét sted. Hjemmesiden
+  bygger videre på dem."
+- **Hjemmeside's card is the client's phone preview** (its iPhone 16 frame), so it does not repeat
+  the app laptop, which shows the same site on a computer. The caption: "Se den på computer og
+  telefon, før den går live."
+- The app section's lede now reads "Virksomhedens interfaces i siden. Det, du arbejder på, fylder
+  resten."
+- The film's arrows now update when the track's size changes. Before this, they could show
+  "Næste" as disabled on first load.
 
 ## Fourth pass (Jonas: "yes, redo those two sections the same way")
 
@@ -134,7 +167,13 @@ under its `folderRoot`) and the model into `localStudioBinaries`, and let `readS
 return the `.glb`'s bytes. Set the preview iframe's `srcdoc` to the site page. Hjemmeside's card is
 taken after the client's own "Skjul paneler"; the product page is scrolled past its tabs. Desktop
 cards: 1720×920 (Hjemmeside 1288×920), `main.main` only, cropped to 3:2. Phone cards: iPhone 13,
-cropped to 390×520. The app laptop: 1440×860 at 2×. The bundle also needs `three-*.js` from the
+cropped to 390×520. The app laptop: 1440×860 at 2×.
+
+Fifth pass: put `qorpera.web.rail-width.v6 = 80` in `localStorage` and mount the client's
+`RailLayout` on the frame for the compact rail. Close the Sessioner panel with
+`store.togglePreviewPanel`. For the phone preview, set the store's `device` to `mobile`. Identitet
+and Produkt are scrolled 150 px so the floating composer does not cover the colours or the name.
+Every laptop still is 1440×860 at 2×. The bundle also needs `three-*.js` from the
 client's `dist/build` beside it.
 
 The empty
@@ -159,6 +198,14 @@ frame drawn here. It is a plain browser bar, because the client is a web app.
 - Inter for the page's headlines instead of Titan One. The `08.00` / `Maya` labels over the
   replicas are restyled to match the page.
 - The replicas sit on kobolt fields and a lavender panel, not on cream.
+
+## Checked (fifth pass)
+
+- The page at 1440×900 and on an iPhone 13. All three laptops in the film, stepping through with
+  the arrows. On the phone, the phone cards and no laptop.
+- The built `dist/` served statically: no console errors, no failed requests. The deck, the three
+  laptop stills, the new app still and the phone cards are all requested.
+- Not checked: Safari, Firefox, a screen reader.
 
 ## Checked (fourth pass)
 
@@ -202,8 +249,9 @@ frame drawn here. It is a plain browser bar, because the client is a web app.
 - `vite.config.mjs`: dev server and static build, as above.
 - `assets/hero-app.webp`, `assets/hero-app-phone.webp`: the hero's screenshots of the client, as
   above.
-- `assets/card-{identitet,hjemmeside,produkt}.webp` and `-phone.webp`: the film's cards.
-  `assets/app-hjemmeside.webp`: the "Hele virksomheden" laptop.
+- `assets/lap-{identitet,hjemmeside,produkt}.webp`: the film's laptop screens.
+  `assets/card-*-phone.webp`: the same cards on a phone. `assets/app-hjemmeside.webp`: the "Hele
+  virksomheden" laptop. `assets/laptop-deck.svg`: the keyboard deck under every laptop.
 - `assets/app-icon.png`, `assets/favicon.svg`: copies from `landing/public`.
 - `assets/qorpera-wordmark.svg`: the locked wordmark with its fill set to `currentColor`.
 - `assets/fonts/inter-latin-wght.woff2`: Inter (SIL OFL 1.1, licence beside it), from

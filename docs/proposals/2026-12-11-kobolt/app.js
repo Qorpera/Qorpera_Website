@@ -39,7 +39,7 @@ $$("[data-film]").forEach((b) => b.addEventListener("click", () => {
   track.scrollBy({ left: Number(b.dataset.film) * (card.offsetWidth + 22), behavior: quiet ? "auto" : "smooth" });
 }));
 track.addEventListener("scroll", filmState, { passive: true });
-addEventListener("resize", filmState);
+new ResizeObserver(filmState).observe(track);
 filmState();
 
 const dock = $("#dock");
