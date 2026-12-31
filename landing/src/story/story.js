@@ -866,18 +866,34 @@ function together2Scene(root) {
   });
 }
 
-const KINDS2 = [["shop", "Webshop"], ["cup", "Café"], ["brush", "Håndværk"], ["code", "App"]];
+const KINDS2 = [["shop", "Webshop", "webshop"], ["cup", "Café", "cafe"], ["brush", "Håndværk", "handvaerk"], ["code", "App", "app"]];
 function startScene(root) {
   live(root, {
     keep: true,
-    draw: () => `<div class="q start-q" data-w="460"><div class="start-ask"><span class="hero-crown start-crown">${fig(A.co, 150)}</span><form class="hero-box" action="https://app.qorpera.com"><label class="visually-hidden" for="idea2">Din idé</label><textarea id="idea2" class="hero-idea" name="idea" rows="2" placeholder="Hvad er din idé?"></textarea><div class="hero-row"><button type="button" class="hero-invite" tabindex="-1"><span class="hero-invite-face">${avatar("D", "#3f74d6")}</span>Inviter venner</button><button class="hero-go" type="submit" aria-label="Start din virksomhed">${I("arrow_up")}</button></div></form></div><div class="hero-kinds">${KINDS2.map(([i, n]) => `<button type="button" class="hero-kind" aria-pressed="false" tabindex="-1">${I(i)}${n}</button>`).join("")}</div></div>`,
+    draw: () => `<div class="q start-q" data-w="460"><div class="start-ask"><span class="hero-crown start-crown">${fig(A.co, 150)}</span><form class="hero-box" action="https://app.qorpera.com"><label class="visually-hidden" for="idea2">Din idé</label><textarea id="idea2" class="hero-idea" name="idea" rows="2" placeholder="Hvad er din idé?"></textarea><div class="hero-row"><input type="hidden" name="kind" disabled><button type="submit" class="hero-invite"><span class="hero-invite-face">${avatar("D", "#3f74d6")}</span>Inviter venner</button><button class="hero-go" type="submit" aria-label="Start din virksomhed">${I("arrow_up")}</button></div></form></div><div class="hero-kinds">${KINDS2.map(([i, n, id]) => `<button type="button" class="hero-kind" data-kind="${id}" aria-pressed="false">${I(i)}${n}</button>`).join("")}</div></div>`,
     play: (at, root) => {
       const q = $(".q", root), ta = $(".hero-idea", q), go = $(".hero-go", q), crown = figureOf($(".start-crown .x-fg", q));
       q.classList.add("is-in");
       let touched = false;
-      ta.addEventListener("focus", () => { touched = true; });
       const text = "Håndlavet keramik fra vores eget værksted";
-      at(1.4, () => { if (!touched) $$(".hero-kind", q)[0].setAttribute("aria-pressed", "true"); });
+      const kind = $("[name=kind]", q), chips = $$(".hero-kind", q);
+      const own = () => {
+        if (touched) return;
+        touched = true;
+        ta.value = "";
+        go.classList.remove("is-hover");
+        for (const chip of chips) chip.setAttribute("aria-pressed", "false");
+      };
+      ta.addEventListener("focus", own);
+      $(".hero-box", q).addEventListener("submit", () => { if (!touched && ta.value) ta.value = text; });
+      for (const chip of chips) chip.addEventListener("click", () => {
+        own();
+        const on = chip.getAttribute("aria-pressed") !== "true";
+        for (const each of chips) each.setAttribute("aria-pressed", String(on && each === chip));
+        kind.disabled = !on;
+        kind.value = on ? chip.dataset.kind : "";
+      });
+      at(1.4, () => { if (!touched) chips[0].setAttribute("aria-pressed", "true"); });
       [...text].forEach((_, i) => at(1.9 + i * 0.045, () => { if (!touched) ta.value = text.slice(0, i + 1); }));
       at(1.9 + text.length * 0.045 + 0.3, () => { if (!touched) { go.classList.add("is-hover"); crown?.play("hooray"); } });
     },
